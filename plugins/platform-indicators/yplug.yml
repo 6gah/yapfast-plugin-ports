@@ -1,0 +1,25 @@
+# Platform Indicators: authors and members get asked about (people.platforms), so the plugin asks Yapfast where they
+# are signed in; presence events ask again; every surface and platform switch flips; disable leaves nothing behind.
+# The sandbox's accounts have no presence from Discord, so the badges themselves (an empty answer draws none) are
+# covered by harness/tests/platform_indicators.rs; here the real window runs the real asks.
+room: general
+steps:
+  - wait: 800
+  - assert: {no_fault: true, ask_contains: "PeoplePlatforms"}
+  - event: {kind: message_create, author: Marcus, body: "hi from somewhere"}
+  - event: {kind: presence, person: Marcus, presence: idle}
+  - event: {kind: presence, person: Bob, presence: online}
+  - wait: 500
+  - assert: {no_fault: true}
+  - setting: {key: show_mobile, value: false}
+  - setting: {key: style, value: icons}
+  - setting: {key: look, value: solid}
+  - setting: {key: by_status, value: false}
+  - setting: {key: messages, value: false}
+  - setting: {key: list, value: false}
+  - setting: {key: friends, value: false}
+  - setting: {key: friends, value: true}
+  - wait: 400
+  - assert: {no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

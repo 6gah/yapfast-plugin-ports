@@ -1,0 +1,17 @@
+# New Server Settings: joining a server mutes it as the setting says (with a toast, which a setting turns off); the
+# server menu row applies it to a server already joined; "Never" does nothing. (The mute itself goes to Discord's
+# notification settings, which yplug's recorder does not list, so the toasts are what is asserted.)
+room: general
+steps:
+  - wait: 300
+  - event: {kind: server_join, payload: {server: "discord:1500000000000000777", name: "Fresh Server"}}
+  - wait: 300
+  - assert: {ui_contains: "Muted Fresh Server, which you just joined"}
+  - menu: {target: server, of: "the hangout", row: "Apply NewGuildSettings"}
+  - wait: 300
+  - assert: {ui_contains: "Muted the server"}
+  - setting: {key: mute, value: "off"}
+  - menu: {target: server, of: "the hangout", row: "Apply NewGuildSettings"}
+  - assert: {ui_contains: "Mute is set to Never"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

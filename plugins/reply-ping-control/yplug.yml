@@ -1,0 +1,24 @@
+# Reply Ping Control: replies are sent with the @ the plugin chose; Keep leaves the reply bar as it is;
+# "Never ping" strips the @ from a reply to someone else; the settings page lists the people and role pickers.
+room: general
+discord_answers: {"people.member": {roles: []}}
+steps:
+  - reply: {of: last-other}
+  - send: "plain reply"
+  - assert: {wire_contains: "plain reply", no_fault: true}
+  - setting: {key: others, value: never}
+  - reply: {of: last-other}
+  - send: "no ping please"
+  - assert: {wire_contains: "no ping please"}
+  # the toast step below is the check that the @ was stripped; the wire dump is not asserted on replied_user
+  - setting: {key: notify, value: true}
+  - event: {kind: reply_start, payload: {room: "$room", message: "d:1", author: "$person:Bob", author_name: Bob, own: false, ping: true}}
+  - assert: {ui_contains: "Not pinging", no_fault: true}
+  - reply: {of: last-other}
+  - send: "say so"
+  - assert: {ui_contains: "Not pinging"}
+  - setting: {key: skip_own, value: false}
+  - setting: {key: bots, value: always}
+  - assert: {no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

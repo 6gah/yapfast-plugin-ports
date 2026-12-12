@@ -1,0 +1,31 @@
+# Ghosted: a DM's incoming message becomes a ghost; the DM's own menu row "Unghost" clears it (toast says so; a second
+# press says nobody is waiting). The sandbox can't press a rail button, so the button's mark (count badge, tooltip, dot),
+# the list dialog and its Open/Clear/Clear all are covered by harness/tests/ghosted.rs; events here are full envelopes
+# in a DM room (discord:@me:...), the only rooms the plugin counts.
+room: general
+steps:
+  - event:
+      envelope:
+        kind: message_create
+        network: discord
+        at: $now
+        room: "discord:@me:1600000000000000120"
+        author: $person:Bob
+        own: false
+        payload: {id: "d:1500000000000000777", room: "discord:@me:1600000000000000120", author: {id: $person:Bob, name: Bob, display_name: Bob, own: false, bot: false}, body: "are you there?", body_raw: "are you there?", at: $now, edited: false, deleted: false, attachments: [], mentions_me: false, pinned: false, webhook: false, stickers: [], flags: 0, embeds: []}
+  - wait: 300
+  - assert: {no_fault: true}
+  - menu: {target: dm, row: "Unghost"}
+  - wait: 300
+  - assert: {ui_added_contains: "Unghosted", no_fault: true}
+  - menu: {target: dm, row: "Unghost"}
+  - wait: 300
+  - assert: {ui_added_contains: "Nobody is waiting"}
+  - setting: {key: exclude_groups, value: true}
+  - setting: {key: show_indicator, value: false}
+  - setting: {key: badge, value: false}
+  - setting: {key: icon, value: bell}
+  - setting: {key: max_inactive, value: "3600000"}
+  - assert: {no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

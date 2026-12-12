@@ -1,0 +1,16 @@
+[package]
+name = "repeat-messages"
+version = "1.0.0"
+description = "Adds Repeat and Repeat as reply to a message's menu: send the same text again, or put it in the message box as a reply. A port of Equicord's RepeatMessages."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true
+serde = "1"

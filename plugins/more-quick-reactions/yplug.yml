@@ -1,0 +1,28 @@
+# More Quick Reactions: the hover-bar buttons and menu rows react with the chosen emoji (each case its own emoji, so
+# the wire check cannot be satisfied by an earlier one); the switches take them off.
+room: general
+steps:
+  - wait: 300
+  # real emoji (the host passes any text through as a reaction key, so made-up words would also "pass")
+  - setting: {key: emojis, value: "🍕 🍔 🌮 🍣 🍩 🍪"}
+  - wait: 1200
+  - hover: {of: last-other, button: r0}
+  - assert: {wire_contains: "reactions/🍕/@me", wire_not_contains: "discord:"}
+  - menu: {target: message, of: last-other, row: "~React 🌮"}
+  - assert: {wire_contains: "reactions/🌮/@me"}
+  - setting: {key: emojis, value: "🐸 🦊 🐼"}
+  - wait: 1200
+  - hover: {of: last-other, button: r1}
+  - assert: {wire_contains: "reactions/🦊/@me"}
+  - setting: {key: bar, value: false}
+  - wait: 1200
+  - assert: {slot_contains: {menu.message: "🐼"}}
+  - setting: {key: reaction_count, value: 2}
+  - wait: 1200
+  - setting: {key: bar, value: true}
+  - wait: 1200
+  - assert: {slot_contains: {message.actions: "r1"}}
+  - setting: {key: menu, value: false}
+  - wait: 1200
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

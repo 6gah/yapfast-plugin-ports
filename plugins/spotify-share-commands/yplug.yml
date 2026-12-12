@@ -1,0 +1,14 @@
+# Spotify Share Commands (THIN): /track asks Spotify what is playing. The sandbox never delivers the Spotify
+# answer to the plugin (known limit), so the link text (open.spotify.com/track/<id>, album/artist search links) is
+# covered by the crate's unit test; here only the ask is asserted, plus no fault. One command per scenario
+# (the composer keeps the send held), so /album and /artist are not driven.
+room: general
+discord_answers:
+  "Spotify": {playing: true, track: "Midnight City", artists: ["M83"], album: "Hurry Up, We're Dreaming", uri: "spotify:track:6GyFP1nfCDB8lbD2bG0Hq9"}
+steps:
+  - wait: 300
+  - command: {name: track, options: {message: "listen to this"}}
+  - wait: 800
+  - assert: {ask_contains: "Spotify", no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

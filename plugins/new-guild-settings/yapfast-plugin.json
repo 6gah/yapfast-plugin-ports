@@ -1,0 +1,21 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.new-guild-settings",
+  "name": "New Server Settings",
+  "version": "1.0.0",
+  "description": "Mutes every server you join the moment you join it, always or for a while, so a new server never pings you before you've chosen to hear from it. A port of Vencord's NewGuildSettings.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/new-guild-settings",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 32 },
+  "activation": { "on": ["event:server_join", "menu"] },
+  "menus": [{ "target": "server", "icon": "bell-off", "label": "Apply NewGuildSettings", "action": "apply" }],
+  "permissions": { "capabilities": ["servers.read", "notifications.manage"] },
+  "settings": [
+    { "key": "mute", "type": "select", "label": "Guild", "description": "Mute Guild automatically", "default": "always",
+      "options": [{ "value": "always", "label": "Until you unmute it" }, { "value": "hour", "label": "For one hour" }, { "value": "day", "label": "For one day" }, { "value": "off", "label": "Never" }] },
+    { "key": "toast", "type": "bool", "label": "Say when a server was muted", "default": true }
+  ]
+}

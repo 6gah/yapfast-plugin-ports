@@ -1,0 +1,15 @@
+[package]
+name = "wiggly-text"
+version = "1.1.0"
+description = "A markdown for wiggly text"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true

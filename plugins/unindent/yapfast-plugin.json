@@ -1,0 +1,47 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.unindent",
+  "name": "Unindent",
+  "version": "1.0.0",
+  "description": "Trims the shared leading indentation inside the code blocks you send, so pasted code is not pushed to the right. A port of Vencord's Unindent.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/unindent",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 48
+  },
+  "activation": {
+    "on": [
+      "command"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "messages.intercept"
+    ]
+  },
+  "settings": [
+    {
+      "key": "edits",
+      "type": "bool",
+      "label": "Fix edits too",
+      "default": true
+    },
+    {
+      "key": "tabs",
+      "type": "bool",
+      "label": "Turn tabs into four spaces first",
+      "default": true
+    },
+    {
+      "key": "trim_blank",
+      "type": "bool",
+      "label": "Drop blank lines at the start and end of the block",
+      "default": false
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.repeat-messages",
+  "name": "Repeat Messages",
+  "version": "1.0.0",
+  "description": "Adds Repeat and Repeat as reply to a message's menu: send the same text again, or put it in the message box as a reply. A port of Equicord's RepeatMessages.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/repeat-messages",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 48
+  },
+  "activation": {
+    "on": [
+      "startup",
+      "event:room_selected",
+      "menu"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "messages.read",
+      "messages.send",
+      "servers.read"
+    ]
+  },
+  "menus": [
+    {
+      "target": "message",
+      "label": "Repeat",
+      "icon": "repeat",
+      "action": "repeat"
+    },
+    {
+      "target": "message",
+      "label": "Repeat as reply",
+      "icon": "reply",
+      "action": "reply"
+    }
+  ],
+  "settings": [
+    {
+      "key": "hover_button",
+      "type": "bool",
+      "label": "Show the Repeat button on the message hover bar",
+      "default": true
+    },
+    {
+      "key": "attachments",
+      "type": "bool",
+      "label": "List attachment names under the text",
+      "default": true
+    }
+  ]
+}

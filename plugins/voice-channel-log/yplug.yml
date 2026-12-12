@@ -1,0 +1,43 @@
+# Voice Channel Log: voice_state events (Marcus joins, Bob joins, Marcus mutes, Marcus leaves) are logged; /vclog
+# shows them in a dialog with names (never a bare id) and an icon per kind; Clear logs empties it; with mutes off a
+# mute is not logged (checked on an emptied log through the call's Logs button), a leave still is.
+room: general
+steps:
+  - wait: 400
+  - event: {kind: voice_state, payload: {room: "$room", server: "$server", watching: "$room", name: Lounge, people: [{id: "1400000000000000001", name: Wren, own: true}]}}
+  - event: {kind: voice_state, payload: {room: "$room", server: "$server", watching: "$room", name: Lounge, people: [{id: "1400000000000000001", name: Wren, own: true}, {id: "$person:Marcus", name: Marcus, own: false}]}}
+  - event: {kind: voice_state, payload: {room: "$room", server: "$server", watching: "$room", name: Lounge, people: [{id: "1400000000000000001", name: Wren, own: true}, {id: "$person:Marcus", name: Marcus, own: false}, {id: "$person:Bob", name: Bob, own: false}]}}
+  - event: {kind: voice_state, payload: {room: "$room", server: "$server", watching: "$room", name: Lounge, people: [{id: "1400000000000000001", name: Wren, own: true}, {id: "$person:Marcus", name: Marcus, own: false, muted: true}, {id: "$person:Bob", name: Bob, own: false}]}}
+  - event: {kind: voice_state, payload: {room: "$room", server: "$server", watching: "$room", name: Lounge, people: [{id: "1400000000000000001", name: Wren, own: true}, {id: "$person:Bob", name: Bob, own: false}]}}
+  - wait: 300
+  - command: {name: vclog}
+  - wait: 500
+  - assert: {slot_contains: {dialog: "Marcus"}, no_fault: true}
+  - assert: {slot_contains: {dialog: "Bob"}}
+  # a join (arrow right), Marcus's mute (slashed mic) and his leave (arrow left) are each an entry
+  - assert: {slot_contains: {dialog: "icon=mic-off"}}
+  - assert: {slot_contains: {dialog: "icon=chevron-left"}}
+  - assert: {ui_not_contains: "1400000000000000"}
+  # Clear logs empties this channel's log
+  - press: {slot: dialog, button: clear}
+  - wait: 300
+  - assert: {slot_contains: {dialog: "No logs to display."}}
+  - key: escape
+  # mutes off: Bob muting is not logged, Bob leaving is
+  - setting: {key: mutes, value: false}
+  - setting: {key: system_time, value: false}
+  - wait: 300
+  - event: {kind: voice_state, payload: {room: "$room", server: "$server", watching: "$room", name: Lounge, people: [{id: "1400000000000000001", name: Wren, own: true}, {id: "$person:Bob", name: Bob, own: false, muted: true}]}}
+  - wait: 300
+  - press: {slot: call.actions, button: logs}
+  - wait: 400
+  - assert: {slot_contains: {dialog: "No logs to display."}}
+  - key: escape
+  - event: {kind: voice_state, payload: {room: "$room", server: "$server", watching: "$room", name: Lounge, people: [{id: "1400000000000000001", name: Wren, own: true}]}}
+  - wait: 300
+  - press: {slot: call.actions, button: logs}
+  - wait: 400
+  - assert: {slot_contains: {dialog: "icon=chevron-left"}}
+  - assert: {slot_contains: {dialog: "Bob"}}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

@@ -1,0 +1,85 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.clean-channel-name",
+  "name": "Clean Channel Name",
+  "version": "1.0.0",
+  "description": "Removes emoji and decoration from channel and category names in the sidebar, so \ud83d\udd25\u2503general-chat\u30fb\u2728 reads general-chat. Leave chosen channels alone with a menu row, and choose what gets cleaned. Only the name the sidebar shows changes. A port of Equicord's CleanChannelName.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/clean-channel-name",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {
+    "on": [
+      "startup",
+      "event:room_selected",
+      "menu"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "servers.read",
+      "channels.decorate",
+      "ui.modify",
+      "storage"
+    ]
+  },
+  "menus": [
+    {
+      "target": "channel",
+      "label": "Keep original name",
+      "action": "keep",
+      "icon": "hash"
+    },
+    {
+      "target": "thread",
+      "label": "Keep original name",
+      "action": "keep",
+      "icon": "hash"
+    }
+  ],
+  "settings": [
+    {
+      "key": "h_what",
+      "type": "heading",
+      "label": "What to clean"
+    },
+    {
+      "key": "emoji",
+      "type": "bool",
+      "label": "Emoji and symbols",
+      "description": "Pictures such as \ud83d\udd25 or \u2728, with the line or dot beside them.",
+      "default": true
+    },
+    {
+      "key": "bars",
+      "type": "bool",
+      "label": "Separator marks",
+      "description": "Vertical bars and other marks that are not letters (\u2503 \u30fb \ufe31) become a dash.",
+      "default": true
+    },
+    {
+      "key": "small_caps",
+      "type": "bool",
+      "label": "Small capitals and fancy letters",
+      "description": "\u1d04\u029c\u1d00\u1d1b and \ud835\udc1c\ud835\udc21\ud835\udc1a\ud835\udc2d and \uff43\uff48\uff41\uff54 read as chat.",
+      "default": true
+    },
+    {
+      "key": "categories",
+      "type": "bool",
+      "label": "Category names too",
+      "description": "The original cleans every channel Discord names, categories included.",
+      "default": true
+    },
+    {
+      "key": "direct",
+      "type": "bool",
+      "label": "Group chat names",
+      "description": "Group DM names with emoji in them. A one-to-one DM is never touched.",
+      "default": false
+    }
+  ]
+}

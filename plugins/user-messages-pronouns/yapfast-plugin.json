@@ -1,0 +1,33 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.user-messages-pronouns",
+  "name": "User Messages Pronouns",
+  "version": "1.0.0",
+  "description": "Shows people's pronouns beside their names in chat, from their Discord profile (their server profile first) or from PronounDB, whichever you prefer, lowercase or capitalised. Yapfast already shows Discord's pronouns on profile cards, so the plugin adds PronounDB's there. A port of Vencord's UserMessagesPronouns and its earlier PronounDB.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/user-messages-pronouns",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 64 },
+  "activation": { "on": ["startup", "decorate", "identity"] },
+  "permissions": {
+    "capabilities": ["people.read", "messages.read", "network"],
+    "network": ["pronoundb.org"]
+  },
+  "settings": [
+    { "key": "format", "type": "select", "label": "Pronouns format", "description": "The format for pronouns to appear in chat", "default": "lowercase",
+      "options": [{ "value": "lowercase", "label": "Lowercase" }, { "value": "capitalized", "label": "Capitalized" }, { "value": "as_written", "label": "As the person wrote them" }] },
+    { "key": "source", "type": "select", "label": "Pronoun source", "default": "discord",
+      "description": "PronounDB (pronoundb.org) lets people set pronouns once for many apps; using it sends it the IDs of the people on screen. Discord's pronouns are read from each author's profile, one every 1.5 s; heavy use can hit Discord's limits.",
+      "options": [{ "value": "discord", "label": "Discord" }, { "value": "prefer_pdb", "label": "PronounDB, then Discord" },
+        { "value": "prefer_discord", "label": "Discord, then PronounDB" },
+        { "value": "pdb", "label": "PronounDB" }] },
+    { "key": "tone", "type": "select", "label": "Badge style", "default": "muted",
+      "options": [{ "value": "muted", "label": "Quiet, as the time is" }, { "value": "normal", "label": "Plain" }, { "value": "accent", "label": "Accent" }] },
+    { "key": "self", "type": "bool", "label": "Show self", "description": "Enable or disable showing pronouns for yourself", "default": true },
+    { "key": "messages", "type": "bool", "label": "Show in messages", "description": "Show pronouns beside names in chat", "default": true },
+    { "key": "profile", "type": "bool", "label": "PronounDB on profile cards", "description": "Yapfast already shows Discord's own pronouns on profile cards; this puts PronounDB's there too.", "default": true,
+      "when": { "show": { "setting": "source", "not": "discord" } } }
+  ]
+}

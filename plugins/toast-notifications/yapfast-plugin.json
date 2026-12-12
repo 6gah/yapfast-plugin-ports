@@ -1,0 +1,102 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.toast-notifications",
+  "name": "Toast Notifications",
+  "version": "1.0.1",
+  "description": "Show a pop-up toast in Yapfast for messages in your DMs, in channels you list, from friends in servers and that mention you: the server and channel over the message, and a click opens it. Yapfast already sends a desktop notification for DMs and mentions while you're away, so this adds only the in-app toast. A port of Equicord's ToastNotifications. Similar: Message Notifier, Ping Notifications.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/toast-notifications",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 64
+  },
+  "activation": {
+    "on": [
+      "startup",
+      "event:message_create",
+      "event:room_selected",
+      "event:app_focus"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "messages.read",
+      "servers.read",
+      "people.read",
+      "storage"
+    ]
+  },
+  "settings": [
+    {
+      "key": "max",
+      "type": "slider",
+      "label": "Max Notifications",
+      "description": "Maximum number of notifications displayed at once.",
+      "default": 3,
+      "min": 1,
+      "max": 5,
+      "step": 1
+    },
+    {
+      "key": "dms",
+      "type": "bool",
+      "label": "Direct Messages",
+      "default": true,
+      "description": "Show notifications for direct messages and group messages."
+    },
+    {
+      "key": "mentions",
+      "type": "bool",
+      "label": "Mentions",
+      "default": true,
+      "description": "Show notifications for messages that mention you in servers."
+    },
+    {
+      "key": "friends",
+      "type": "bool",
+      "label": "Friend Server Notifications",
+      "default": false,
+      "description": "Show notifications when friends send messages in servers they share with you."
+    },
+    {
+      "key": "ignored",
+      "type": "string",
+      "label": "Ignore Users",
+      "description": "Kept for older versions: moved once into Ignore Users on the plugin's page.",
+      "default": "",
+      "max_length": 1000,
+      "when": {
+        "show": [
+          {
+            "setting": "dms",
+            "is": true
+          },
+          {
+            "setting": "dms",
+            "is": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "channels",
+      "type": "string",
+      "label": "Notify For",
+      "description": "A list of channel IDs (separate by commas) to always receive notifications from.",
+      "default": "",
+      "max_length": 1000,
+      "placeholder": "000000000000000000,111111111111111111,222222222222222222"
+    },
+    {
+      "key": "when_away",
+      "type": "bool",
+      "label": "Also while Yapfast isn't in front",
+      "description": "Yapfast's own desktop notification already covers DMs and mentions then; on, the toast shows as well.",
+      "default": false
+    }
+  ]
+}

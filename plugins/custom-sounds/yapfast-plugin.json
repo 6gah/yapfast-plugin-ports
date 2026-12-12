@@ -1,0 +1,32 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.custom-sounds",
+  "name": "Custom Sounds",
+  "version": "1.2.0",
+  "description": "Replaces Discord's sounds with ones you pick, each with its own volume: switch a sound on, keep it at its own sound with a volume of its own, or upload a file of yours for it. Like the original, nothing changes until you switch one on. Import and Export read and write the original's settings file. A port of Equicord's CustomSounds and BetterDiscord's NotificationSounds.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/custom-sounds",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 96,
+    "storage_bytes": 16777216
+  },
+  "activation": {
+    "on": [
+      "startup"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "sounds.replace",
+      "audio.play",
+      "files.open",
+      "files.save",
+      "storage"
+    ]
+  }
+}

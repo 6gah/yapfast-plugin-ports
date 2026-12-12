@@ -1,0 +1,26 @@
+# Review DB: "View reviews" on a person / server fetches ReviewDB (stubbed) and lists the reviews (reviewer, comment,
+# date), the ReviewDB warning (a system review with id 0) first; settings: the warning row and timestamps. Not driven:
+# Hide Blocked Users (the blocked list is a Discord answer, which never reaches the plugin in yplug) and the
+# Reviewers to hide picker (yplug can't fill a people picker).
+room: general
+net:
+  "https://manti.vendicated.dev/api/reviewdb/users/": {status: 200, body: '{"reviewCount":3,"hasNextPage":false,"reviews":[{"id":0,"comment":"Spam and abuse get your account banned from ReviewDB","timestamp":1790000000,"type":3,"sender":{"discordID":"0","username":"ReviewDB","profilePhoto":"","badges":[]}},{"id":11,"comment":"great bass player, would jam again","timestamp":1790000000,"type":0,"sender":{"discordID":"1400000000000000012","username":"priya.k","profilePhoto":"https://cdn.discordapp.com/avatars/1/a.png","badges":[]}},{"id":12,"comment":"never late to rehearsal","timestamp":1790100000,"type":0,"sender":{"discordID":"1400000000000000002","username":"bob","profilePhoto":"","badges":[]}}]}'}
+steps:
+  - wait: 300
+  - menu: {target: user, of: Marcus, row: View reviews}
+  - assert: {net_contains: "manti.vendicated.dev/api/reviewdb/users/1400000000000000011/reviews", ui_contains: "great bass player, would jam again", slot_contains: {dialog: "never late to rehearsal"}}
+  - assert: {ui_contains: "9/21/2026", slot_contains: {dialog: "Spam and abuse get your account banned"}}
+  - key: escape
+  - setting: {key: hide_timestamps, value: true}
+  - wait: 300
+  - setting: {key: notices, value: false}
+  - wait: 300
+  - menu: {target: user, of: Marcus, row: View reviews}
+  - assert: {ui_contains: "never late to rehearsal", ui_not_contains: "9/21/2026"}
+  - assert: {ui_not_contains: "Spam and abuse"}
+  - key: escape
+  - menu: {target: server, of: "the hangout", row: View reviews}
+  - assert: {net_contains: "users/1500000000000000100/reviews", ask_contains: "Servers", ui_contains: "great bass player"}
+  - key: escape
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

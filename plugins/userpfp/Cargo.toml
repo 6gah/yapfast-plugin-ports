@@ -1,0 +1,16 @@
+[package]
+name = "userpfp"
+version = "1.0.0"
+description = "Custom avatars for people, from the shared UserPFP database and from a list of your own, shown on their messages, profiles and in the member list. A port of Equicord's UserPFP."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true
+serde = { version = "1", features = ["derive"] }

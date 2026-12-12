@@ -1,0 +1,71 @@
+{
+  "original": [
+    {
+      "name": "UserMessagesPronouns",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/userMessagesPronouns",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Tyman",
+        "TheKodeToad",
+        "Ven",
+        "Elvyra"
+      ]
+    },
+    {
+      "name": "PronounDB",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/409f47bf2441b24ceac8fc0f2388490e1b10d69d/src/plugins/pronoundb",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Tyman",
+        "TheKodeToad",
+        "Ven",
+        "Elvyra"
+      ]
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "pronouns",
+    "profiles"
+  ],
+  "icon": {
+    "symbol": "user",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "Yapfast already shows Discord's pronouns on the profile card and the full profile (after the handle), so this port doesn't draw those. It adds only what Yapfast lacks: pronouns beside names in chat, and PronounDB as a source, whose pronouns it also puts on the profile card (PronounDB on profile cards, off for chat-only).",
+    "Discord's pronouns are read from each author's profile through Yapfast (which keeps them), one at a time, 1.5 seconds apart and at most 60 new reads in 10 minutes (heavy use can still meet Discord's limits), where the original used only profiles Discord had already sent; so they show for people whose card you never opened, after a moment.",
+    "The pronouns are a badge after the name, up to 24 characters (the rest is in its tooltip), not text beside the time. Compact mode is Yapfast's own layout.",
+    "PronounDB, which Vencord's plugin dropped, is back as a choice of source (off unless you pick it): it sends the user IDs on your screen to pronoundb.org, 50 a request.",
+    "Bots are left out once Yapfast says they are bots; system and AutoMod messages have no author badge in Yapfast anyway.",
+    "Pronoun source starts at Discord, as Vencord's current plugin reads only Discord's, where the old PronounDB plugin preferred PronounDB. Added: Discord only and PronounDB only as sources, as-written case, a badge style. The settings are grouped under Pronouns and Where they show."
+  ],
+  "status": "ported",
+  "import": {
+    "names": {
+      "Vencord": [
+        "UserMessagesPronouns",
+        "PronounDB"
+      ],
+      "Equicord": [
+        "UserMessagesPronouns"
+      ]
+    },
+    "settings": {
+      "Vencord": {
+        "pronounsFormat": {
+          "to": "format",
+          "how": "map",
+          "map": {
+            "LOWERCASE": "lowercase",
+            "CAPITALIZED": "capitalized"
+          }
+        },
+        "showSelf": "self"
+      },
+      "Equicord": "Vencord"
+    }
+  }
+}

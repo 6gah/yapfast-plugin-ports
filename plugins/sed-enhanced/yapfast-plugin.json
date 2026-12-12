@@ -1,0 +1,23 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.sed-enhanced",
+  "name": "Sed Enhanced",
+  "version": "1.0.0",
+  "description": "Send s/find/replace/ to edit your last message, or the one you are replying to: with a choice of separators (/ | $ # @ !), the flags g i m s, and r to switch between plain text and regular expressions. A replacement that leaves nothing deletes the message. /sed does the same from a command. Heads up: editing as you type a message goes through the permission that lets a plugin act without a click. A port of Equicord's SedEnhanced.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/sed-enhanced",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 64 },
+  "on_failure": "block",
+  "activation": { "on": ["startup", "command", "event:room_selected", "event:message_create", "event:message_update", "event:message_delete"] },
+  "permissions": { "capabilities": ["messages.intercept", "messages.read", "messages.send", "messages.send.background", "servers.read"] },
+  "commands": [
+    { "name": "sed", "description": "Edit your last message with s/find/replace/flags",
+      "options": [{ "name": "expression", "type": "string", "required": true, "description": "s/find/replace/g" }] }
+  ],
+  "settings": [
+    { "key": "regex_by_default", "type": "bool", "label": "Regular expressions by default", "description": "Turns the r flag round: with this on, r means plain text and leaving it out means a regular expression.", "default": false }
+  ]
+}

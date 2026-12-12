@@ -1,0 +1,255 @@
+[
+ {
+  "port": "message-logger",
+  "folder": "plugins/message-logger",
+  "original": [
+   {
+    "name": "MessageLogger",
+    "mod": "Vencord",
+    "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/messageLogger",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "rushii",
+     "Ven",
+     "AutumnVN",
+     "Nickyux",
+     "Kyuuhachi",
+     "sadan",
+     "f3tch"
+    ]
+   },
+   {
+    "name": "MessageLoggerEnhanced",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/messageLoggerEnhanced",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Aria",
+     "keircn"
+    ]
+   },
+   {
+    "name": "MessageLoggerV2",
+    "mod": "BetterDiscord",
+    "url": "https://github.com/1Lighty/BetterDiscordPlugins/tree/master/Plugins/MessageLoggerV2",
+    "license": "MIT",
+    "authors": [
+     "Lighty"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/message-logger",
+  "original_shown": "docs/settings-overhaul/refs/message-logger/notes.md"
+ },
+ {
+  "port": "hide-messages",
+  "folder": "plugins/hide-messages",
+  "original": [
+   {
+    "name": "HideMessages",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/hideMessages",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "yash"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/hide-messages",
+  "original_shown": "docs/settings-overhaul/refs/hide-messages/notes.md"
+ },
+ {
+  "port": "hide-media",
+  "folder": "plugins/hide-media",
+  "original": [
+   {
+    "name": "HideMedia",
+    "mod": "Vencord",
+    "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/hideAttachments",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Ven",
+     "c0nnorgg"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/hide-media",
+  "original_shown": "docs/settings-overhaul/refs/hide-media/notes.md"
+ },
+ {
+  "port": "husk",
+  "folder": "plugins/husk",
+  "original": [
+   {
+    "name": "Husk",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/husk",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "nin0dev"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/husk",
+  "original_shown": "docs/settings-overhaul/refs/husk/notes.md"
+ },
+ {
+  "port": "block-keywords",
+  "folder": "plugins/block-keywords",
+  "original": [
+   {
+    "name": "BlockKeywords",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/blockKeywords",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "catcraft",
+     "secp192k1"
+    ]
+   },
+   {
+    "name": "ChatFilter",
+    "mod": "BetterDiscord",
+    "url": "https://betterdiscord.app/plugin/ChatFilter",
+    "license": "see the original",
+    "authors": [
+     "DevilBro"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/block-keywords",
+  "original_shown": "docs/settings-overhaul/refs/block-keywords/notes.md"
+ },
+ {
+  "port": "content-warning",
+  "folder": "plugins/content-warning",
+  "original": [
+   {
+    "name": "ContentWarning",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/contentWarning",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "camila314"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/content-warning",
+  "original_shown": "docs/settings-overhaul/refs/content-warning/notes.md"
+ },
+ {
+  "port": "sticker-blocker",
+  "folder": "plugins/sticker-blocker",
+  "original": [
+   {
+    "name": "StickerBlocker",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/stickerBlocker",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Samwich"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/sticker-blocker",
+  "original_shown": "docs/settings-overhaul/refs/sticker-blocker/notes.md"
+ },
+ {
+  "port": "whitelisted-emojis",
+  "folder": "plugins/whitelisted-emojis",
+  "original": [
+   {
+    "name": "WhitelistedEmojis",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/whitelistedEmojis",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "creations"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/whitelisted-emojis",
+  "original_shown": "docs/settings-overhaul/refs/whitelisted-emojis/notes.md"
+ },
+ {
+  "port": "i-remember-you",
+  "folder": "plugins/i-remember-you",
+  "original": [
+   {
+    "name": "IRememberYou",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/iRememberYou",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "zoodogood",
+     "keircn",
+     "tt"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/i-remember-you",
+  "original_shown": "docs/settings-overhaul/refs/i-remember-you/notes.md"
+ },
+ {
+  "port": "export-messages",
+  "folder": "plugins/export-messages",
+  "original": [
+   {
+    "name": "ExportMessages",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/exportMessages",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "veygax",
+     "dat_insanity"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/export-messages",
+  "original_shown": "docs/settings-overhaul/refs/export-messages/notes.md"
+ },
+ {
+  "port": "client-side-block",
+  "folder": "plugins/client-side-block",
+  "original": [
+   {
+    "name": "ClientSideBlock",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/clientSideBlock",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Samwich",
+     "KamiRu"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/client-side-block",
+  "original_shown": "docs/settings-overhaul/refs/client-side-block/notes.md"
+ },
+ {
+  "port": "blur-nsfw",
+  "folder": "plugins/blur-nsfw",
+  "original": [
+   {
+    "name": "BlurNSFW",
+    "mod": "Vencord",
+    "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/blurNsfw",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Ven"
+    ]
+   },
+   {
+    "name": "BlurNSFW",
+    "mod": "BetterDiscord",
+    "url": "https://betterdiscord.app/plugin/BlurNSFW",
+    "license": "see the original",
+    "authors": [
+     "Zerebos"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/blur-nsfw",
+  "original_shown": "docs/settings-overhaul/refs/blur-nsfw/notes.md"
+ }
+]

@@ -1,0 +1,25 @@
+# Show Badges In Chat: a person's profile badges (asked with people.badges, one person at a time) as pictures after
+# the name in chat. The sandbox answers people.badges from discord_answers below; the badge pictures are Discord's own.
+room: general
+discord_answers:
+  "Badges { person: \"1400000000000000010\"": [{"id": "hypesquad_house_1", "description": "HypeSquad Bravery", "icon": "https://cdn.discordapp.com/badge-icons/8a88d63823d8a71cd5e390baa45efa02.png"}, {"id": "premium", "description": "Subscriber since Jan 2, 2023", "icon": "https://cdn.discordapp.com/badge-icons/2ba85e8026a8614b640c2837bcdfe21b.png"}]
+  "Badges { person: \"1400000000000000011\"": [{"id": "early_supporter", "description": "Early Supporter", "icon": "https://cdn.discordapp.com/badge-icons/7060786766c9c840eb3019e725d2b358.png"}, {"id": "premium", "description": "Subscriber since Jan 2, 2023", "icon": "https://cdn.discordapp.com/badge-icons/2ba85e8026a8614b640c2837bcdfe21b.png"}]
+  "Badges { person: \"1400000000000000012\"": [{"id": "hypesquad_house_3", "description": "HypeSquad Balance", "icon": "https://cdn.discordapp.com/badge-icons/3aa41de486fa12454c3761e8e223442e.png"}, {"id": "active_developer", "description": "Active Developer", "icon": "https://cdn.discordapp.com/badge-icons/6bdc42827a38498929a4920da12695d9.png"}]
+  "Badges { person: \"1400000000000000013\"": [{"id": "bug_hunter_level_1", "description": "Discord Bug Hunter", "icon": "https://cdn.discordapp.com/badge-icons/2717692c7dca7289b35297368a940dd0.png"}]
+  "Badges { person: \"1400000000000000014\"": [{"id": "hypesquad_house_1", "description": "HypeSquad Bravery", "icon": "https://cdn.discordapp.com/badge-icons/8a88d63823d8a71cd5e390baa45efa02.png"}, {"id": "active_developer", "description": "Active Developer", "icon": "https://cdn.discordapp.com/badge-icons/6bdc42827a38498929a4920da12695d9.png"}, {"id": "premium", "description": "Subscriber since Jan 2, 2023", "icon": "https://cdn.discordapp.com/badge-icons/2ba85e8026a8614b640c2837bcdfe21b.png"}]
+  "Badges { person: \"1400000000000000015\"": []
+  "Badges { person: \"1400000000000000016\"": [{"id": "premium", "description": "Subscriber since Jan 2, 2023", "icon": "https://cdn.discordapp.com/badge-icons/2ba85e8026a8614b640c2837bcdfe21b.png"}]
+  "Badges { person: \"1400000000000000017\"": [{"id": "early_supporter", "description": "Early Supporter", "icon": "https://cdn.discordapp.com/badge-icons/7060786766c9c840eb3019e725d2b358.png"}, {"id": "hypesquad_house_3", "description": "HypeSquad Balance", "icon": "https://cdn.discordapp.com/badge-icons/3aa41de486fa12454c3761e8e223442e.png"}]
+  "Badges { person: \"1400000000000000002\"": [{"id": "hypesquad_house_1", "description": "HypeSquad Bravery", "icon": "https://cdn.discordapp.com/badge-icons/8a88d63823d8a71cd5e390baa45efa02.png"}, {"id": "premium", "description": "Subscriber since Jan 2, 2023", "icon": "https://cdn.discordapp.com/badge-icons/2ba85e8026a8614b640c2837bcdfe21b.png"}]
+steps:
+  - wait: 1500
+  - assert: {decoration_contains: "images", no_fault: true}
+  - setting: {key: pos_discord_nitro, value: 0}
+  - wait: 500
+  - setting: {key: where_hypesquad_bravery, value: members}
+  - wait: 500
+  - setting: {key: show_discord_nitro, value: false}
+  - wait: 500
+  - assert: {no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

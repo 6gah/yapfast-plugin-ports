@@ -1,0 +1,27 @@
+{
+  "original": [
+    {
+      "name": "GoogleThat",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/googleThat",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Samwich",
+        "KrystalSkull"
+      ]
+    }
+  ],
+  "category": "Utility",
+  "tags": [
+    "command",
+    "search"
+  ],
+  "icon": {
+    "symbol": "search",
+    "colour": "#5b6b85"
+  },
+  "differs": [
+    "The command is /googlethat with one option, as in the original; the message is sent from the command, in the conversation it was typed in."
+  ],
+  "status": "ported"
+}

@@ -1,0 +1,15 @@
+# Content Warning: the plugin loads, draws its page (matching, what is covered, where it works), takes its settings
+# and leaves nothing behind. yplug cannot add rows to a LIST setting (Flagged words), so no message gets covered here.
+room: general
+steps:
+  - assert: {slot_contains: {settings.page: "What is covered"}, no_fault: true}
+  - setting: {key: cover, value: message}
+  - setting: {key: notice, value: words}
+  - setting: {key: regex, value: true}
+  - setting: {key: whole_word, value: true}
+  - setting: {key: case, value: true}
+  - setting: {key: blur_media, value: false}
+  - setting: {key: own, value: false}
+  - assert: {no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

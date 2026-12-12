@@ -1,0 +1,15 @@
+[package]
+name = "normalize-message-links"
+version = "1.0.1"
+description = "Takes ptb. and canary. out of Discord message links you send, so they open for everyone. A port of Equicord's NormalizeMessageLinks."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true

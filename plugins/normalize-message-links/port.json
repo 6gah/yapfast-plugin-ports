@@ -1,0 +1,26 @@
+{
+  "original": [
+    {
+      "name": "NormalizeMessageLinks",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/normalizeMessageLinks",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "bb010g"
+      ]
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "links",
+    "composer"
+  ],
+  "icon": {
+    "symbol": "check",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "The original changes the host of the link Copy Message Link puts on the clipboard. Yapfast's own Copy Message Link already builds a discord.com link whatever app you are on, so there is nothing for the port to change and it does nothing. An earlier version rewrote ptb. and canary. links in messages you send, which the original never does; that is removed."
+  ],
+  "status": "ported"
+}

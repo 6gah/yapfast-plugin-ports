@@ -1,0 +1,94 @@
+{
+  "original": [
+    {
+      "name": "SpotifyControls",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/spotifyControls",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Ven",
+        "afn",
+        "KraXen72",
+        "Av32000",
+        "nin0dev"
+      ]
+    },
+    {
+      "name": "SpotifyControls",
+      "mod": "BetterDiscord",
+      "url": "https://betterdiscord.app/plugin/SpotifyControls",
+      "license": "see the original",
+      "authors": [
+        "DevilBro"
+      ]
+    }
+  ],
+  "category": "Music",
+  "tags": [
+    "spotify",
+    "account panel",
+    "player"
+  ],
+  "icon": {
+    "symbol": "play",
+    "colour": "#2a9da8"
+  },
+  "differs": [
+    "Its player sits above the account panel as Vencord's does, with the same rows; Yapfast names the plugin in a tooltip beside it.",
+    "Show controls on hover isn't offered: Yapfast can't show a part only while the pointer is over it, so the buttons always show.",
+    "Clicking the cover doesn't swap the player for a big cover: resting the pointer on the cover shows it large instead. Clicking the song opens it in Spotify, as clicking Vencord's title does; artist and album links and the right-click copy menus aren't there.",
+    "The volume is a bar under the buttons (the volume button shows it) rather than in the cover's right-click menu.",
+    "Added: keybinds for every control, play/pause and next in the voice panel or beside the message box, the song in the window title, and a setting for each part the player shows.",
+    "Added from BetterDiscord's SpotifyControls: \"by\" and \"on\" (off, as Vencord's player hides them), Share (copies the song's link, off as in BD's small player), switches for Previous, Pause/Play and Next, and Hide disabled buttons (a device without a volume, a song without a link).",
+    "Not from BD's SpotifyControls: the Activity Status toggle button (a plugin can't turn activity sharing on or off) and the separate small and big player choices (Yapfast has one player)."
+  ],
+  "notes": [
+    "Like Vencord's, the player stays while the song is paused (Play, the time frozen) and goes after five minutes paused, or when Spotify shows no song. Discord drops the shared activity on a pause, so Yapfast keeps the last song and asks Spotify's player state what it is.",
+    "Yapfast makes the Spotify calls with the link Discord lends; the plugin never sees a token. Control needs Spotify Premium, and Spotify's refusal is shown as a toast.",
+    "Its own Spotify sign-in (oauth.login) isn't used: Yapfast takes the app's client ID from the manifest, so it needs an app registered by the plugin's author, and the token Discord lends already works."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Vencord": {
+        "useSpotifyUris": "use_spotify_uris",
+        "previousButtonRestartsTrack": "previous_button_restarts_track",
+        "hoverControls": {
+          "note": "impossible: Yapfast can't show a part only while the pointer is over it. needs-host-API: hover-only cells"
+        }
+      },
+      "BetterDiscord": {
+        "general.addBy": {
+          "to": "add_by",
+          "accept": "off as Vencord's player hides 'by' and 'on'"
+        },
+        "general.addTimeline": "seek",
+        "general.hideDisabled": "hide_disabled",
+        "general.doubleBack": "previous_button_restarts_track",
+        "general.addActivityButton": {
+          "note": "impossible: a plugin can't turn activity sharing on or off. needs-host-API: discord.set_activity_sharing"
+        },
+        "general.addByOn": {
+          "to": "add_by",
+          "accept": "off as Vencord's player hides them"
+        },
+        "buttons.share": {
+          "to": "share",
+          "accept": "BD's per-button string (small/big player) became a switch"
+        },
+        "buttons.shuffle": {
+          "to": "shuffle",
+          "accept": "see buttons.share"
+        },
+        "buttons.repeat": {
+          "to": "repeat",
+          "accept": "see buttons.share"
+        },
+        "buttons.volume": {
+          "to": "volume",
+          "accept": "see buttons.share"
+        }
+      }
+    }
+  }
+}

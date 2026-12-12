@@ -1,0 +1,161 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.instant-screenshare",
+  "name": "Instant Screenshare",
+  "version": "1.0.3",
+  "description": "Starts a screenshare as soon as you join a call, or on a key of your own. Yapfast has no screen-picker setting to give it, so it shares what you picked last (on Wayland the system asks each time). A port of Equicord's InstantScreenshare. Similar: Shortcut Screenshare Screen.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/instant-screenshare",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {
+    "on": [
+      "startup",
+      "event:voice_state"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "keybinds",
+      "servers.read",
+      "storage",
+      "voice.read",
+      "voice.control",
+      "voice.screen",
+      "voice.camera"
+    ]
+  },
+  "settings": [
+    {
+      "key": "instant_screenshare",
+      "type": "bool",
+      "label": "Share my screen when I join a call",
+      "description": "Off keeps the key below, but nothing starts by itself. On Wayland the system's own dialog opens each time to pick a screen or window.",
+      "default": true
+    },
+    {
+      "key": "source_kind",
+      "type": "select",
+      "label": "What to share",
+      "description": "A whole screen, a window, or a camera or capture card. 'The one you picked last' leaves it to Yapfast's Go Live menu.",
+      "default": "last",
+      "options": [
+        {
+          "value": "last",
+          "label": "The one you picked last"
+        },
+        {
+          "value": "screen",
+          "label": "A screen"
+        },
+        {
+          "value": "window",
+          "label": "A window"
+        },
+        {
+          "value": "camera",
+          "label": "A camera or capture card"
+        }
+      ]
+    },
+    {
+      "key": "source_name",
+      "type": "string",
+      "label": "Name to look for",
+      "description": "Part of the window's title or program name, or of the camera's name, any case. Empty takes the whole screen, or the first camera.",
+      "default": "",
+      "max_length": 100
+    },
+    {
+      "key": "audio",
+      "type": "select",
+      "label": "Include audio",
+      "description": "The share's sound. 'The shared window's program' only works when sharing a window.",
+      "default": "last",
+      "options": [
+        {
+          "value": "last",
+          "label": "As you used last"
+        },
+        {
+          "value": "all",
+          "label": "All sound"
+        },
+        {
+          "value": "window",
+          "label": "The shared window's program"
+        },
+        {
+          "value": "off",
+          "label": "None"
+        }
+      ]
+    },
+    {
+      "key": "resolution",
+      "type": "select",
+      "label": "Quality",
+      "description": "The size of the share when it starts this way.",
+      "default": "last",
+      "options": [
+        {
+          "value": "last",
+          "label": "The one you used last"
+        },
+        {
+          "value": "480",
+          "label": "480p"
+        },
+        {
+          "value": "720",
+          "label": "720p"
+        },
+        {
+          "value": "1080",
+          "label": "1080p"
+        },
+        {
+          "value": "1440",
+          "label": "1440p"
+        },
+        {
+          "value": "source",
+          "label": "Source"
+        }
+      ]
+    },
+    {
+      "key": "fps",
+      "type": "number",
+      "label": "Frames a second",
+      "description": "0 uses the rate you used last.",
+      "default": 0,
+      "min": 0,
+      "max": 120,
+      "step": 1
+    },
+    {
+      "key": "keybind_screenshare",
+      "type": "bool",
+      "label": "Use a key to start and stop a share",
+      "description": "Bind it in Settings > Keybinds under Instant Screenshare: Start or stop a screenshare. The key starts a share when none is running and stops it when one is. While this is off, pressing the key only shows a reminder to turn it on.",
+      "default": false
+    }
+  ],
+  "keybinds": [
+    {
+      "action": "share",
+      "label": "Start or stop a screenshare"
+    },
+    {
+      "action": "toggle",
+      "label": "Turn Instant Screenshare on or off"
+    }
+  ],
+  "limits": {
+    "memory_pages": 48
+  }
+}

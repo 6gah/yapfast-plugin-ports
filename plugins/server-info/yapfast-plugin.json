@@ -1,0 +1,245 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.server-info",
+  "name": "Server Info",
+  "version": "1.0.1",
+  "description": "Adds Server Info to a server's menu and its header menu: a dialog with the server's icon and banner, owner, creation and join dates, boosts and level, members, channels, roles and features. Yapfast's own server card shows only the member and channel counts. Optionally the same facts go in a server's tooltip on the rail (Yapfast shows four lines, 200 characters in all). A port of Vencord's ServerInfo and BetterDiscord's ServerDetails.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/server-info",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {
+    "on": [
+      "startup",
+      "menu"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "people.read",
+      "servers.read"
+    ]
+  },
+  "menus": [
+    {
+      "target": "server",
+      "icon": "id",
+      "label": "Server Info",
+      "action": "info"
+    },
+    {
+      "target": "server_header",
+      "icon": "id",
+      "label": "Server Info",
+      "action": "info"
+    }
+  ],
+  "settings": [
+    {
+      "key": "show_icon",
+      "type": "bool",
+      "label": "Server icon and name at the top",
+      "default": true
+    },
+    {
+      "key": "show_banner",
+      "type": "bool",
+      "label": "Server banner",
+      "default": true,
+      "description": "Shown under the name when the server has one."
+    },
+    {
+      "key": "owner",
+      "type": "bool",
+      "label": "Server owner",
+      "default": true,
+      "description": "Opens the owner's profile."
+    },
+    {
+      "key": "creation_date",
+      "type": "bool",
+      "label": "Created",
+      "default": true
+    },
+    {
+      "key": "join_date",
+      "type": "bool",
+      "label": "Joined",
+      "default": true,
+      "description": "When your account joined."
+    },
+    {
+      "key": "boosts",
+      "type": "bool",
+      "label": "Boosts and level",
+      "default": true
+    },
+    {
+      "key": "members",
+      "type": "bool",
+      "label": "Members",
+      "default": true,
+      "description": "What Discord last said; how many are online is not sent to plugins."
+    },
+    {
+      "key": "channels",
+      "type": "bool",
+      "label": "Channels",
+      "default": true,
+      "description": "Text, voice and categories."
+    },
+    {
+      "key": "roles",
+      "type": "bool",
+      "label": "Roles",
+      "default": true
+    },
+    {
+      "key": "features",
+      "type": "bool",
+      "label": "Features",
+      "default": true,
+      "description": "Community, verified, age-restricted, two-factor rule and invite state."
+    },
+    {
+      "key": "date_format",
+      "type": "select",
+      "label": "Dates look like",
+      "description": "As Discord shows them is what the original does: Today at 2:05 PM, Yesterday, Last Friday, then 03/03/2024.",
+      "default": "discord",
+      "options": [
+        {
+          "value": "discord",
+          "label": "As Discord shows them"
+        },
+        {
+          "value": "dmy",
+          "label": "3 Mar 2024"
+        },
+        {
+          "value": "mdy",
+          "label": "Mar 3, 2024"
+        },
+        {
+          "value": "iso",
+          "label": "2024-03-03"
+        }
+      ]
+    },
+    {
+      "key": "show_time",
+      "type": "bool",
+      "label": "Time of day with each date",
+      "default": false
+    },
+    {
+      "key": "rail_tooltip",
+      "type": "bool",
+      "label": "Facts in a server's tooltip on the rail",
+      "default": false,
+      "description": "Reads each server once at start (answered from what Yapfast already holds, 5 servers every 0.4 s). Yapfast shows 200 characters in all, on 4 lines at most, so the first four lines you turn on win and the rest is cut."
+    },
+    {
+      "key": "tip_owner",
+      "type": "bool",
+      "label": "Owner",
+      "default": false,
+      "when": {
+        "show": {
+          "setting": "rail_tooltip",
+          "is": true
+        }
+      }
+    },
+    {
+      "key": "tip_creation_date",
+      "type": "bool",
+      "label": "Created",
+      "default": true,
+      "when": {
+        "show": {
+          "setting": "rail_tooltip",
+          "is": true
+        }
+      }
+    },
+    {
+      "key": "tip_join_date",
+      "type": "bool",
+      "label": "Joined",
+      "default": false,
+      "when": {
+        "show": {
+          "setting": "rail_tooltip",
+          "is": true
+        }
+      }
+    },
+    {
+      "key": "tip_boosts",
+      "type": "bool",
+      "label": "Boosts and level",
+      "default": true,
+      "when": {
+        "show": {
+          "setting": "rail_tooltip",
+          "is": true
+        }
+      }
+    },
+    {
+      "key": "tip_members",
+      "type": "bool",
+      "label": "Members",
+      "default": true,
+      "when": {
+        "show": {
+          "setting": "rail_tooltip",
+          "is": true
+        }
+      }
+    },
+    {
+      "key": "tip_channels",
+      "type": "bool",
+      "label": "Channels",
+      "default": false,
+      "when": {
+        "show": {
+          "setting": "rail_tooltip",
+          "is": true
+        }
+      }
+    },
+    {
+      "key": "tip_roles",
+      "type": "bool",
+      "label": "Roles",
+      "default": false,
+      "when": {
+        "show": {
+          "setting": "rail_tooltip",
+          "is": true
+        }
+      }
+    },
+    {
+      "key": "tip_features",
+      "type": "bool",
+      "label": "Features",
+      "default": false,
+      "when": {
+        "show": {
+          "setting": "rail_tooltip",
+          "is": true
+        }
+      }
+    }
+  ],
+  "limits": {
+    "memory_pages": 96
+  }
+}

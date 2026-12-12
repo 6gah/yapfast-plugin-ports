@@ -1,0 +1,25 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.custom-commands",
+  "name": "Custom Commands",
+  "version": "1.0.0",
+  "description": "Your own tags: saved replies sent with /tag, with {{arguments=defaults}} filled from the command, private answers only you see, tags made and removed with commands or in settings, and an optional inline prefix that expands ;;name as you send. A port of Vencord's CustomCommands.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/custom-commands",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 64 },
+  "activation": { "on": ["startup", "command", "event:room_selected"] },
+  "permissions": { "capabilities": ["messages.send", "messages.intercept", "storage", "servers.read"] },
+  "commands": [
+    { "name": "tag", "description": "Send one of your tags", "options": [{ "name": "name", "type": "string", "required": true, "description": "The tag's name" }, { "name": "args", "type": "string", "description": "Its arguments: name=value; other=value" }, { "name": "private", "type": "bool", "description": "Show it only to you" }] },
+    { "name": "tag-add", "description": "Make or replace a tag", "options": [{ "name": "name", "type": "string", "required": true, "description": "The tag's name" }, { "name": "text", "type": "string", "required": true, "description": "What it sends; {{name=default}} is an argument, \\n a new line" }] },
+    { "name": "tag-delete", "description": "Remove a tag you made with /tag-add", "options": [{ "name": "name", "type": "string", "required": true, "description": "The tag's name" }] },
+    { "name": "tags", "description": "List your tags" }
+  ],
+  "settings": [
+    { "key": "tags", "type": "list", "label": "Tags", "max_rows": 256, "fields": [{ "key": "name", "type": "string", "label": "Name", "max_length": 64, "pattern": "[A-Za-z0-9_-]+", "pattern_message": "Letters, digits, - and _." }, { "key": "text", "type": "string", "label": "Sends", "max_length": 4000 }, { "key": "private", "type": "bool", "label": "Only to me" }], "description": "Send one with /tag name. A tag's text can take arguments like {{who}} or {{mood=ok}}, filled with args:who=Ada." },
+    { "key": "inline", "type": "string", "label": "Inline prefix", "description": "With a prefix such as ;; a message's ;;name is replaced by the tag as you send. Empty turns it off.", "default": "", "max_length": 8 }
+  ]
+}

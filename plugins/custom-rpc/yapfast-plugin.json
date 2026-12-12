@@ -1,0 +1,284 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.custom-rpc",
+  "name": "Custom RPC",
+  "version": "1.0.0",
+  "description": "Show any activity you like on your profile: playing, streaming, listening to, watching or competing in a name of your choosing, with two lines of detail, a timer, a party size, pictures and up to two link buttons. Turn it on and off with /rpc. A port of Vencord's CustomRPC.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/custom-rpc",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 48
+  },
+  "activation": {
+    "on": [
+      "startup",
+      "event:account_ready",
+      "event:app_focus",
+      "command"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "activity.set",
+      "storage"
+    ]
+  },
+  "commands": [
+    {
+      "name": "rpc",
+      "description": "Turn your custom activity on or off",
+      "options": [
+        {
+          "name": "on",
+          "type": "bool",
+          "description": "On or off; left out, it switches"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "key": "on",
+      "type": "bool",
+      "label": "Enable Presence",
+      "default": true,
+      "description": "Whether to show the presence"
+    },
+    {
+      "key": "kind",
+      "type": "select",
+      "label": "Activity Type",
+      "default": "playing",
+      "options": [
+        {
+          "value": "playing",
+          "label": "Playing"
+        },
+        {
+          "value": "streaming",
+          "label": "Streaming"
+        },
+        {
+          "value": "listening",
+          "label": "Listening"
+        },
+        {
+          "value": "watching",
+          "label": "Watching"
+        },
+        {
+          "value": "competing",
+          "label": "Competing"
+        }
+      ]
+    },
+    {
+      "key": "app_id",
+      "type": "string",
+      "label": "Application ID",
+      "description": "Your own Discord application's ID, for pictures uploaded to it. Empty uses Yapfast's.",
+      "default": "",
+      "max_length": 21,
+      "pattern": "[0-9]{15,21}",
+      "pattern_message": "An application ID: 15 to 21 digits."
+    },
+    {
+      "key": "name",
+      "type": "string",
+      "label": "Application Name",
+      "default": "Yapfast",
+      "max_length": 128
+    },
+    {
+      "key": "details",
+      "type": "string",
+      "label": "Detail (line 1)",
+      "default": "",
+      "max_length": 128
+    },
+    {
+      "key": "state",
+      "type": "string",
+      "label": "State (line 2)",
+      "default": "",
+      "max_length": 128
+    },
+    {
+      "key": "stream_url",
+      "type": "string",
+      "label": "Stream link", "description": "Twitch or YouTube, only if activity type is Streaming.",
+      "default": "",
+      "max_length": 512,
+      "pattern": "https://.+",
+      "pattern_message": "An https:// address.",
+      "when": {
+        "enable": {
+          "setting": "kind",
+          "is": "streaming"
+        }
+      }
+    },
+    {
+      "key": "party_size",
+      "type": "integer",
+      "label": "Party Size",
+      "default": 0,
+      "min": 0,
+      "max": 1000,
+      "when": {
+        "enable": {
+          "setting": "kind",
+          "is": "playing"
+        }
+      }
+    },
+    {
+      "key": "party_max",
+      "type": "integer",
+      "label": "Maximum Party Size",
+      "default": 0,
+      "min": 0,
+      "max": 1000,
+      "description": "0 for no party.",
+      "when": {
+        "enable": {
+          "setting": "kind",
+          "is": "playing"
+        }
+      }
+    },
+    {
+      "key": "party_id",
+      "type": "string",
+      "label": "Party ID",
+      "default": "",
+      "max_length": 128,
+      "when": {
+        "enable": {
+          "setting": "kind",
+          "is": "playing"
+        }
+      }
+    },
+    {
+      "key": "large_image",
+      "type": "string",
+      "label": "Large Image URL/Key",
+      "description": "An https:// address, or an asset name of your application.",
+      "default": "",
+      "max_length": 512
+    },
+    {
+      "key": "large_text",
+      "type": "string",
+      "label": "Large Image Text",
+      "default": "",
+      "max_length": 128
+    },
+    {
+      "key": "small_image",
+      "type": "string",
+      "label": "Small Image URL/Key",
+      "default": "",
+      "max_length": 512
+    },
+    {
+      "key": "small_text",
+      "type": "string",
+      "label": "Small Image Text",
+      "default": "",
+      "max_length": 128
+    },
+    {
+      "key": "button1",
+      "type": "string",
+      "label": "Button1 Text",
+      "default": "",
+      "max_length": 32
+    },
+    {
+      "key": "url1",
+      "type": "string",
+      "label": "Button1 URL",
+      "default": "",
+      "max_length": 512,
+      "pattern": "https?://.+",
+      "pattern_message": "A web address."
+    },
+    {
+      "key": "button2",
+      "type": "string",
+      "label": "Button2 Text",
+      "default": "",
+      "max_length": 32
+    },
+    {
+      "key": "url2",
+      "type": "string",
+      "label": "Button2 URL",
+      "default": "",
+      "max_length": 512,
+      "pattern": "https?://.+",
+      "pattern_message": "A web address."
+    },
+    {
+      "key": "timer",
+      "type": "select",
+      "label": "Timestamp Mode",
+      "description": "Current time shows your current time and does not reset after 24 hours.",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "since_start",
+          "label": "Since Yapfast started"
+        },
+        {
+          "value": "time",
+          "label": "Current time, no reset"
+        },
+        {
+          "value": "custom",
+          "label": "Custom"
+        }
+      ]
+    },
+    {
+      "key": "start",
+      "type": "integer",
+      "label": "Start Timestamp (in seconds)",
+      "default": 0,
+      "min": 0,
+      "max": 99999999999,
+      "when": {
+        "show": {
+          "setting": "timer",
+          "is": "custom"
+        }
+      }
+    },
+    {
+      "key": "end",
+      "type": "integer",
+      "label": "End Timestamp (in seconds)",
+      "default": 0,
+      "min": 0,
+      "max": 99999999999,
+      "when": {
+        "show": {
+          "setting": "timer",
+          "is": "custom"
+        }
+      },
+      "description": "0 for none."
+    }
+  ]
+}

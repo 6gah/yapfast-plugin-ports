@@ -1,0 +1,24 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.role-color-everywhere",
+  "name": "Role Color Everywhere",
+  "version": "1.0.0",
+  "description": "Gives people's names their role colour where Yapfast doesn't: in mentions, the voice list, the typing strip and on the profile card. Yapfast already colours the author line and the member list, so the plugin adds only the lightening there. A port of Vencord's RoleColorEverywhere and BetterDiscord's MoreRoleColors.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/role-color-everywhere",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 48 },
+  "activation": { "on": ["identity"] },
+  "permissions": { "capabilities": ["people.read"] },
+  "settings": [
+    { "key": "own", "type": "bool", "label": "Your own name too", "default": true },
+    { "key": "h_where", "type": "heading", "label": "Colour names in", "description": "Yapfast already colours the author line and the member list itself." },
+    { "key": "mentions", "type": "bool", "label": "Mentions", "description": "A person mentioned in a message.", "default": true },
+    { "key": "voice", "type": "bool", "label": "Voice list", "description": "The people in a call.", "default": true },
+    { "key": "typing", "type": "bool", "label": "Typing strip", "description": "Who is typing above the composer.", "default": true },
+    { "key": "profile", "type": "bool", "label": "Profile", "description": "The profile card and the full profile.", "default": true },
+    { "key": "lighten", "type": "slider", "label": "Lighten dark colours (%)", "description": "Mixes a role colour toward white so a dark one stays readable. Above 0 it also takes over the author line and member list (when any place is on), which Yapfast colours itself.", "default": 0, "min": 0, "max": 60 }
+  ]
+}

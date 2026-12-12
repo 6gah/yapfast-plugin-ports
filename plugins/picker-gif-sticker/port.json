@@ -1,0 +1,98 @@
+{
+  "original": [
+    {
+      "name": "GifPaste",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/ff5810de5ac334c912321d7528d6d923d28c2db5/src/plugins/gifPaste",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Ven"
+      ],
+      "commit": "ff5810de5ac334c912321d7528d6d923d28c2db5"
+    },
+    {
+      "name": "StickerPaste",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/ff5810de5ac334c912321d7528d6d923d28c2db5/src/plugins/stickerPaste",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "ImBanana"
+      ],
+      "commit": "ff5810de5ac334c912321d7528d6d923d28c2db5"
+    },
+    {
+      "name": "BetterGifPicker",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/ff5810de5ac334c912321d7528d6d923d28c2db5/src/plugins/betterGifPicker",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Samwich"
+      ],
+      "commit": "ff5810de5ac334c912321d7528d6d923d28c2db5"
+    },
+    {
+      "name": "GifPaste",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/plugins/gifPaste",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Ven"
+      ]
+    },
+    {
+      "name": "StickerPaste",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/plugins/stickerPaste",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "ImBanana"
+      ]
+    },
+    {
+      "name": "BetterGifPicker",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/plugins/betterGifPicker",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Samwich"
+      ]
+    }
+  ],
+  "category": "Media",
+  "tags": [
+    "gif",
+    "stickers",
+    "picker",
+    "composer"
+  ],
+  "icon": {
+    "symbol": "gif",
+    "colour": "#2a9da8"
+  },
+  "differs": [
+    "Already in Yapfast: holding Shift while you click a GIF puts its link in the message box (crates/yapfast-iced/src/picker/gifs.rs:4, 322; docs/chat-ui.md:241-326). A plain click still sends, and stickers always send at once; there is no setting for either. This plugin makes the link the default for GIFs and stickers, with a choice per kind.",
+    "Needs the host's picker option (ui.picker_options with ui.modify, interface.md:657-670). When another plugin already set the same field, that plugin wins it; this one then does nothing for that field.",
+    "Differs from StickerPaste: the original stages the real sticker in the message box, and it is sent as a sticker with your message. This port puts the sticker's picture link (media.discordapp.net/stickers/<id>.webp) in the box, so it posts a picture, and an animated (APNG) or Lottie sticker does not animate. needs-host-API: ui.picker_options sticker_pick \"attach\" (stage a picked sticker in the composer, sent as sticker_ids).",
+    "The GIF tab opens on your favourites (BetterGifPicker) when nothing is searched.",
+    "Added: each of the three behaviours is its own select, so a GIF can go in the box while stickers send, and every choice can go back to Yapfast's own way. A choice that is Yapfast's own way is not claimed, so it leaves the field to other plugins."
+  ],
+  "notes": [
+    "Vencord's and Equicord's copies are the same code (Equicord's BetterGifPicker only differs in 'favorite' spelling). BetterDiscord's SendStickersAsLinks is not part of this port."
+  ],
+  "status": "ported",
+  "import": {
+    "names": {
+      "Vencord": [
+        "GifPaste",
+        "StickerPaste",
+        "BetterGifPicker"
+      ],
+      "Equicord": [
+        "GifPaste",
+        "StickerPaste",
+        "BetterGifPicker"
+      ]
+    },
+    "settings": {}
+  }
+}

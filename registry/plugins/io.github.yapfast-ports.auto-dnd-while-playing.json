@@ -1,0 +1,69 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.auto-dnd-while-playing",
+  "name": "Auto DND While Playing",
+  "version": "1.0.1",
+  "description": "Switches your status (Do Not Disturb by default) while a game runs and puts it back when the game closes. Pick the status, what comes back and after how long, and which games count, by allow or block list. A port of Vencord's and Equicord's AutoDNDWhilePlaying and BetterDiscord's AutoDNDOnGame and GameZen.",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/auto-dnd-while-playing",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "a3c199967d85f2542b5c5bc18e9b941012632cc961efdc66fd2d8a52512292dc",
+  "category": "Activity",
+  "tags": [
+    "status",
+    "games",
+    "dnd"
+  ],
+  "ported_from": [
+    {
+      "mod": "Vencord",
+      "name": "AutoDNDWhilePlaying",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/autoDndWhilePlaying.discordDesktop"
+    },
+    {
+      "mod": "Equicord",
+      "name": "AutoDNDWhilePlaying",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/plugins/autoDndWhilePlaying.discordDesktop"
+    },
+    {
+      "mod": "BetterDiscord",
+      "name": "AutoDNDOnGame",
+      "url": "https://github.com/xenoncolt/AutoDNDOnGame"
+    },
+    {
+      "mod": "BetterDiscord",
+      "name": "GameZen",
+      "url": "https://github.com/TheoEwzZer/GameZen"
+    }
+  ],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.auto-dnd-while-playing.webp",
+  "permissions": {
+    "capabilities": [
+      "activity.read",
+      "presence.write",
+      "storage"
+    ],
+    "network": []
+  },
+  "import": {
+    "settings": {
+      "BetterDiscord": {
+        "inGameStatus": "status",
+        "revertDelay": {
+          "to": "stop_delay",
+          "accept": "0 to 600 seconds here (the original 5 to 120)"
+        },
+        "showToasts": "toast",
+        "startupOnline": {
+          "note": "mapped: startup_restore (puts the status back after a restart instead of forcing Online)"
+        }
+      }
+    }
+  }
+}

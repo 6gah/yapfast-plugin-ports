@@ -1,0 +1,45 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.voice-channel-log",
+  "name": "Voice Channel Log",
+  "version": "1.0.0",
+  "description": "Keeps a log of what happens in the voice call you are in, with joins, leaves, mutes, deafens, cameras and screen shares, and shows it with /vclog. A port of Equicord's VoiceChannelLog.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/voice-channel-log",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 64
+  },
+  "activation": {
+    "on": ["event:voice_state", "command"]
+  },
+  "permissions": {
+    "capabilities": ["voice.read", "storage", "people.read"]
+  },
+  "commands": [
+    { "name": "vclog", "description": "Show the log of the voice channel you are in, or the last one you were in" },
+    { "name": "vclog-clear", "description": "Forget the voice channel logs" }
+  ],
+  "settings": [
+    { "key": "joins", "type": "bool", "label": "Log Join Leave", "description": "Log when users join, leave, or move between voice channels.", "default": true },
+    { "key": "server", "type": "bool", "label": "Log Mute Deafen", "description": "Log when users are server muted or deafened.", "default": true },
+    { "key": "camera", "type": "bool", "label": "Log Video", "description": "Log when users turn their camera on or off.", "default": true },
+    { "key": "stream", "type": "bool", "label": "Log Stream", "description": "Log when users start or stop screensharing.", "default": true },
+    { "key": "ignore_blocked", "type": "bool", "label": "Ignore Blocked Users", "description": "Do not log blocked users.", "default": false },
+    { "key": "mutes", "type": "bool", "label": "Log when users mute or deafen themselves", "default": true },
+    { "key": "self", "type": "bool", "label": "Log what you do yourself", "default": true },
+    { "key": "most", "type": "integer", "label": "Entries kept per channel", "default": 200, "min": 20, "max": 1000 },
+    { "key": "system_time", "type": "bool", "label": "Times in this computer's time zone", "default": true },
+    {
+      "key": "offset",
+      "type": "integer",
+      "label": "Hours from UTC, when not the computer's",
+      "default": 0,
+      "min": -12,
+      "max": 14,
+      "when": { "show": {"setting": "system_time", "is": false} }
+    }
+  ]
+}

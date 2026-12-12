@@ -1,0 +1,15 @@
+[package]
+name = "reverse-image-search"
+version = "1.0.0"
+description = "Reverse image search from a picture's menu"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true

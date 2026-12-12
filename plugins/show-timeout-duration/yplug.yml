@@ -1,0 +1,21 @@
+# Show Timeout Duration (THIN): the badge needs a member with `timed_out_until` set; no fixture member is
+# timed out (yplug needs: a timed-out member in the rich fixture). Drives the reads (member list on room
+# open, profile open) and every setting, and asserts no badge for an untimed member,
+# and no fault.
+room: general
+steps:
+  - wait: 300
+  - event: {kind: room_selected}
+  - wait: 500
+  - assert: {ui_not_contains: "timeout remaining"}
+  - event: {kind: profile_open, person: "$person:Marcus"}
+  - wait: 400
+  - setting: {key: style, value: tooltip}
+  - setting: {key: format, value: long}
+  - setting: {key: chat, value: false}
+  - setting: {key: chat, value: true}
+  - setting: {key: members, value: false}
+  - wait: 400
+  - assert: {no_fault: true, ui_not_contains: "timeout remaining"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

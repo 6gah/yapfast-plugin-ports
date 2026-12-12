@@ -1,0 +1,33 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.always-trust",
+  "name": "Always Trust",
+  "version": "1.0.1",
+  "description": "A link whose words aren't its address opens at once, without the \"Leaving Yapfast\" question about where it goes. Yapfast has no dangerous-download popup and shows no extra step when deleting a server, so the original's other two switches have nothing to remove here. A port of Vencord's and Equicord's AlwaysTrust.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/always-trust",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {
+    "on": [
+      "startup"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "ui.modify"
+    ]
+  },
+  "settings": [
+    {
+      "key": "domain",
+      "type": "bool",
+      "label": "Open masked links without asking",
+      "description": "A link whose text isn't its address opens straight away, with no dialog showing where it goes. Warning: you won't see where a masked link leads first, which is how phishing links hide. A plugin that offers to open a link still makes the question show.",
+      "default": true
+    }
+  ]
+}

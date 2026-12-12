@@ -1,0 +1,24 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.copy-status-urls",
+  "name": "Copy Status URLs",
+  "version": "1.0.0",
+  "description": "A row in a person's menu that copies the links of what they're doing: their stream's address and the links in their custom status and activity, and, when you turn them on, their connected accounts' pages and the links in their bio. One link is copied at once; several are listed to copy one or all. A port of Equicord's CopyStatusUrls.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/copy-status-urls",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 32 },
+  "activation": { "on": ["menu"] },
+  "permissions": { "capabilities": ["clipboard.write", "people.read"] },
+  "menus": [{ "target": "user", "label": "Copy status links", "icon": "copy", "action": "copy" }],
+  "settings": [
+    { "key": "streams", "type": "bool", "label": "A stream's address", "description": "Twitch or YouTube, when they're streaming.", "default": true },
+    { "key": "status_text", "type": "bool", "label": "Links in their custom status and activity", "default": true },
+    { "key": "connections", "type": "bool", "label": "Their connected accounts' pages", "default": false },
+    { "key": "bio", "type": "bool", "label": "Links in their bio", "default": false },
+    { "key": "one_copy", "type": "bool", "label": "Copy a single link at once", "description": "Off, even one link is shown in a list first.", "default": true },
+    { "key": "toast", "type": "bool", "label": "Say what was copied", "default": true }
+  ]
+}

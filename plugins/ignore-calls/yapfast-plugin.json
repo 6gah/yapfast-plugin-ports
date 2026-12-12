@@ -1,0 +1,76 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.ignore-calls",
+  "name": "Ignore Calls",
+  "version": "1.0.0",
+  "description": "Calls from chosen people or group chats don't ring or notify, for now or for good; an incoming call from anyone else gets an Ignore button. The conversation still shows the call, so you can join it. A port of Equicord's IgnoreCalls.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/ignore-calls",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {
+    "on": [
+      "startup",
+      "menu",
+      "event:call_incoming"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "voice.read",
+      "voice.control",
+      "servers.read",
+      "storage"
+    ]
+  },
+  "menus": [
+    {
+      "target": "group_dm",
+      "icon": "bell-off",
+      "label": "Ignore calls for now",
+      "action": "ignore-calls-temp"
+    },
+    {
+      "target": "group_dm",
+      "icon": "bell-off",
+      "label": "Always ignore calls",
+      "action": "ignore-calls-perm"
+    }
+  ],
+  "settings": [
+    {
+      "key": "ignore_button",
+      "type": "bool",
+      "label": "An Ignore button on an incoming call",
+      "description": "A toast names who is calling, with Ignore: that call goes quiet, as the original's button under the call does.",
+      "default": true
+    },
+    {
+      "key": "ignore_seconds",
+      "type": "integer",
+      "label": "Ignore keeps the conversation quiet for (seconds)",
+      "description": "How long after Ignore that conversation's calls stay quiet before they ring again.",
+      "default": 60,
+      "min": 10,
+      "max": 600,
+      "step": 10
+    },
+    {
+      "key": "decline",
+      "type": "bool",
+      "label": "Decline ignored calls",
+      "description": "The original lets an ignored call ring out for the caller. On, the call is declined at once, which the caller sees.",
+      "default": false
+    },
+    {
+      "key": "say",
+      "type": "bool",
+      "label": "Say when a call was ignored",
+      "description": "A short toast naming who called.",
+      "default": true
+    }
+  ]
+}

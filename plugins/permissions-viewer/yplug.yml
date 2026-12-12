@@ -1,0 +1,40 @@
+# Permissions Viewer: View permissions on a server's, a channel's and a member's menu opens the window; the
+# answers are scripted (servers.details, rooms.overwrites, people.member) so the roles and permissions show.
+room: general
+discord_answers:
+  "ServerDetails": {permissions: "3072", owner: "1400000000000000011", emojis: [], stickers: [], roles: [
+    {id: "1500000000000000200", name: "Moderators", colour: 3066993, position: 2, permissions: "6", mentionable: false, managed: false},
+    {id: "1500000000000000201", name: "Helpers", position: 1, permissions: "16384", mentionable: false, managed: false}]}
+  "Member": {id: "1400000000000000011", name: Marcus, avatar: "", roles: ["1500000000000000200", "1500000000000000201"]}
+  "Overwrites": {overwrites: [{id: "1500000000000000200", kind: role, allow: "2048", deny: "0"}], permissions: "3072", hidden: false}
+steps:
+  - wait: 800
+  - menu: {target: server, of: "", row: "View permissions", optional: true}
+  - wait: 500
+  - assert: {ask_contains: "ServerDetails", ui_contains: "Looking at", no_fault: true}
+  - key: escape
+  - menu: {target: channel, of: "", row: "View permissions", optional: true}
+  - wait: 500
+  - assert: {ask_contains: "Overwrites", ui_contains: "#general permissions", no_fault: true}
+  - key: escape
+  - menu: {target: user, of: Marcus, row: "View permissions"}
+  - wait: 500
+  - assert: {ui_contains: "Marcus permissions", no_fault: true}
+  - key: escape
+  - key: escape
+  - event: {kind: profile_open, payload: {person: "1400000000000000011", server: "1500000000000000100", large: true, beside_dm: false}}
+  - wait: 600
+  - assert: {slot_contains: {profile.section: "Permissions"}, no_fault: true}
+  - press: {slot: profile.section, button: Details, subject: "1400000000000000011"}
+  - wait: 500
+  - assert: {ui_contains: "Marcus permissions", no_fault: true}
+  - setting: {key: show_neutral, value: true}
+  - setting: {key: permissions_sort_order, value: lowest}
+  - setting: {key: popout_which, value: key}
+  - setting: {key: popout_where, value: full}
+  - setting: {key: channel_effective, value: false}
+  - setting: {key: context_menus, value: false}
+  - menu: {target: user, of: Marcus, row: "View permissions", absent: true}
+  - setting: {key: popouts, value: false}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

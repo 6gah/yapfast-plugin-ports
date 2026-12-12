@@ -1,0 +1,15 @@
+[package]
+name = "file-upload"
+version = "1.0.1"
+description = "Upload files to your own host and send the link"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true

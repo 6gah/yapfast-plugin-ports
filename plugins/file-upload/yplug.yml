@@ -1,0 +1,19 @@
+# File Upload: the settings page follows the chosen service (ShareX shows a Validate button that checks the pasted config), the upload
+# behaviour settings are accepted. NOTE: yplug cannot attach a file, so the intercepted upload itself (host request, link inserted, copy)
+# is covered by the harness test, not here.
+room: general
+steps:
+  - assert: {slot_contains: {settings.page: "Upload service"}}
+  - setting: {key: service, value: sharex}
+  - assert: {slot_contains: {settings.page: "Validate"}}
+  - press: {slot: settings.page, button: sharex.check}
+  - assert: {ui_contains: "Invalid ShareX JSON"}
+  - setting: {key: sharex_config, value: '{"Version":"15.0.0","DestinationType":"ImageUploader","RequestMethod":"POST","RequestURL":"https://x.test/up","Body":"MultipartFormData","FileFormName":"file","URL":"{json:url}"}'}
+  - press: {slot: settings.page, button: sharex.check}
+  - assert: {ui_contains: "ShareX config is valid"}
+  - setting: {key: service, value: catbox}
+  - setting: {key: strip_query, value: true}
+  - setting: {key: auto_copy, value: true}
+  - setting: {key: when, value: always}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

@@ -1,0 +1,30 @@
+{
+  "original": [
+    {
+      "name": "UrlHighlighter",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/urlHighlighter",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "prism"
+      ]
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "links",
+    "messages",
+    "highlight"
+  ],
+  "icon": {
+    "symbol": "search",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "A matching link is recoloured in its pattern's colour, as the original's, and gets a line naming its pattern on hover. Under the message, the matching links can be named as one line (in the first one's colour) or a card with each in its own; both are off by default. Addresses written without http(s):// are coloured in the text too.",
+    "Each pattern has its own colour, #eb7396 (the original's) unless you pick another; the original has one colour for every pattern.",
+    "Added: pattern kinds beyond wildcards (a domain with its subdomains, some text, a regular expression), a label per pattern, matching case or not, a tester, and everywhere-except or only-these servers and channels, picked from the sidebar or a right-click.",
+    "A listed channel's tooltip shows its bare channel id, as Discord writes it, not Yapfast's room id."
+  ],
+  "status": "ported"
+}

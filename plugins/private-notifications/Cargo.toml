@@ -1,0 +1,15 @@
+[package]
+name = "private-notifications"
+version = "1.0.0"
+description = "Hides what your notifications say: the message, who sent it, or even the server and channel"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true

@@ -1,0 +1,24 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.invite-cards",
+  "name": "Invite Cards",
+  "version": "1.0.0",
+  "description": "A Discord invite link in a message shows a card under it: the server's icon, name and how many are online and members, with Join (Joined opens the server) and Copy link. An invite that has expired shows Discord's invalid card. A port of Yapfast's invite cards.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/invite-cards",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 48 },
+  "activation": { "on": ["startup", "decorate", "event:server_join", "event:server_remove"] },
+  "permissions": { "capabilities": ["messages.read", "servers.read", "clipboard.write"] },
+  "settings": [
+    { "key": "max_cards", "type": "integer", "label": "Cards per message", "description": "A message with more invite links shows this many cards, the first ones. Ten is Discord's own limit.", "default": 10, "min": 1, "max": 10 },
+    { "key": "invalid_card", "type": "bool", "label": "Card for an invalid invite", "description": "An invite that has expired or never existed shows Discord's \"Invalid Invite\" card. Off draws nothing for it.", "default": true },
+    { "key": "own_messages", "type": "bool", "label": "Cards on your own messages", "default": true },
+    { "key": "show_header", "type": "bool", "label": "Line over the card", "description": "\"You've been invited to join a server\", or \"You sent an invite to join a server\" on your own messages.", "default": true },
+    { "key": "show_online", "type": "bool", "label": "Show how many are online", "default": true },
+    { "key": "show_members", "type": "bool", "label": "Show how many members", "default": true },
+    { "key": "copy_button", "type": "bool", "label": "Copy link button", "description": "Copies the https://discord.gg/ link before Join.", "default": true }
+  ]
+}

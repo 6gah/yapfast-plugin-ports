@@ -1,0 +1,56 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.message-colors",
+  "name": "Message Colors",
+  "version": "1.0.0",
+  "description": "Shows colour codes like #FF0042, rgb(255, 0, 66) or hsl(340, 100%, 50%) in their own colour, right in the message. A port of Equicord's MessageColors.",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/message-colors",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "5d567f4935e3eb0b0eec2f85614aa94ccb977d74e1a7124368fd0011176f7f9f",
+  "category": "Chat",
+  "tags": [
+    "colours",
+    "messages"
+  ],
+  "ported_from": [
+    {
+      "mod": "Equicord",
+      "name": "MessageColors",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/messageColors"
+    }
+  ],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.message-colors.webp",
+  "permissions": {
+    "capabilities": [
+      "messages.read"
+    ],
+    "network": []
+  },
+  "import": {
+    "settings": {
+      "Equicord": {
+        "renderType": {
+          "to": "render",
+          "map": {
+            "RenderType.FOREGROUND": "text",
+            "RenderType.BLOCK": "block",
+            "RenderType.BACKGROUND": "background",
+            "0": "text",
+            "1": "block",
+            "2": "background"
+          }
+        },
+        "blockView": {
+          "note": "impossible: a decoration sits where Yapfast puts it. needs-host-API: decoration side"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.sticker-blocker",
+  "name": "Sticker Blocker",
+  "version": "1.0.1",
+  "description": "Allows you to block stickers from being displayed. It hides the stickers you block, from a sticker's menu or from your servers' stickers on its page, or every sticker but the ones you allow, or every sticker from some people or in some servers. A hidden sticker leaves a picture, a line naming it and Unblock and Show buttons, as you choose. Hiding a sticker hides that message's pictures and files with it. A port of Equicord's StickerBlocker.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/sticker-blocker",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 64 },
+  "activation": { "on": ["startup", "decorate", "menu", "event:message_create"] },
+  "permissions": {
+    "capabilities": ["messages.filter", "messages.read", "storage", "servers.read", "people.read"]
+  },
+  "assets": { "blocked": "assets/blocked.png" },
+  "menus": [
+    { "target": "sticker", "label": "Hide or show this sticker", "icon": "sticker", "action": "sticker" },
+    { "target": "user", "label": "Hide or show their stickers", "icon": "sticker", "action": "person" },
+    { "target": "server", "label": "Hide or show stickers here", "icon": "sticker", "action": "server" }
+  ],
+  "settings": [
+    { "key": "picture", "type": "bool", "label": "Show Gif", "description": "Whether to show a snazzy picture where the sticker was", "default": true },
+    { "key": "line", "type": "bool", "label": "Show Message", "description": "Whether to show a message detailing which id was blocked", "default": false },
+    { "key": "button", "type": "bool", "label": "Show Button", "description": "Whether to show a button to unblock the sticker, and one to show it once", "default": true },
+    { "key": "block_all", "type": "bool", "label": "Hide every sticker", "description": "Except the ones you always show. Off, only blocked stickers and the people and servers you list are hidden.", "default": false },
+    { "key": "spare_own", "type": "bool", "label": "Never hide stickers you send", "default": true }
+  ]
+}

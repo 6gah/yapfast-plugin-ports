@@ -1,0 +1,95 @@
+{
+  "original": [
+    {
+      "name": "ChannelBadges",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c/src/equicordplugins/channelBadges",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "creations",
+        "thororen"
+      ],
+      "commit": "8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c"
+    }
+  ],
+  "category": "Servers",
+  "tags": [
+    "channels",
+    "badges",
+    "appearance"
+  ],
+  "icon": {
+    "symbol": "hash",
+    "colour": "#7c5cd6"
+  },
+  "differs": [
+    "Yapfast sends a plugin a channel's kind (rooms.list `kind`: text, voice, stage, announcement, forum, media, rules, thread, category, host-r20), whether it is NSFW or locked, a server's rules channel (servers.details) and who is in a voice channel, so the Text, Voice, Stage, News, Forum, Media, the thread, NSFW, Rules and Locked badges show as the original's do. Discord's Directory and private threads aren't told apart (a thread is marked as a public thread; no directory channel is listed), so those two badges are kept in settings and show nowhere. Archived threads are never listed, so the original's Archived badge has nothing to go on.",
+    "Yapfast's channel list already shows an icon for a channel's kind (text, voice, announcements, rules, NSFW, locked); these badges add the words and the colour, as the original's do.",
+    "Category rows take no badges (needs-host-API: ui.mark_row badges on a category's id; it takes a name only), so the Category badge is kept in settings and shows nowhere yet. A thread's row is marked like a channel's only if Yapfast lists the thread in rooms.list, which was not checked.",
+    "The original draws solid pills in fixed colours at the row's end (white words, 12 px bold, radius 20 px); here a badge is Yapfast's own channel badge. Its colour setting starts at the original's colour for that kind (a hex you can change), and 'Follow the theme's colours' (or an empty colour) takes the theme's colour for its kind instead (accent, success, warning, danger, muted). Badges look like (solid, tinted, plain) is new.",
+    "Only the open server's channels are marked, and again when another server opens (Yapfast keeps at most 4096 marks), so there is no cost for the servers you are not in. Yapfast draws at most three badges on a row from one plugin, so a locked NSFW rules channel loses its last badge unless Show only one badge per channel is on.",
+    "Hover words: the row's tooltip names each badge, using the original's titles for Locked, NSFW and Rules; a type badge says what its label says. A switch turns the tooltip off (the original always has it).",
+    "The original's settings are all kept: a show switch, a label and a colour for each of the 15 badges, and Show only one badge per channel. Its restartNeeded is gone, since they apply as soon as they change."
+  ],
+  "notes": [
+    "BetterDiscord's BetterNsfwTag (a more noticeable NSFW tag) is covered by the NSFW badge, which works today."
+  ],
+  "status": "ported",
+  "import": {
+    "names": {
+      "Equicord": [
+        "ChannelBadges"
+      ]
+    },
+    "settings": {
+      "Equicord": {
+        "oneBadgePerChannel": "one_badge",
+        "showTextBadge": "show_text",
+        "showVoiceBadge": "show_voice",
+        "showCategoryBadge": "show_category",
+        "showDirectoryBadge": "show_directory",
+        "showAnnouncementThreadBadge": "show_announcement_thread",
+        "showPublicThreadBadge": "show_public_thread",
+        "showPrivateThreadBadge": "show_private_thread",
+        "showStageBadge": "show_stage",
+        "showAnnouncementBadge": "show_announcement",
+        "showForumBadge": "show_forum",
+        "showMediaBadge": "show_media",
+        "showNSFWBadge": "show_nsfw",
+        "showLockedBadge": "show_locked",
+        "showRulesBadge": "show_rules",
+        "showUnknownBadge": "show_unknown",
+        "textBadgeLabel": "label_text",
+        "voiceBadgeLabel": "label_voice",
+        "categoryBadgeLabel": "label_category",
+        "announcementBadgeLabel": "label_announcement",
+        "announcementThreadBadgeLabel": "label_announcement_thread",
+        "publicThreadBadgeLabel": "label_public_thread",
+        "privateThreadBadgeLabel": "label_private_thread",
+        "stageBadgeLabel": "label_stage",
+        "directoryBadgeLabel": "label_directory",
+        "forumBadgeLabel": "label_forum",
+        "mediaBadgeLabel": "label_media",
+        "nsfwBadgeLabel": "label_nsfw",
+        "lockedBadgeLabel": "label_locked",
+        "rulesBadgeLabel": "label_rules",
+        "unknownBadgeLabel": "label_unknown",
+        "textBadgeColor": "colour_text",
+        "voiceBadgeColor": "colour_voice",
+        "categoryBadgeColor": "colour_category",
+        "announcementBadgeColor": "colour_announcement",
+        "announcementThreadBadgeColor": "colour_announcement_thread",
+        "publicThreadBadgeColor": "colour_public_thread",
+        "privateThreadBadgeColor": "colour_private_thread",
+        "stageBadgeColor": "colour_stage",
+        "directoryBadgeColor": "colour_directory",
+        "forumBadgeColor": "colour_forum",
+        "mediaBadgeColor": "colour_media",
+        "nsfwBadgeColor": "colour_nsfw",
+        "lockedBadgeColor": "colour_locked",
+        "rulesBadgeColor": "colour_rules",
+        "unknownBadgeColor": "colour_unknown"
+      }
+    }
+  }
+}

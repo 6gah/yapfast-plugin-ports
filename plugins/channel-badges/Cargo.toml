@@ -1,0 +1,15 @@
+[package]
+name = "channel-badges"
+version = "1.1.1"
+description = "Adds badges to channels based on their type"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true

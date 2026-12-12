@@ -1,0 +1,21 @@
+# Show Hidden Things: opens the settings page, flips every setting live and checks no fault and no leftovers.
+# THIN where yplug cannot reach: no fixture member is timed out and no fixture server has paused invites, so
+# the clocks and the tile text are asserted by harness/tests/show_hidden_things.rs (timeouts, moderator rule,
+# paused/off tiles, expiry); here the reads (member list on room open, servers on start) must run clean.
+room: general
+steps:
+  - assert: {no_fault: true, slot_contains: {settings.page: "Timeouts"}}
+  - assert: {slot_contains: {settings.page: "Server tiles"}}
+  - event: {kind: room_selected}
+  - wait: 500
+  - assert: {ui_not_contains: "Timed out"}
+  - setting: {key: timeout_words, value: words}
+  - setting: {key: timeouts_for_moderators, value: true}
+  - setting: {key: show_invites_paused, value: false}
+  - setting: {key: show_age_restricted, value: true}
+  - setting: {key: show_mfa, value: true}
+  - setting: {key: show_timeouts, value: false}
+  - wait: 400
+  - assert: {no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

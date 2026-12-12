@@ -1,0 +1,29 @@
+{
+  "original": [
+    {
+      "name": "HideMessages",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/hideMessages",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "yash"
+      ]
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "messages",
+    "privacy"
+  ],
+  "icon": {
+    "symbol": "message-square-text-lock",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "A plugin can only keep messages out of view, so \"Hide DM\" hides a conversation's messages but its row stays in the sidebar.",
+    "What is hidden is remembered through the plugin being put to sleep, and forgotten when Yapfast starts: if the instance disappears without being told, what was hidden shows again.",
+    "The hover bar button is Yapfast's crossed-out eye icon (tooltip Hide). Hide Channel is added for server channels."
+  ],
+  "notes": [],
+  "status": "ported"
+}

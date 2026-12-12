@@ -1,0 +1,33 @@
+# Read All Notifications Button: /read-all lists the servers (and, when asked, the direct messages) to mark read.
+# THIN on the server half: yplug's discord_answers never reach the plugin, so the Servers list stays unanswered and the
+# cb0bf6a fix (discord.mark_read wants a server the host knows; host-next also takes the bare guild now) can't be seen;
+# the rail item can't be pressed (no rail step). Covered by harness/tests/read_all_notifications_button_function.rs.
+# Driven: nothing switched on says so; the direct-message half (rooms.list is answered locally) through the "Ask
+# before marking" dialog: Cancel marks nothing, Mark read marks, and both close the dialog (they didn't: fixed).
+# (No mark-read reaches the WIRE: the sandbox's DMs are not unread in state, so the host has nothing to send.)
+# yplug needs: answers reaching plugins; a rail-item press.
+room: general
+steps:
+  - wait: 300
+  - command: {name: read-all, options: {what: servers}}
+  - assert: {ask_contains: "Servers", no_fault: true}
+  - setting: {key: servers, value: false}
+  - wait: 300
+  - command: {name: read-all}
+  - assert: {ui_added_contains: "Nothing to mark: turn on Servers or Direct messages"}
+  - setting: {key: confirm, value: true}
+  - wait: 300
+  - command: {name: read-all, options: {what: dms}}
+  - assert: {slot_contains: {dialog: "Mark everything read?"}}
+  - press: {slot: dialog, button: ask.cancel}
+  - wait: 300
+  - assert: {ui_not_contains: "Mark everything read?"}
+  - assert: {ui_not_contains: "conversations read"}
+  - command: {name: read-all, options: {what: dms}}
+  - assert: {slot_contains: {dialog: "Mark everything read?"}}
+  - press: {slot: dialog, button: ask.ok}
+  - wait: 300
+  - assert: {ui_not_contains: "Mark everything read?", ui_added_contains: "Marked 10 conversations read", no_fault: true}
+  - setting: {key: report, value: false}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

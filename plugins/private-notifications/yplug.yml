@@ -1,0 +1,24 @@
+# Private Notifications: the button, menu rows, command and the sharing gate follow the settings and say so.
+# (The notification itself is rewritten in notification_pre_show, which yplug cannot fire:
+# harness/tests/private_notifications.rs drives it in the helper.)
+room: general
+steps:
+  - assert: {slot_contains: {composer: "will hide the message text"}, no_fault: true}
+  - menu: {target: composer, row: "Turn private notifications on or off"}
+  - assert: {slot_contains: {composer: "private notifications are off"}, ui_contains: "Private notifications are off"}
+  - press: {slot: composer, button: toggle}
+  - assert: {slot_contains: {composer: "will hide the message text"}, ui_contains: "Private notifications are on"}
+  - menu: {target: server, row: "Private notifications: next level for this server"}
+  - assert: {ui_contains: "will show everything"}
+  - menu: {target: channel, row: "Private notifications: next level here"}
+  - command: {name: private-notifications, options: {level: place}}
+  - assert: {slot_contains: {composer: "even the server and channel"}, ui_contains: "Notifications will hide everything"}
+  - setting: {key: when, value: sharing}
+  - assert: {slot_contains: {composer: "until you share your screen"}}
+  - event: {kind: voice_state, payload: {phase: connected, streaming: true, video: false}}
+  - assert: {slot_contains: {composer: "even the server and channel"}}
+  - event: {kind: voice_state, payload: {phase: connected, streaming: false, video: false}}
+  - assert: {slot_contains: {composer: "until you share your screen"}}
+  - setting: {key: show_button, value: false}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

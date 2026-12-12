@@ -1,0 +1,18 @@
+# More Stickers: a tab in the emoji/sticker picker (empty until a LINE pack is added by its store link). Thin in the
+# sandbox: yplug cannot type the pack link into the settings page's input and the picker is not opened, so only the
+# drawn tab and the settings that redraw it are checked.
+room: general
+net:
+  "https://store.line.me/": {status: 404, body: ''}
+steps:
+  - wait: 300
+  - assert: {slot_contains: {picker.tab: "No packs yet"}}
+  - setting: {key: columns, value: 6}
+  - wait: 500
+  - setting: {key: animated, value: false}
+  - wait: 500
+  - setting: {key: when_picked, value: link}
+  - wait: 500
+  - assert: {no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

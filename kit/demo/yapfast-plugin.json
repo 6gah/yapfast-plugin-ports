@@ -1,0 +1,25 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.kit-demo",
+  "name": "Kit Demo",
+  "version": "0.1.0",
+  "description": "A test-only plugin for the ports kit's settings pieces: a sectioned form, a colour setting, a migrated setting, lists of people and roles, and a second list of servers. Not a port.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 64 },
+  "activation": { "on": ["startup", "menu", "event:message_create"] },
+  "permissions": { "capabilities": ["storage", "servers.read", "people.read", "messages.read"] },
+  "menus": [{ "target": "user", "label": "Ignore", "action": "ignore" }],
+  "settings": [
+    { "key": "first", "type": "string", "label": "Greeting", "default": "hi" },
+    { "key": "style", "type": "select", "label": "Style", "default": "plain",
+      "options": [{ "value": "plain", "label": "Plain" }, { "value": "bold", "label": "Bold" }] },
+    { "key": "delay", "type": "integer", "label": "Delay", "default": 5, "min": 0, "max": 60 },
+    { "key": "tint", "type": "string", "label": "Name colour", "default": "#5865f2" },
+    { "key": "old_tint", "type": "string", "label": "Old colour", "default": "",
+      "when": { "show": [{ "setting": "first", "empty": true }, { "setting": "first", "empty": false }] } }
+  ]
+}

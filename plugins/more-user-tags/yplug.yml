@@ -1,0 +1,24 @@
+# More User Tags: "Tag them in the member list" gives a person a tag on their messages; the tag words and the
+# per-kind switches are settings. (The fixture's members hold no owner/admin permissions, so only the menu tag draws.)
+room: general
+steps:
+  - wait: 300
+  # A fresh install (migrated empty people and role rows) tags nobody.
+  - assert: {decoration_not_contains: "TAGGED", no_fault: true}
+  - menu: {target: user, of: Marcus, row: "Tag them in the member list"}
+  - wait: 500
+  - assert: {decoration_contains: "TAGGED", ui_contains: "Tagged"}
+  - setting: {key: picked, value: "CREW"}
+  - wait: 1200
+  - assert: {decoration_contains: "CREW"}
+  - setting: {key: owner, value: "BOSS"}
+  - wait: 1200
+  - assert: {slot_contains: {settings.page: "BOSS"}}
+  - setting: {key: custom_messages, value: false}
+  - wait: 1200
+  - menu: {target: user, of: Marcus, row: "Tag them in the member list"}
+  - wait: 500
+  - assert: {ui_added_contains: "Tag removed"}
+  - assert: {decoration_not_contains: "CREW"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

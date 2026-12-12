@@ -1,0 +1,15 @@
+# Toggle Video Bind: a bound key flips the camera. THIN: yplug can't press a plugin keybind (no step
+# for it), so the key press itself (camera off -> on, on -> off, outside a call, the two toasts, a
+# failed call quiet) is covered only by harness/tests/toggle_video_bind.rs. This feeds the plugin
+# call states with the camera on and off, flips both settings, and checks it stays healthy and asks nothing.
+# yplug needs: a `keybind: {action: toggle_camera}` step.
+room: general
+steps:
+  - event: {kind: voice_state, payload: {room: "$room", server: "$server", phase: connected, video: false, people: [{id: "1400000000000000001", name: Me, own: true, video: false}]}}
+  - event: {kind: voice_state, payload: {room: "$room", server: "$server", phase: connected, video: true, people: [{id: "1400000000000000001", name: Me, own: true, video: true}]}}
+  - setting: {key: say_result, value: true}
+  - setting: {key: say_no_call, value: false}
+  - event: {kind: voice_state, payload: {room: null, people: []}}
+  - assert: {no_fault: true, wire_count: 0}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

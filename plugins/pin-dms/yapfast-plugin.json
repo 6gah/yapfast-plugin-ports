@@ -1,0 +1,52 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.pin-dms",
+  "name": "Pin DMs",
+  "version": "1.1.2",
+  "description": "Pin direct messages and group chats into named, coloured categories at the top of your DM list. Right-click a DM and choose Pin DM to pin it, move it, or start a category; each pinned DM carries its category as a badge, with an Unpin button under the pointer, and a category can fold down to its first DM. Order a category by the last message or by hand, fold the other DMs away, and manage everything on the plugin's page. A port of PinDMs (Vencord, Equicord, BetterDiscord).",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/pin-dms",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": { "on": ["startup", "menu", "event:message_create"] },
+  "permissions": {
+    "capabilities": ["servers.read", "messages.read", "channels.decorate", "ui.modify", "storage"]
+  },
+  "menus": [
+    { "target": "group_dm", "label": "Pin DM", "action": "pin", "icon": "pin" }
+  ],
+  "settings": [
+    { "key": "h_order", "type": "heading", "label": "Order" },
+    { "key": "pin_order", "type": "select", "label": "Order pinned DMs by", "description": "Which order the DMs of a category are listed in. Custom: move them from the DM's menu or this page.", "default": "last_message",
+      "options": [
+        { "value": "last_message", "label": "Most recent message" },
+        { "value": "custom", "label": "Custom" }
+      ] },
+    { "key": "new_pin_position", "type": "select", "label": "A new pin goes", "description": "Where a DM you pin lands in a category's own order, as BetterDiscord puts it first and Vencord last.", "default": "bottom",
+      "options": [
+        { "value": "bottom", "label": "To the end" },
+        { "value": "top", "label": "To the start" }
+      ], "when": { "show": { "setting": "pin_order", "is": "custom" } } },
+    { "key": "h_rows", "type": "heading", "label": "On a pinned DM" },
+    { "key": "headings", "type": "bool", "label": "A heading for each category", "description": "The DM home groups a category's DMs under a heading of its name, as the original's collapsible headers; the heading folds as a category's does. Off, the DMs are only sorted together.", "default": true },
+    { "key": "show_category", "type": "bool", "label": "Name the category on every pinned DM", "description": "A badge in the category's colour after each pinned DM's name, beside the heading drawn in that colour. Off with headings, no badge; off without, only the first DM of a category carries it.", "default": false },
+    { "key": "badge_look", "type": "select", "label": "The category's badge", "default": "tint",
+      "options": [
+        { "value": "tint", "label": "Tinted" },
+        { "value": "solid", "label": "Solid" },
+        { "value": "plain", "label": "Words only" }
+      ] },
+    { "key": "channel_amount", "type": "bool", "label": "Show how many DMs a category holds", "description": "A count badge on the first DM of each category.", "default": true },
+    { "key": "unread_amount", "type": "bool", "label": "Show the unread mentions of a category", "description": "The mentions across the category's DMs, on its first DM.", "default": true },
+    { "key": "unpin_button", "type": "bool", "label": "An unpin button on pinned DMs", "description": "Shown while the pointer is on the row.", "default": true },
+    { "key": "fold_button", "type": "bool", "label": "A fold button on a category's first DM", "description": "Folds the category down to that DM, or opens it again. The open DM always shows.", "default": true },
+    { "key": "h_rest", "type": "heading", "label": "The other DMs" },
+    { "key": "can_collapse_dm_section", "type": "bool", "label": "Let the other DMs be folded away", "description": "Adds a switch below, and a row in the Pin DM window, that hides every DM that is not pinned. The open DM always shows.", "default": false },
+    { "key": "dm_section_collapsed", "type": "bool", "label": "Fold the other DMs away", "default": false, "when": { "show": { "setting": "can_collapse_dm_section", "is": true } } },
+    { "key": "group_category", "type": "bool", "label": "A category of group chats", "description": "Every group chat that is not pinned goes in a category of its own, as BetterDiscord's predefined Groups.", "default": false },
+    { "key": "group_category_name", "type": "string", "label": "Its name", "default": "Groups", "max_length": 16, "when": { "show": { "setting": "group_category", "is": true } } },
+    { "key": "h_load", "type": "heading", "label": "Loading" },
+    { "key": "fetch_recent", "type": "bool", "label": "Look up the last message of each pinned DM at start", "description": "One message each, five at a time, three seconds apart, so Most recent message order is right from the start. Off, it follows messages that arrive while Yapfast runs.", "default": true }
+  ]
+}

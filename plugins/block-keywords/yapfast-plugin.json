@@ -1,0 +1,22 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.block-keywords",
+  "name": "Block Keywords",
+  "version": "1.0.0",
+  "description": "Blocks messages containing specific user-defined keywords, as if the user sending them was blocked. Words can be plain or regular expressions, and the Regex Helper on the plugin's page tests them against a sample. Heads up: a message that is hidden here can still be read by anyone in the conversation, and a pattern that matches too much hides too much. A port of Equicord's BlockKeywords and BetterDiscord's ChatFilter. Similar: Content Warning (covers the words instead of hiding the message).",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/block-keywords",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 64 },
+  "activation": { "on": ["decorate", "startup"] },
+  "permissions": { "capabilities": ["messages.read", "messages.filter"] },
+  "settings": [
+    { "key": "words", "type": "string", "label": "Blocked Words", "description": "Comma-separated list of words to block", "default": "", "max_length": 4000 },
+    { "key": "regex", "type": "bool", "label": "Use Regex", "description": "Use each value as a regular expression when checking message content (advanced)", "default": false },
+    { "key": "case", "type": "bool", "label": "Case Sensitive", "description": "Whether to use a case sensitive search or not", "default": false },
+    { "key": "exact", "type": "bool", "label": "Exact", "description": "Handle the Word Value as an exact Word and not as part of a Word. Off, a word is also caught inside longer words (apple catches pineapple)", "default": true, "when": { "enable": { "setting": "regex", "is": false } } },
+    { "key": "own", "type": "bool", "label": "Block Own Messages", "description": "Also hide your own messages that contain a blocked keyword", "default": true }
+  ]
+}

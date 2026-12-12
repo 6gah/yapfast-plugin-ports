@@ -1,0 +1,33 @@
+# Member Count: the server tile's tooltip gets "N online / N members" (members from servers.details, asked by the BARE id; online
+# counted from the open server's member list), the server menu's "Member count" row opens a dialog with the numbers, settings
+# change the tile (a count badge) and the look of numbers, and disable leaves nothing behind.
+room: general
+discord_answers:
+  "Servers": [{"id": "1500000000000000100", "name": "the hangout"}]
+  "ServerDetails": {roles: [], emojis: [], stickers: [], owner: "1400000000000000001", created_ms: 1709424000000, member_count: 12345, boosts: 7, boost_tier: 1, verified: false, community: true, invites_disabled: false, age_restricted: false, mfa: false, text_channels: 5, voice_channels: 3, categories: 2, role_count: 9}
+steps:
+  - size: {w: 1240, h: 800}
+  - wait: 1500
+  - assert: {ask_contains: "ServerDetails { server: \\\"1500000000000000100", no_fault: true}
+  - menu: {target: server, row: Member count}
+  - wait: 600
+  - assert: {ui_contains: "total server members", wire_not_contains: "discord:"}
+  - assert: {slot_contains: {dialog: "12,345"}}
+  - shot: dialog
+  - key: escape
+  - setting: {key: number_style, value: compact}
+  - setting: {key: rail_badge, value: total}
+  - wait: 800
+  - menu: {target: server_header, row: Member count}
+  - assert: {slot_contains: {dialog: "12K"}}
+  - shot: compact
+  - key: escape
+  - setting: {key: number_style, value: full}
+  - setting: {key: rail_badge, value: "off"}
+  - wait: 600
+  - pointer: {x: 36, y: 226}
+  - wait: 900
+  - setting: {key: menu_row, value: false}
+  - wait: 400
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

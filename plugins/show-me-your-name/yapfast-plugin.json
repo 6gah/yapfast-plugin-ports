@@ -1,0 +1,64 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.show-me-your-name",
+  "name": "Show Me Your Name",
+  "version": "1.0.0",
+  "description": "Shows any mix of a person's custom nickname, friend nickname, server nickname, display name and username as one name: pick a format or write a template such as {custom, friend, nick} [{display}] (@{user}). Choose where it shows, leave people out, and give anyone a custom nickname from their menu. A port of ShowMeYourName from Vencord, Equicord and BetterDiscord.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/show-me-your-name",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 48 },
+  "activation": { "on": ["identity", "menu"] },
+  "permissions": { "capabilities": ["people.read", "storage"] },
+  "menus": [{ "target": "user", "icon": "id", "label": "Set SMYN nickname", "action": "nickname" }],
+  "settings": [
+    { "key": "format", "type": "select", "label": "Name format", "description": "What a name is made of. The first name that exists is shown as it is; the others follow in the order given, with their brackets.", "default": "everything",
+      "options": [
+        { "value": "everything", "label": "Nickname [name] (@user)" },
+        { "value": "user_nick", "label": "Username (nickname)" },
+        { "value": "nick_user", "label": "Nickname (username)" },
+        { "value": "nick_at_user", "label": "Nickname (@username)" },
+        { "value": "user", "label": "Username only" },
+        { "value": "nick", "label": "Nickname only" },
+        { "value": "custom", "label": "My own template" }
+      ] },
+    { "key": "template", "type": "string", "label": "Template", "description": "Up to four parts, each one name or several to fall back on, in braces: {custom}, {friend}, {nick}, {display}, {user}. Put up to three symbols before or after a part, as [{display}] or (@{user}). Example: {custom, friend, nick} [{display}] (@{user}).", "default": "{custom, friend, nick} [{display}] (@{user})", "max_length": 160,
+      "when": { "show": { "setting": "format", "is": "custom" } } },
+    { "key": "separator", "type": "select", "label": "Between the names", "default": "space",
+      "options": [
+        { "value": "space", "label": "A space" },
+        { "value": "none", "label": "Nothing" },
+        { "value": "dot", "label": "A dot" },
+        { "value": "dash", "label": "A dash" },
+        { "value": "bar", "label": "A bar" },
+        { "value": "slash", "label": "A slash" },
+        { "value": "comma", "label": "A comma" },
+        { "value": "custom", "label": "My own" }
+      ] },
+    { "key": "separator_text", "type": "string", "label": "My own separator", "description": "Put between the names, as typed.", "default": "", "max_length": 8, "placeholder": " | ",
+      "when": { "show": { "setting": "separator", "is": "custom" } } },
+    { "key": "remove_duplicates", "type": "bool", "label": "Leave out repeated names", "description": "If two of the names are the same, show it once.", "default": true },
+    { "key": "split_names", "type": "bool", "label": "Tell nicknames from display names", "description": "Yapfast gives one name per person: the server nickname if they have one, else the display name. On, each profile is fetched once to tell the two apart: one Discord request per person and server.", "default": false },
+
+    { "key": "messages", "type": "bool", "label": "In messages", "description": "On the author line of each message.", "default": true },
+    { "key": "mentions", "type": "bool", "label": "In mentions", "default": true },
+    { "key": "member_list", "type": "bool", "label": "In the member list", "default": true },
+    { "key": "voice", "type": "bool", "label": "In the voice list", "default": true },
+    { "key": "typing", "type": "bool", "label": "In who is typing", "default": true },
+    { "key": "profiles", "type": "bool", "label": "On profiles", "description": "The card and the full profile. Yapfast's handle line under the name already shows the username.", "default": true },
+
+    { "key": "own", "type": "bool", "label": "My own name too", "default": true },
+    { "key": "friend_only_dms", "type": "bool", "label": "Friend nicknames only in DMs", "description": "In servers, a friend's nickname for someone isn't used.", "default": false },
+    { "key": "custom_only_dms", "type": "bool", "label": "Custom nicknames only in DMs", "description": "In servers, the nicknames you set here aren't used.", "default": false },
+    { "key": "skip_people", "type": "person", "multiple": true, "label": "Leave these people as they are", "description": "Their names stay as Yapfast shows them." },
+
+    { "key": "streamer", "type": "select", "label": "Hide names", "description": "Yapfast can't tell a plugin that streamer mode is on, so this is a switch of its own: it cuts the names it covers to their first letter.", "default": "off",
+      "options": [
+        { "value": "off", "label": "Off" },
+        { "value": "usernames", "label": "Usernames" },
+        { "value": "all", "label": "Every name" }
+      ] }
+  ]
+}

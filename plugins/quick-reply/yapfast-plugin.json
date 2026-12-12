@@ -1,0 +1,28 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.quick-reply",
+  "name": "Quick Reply",
+  "version": "1.0.1",
+  "description": "Step through the open conversation's messages with keys to reply to them or edit your own, one keypress at a time, without the mouse. Bind the four keys in Settings > Keybinds. A port of Vencord's and Equicord's QuickReply.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/quick-reply",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 48 },
+  "activation": { "on": ["startup", "event:room_selected", "event:message_create", "event:message_update", "event:message_delete"] },
+  "permissions": { "capabilities": ["keybinds", "messages.read", "people.read", "servers.read"] },
+  "keybinds": [
+    { "action": "reply_up", "label": "Reply to the previous message", "default": "Ctrl+Up" },
+    { "action": "reply_down", "label": "Reply to the next message", "default": "Ctrl+Down" },
+    { "action": "edit_up", "label": "Edit the previous message of yours" },
+    { "action": "edit_down", "label": "Edit the next message of yours" }
+  ],
+  "settings": [
+    { "key": "ignore_blocked", "type": "bool", "label": "Skip messages from blocked people", "description": "Stepping passes over people you blocked on Discord.", "default": true },
+    { "key": "ignore_bots", "type": "bool", "label": "Skip messages from bots", "default": false },
+    { "key": "reply_own", "type": "bool", "label": "Reply to your own messages too", "default": true },
+    { "key": "at_end", "type": "select", "label": "At the newest or oldest message", "description": "Vencord clears the reply here; Yapfast has no call for that, so the choice is to stay put or to wrap round to the other end.", "default": "stay", "options": [{ "value": "stay", "label": "Stay on it" }, { "value": "wrap", "label": "Wrap round to the other end" }] },
+    { "key": "jump", "type": "bool", "label": "Scroll to the message", "description": "Vencord scrolls only when the message is off screen; Yapfast can't tell what is on screen, so this scrolls to it every time. Vencord always scrolls, so it is on to start with.", "default": true }
+  ]
+}

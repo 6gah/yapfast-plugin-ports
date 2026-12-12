@@ -1,0 +1,76 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.ingtoninator",
+  "name": "Ingtoninator",
+  "version": "1.0.0",
+  "description": "Adds -ington to a random word of each message you send, with a composer switch to turn it on and off. A port of Equicord's Ingtoninator.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/ingtoninator",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 48
+  },
+  "activation": {
+    "on": [
+      "startup"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "messages.intercept",
+      "storage"
+    ]
+  },
+  "settings": [
+    {
+      "key": "show_button",
+      "type": "bool",
+      "label": "Show Icon",
+      "description": "Show a button to toggle the Ingtoninator plugin",
+      "default": true
+    },
+    {
+      "key": "is_enabled",
+      "type": "bool",
+      "label": "Is Enabled",
+      "description": "Enable or disable the Ingtoninator",
+      "default": true
+    },
+    {
+      "key": "start_on",
+      "type": "bool",
+      "label": "Start Enabled",
+      "description": "Moved to Is Enabled.",
+      "default": true,
+      "when": { "show": [{ "setting": "show_button", "is": true }, { "setting": "show_button", "is": false }] }
+    },
+    {
+      "key": "suffix",
+      "type": "string",
+      "label": "Suffix",
+      "description": "The ending added to the word",
+      "default": "ington",
+      "max_length": 32
+    },
+    {
+      "key": "words",
+      "type": "integer",
+      "label": "Words",
+      "description": "How many words of each message get the suffix",
+      "default": 1,
+      "min": 1,
+      "max": 50
+    },
+    {
+      "key": "skip_code",
+      "type": "bool",
+      "label": "Skip Code",
+      "description": "Leave words in code blocks and inline code alone",
+      "default": true
+    }
+  ]
+}

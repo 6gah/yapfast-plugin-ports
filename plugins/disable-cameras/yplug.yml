@@ -1,0 +1,14 @@
+# Disable Cameras: a camera that turns on in a call is turned off; only just after joining in join mode.
+room: general
+steps:
+  - event: {kind: voice_state, payload: {room: "$room", server: "$server", phase: connected, video: false, people: [{id: "1400000000000000001", name: Me, own: true, video: false}]}}
+  - assert: {no_fault: true}
+  - event: {kind: voice_state, payload: {room: "$room", server: "$server", phase: connected, video: true, people: [{id: "1400000000000000001", name: Me, own: true, video: true}]}}
+  - assert: {no_fault: true}
+  - setting: {key: hide_others, value: true}
+  - setting: {key: hide_others, value: false}
+  - setting: {key: mode, value: join}
+  - event: {kind: voice_state, payload: {room: null, people: []}}
+  - assert: {no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

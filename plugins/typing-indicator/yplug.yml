@@ -1,0 +1,20 @@
+# Typing Indicator: someone typing in a server channel marks that channel's row (icon badge, count, tooltip) and the
+# message arriving takes the mark away; settings re-draw; disable leaves nothing behind.
+room: general
+steps:
+  - event: {kind: typing, person: Marcus}
+  - wait: 400
+  - shot: typing
+  - assert: {no_fault: true}
+  - event: {kind: message_create, author: Marcus, body: "hello"}
+  - wait: 400
+  - assert: {no_fault: true, ui_not_contains: "Marcus is typing"}
+  - event: {kind: typing, person: Marcus}
+  - wait: 300
+  - setting: {key: tooltip, value: false}
+  - setting: {key: indicator_mode, value: dots}
+  - setting: {key: server_tiles, value: true}
+  - wait: 300
+  - assert: {no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

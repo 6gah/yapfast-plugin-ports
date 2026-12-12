@@ -1,0 +1,39 @@
+{
+  "original": [
+    {
+      "name": "StatusPresets",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/statusPresets",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "iamme"
+      ]
+    },
+    {
+      "name": "CustomStatusPresets",
+      "mod": "BetterDiscord",
+      "url": "https://betterdiscord.app/plugin/CustomStatusPresets",
+      "license": "see the original",
+      "authors": [
+        "DevilBro"
+      ]
+    }
+  ],
+  "category": "Social",
+  "tags": [
+    "status",
+    "profile"
+  ],
+  "icon": {
+    "symbol": "star",
+    "colour": "#e08a3c"
+  },
+  "differs": [
+    "Discord's own status editor can't be extended by a plugin, so presets are set with /status and from rows on the plugin's page in settings, each its emoji and status text as the original's submenu shows them. Yapfast has no slot over the account yet.",
+    "Emoji is a plain emoji; a custom server emoji can't be chosen.",
+    "Presets are kept in settings, or saved with /status-save.",
+    "Each preset has CustomStatusPresets' Clear after (Never, Today, 0.5h, 1h, 4h, 24h, or the minutes you set), its online status, and its on/off switch. Presets are rows of the settings list, in its order; they can't be dragged to reorder."
+  ],
+  "notes": [],
+  "status": "ported"
+}

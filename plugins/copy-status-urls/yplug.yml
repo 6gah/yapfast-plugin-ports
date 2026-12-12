@@ -1,0 +1,18 @@
+# Copy Status URLs: the user-menu row asks for that person's profile (bare person id) and the settings are accepted.
+# NOTE: yplug's discord_answers never reach the plugin (the answer is applied the moment the ask is seen and the
+# helper drops it), so the copied links are covered by the harness test copy_status_urls_function, not here.
+room: general
+discord_answers:
+  "PersonProfile": {id: "1400000000000000011", name: "Marcus", username: "marcus", created_ms: 1, connections: [], activities: []}
+steps:
+  - menu: {target: user, of: Marcus, row: "Copy status links"}
+  - wait: 300
+  - assert: {ask_contains: "1400000000000000011", no_fault: true}
+  - setting: {key: connections, value: true}
+  - setting: {key: bio, value: true}
+  - setting: {key: one_copy, value: false}
+  - setting: {key: streams, value: false}
+  - setting: {key: status_text, value: false}
+  - setting: {key: toast, value: false}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

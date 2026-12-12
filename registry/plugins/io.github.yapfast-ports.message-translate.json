@@ -1,0 +1,77 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.message-translate",
+  "name": "Message Translate",
+  "version": "1.0.1",
+  "description": "Translates the messages you read into your language, under each message, as they appear. Off until you turn it on: every message it translates is sent to the translation service. Pick the service, the language, who and where. A port of Equicord's MessageTranslate, with BetterDiscord's AutoTranslate and DeepTranslate. Similar: Translate (translates one message or your draft, on request).",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/message-translate",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "41880a1f62e65a0304e8dc54d7a69eb83c355722b992e77d8d8496d20710369f",
+  "category": "Chat",
+  "tags": [
+    "language",
+    "messages"
+  ],
+  "ported_from": [
+    {
+      "mod": "Equicord",
+      "name": "MessageTranslate",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/messageTranslate"
+    },
+    {
+      "mod": "BetterDiscord",
+      "name": "AutoTranslate",
+      "url": "https://betterdiscord.app/plugin/AutoTranslate"
+    },
+    {
+      "mod": "BetterDiscord",
+      "name": "DeepTranslate",
+      "url": "https://betterdiscord.app/plugin/DeepTranslate"
+    }
+  ],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.message-translate.webp",
+  "permissions": {
+    "capabilities": [
+      "network",
+      "messages.read",
+      "servers.read",
+      "people.read",
+      "storage"
+    ],
+    "network": [
+      "translate.googleapis.com",
+      "oneshot-free.www.deepl.com",
+      "api-free.deepl.com",
+      "api.deepl.com"
+    ]
+  },
+  "import": {
+    "settings": {
+      "Equicord": {
+        "excludedLanguages": {
+          "note": "page: Languages listed below (language_filter) with a list added from a searchable dropdown on the plugin's page"
+        },
+        "ignoredGuilds": {
+          "note": "page: servers picked by name and icon on the plugin's page"
+        },
+        "ignoredChannels": {
+          "note": "page: channels picked by name and icon on the plugin's page"
+        },
+        "ignoredUsers": {
+          "note": "page: people picked by name and avatar on the plugin's page"
+        },
+        "showOriginal": {
+          "to": "show_original",
+          "accept": "Equicord swaps the message's words (needs-host-API: decoration.replace_text); here the translation is a line under the message, alone or with the original"
+        }
+      }
+    }
+  }
+}

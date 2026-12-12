@@ -1,0 +1,36 @@
+{
+  "original": [
+    {
+      "name": "Steam Workshop Embed",
+      "mod": "BetterDiscord",
+      "url": "https://github.com/doggybootsy/BDPlugins/tree/71d18a13c4c99d32db754445f3a36ed68b52c39f/SteamWorkshopEmbedder",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "doggybootsy"
+      ]
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "steam",
+    "embeds",
+    "links"
+  ],
+  "icon": {
+    "symbol": "gamepad",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "Like the original, each item is asked of the author's web service (doggybootsy.com/api/v1/plugins/SteamWorkshopEmbedder/%c) and its Discord embed is shown; the URL is a setting with the same default and %c. The address can only be on doggybootsy.com, since Yapfast lets a plugin talk only to the hosts its manifest names. needs-host-API: an address the person types as a network host.",
+    "A plugin can't add to a message's own embeds in Yapfast, so the item is drawn as Yapfast's embed card under the message, for you alone. It appears a moment after the message, once the service has answered, and not at all for an item it has no embed for.",
+    "Like the original, a link in code, a link in <angle brackets> (the author's own no-preview mark) and the same item twice are skipped, and at most ten items show under a message (Most items, up to ten). The original's steam://url/CommunityFilePage/<id> support never matched anything in its code (it checks a path the address doesn't have); here a <steam://...> link does show a card, and Also steam:// links turns that off.",
+    "Added: Hide Discord's own preview of the link (off by default, like the original, which shows both). It hides every link preview of a message that has a card, since a plugin can't hide just one.",
+    "Each item is asked once and kept for 30 minutes (Keep an item for), as the original keeps it; a failed request is tried again after a second, as the original does. At most six items are being asked at a time.",
+    "The embed's author icon is not drawn (only its name), and the footer's date is written 2026-11-28 where Discord writes it in your language's style. The title opens the item's page in your browser, after Yapfast asks, as the embed's title link does.",
+    "Added: the www.steamcommunity.com spelling and /filedetails without the trailing slash are accepted, and the card's author, counts and tags, footer, picture and description length are settings, with an Open in Steam button (steam://, off)."
+  ],
+  "notes": [
+    "Each workshop item shown in a message you read is requested from steamcommunity.com once per half hour, which tells Steam you looked at the item."
+  ],
+  "status": "ported"
+}

@@ -1,0 +1,20 @@
+# Ingtoninator: a sent message gets -ington on a word; typed @Name / :emoji: are not broken (b25de14); off switch.
+room: general
+steps:
+  - wait: 300
+  - send: "hello world"
+  - assert: {wire_contains: "ington"}
+  - send: "ping @Marcus now"
+  - assert: {wire_contains: "<@14", wire_not_contains: "Marcusington"}
+  - setting: {key: is_enabled, value: false}
+  - send: "plain words"
+  - assert: {wire_contains: "plain words", wire_not_contains: "wordsington"}
+  - setting: {key: suffix, value: "zzz"}
+  # settings changed within ~0.5 s of each other can be lost (HOST-BUGS: settings race), so each gets its own wait.
+  - wait: 1200
+  - setting: {key: is_enabled, value: true}
+  - wait: 1200
+  - send: "month"
+  - assert: {wire_contains: "monthzzz"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

@@ -1,0 +1,54 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.friend-invites",
+  "name": "Friend Invites",
+  "version": "1.0.0",
+  "description": "Make and manage your friend invite links: a list of your codes with Copy, Create and Revoke all on the plugin's page, and /create-friend-invite, /view-friend-invites and /revoke-friend-invites as the original's slash commands. A port of Vencord's FriendInvites and Equicord's FriendCodes. Anyone who opens a friend invite can send you a friend request, so share the link with care.",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/friend-invites",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "c3860d9e1c29d11f80942bcc00cc2974db3ec1bdbf5da8e77359437910d494ab",
+  "category": "Social",
+  "tags": [
+    "friends",
+    "commands",
+    "invites"
+  ],
+  "ported_from": [
+    {
+      "mod": "Vencord",
+      "name": "FriendInvites",
+      "url": "https://github.com/Vendicated/Vencord/tree/ff5810de5ac334c912321d7528d6d923d28c2db5/src/plugins/friendInvites"
+    },
+    {
+      "mod": "Equicord",
+      "name": "FriendCodes",
+      "url": "https://github.com/Equicord/Equicord/tree/8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c/src/equicordplugins/friendCodes"
+    }
+  ],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.friend-invites.webp",
+  "permissions": {
+    "capabilities": [
+      "relationships.write",
+      "clipboard.write"
+    ],
+    "network": []
+  },
+  "import": {
+    "names": {
+      "Vencord": [
+        "FriendInvites"
+      ],
+      "Equicord": [
+        "FriendCodes"
+      ]
+    },
+    "settings": {}
+  }
+}

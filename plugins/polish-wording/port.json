@@ -1,0 +1,39 @@
+{
+  "original": [
+    {
+      "name": "PolishWording",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/polishWording",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Samwich",
+        "WKoA"
+      ]
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "messages",
+    "writing"
+  ],
+  "icon": {
+    "symbol": "sparkles",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "Words that are real words without their apostrophe (ill, shed, wed, its, lets, were, id) are never turned into contractions.",
+    "A full stop is added by chance at the frequency you set, from the clock, since a plugin has no random numbers."
+  ],
+  "notes": [
+    "Code spans and links are left as they are in every step."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Equicord": {
+        "fixCapitalization": "capitals",
+        "fixPunctuation": "punctuate"
+      }
+    }
+  }
+}

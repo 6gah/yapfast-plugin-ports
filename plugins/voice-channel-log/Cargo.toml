@@ -1,0 +1,16 @@
+[package]
+name = "voice-channel-log"
+version = "1.0.0"
+description = "Keeps a log of what happens in the voice call you are in, with joins, leaves, mutes, deafens, cameras and screen shares, and shows it with /vclog. A port of Equicord's VoiceChannelLog."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true
+serde = { version = "1", features = ["derive"] }

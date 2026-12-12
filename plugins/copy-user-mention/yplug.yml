@@ -1,0 +1,11 @@
+# Copy User Mention: the person's menu row copies Discord's <@snowflake> for THAT person (Marcus = ...011).
+room: general
+steps:
+  - wait: 800
+  - menu: {target: user, of: Marcus, row: Copy User Mention}
+  - assert: {clipboard_contains: "<@1400000000000000011>", ui_not_contains: "Copied <@"}
+  - setting: {key: toast, value: true}
+  - menu: {target: user, of: Bob, row: Copy User Mention}
+  - assert: {clipboard_contains: "<@1400000000000000002>", ui_added_contains: "Copied <@1400000000000000002>"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

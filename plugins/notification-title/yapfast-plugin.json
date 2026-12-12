@@ -1,0 +1,72 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.notification-title",
+  "name": "Notification Title",
+  "version": "1.0.0",
+  "description": "Makes desktop notifications more informative: the title says who wrote, who they replied to and where (channel and server), as the original puts it, or on one line. Choose which parts to show and where it works. A port of Equicord's NotificationTitle.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/notification-title",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {
+    "on": [
+      "startup"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "notifications.intercept",
+      "servers.read",
+      "storage"
+    ]
+  },
+  "settings": [
+    {
+      "key": "layout",
+      "type": "select",
+      "label": "Title layout",
+      "description": "Two lines puts the place under the name, as the original does. One line keeps the title short for notifications that cut off.",
+      "default": "two_lines",
+      "options": [
+        {
+          "value": "two_lines",
+          "label": "Name, then place below"
+        },
+        {
+          "value": "one_line",
+          "label": "Name and the place on one line"
+        }
+      ]
+    },
+    {
+      "key": "show_place",
+      "type": "bool",
+      "label": "Say where it was sent",
+      "description": "The channel in a server, and the server's name. Direct messages have no place.",
+      "default": true
+    },
+    {
+      "key": "show_server",
+      "type": "bool",
+      "label": "Include the server's name",
+      "description": "Off shows only the channel.",
+      "default": true,
+      "when": {
+        "show": {
+          "setting": "show_place",
+          "is": true
+        }
+      }
+    },
+    {
+      "key": "show_reply",
+      "type": "bool",
+      "label": "Say who a reply answers",
+      "description": "A reply's title reads \"Ann replied to Bob\" instead of only the author. Only for the conversation that is open; a notification from another one keeps just the author.",
+      "default": true
+    }
+  ]
+}

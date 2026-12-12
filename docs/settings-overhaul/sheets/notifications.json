@@ -1,0 +1,92 @@
+[
+ {
+  "port": "friend-notifications",
+  "folder": "plugins/friend-notifications",
+  "original": [
+   {
+    "name": "FriendNotifications",
+    "mod": "BetterDiscord",
+    "url": "https://betterdiscord.app/plugin/FriendNotifications",
+    "license": "see the original",
+    "authors": [
+     "DevilBro"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/friend-notifications",
+  "original_shown": "docs/settings-overhaul/refs/friend-notifications/cover.png"
+ },
+ {
+  "port": "relationship-notifier",
+  "folder": "plugins/relationship-notifier",
+  "original": [
+   {
+    "name": "RelationshipNotifier",
+    "mod": "Vencord",
+    "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/relationshipNotifier",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "nick"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/relationship-notifier",
+  "original_shown": "docs/settings-overhaul/refs/relationship-notifier/notes.md"
+ },
+ {
+  "port": "keyword-notify",
+  "folder": "plugins/keyword-notify",
+  "original": [
+   {
+    "name": "KeywordNotify",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/keywordNotify",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "camila314",
+     "x3rt",
+     "benjas333"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/keyword-notify",
+  "original_shown": "docs/settings-overhaul/refs/keyword-notify/notes.md"
+ },
+ {
+  "port": "message-notifier",
+  "folder": "plugins/message-notifier",
+  "original": [
+   {
+    "name": "MessageNotifier",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/messageNotifier",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "cassie",
+     "mochienya"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/message-notifier",
+  "original_shown": "docs/settings-overhaul/refs/message-notifier/notes.md"
+ },
+ {
+  "port": "toast-notifications",
+  "folder": "plugins/toast-notifications",
+  "original": [
+   {
+    "name": "ToastNotifications",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/toastNotifications",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Skully",
+     "Ethan",
+     "Buzzy"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/toast-notifications",
+  "original_shown": "docs/settings-overhaul/refs/toast-notifications/notes.md"
+ }
+]

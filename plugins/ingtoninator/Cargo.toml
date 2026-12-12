@@ -1,0 +1,15 @@
+[package]
+name = "ingtoninator"
+version = "1.0.0"
+description = "Adds -ington to a random word of each message you send, with a composer switch to turn it on and off. A port of Equicord's Ingtoninator."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true

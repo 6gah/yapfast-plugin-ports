@@ -1,0 +1,26 @@
+# Clear URLs: tracking parameters from the ClearURLs rules are stripped from links you send (and edit); mentions
+# stay untouched; /clean-url shows the result without sending; "Say when a link was cleaned" is optional.
+# The rules come from ClearURLs' own list, fetched when the plugin starts as the original does; the sandbox has no
+# network, so the answer is a short list in the same format (the global rules for ga_* and srsltid).
+room: general
+net:
+  "https://raw.githubusercontent.com/ClearURLs/Rules/master/data.min.json": {status: 200, body: {providers: {globalRules: {urlPattern: ".*", completeProvider: false, rules: ["(?:%3F)?ga_[a-z_]+", "(?:%3F)?srsltid"], referralMarketing: [], rawRules: [], exceptions: [], redirections: [], forceRedirection: false}}}}
+steps:
+  - send: "look https://example.com/page?ga_source=x&srsltid=y&id=7 ok"
+  - assert: {wire_contains: "look https://example.com/page?id=7 ok", wire_not_contains: "srsltid"}
+  - send: "hi <@1400000000000000011> https://example.com/a?ga_medium=abc"
+  - assert: {wire_contains: "hi <@1400000000000000011> https://example.com/a", wire_not_contains: "ga_medium"}
+  - command: {name: clean-url, options: {url: "https://example.com/x?ga_source=z&q=1"}}
+  - assert: {ui_contains: "Would send: https://example.com/x?q=1"}
+  - command: {name: clean-url, options: {url: "https://example.com/plain"}}
+  - assert: {ui_contains: "Nothing to remove: https://example.com/plain"}
+  - setting: {key: notify, value: true}
+  - send: "https://example.com/b?ga_source=1"
+  - assert: {wire_contains: "POST", ui_contains: "Cleaned a link"}
+  - edit: {of: own, text: "edited https://example.com/c?ga_source=q&k=2"}
+  - assert: {wire_contains: "edited https://example.com/c?k=2"}
+  - setting: {key: edits, value: false}
+  - edit: {of: own, text: "again https://example.com/d?ga_source=q&k=3"}
+  - assert: {wire_contains: "again https://example.com/d?ga_source=q&k=3"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

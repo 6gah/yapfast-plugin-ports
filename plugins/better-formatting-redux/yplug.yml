@@ -1,0 +1,21 @@
+# Better Formatting Redux: the toolbar wraps the draft in Discord markdown; a wrapper like ^^..^^ is turned into
+# other letters on send, and a typed @Name / :emoji: / raw <@id> inside it must stay a mention / emoji.
+room: general
+steps:
+  - type: "hello world"
+  - press: {slot: composer, button: fmt-bold}
+  - assert: {draft_contains: "**hello world**"}
+  - press: {slot: composer, button: fmt-bold}
+  - assert: {draft_equals: "hello world"}
+  - type: "see ^^up top^^ ok"
+  - send
+  - assert: {wire_contains: "see ᵘᵖ ᵗᵒᵖ ok", wire_not_contains: "^^"}
+  - type: "%%hi <@1400000000000000011> now%%"
+  - send
+  - assert: {wire_contains: "ʜɪ <@1400000000000000011> ɴᴏᴡ", wire_not_contains: "discord:"}
+  - setting: {key: smallcaps_format, value: false}
+  - type: "%%stays%%"
+  - send
+  - assert: {wire_contains: "%%stays%%"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

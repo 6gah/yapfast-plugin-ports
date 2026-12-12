@@ -1,0 +1,95 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.export-messages",
+  "name": "Export Messages",
+  "version": "1.0.0",
+  "description": "A message's menu row that saves the message to a file you choose, and /export-messages that saves the last messages of the conversation on screen, as plain text, Markdown or JSON. A port of Equicord's ExportMessages. Similar: Copier (copies message details to the clipboard).",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/export-messages",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 96
+  },
+  "activation": {
+    "on": [
+      "startup",
+      "menu",
+      "command",
+      "event:room_selected"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "messages.read",
+      "servers.read",
+      "files.save",
+      "people.read"
+    ]
+  },
+  "menus": [
+    {
+      "target": "message",
+      "label": "Export message",
+      "icon": "download",
+      "action": "export"
+    }
+  ],
+  "commands": [
+    {
+      "name": "export-messages",
+      "description": "Save the last messages of this conversation to a file",
+      "options": [
+        {
+          "name": "count",
+          "type": "integer",
+          "description": "How many (default 100, at most 500)"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "key": "format",
+      "type": "select",
+      "label": "File format",
+      "default": "text",
+      "options": [
+        {
+          "value": "text",
+          "label": "Plain text (.txt)"
+        },
+        {
+          "value": "markdown",
+          "label": "Markdown (.md)"
+        },
+        {
+          "value": "json",
+          "label": "JSON (.json)"
+        }
+      ]
+    },
+    {
+      "key": "ids",
+      "type": "bool",
+      "label": "Include message and author IDs",
+      "default": false
+    },
+    {
+      "key": "attachments",
+      "type": "bool",
+      "label": "List attachments",
+      "default": true
+    },
+    {
+      "key": "export_contacts",
+      "type": "bool",
+      "label": "Export Contacts",
+      "default": false,
+      "description": "Export a list of friends to a file. Adds an Export button under these settings, as Yapfast's friends tab has no place for a plugin's button."
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.picker-gif-sticker",
+  "name": "Picker: GIFs and Stickers",
+  "version": "1.0.0",
+  "description": "Picking a GIF or a sticker puts its link in the message box instead of sending it at once, and the GIF tab opens on your favourites. Each of the three has its own switch. Another plugin that also sets one of these wins that one. A port of Vencord's GifPaste, StickerPaste and BetterGifPicker (and Equicord's copies).",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/picker-gif-sticker",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {
+    "on": [
+      "startup"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "ui.modify"
+    ]
+  },
+  "settings": [
+    {
+      "key": "gif_pick",
+      "type": "select",
+      "label": "When you pick a GIF",
+      "description": "GifPaste. Yapfast sends a GIF at once, and puts its link in the message box when you hold Shift.",
+      "default": "insert",
+      "options": [
+        {
+          "value": "insert",
+          "label": "Link in message box"
+        },
+        {
+          "value": "send",
+          "label": "Send it at once"
+        }
+      ]
+    },
+    {
+      "key": "sticker_pick",
+      "type": "select",
+      "label": "When you pick a sticker",
+      "description": "Like StickerPaste, but not the same: the box gets the sticker's picture link, not the sticker itself, so it posts a picture and animated stickers do not animate.",
+      "default": "insert",
+      "options": [
+        {
+          "value": "insert",
+          "label": "Link in message box"
+        },
+        {
+          "value": "send",
+          "label": "Send it at once"
+        }
+      ]
+    },
+    {
+      "key": "gif_tab",
+      "type": "select",
+      "label": "The GIF tab opens on",
+      "description": "BetterGifPicker. What shows before you search.",
+      "default": "favourites",
+      "options": [
+        {
+          "value": "favourites",
+          "label": "Your favourites"
+        },
+        {
+          "value": "trending",
+          "label": "Trending"
+        }
+      ]
+    }
+  ],
+  "limits": {
+    "memory_pages": 32
+  }
+}

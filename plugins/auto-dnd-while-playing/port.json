@@ -1,0 +1,76 @@
+{
+  "original": [
+    {
+      "name": "AutoDNDWhilePlaying",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/autoDndWhilePlaying.discordDesktop",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "thororen"
+      ]
+    },
+    {
+      "name": "AutoDNDWhilePlaying",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/plugins/autoDndWhilePlaying.discordDesktop",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "thororen"
+      ]
+    },
+    {
+      "name": "AutoDNDOnGame",
+      "mod": "BetterDiscord",
+      "url": "https://github.com/xenoncolt/AutoDNDOnGame",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Xenon Colt"
+      ]
+    },
+    {
+      "name": "GameZen",
+      "mod": "BetterDiscord",
+      "url": "https://github.com/TheoEwzZer/GameZen",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Theo EwzZer"
+      ]
+    }
+  ],
+  "category": "Activity",
+  "tags": [
+    "status",
+    "games",
+    "dnd"
+  ],
+  "icon": {
+    "symbol": "gamepad",
+    "colour": "#e08a3c"
+  },
+  "differs": [
+    "Reading your status uses account.me, which Yapfast documents only as 'the account signed in'; its status field is what Yapfast last knew. If it can't be read, the plugin takes it as Online (the original's own fallback), and with Keep a status I changed myself on, a change you made while the game ran is spotted only when that field is current.",
+    "needs-host-API: a documented own-status read (a status field named in the account.me docs, or an own_status_change event): without a change event the plugin can't notice you changing your status during a game until the game ends, where it compares; the original (Vencord) forgets the saved status the moment you change it.",
+    "needs-host-API: game details in game_start (state, details, application id): GameZen's League of Legends rule (only 'In Game', not the lobby) needs the game's state, which the event doesn't carry, and BetterDiscord's list is by application id; here the list is by game name.",
+    "Games are listed by name, as GameZen's list is, because game_start carries only a name. Instead of typing every name, the plugin's page lists the games Yapfast has seen you play with a switch each (BetterDiscord's Games List), and lets you add one by name. Whether the list means 'only these' or 'all but these' is the new Which games count setting (BetterDiscord switches games off, GameZen ignores listed ones, Vencord has no list).",
+    "Games are the ones Yapfast sees, with its own detection and Discord's, and game_start comes whether or not the game is shared on your profile. The originals look at Discord's presence, so a hidden game didn't count in BetterDiscord's.",
+    "BetterDiscord's Back to Online Delay and GameZen's three-second wait are two settings, Wait before switching and Wait before switching back (the original had no wait before switching, GameZen a fixed three seconds). BetterDiscord's Set Online on Startup is Set Online on Startup here, on by default, and BetterDiscord's limit of five automatic changes in ten minutes is Most automatic changes in ten minutes (5, and 0 for no limit).",
+    "Added: the status to put back (the one before, as Vencord, or Online, as BetterDiscord, Idle, Do Not Disturb, Invisible), Keep a status I changed myself, the toast switch (BetterDiscord's Show Notification) with Yapfast's own toast, and a settings page with the game list. The plugin sleeps with no game running and polls nothing; ",
+    "Set Online on Startup can only act when Yapfast can read your status: if account.me doesn't carry it, the plugin does nothing at start (BetterDiscord always reads it). needs-host-API: a documented own-status read"
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "BetterDiscord": {
+        "inGameStatus": "status",
+        "revertDelay": {
+          "to": "stop_delay",
+          "accept": "0 to 600 seconds here (the original 5 to 120)"
+        },
+        "showToasts": "toast",
+        "startupOnline": {
+          "note": "mapped: startup_restore (puts the status back after a restart instead of forcing Online)"
+        }
+      }
+    }
+  }
+}

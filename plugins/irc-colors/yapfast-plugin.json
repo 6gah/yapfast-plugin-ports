@@ -1,0 +1,23 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.irc-colors",
+  "name": "IRC Colors",
+  "version": "1.0.0",
+  "description": "Gives every person their own name colour, worked out from their ID, as in IRC clients: in messages, mentions, the member list and the voice list. Choose how light and vivid the colours are, shuffle them with a seed, and keep people's role colours if you like. A port of Vencord's IrcColors.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/irc-colors",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 48 },
+  "activation": { "on": ["identity", "startup"] },
+  "permissions": { "capabilities": ["people.read"] },
+  "settings": [
+    { "key": "lightness", "type": "slider", "label": "Lightness", "description": "Lightness, in %. Change if the colors are too light or too dark", "default": 70, "min": 0, "max": 100, "step": 1 },
+    { "key": "saturation", "type": "slider", "label": "Saturation", "description": "Saturation, in %. Change if the colors are too vibrant or dull", "default": 100, "min": 0, "max": 100, "step": 1 },
+    { "key": "seed", "type": "string", "label": "Seed", "description": "Changing this will shuffle everyone's username color to a new color", "default": "", "max_length": 64 },
+    { "key": "only_uncoloured", "type": "bool", "label": "Apply color only to users without color", "description": "Apply colors only to users who don't have a predefined color. Yapfast knows role colors in the conversation that is open.", "default": false },
+    { "key": "only_dms", "type": "bool", "label": "Apply color only in DMs", "description": "Apply colors only in direct messages; do not apply colors in servers.", "default": false },
+    { "key": "own", "type": "bool", "label": "Color yourself too", "description": "Off, your own name keeps its color.", "default": true }
+  ]
+}

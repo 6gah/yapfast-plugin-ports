@@ -1,0 +1,21 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.at-someone",
+  "name": "At Someone",
+  "version": "1.0.0",
+  "description": "Write @someone in a message and it is sent as a mention of a random person from the conversation. Yapfast gives plugins no member list, so it picks from the people who have spoken lately in the conversation. A port of Equicord's AtSomeone.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/at-someone",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 64 },
+  "activation": { "on": ["startup", "event:room_selected", "event:message_create"] },
+  "permissions": { "capabilities": ["messages.intercept", "messages.read", "servers.read"] },
+  "settings": [
+    { "key": "trigger", "type": "string", "label": "Trigger", "description": "The word that becomes a mention of someone random", "default": "@someone", "max_length": 40 },
+    { "key": "bots", "type": "bool", "label": "Include bots", "description": "Bots can be picked too", "default": false },
+    { "key": "yourself", "type": "bool", "label": "Include yourself", "description": "You can be picked too", "default": false },
+    { "key": "every", "type": "bool", "label": "Pick each time", "description": "Pick someone new for every @someone in the message, as the original does", "default": true }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.steam-workshop-embed",
+  "name": "Steam Workshop Embed",
+  "version": "1.0.1",
+  "description": "Draws a card under a message for each Steam Workshop item it links to, from the embed the original's own service (doggybootsy.com) answers for it: its name, author, description, counts, tags and picture. A port of BetterDiscord's Steam Workshop Embed.",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/steam-workshop-embed",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "6909f5f7a485584378c4827978f6fbf6d831e466bd82c6c96bb2d25ac5f1885d",
+  "category": "Chat",
+  "tags": [
+    "steam",
+    "embeds",
+    "links"
+  ],
+  "ported_from": [
+    {
+      "mod": "BetterDiscord",
+      "name": "Steam Workshop Embed",
+      "url": "https://github.com/doggybootsy/BDPlugins/tree/71d18a13c4c99d32db754445f3a36ed68b52c39f/SteamWorkshopEmbedder"
+    }
+  ],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.steam-workshop-embed.webp",
+  "permissions": {
+    "capabilities": [
+      "messages.read",
+      "messages.filter",
+      "network",
+      "images.web",
+      "open.app"
+    ],
+    "network": [
+      "doggybootsy.com",
+      "images.steamusercontent.com"
+    ]
+  }
+}

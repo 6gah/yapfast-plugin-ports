@@ -1,0 +1,312 @@
+[
+ {
+  "port": "markdown-tables",
+  "folder": "plugins/markdown-tables",
+  "original": [
+   {
+    "name": "MarkdownTables",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/markdownTables",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "kiniyaku"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/markdown-tables",
+  "original_shown": "docs/settings-overhaul/refs/markdown-tables/notes.md"
+ },
+ {
+  "port": "message-link-embeds",
+  "folder": "plugins/message-link-embeds",
+  "original": [
+   {
+    "name": "MessageLinkEmbeds",
+    "mod": "Vencord",
+    "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/messageLinkEmbeds",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "TheSun",
+     "Ven",
+     "RyanCaoDev"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/message-link-embeds",
+  "original_shown": "docs/settings-overhaul/refs/message-link-embeds/notes.md"
+ },
+ {
+  "port": "message-colors",
+  "folder": "plugins/message-colors",
+  "original": [
+   {
+    "name": "MessageColors",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/messageColors",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Hen"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/message-colors",
+  "original_shown": "docs/settings-overhaul/refs/message-colors/notes.md"
+ },
+ {
+  "port": "rich-magnet-links",
+  "folder": "plugins/rich-magnet-links",
+  "original": [
+   {
+    "name": "RichMagnetLinks",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/richMagnetLinks",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "cassie",
+     "mochienya",
+     "secp192k1"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/rich-magnet-links",
+  "original_shown": "docs/settings-overhaul/refs/rich-magnet-links/notes.md"
+ },
+ {
+  "port": "decode-base64",
+  "folder": "plugins/decode-base64",
+  "original": [
+   {
+    "name": "DecodeBase64",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/baseDecoder",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "ThePirateStoner"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/decode-base64",
+  "original_shown": "docs/settings-overhaul/refs/decode-base64/notes.md"
+ },
+ {
+  "port": "url-highlighter",
+  "folder": "plugins/url-highlighter",
+  "original": [
+   {
+    "name": "UrlHighlighter",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/urlHighlighter",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "prism"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/url-highlighter",
+  "original_shown": "docs/settings-overhaul/refs/url-highlighter/notes.md"
+ },
+ {
+  "port": "pin-icon",
+  "folder": "plugins/pin-icon",
+  "original": [
+   {
+    "name": "PinIcon",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/pinIcon",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "iamme"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/pin-icon",
+  "original_shown": "docs/settings-overhaul/refs/pin-icon/notes.md"
+ },
+ {
+  "port": "auto-jump-to-message",
+  "folder": "plugins/auto-jump-to-message",
+  "original": [
+   {
+    "name": "AutoJumpToMessage",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/autoJumpToMessage",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "k304"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/auto-jump-to-message",
+  "original_shown": "docs/settings-overhaul/refs/auto-jump-to-message/notes.md"
+ },
+ {
+  "port": "unit-converter",
+  "folder": "plugins/unit-converter",
+  "original": [
+   {
+    "name": "UnitConverter",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/unitConverter",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "sadan"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/unit-converter",
+  "original_shown": "docs/settings-overhaul/refs/unit-converter/notes.md"
+ },
+ {
+  "port": "message-link-tooltip",
+  "folder": "plugins/message-link-tooltip",
+  "original": [
+   {
+    "name": "MessageLinkTooltip",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/messageLinkTooltip",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Kyuuhachi"
+    ]
+   }
+  ],
+  "refs": null,
+  "original_shown": null
+ },
+ {
+  "port": "mention-avatars",
+  "folder": "plugins/mention-avatars",
+  "original": [
+   {
+    "name": "MentionAvatars",
+    "mod": "Vencord",
+    "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/mentionAvatars",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Ven",
+     "SerStars"
+    ]
+   }
+  ],
+  "refs": null,
+  "original_shown": null
+ },
+ {
+  "port": "shiki-codeblocks",
+  "folder": "plugins/shiki-codeblocks",
+  "original": [
+   {
+    "name": "ShikiCodeblocks",
+    "mod": "Vencord",
+    "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/shikiCodeblocks.desktop",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Vap"
+    ]
+   }
+  ],
+  "refs": null,
+  "original_shown": null
+ },
+ {
+  "port": "irc-colors",
+  "folder": "plugins/irc-colors",
+  "original": [
+   {
+    "name": "IrcColors",
+    "mod": "Vencord",
+    "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/ircColors",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Grzesiek11",
+     "jamesbt365"
+    ]
+   }
+  ],
+  "refs": null,
+  "original_shown": null
+ },
+ {
+  "port": "message-latency",
+  "folder": "plugins/message-latency",
+  "original": [
+   {
+    "name": "MessageLatency",
+    "mod": "Vencord",
+    "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/messageLatency",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "arHSM"
+    ]
+   }
+  ],
+  "refs": null,
+  "original_shown": null
+ },
+ {
+  "port": "image-filename",
+  "folder": "plugins/image-filename",
+  "original": [
+   {
+    "name": "ImageFilename",
+    "mod": "Vencord",
+    "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/imageFilename",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Ven"
+    ]
+   }
+  ],
+  "refs": null,
+  "original_shown": null
+ },
+ {
+  "port": "tone-indicators",
+  "folder": "plugins/tone-indicators",
+  "original": [
+   {
+    "name": "ToneIndicators",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/toneIndicators",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "justjxke"
+    ]
+   }
+  ],
+  "refs": null,
+  "original_shown": null
+ },
+ {
+  "port": "user-messages-pronouns",
+  "folder": "plugins/user-messages-pronouns",
+  "original": [
+   {
+    "name": "UserMessagesPronouns",
+    "mod": "Vencord",
+    "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/userMessagesPronouns",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Tyman",
+     "TheKodeToad",
+     "Ven",
+     "Elvyra"
+    ]
+   },
+   {
+    "name": "PronounDB",
+    "mod": "Vencord",
+    "url": "https://github.com/Vendicated/Vencord/tree/409f47bf2441b24ceac8fc0f2388490e1b10d69d/src/plugins/pronoundb",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Tyman",
+     "TheKodeToad",
+     "Ven",
+     "Elvyra"
+    ]
+   }
+  ],
+  "refs": null,
+  "original_shown": null
+ }
+]

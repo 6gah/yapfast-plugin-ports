@@ -1,0 +1,42 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.github-repos",
+  "name": "GitHub Repos",
+  "version": "1.0.0",
+  "description": "Displays a user's public GitHub repositories in their profile: a GitHub Repositories card that opens them, the list on the full profile with their organisations' as tabs, and the same from their menu. A port of Equicord's GitHubRepos.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/github-repos",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 128, "storage_bytes": 2097152 },
+  "activation": { "on": ["startup", "menu", "event:profile_open"] },
+  "permissions": {
+    "capabilities": ["people.read", "network", "storage", "open.app"],
+    "network": ["api.github.com"]
+  },
+  "menus": [
+    { "target": "user", "icon": "folder", "label": "GitHub repositories", "action": "repos" },
+    { "target": "user_profile", "icon": "folder", "label": "GitHub repositories", "action": "repos" }
+  ],
+  "settings": [
+    { "key": "show_stars", "type": "bool", "label": "Show stars", "description": "Show repository stars", "default": true },
+    { "key": "show_language", "type": "bool", "label": "Show language", "description": "Show repository language", "default": true },
+    { "key": "section", "type": "bool", "label": "GitHub Repositories on profiles", "default": true },
+    { "key": "when", "type": "select", "label": "Load their repositories", "description": "When the full profile opens (a card waits for a press), whenever any profile opens, or only when you press the button. Each lookup is 3 requests to GitHub, which allows 60 an hour from one address.", "default": "full",
+      "options": [{ "value": "full", "label": "On the full profile" }, { "value": "always", "label": "On any profile" }, { "value": "button", "label": "Only on the button" }],
+      "when": { "show": { "setting": "section", "is": true } } },
+    { "key": "sort", "type": "select", "label": "Order", "default": "stars",
+      "options": [{ "value": "stars", "label": "Most stars first" }, { "value": "pushed", "label": "Most recently pushed first" }, { "value": "forks", "label": "Most forks first" }, { "value": "name", "label": "By name" }] },
+    { "key": "count", "type": "integer", "label": "Repositories shown per account", "default": 30, "min": 1, "max": 100 },
+    { "key": "hide_forks", "type": "bool", "label": "Leave out forks", "default": false },
+    { "key": "orgs", "type": "bool", "label": "Their organisations' repositories as tabs", "description": "One more GitHub lookup for each organisation.", "default": true },
+    { "key": "org_sort", "type": "select", "label": "Organisations' order", "default": "count",
+      "options": [{ "value": "count", "label": "Most repositories first" }, { "value": "alpha", "label": "By name" }],
+      "when": { "show": { "setting": "orgs", "is": true } } },
+    { "key": "show_forks", "type": "bool", "label": "Show forks", "default": false },
+    { "key": "show_description", "type": "bool", "label": "Show description", "default": true },
+    { "key": "show_updated", "type": "bool", "label": "Show when it was last pushed", "default": false },
+    { "key": "cache_minutes", "type": "integer", "label": "Keep each account's list for (minutes)", "description": "GitHub allows 60 unsigned lookups an hour; a kept list costs none.", "default": 30, "min": 0, "max": 1440 }
+  ]
+}

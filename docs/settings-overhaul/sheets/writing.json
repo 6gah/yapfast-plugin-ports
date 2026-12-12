@@ -1,0 +1,267 @@
+[
+ {
+  "port": "better-formatting-redux",
+  "folder": "plugins/better-formatting-redux",
+  "original": [
+   {
+    "name": "BetterFormattingRedux",
+    "mod": "BetterDiscord",
+    "url": "https://betterdiscord.app/plugin/BetterFormattingRedux",
+    "license": "see the original",
+    "authors": [
+     "Zerebos"
+    ]
+   }
+  ],
+  "refs": null,
+  "original_shown": null
+ },
+ {
+  "port": "signature",
+  "folder": "plugins/signature",
+  "original": [
+   {
+    "name": "Signature",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/signature",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Ven",
+     "Rini",
+     "ImBanana",
+     "KrystalSkull"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/signature",
+  "original_shown": "docs/settings-overhaul/refs/signature/notes.md"
+ },
+ {
+  "port": "silent-toggle",
+  "folder": "plugins/silent-toggle",
+  "original": [
+   {
+    "name": "SilentMessageToggle",
+    "mod": "Vencord",
+    "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/silentMessageToggle",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Nuckyz",
+     "CatNoir"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/silent-toggle",
+  "original_shown": "docs/settings-overhaul/refs/silent-toggle/notes.md"
+ },
+ {
+  "port": "quick-mention",
+  "folder": "plugins/quick-mention",
+  "original": [
+   {
+    "name": "QuickMention",
+    "mod": "Vencord",
+    "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/quickMention",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "kemo"
+    ]
+   },
+   {
+    "name": "QuickMention",
+    "mod": "BetterDiscord",
+    "url": "https://betterdiscord.app/plugin/QuickMention",
+    "license": "see the original"
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/quick-mention",
+  "original_shown": "docs/settings-overhaul/refs/quick-mention/notes.md"
+ },
+ {
+  "port": "preview-message",
+  "folder": "plugins/preview-message",
+  "original": [
+   {
+    "name": "PreviewMessage",
+    "mod": "Vencord",
+    "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/previewMessage",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Aria"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/preview-message",
+  "original_shown": "docs/settings-overhaul/refs/preview-message/notes.md"
+ },
+ {
+  "port": "scheduled-messages",
+  "folder": "plugins/scheduled-messages",
+  "original": [
+   {
+    "name": "ScheduledMessages",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/scheduledMessages",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "mmeta",
+     "prism"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/scheduled-messages",
+  "original_shown": "docs/settings-overhaul/refs/scheduled-messages/notes.md"
+ },
+ {
+  "port": "repeat-messages",
+  "folder": "plugins/repeat-messages",
+  "original": [
+   {
+    "name": "RepeatMessages",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/repeatMessages",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Tolgchu",
+     "thororen"
+    ]
+   }
+  ],
+  "refs": null,
+  "original_shown": null
+ },
+ {
+  "port": "more-quick-reactions",
+  "folder": "plugins/more-quick-reactions",
+  "original": [
+   {
+    "name": "MoreQuickReactions",
+    "mod": "Vencord",
+    "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/moreQuickReactions",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "iamme"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/more-quick-reactions",
+  "original_shown": "docs/settings-overhaul/refs/more-quick-reactions/notes.md"
+ },
+ {
+  "port": "better-plus-reacts",
+  "folder": "plugins/better-plus-reacts",
+  "original": [
+   {
+    "name": "BetterPlusReacts",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/betterPlusReacts",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Joona"
+    ]
+   }
+  ],
+  "refs": null,
+  "original_shown": null
+ },
+ {
+  "port": "translate",
+  "folder": "plugins/translate",
+  "original": [
+   {
+    "name": "Translate",
+    "mod": "Vencord",
+    "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/translate",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Ven",
+     "AshtonMemer",
+     "koish1"
+    ]
+   },
+   {
+    "name": "Translator",
+    "mod": "BetterDiscord",
+    "url": "https://betterdiscord.app/plugin/Translator",
+    "license": "see the original",
+    "authors": [
+     "DevilBro"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/translate",
+  "original_shown": "docs/settings-overhaul/refs/translate/notes.md"
+ },
+ {
+  "port": "voice-messages",
+  "folder": "plugins/voice-messages",
+  "original": [
+   {
+    "name": "VoiceMessages",
+    "mod": "Vencord",
+    "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/voiceMessages",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Ven",
+     "Vap",
+     "Nickyux"
+    ]
+   },
+   {
+    "name": "VoiceMessages",
+    "mod": "BetterDiscord",
+    "url": "https://betterdiscord.app/plugin/VoiceMessages",
+    "license": "see the original"
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/voice-messages",
+  "original_shown": "docs/settings-overhaul/refs/voice-messages/notes.md"
+ },
+ {
+  "port": "message-burst",
+  "folder": "plugins/message-burst",
+  "original": [
+   {
+    "name": "MessageBurst",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/messageBurst",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "port22exposed"
+    ]
+   }
+  ],
+  "refs": null,
+  "original_shown": null
+ },
+ {
+  "port": "favorite-anything",
+  "folder": "plugins/favorite-anything",
+  "original": [
+   {
+    "name": "FavoriteAnything",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/favoriteAnything",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Davri",
+     "nin0dev"
+    ]
+   },
+   {
+    "name": "FavoriteMedia",
+    "mod": "BetterDiscord",
+    "url": "https://betterdiscord.app/plugin/FavoriteMedia",
+    "license": "see the original"
+   },
+   {
+    "name": "GifCollections",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/gifCollections",
+    "license": "GPL-3.0-or-later"
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/favorite-anything",
+  "original_shown": "docs/settings-overhaul/refs/favorite-anything/notes.md"
+ }
+]

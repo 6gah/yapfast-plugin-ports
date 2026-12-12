@@ -1,0 +1,39 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.message-translate",
+  "name": "Message Translate",
+  "version": "1.0.1",
+  "description": "Translates the messages you read into your language, under each message, as they appear. Off until you turn it on: every message it translates is sent to the translation service. Pick the service, the language, who and where. A port of Equicord's MessageTranslate, with BetterDiscord's AutoTranslate and DeepTranslate. Similar: Translate (translates one message or your draft, on request).",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/message-translate",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 128 },
+  "activation": { "on": ["startup", "event:room_selected", "event:message_create", "decorate", "menu"] },
+  "permissions": { "capabilities": ["network", "messages.read", "servers.read", "people.read", "storage"], "network": ["translate.googleapis.com", "oneshot-free.www.deepl.com", "api-free.deepl.com", "api.deepl.com"] },
+  "menus": [
+    { "target": "message", "label": "Translate this message", "icon": "translate", "action": "translate" },
+    { "target": "message", "label": "Remove this translation", "icon": "close", "action": "forget" },
+    { "target": "user", "label": "Add or remove from Message Translate's people", "icon": "translate", "action": "person" },
+    { "target": "channel", "label": "Turn translating here on or off", "icon": "translate", "action": "place" },
+    { "target": "thread", "label": "Turn translating here on or off", "icon": "translate", "action": "place" },
+    { "target": "group_dm", "label": "Turn translating here on or off", "icon": "translate", "action": "place" }
+  ],
+  "settings": [
+    { "key": "auto_translate", "type": "bool", "label": "Automatically translate messages as they appear", "description": "Every message you read is sent to the translation service you pick below, and each costs a request. Turn it off to translate only from a message's menu.", "default": true },
+    { "key": "skip_own", "type": "bool", "label": "Do not translate your own messages", "default": true },
+    { "key": "skip_bots", "type": "bool", "label": "Do not translate bot messages", "default": false },
+    { "key": "dms", "type": "bool", "label": "Translate direct messages and group chats", "description": "On to start with, as in Equicord, which translates every message. It sends private messages to the service too: turn it off to keep them out.", "default": true },
+    { "key": "skip_junk", "type": "bool", "label": "Skip messages that are not worth translating", "description": "Links alone, emoji, single letters, slang like lol and tbh, repeated letters and the like.", "default": true },
+    { "key": "longest", "type": "integer", "label": "Longest message translated", "description": "Characters. Longer messages are left as they are. DeepL's keyless service takes 1500.", "default": 1500, "min": 20, "max": 4000, "step": 1 },
+    { "key": "per_minute", "type": "integer", "label": "Most requests a minute", "description": "Messages wait their turn once this many were sent in the last minute.", "default": 20, "min": 1, "max": 120, "step": 1 },
+    { "key": "engine", "type": "select", "label": "Service", "description": "DeepL (no key) works like the DeepL app and needs no key. DeepL API (key) needs a key.", "default": "google", "options": [{ "value": "google", "label": "Google Translate" }, { "value": "deepl_web", "label": "DeepL (no key)" }, { "value": "deepl_api", "label": "DeepL API (key)" }] },
+    { "key": "deepl_key", "type": "string", "label": "DeepL API key", "description": "From deepl.com/your-account. A key ending in :fx is the free API's.", "default": "", "max_length": 128, "secret": true, "when": { "show": { "setting": "engine", "is": "deepl_api" } } },
+    { "key": "confidence", "type": "slider", "label": "Minimum confidence to show a translation (percent)", "description": "Google Translate says how sure it is of the language it detected; a translation it is less sure of is left out.", "default": 80, "min": 0, "max": 100, "step": 10, "when": { "show": { "setting": "engine", "is": "google" } } },
+    { "key": "target_language", "type": "string", "label": "Language to translate into", "default": "en", "max_length": 12, "pattern": "[A-Za-z]{2,3}(-[A-Za-z]{2,4})?", "pattern_message": "A language code, such as fr or zh-TW." },
+    { "key": "language_filter", "type": "select", "label": "Languages listed below", "description": "Skip: messages in these languages are left alone. Only: just messages in these languages are translated.", "default": "skip", "options": [{ "value": "skip", "label": "Are not translated" }, { "value": "only", "label": "Are the only ones translated" }] },
+    { "key": "show_indicator", "type": "bool", "label": "Say which language it was translated from", "description": "A small line under the translation.", "default": true },
+    { "key": "show_original", "type": "select", "label": "Under the message", "description": "Translation, original shows the translation first, then the original.", "default": "translation", "options": [{ "value": "translation", "label": "The translation" }, { "value": "both", "label": "Translation, original" }] }
+  ]
+}

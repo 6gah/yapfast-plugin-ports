@@ -1,0 +1,47 @@
+{
+  "original": [
+    {
+      "name": "MoreStickers",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/moreStickers.desktop",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Leko",
+        "Arjix"
+      ]
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "stickers",
+    "picker",
+    "line"
+  ],
+  "icon": {
+    "symbol": "sticker",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "A pack's stickers come from LINE's own product files on its CDN (and an emoji pack's name from its store page): the store pages are now an app that no longer carries the sticker list the original reads from them. Add from HTML reads which pack a pasted store page is about and adds it from the CDN, whose files aren't region-locked (what pasting HTML worked around).",
+    "Animated stickers are sent as LINE's animated PNG, which Discord may show still; the original turns them into GIFs with FFmpeg and shrinks still ones to 160 px. There is no FFmpeg here, so the size setting picks LINE's own smaller copy instead.",
+    "What a pick does is a setting (send the picture, send its link, put its link in your message) instead of Shift and Ctrl clicks. Prompt to upload isn't possible: a plugin can't put a file among the composer's attachments, only text, and a plugin's send isn't a reply to the message you are replying to.",
+    "The packs are tiles across the top of the tab rather than a sidebar, with Recent and ★ favourites; the tab is named after the plugin. Each tile has a short name under its picture (Yapfast's tiles do), so one whose picture hasn't loaded still shows: a pack's name cut to one line, and a LINE sticker, which has only a number, named by its pack.",
+    "Packs from files are read; a sticker whose picture is on a site other than LINE's (such as a self-hosted MoreStickersConverter) shows its name instead and is sent as its link, since a plugin reaches only the hosts its manifest lists. Dynamic packs, which refresh from any address with their own headers, aren't here for the same reason.",
+    "When fetching a sticker takes longer than a click lasts, a toast to click sends it, since Yapfast sends only behind a click of yours. Migrate from v1 has nothing to migrate here.",
+    "Added: favourites, pack names in your language, a bare pack id as well as a link, stickers per row and how many recent ones are kept.",
+    "Stickers Management's 96 px pack tiles show Equicord's red delete button only while pointed at; here the trash button sits under each tile. The picker's bottom inspector (the pointed-at sticker large, with its name and pack) isn't drawn: a plugin's picker gets no hover."
+  ],
+  "notes": [
+    "Packs and pictures are fetched from LINE's servers (store.line.me and stickershop.line-scdn.net), which see your IP address."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Equicord": {
+        "promptToUpload": {
+          "note": "dropped: when_picked (send, link or insert) decides without a prompt"
+        }
+      }
+    }
+  }
+}

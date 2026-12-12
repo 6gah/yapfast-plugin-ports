@@ -1,0 +1,51 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.relationship-notifier",
+  "name": "Relationship Notifier",
+  "version": "1.0.0",
+  "description": "Notifies you when a friend, group chat, or server removes you, and keeps a log of them you can open with /relationships. A port of Vencord's RelationshipNotifier.",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/relationship-notifier",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "2679e16b88b7decbaa008888783d283baab92d022fa616e7ba1f8029df5b898a",
+  "category": "Notifications",
+  "tags": [
+    "friends"
+  ],
+  "ported_from": [
+    {
+      "mod": "Vencord",
+      "name": "RelationshipNotifier",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/relationshipNotifier"
+    }
+  ],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.relationship-notifier.webp",
+  "permissions": {
+    "capabilities": [
+      "relationships.read",
+      "people.read",
+      "notifications",
+      "storage",
+      "servers.read"
+    ],
+    "network": []
+  },
+  "import": {
+    "settings": {
+      "Vencord": {
+        "notices": "notices",
+        "offlineRemovals": "offline_removals",
+        "friends": "friend_removed",
+        "friendRequestCancels": "request_gone",
+        "servers": "server_gone",
+        "groups": "group_gone"
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "original": [
+    {
+      "name": "HideMedia",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/hideAttachments",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Ven",
+        "c0nnorgg"
+      ]
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "media",
+    "messages"
+  ],
+  "icon": {
+    "symbol": "eye-off",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "The hover bar button is Yapfast's image icon with the words Hide Media / Show Media as its tooltip, one button for hide and show, not the original's crossed-out image; it can't be shown only on messages that carry media, because the bar draws the same button for every message.",
+    "Hidden messages are remembered by their id, up to a number you choose, oldest forgotten first; Vencord keeps every id.",
+    "The Media Hidden line can be turned off, and has a Show Media link."
+  ],
+  "status": "ported"
+}

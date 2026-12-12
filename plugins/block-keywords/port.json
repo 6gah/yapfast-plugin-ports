@@ -1,0 +1,70 @@
+{
+  "original": [
+    {
+      "name": "BlockKeywords",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/blockKeywords",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "catcraft",
+        "secp192k1"
+      ]
+    },
+    {
+      "name": "ChatFilter",
+      "mod": "BetterDiscord",
+      "url": "https://betterdiscord.app/plugin/ChatFilter",
+      "license": "see the original",
+      "authors": [
+        "DevilBro"
+      ]
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "messages",
+    "filter"
+  ],
+  "icon": {
+    "symbol": "message-square-text-warning",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "The Regex Helper shows each pattern's result as a badge at the end of its row (Matches, No match or the error); Yapfast has no tinted cards for the original's green, red and grey pattern cards.",
+    "Hiding takes the message's row away with nothing in its place: Yapfast has no collapsed \"blocked message, Show Message\" row for a plugin to leave. It keeps the message out of your view the way blocking does; it isn't deleted, and other people still see it.",
+    "There is no Ignore Blocked Messages switch: a plugin can't keep messages out of the new messages bar or unread counts, only hide their rows.",
+    "From ChatFilter: Exact (a plain word is caught only as a whole word; off, inside longer words too) and Block Own Messages (on, as ChatFilter's Filters/Blocks your own Messages; Equicord hides your own too). Both apply to every word at once, not word by word as ChatFilter's per-word Case, Exact and Regex.",
+    "Not here from ChatFilter: censoring words with a replacement, replacing a blocked message with ~~BLOCKED~~ instead of hiding it, checking custom statuses, and adding a word from selected text: a plugin can't rewrite a message's text, read custom statuses or see a text selection."
+  ],
+  "notes": [
+    "Changes to the word list apply at once; the original needs a restart."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Equicord": {
+        "ignoreBlockedMessages": {
+          "note": "impossible: a plugin can't keep messages out of the new messages bar or unread counts. needs-host-API: unread exclusion"
+        }
+      },
+      "BetterDiscord": {
+        "replaces.blocked": {
+          "note": "impossible: a hidden row leaves nothing in its place; replacing text needs a replace-text decoration. needs-host-API: replace-text decoration"
+        },
+        "replaces.censored": {
+          "note": "impossible: see replaces.blocked"
+        },
+        "general.addContextMenu": {
+          "note": "impossible: adding the selected word needs the timeline's selection. needs-host-API: timeline selection text"
+        },
+        "general.targetMessages": {
+          "note": "mapped: messages are always checked (the plugin's one job)"
+        },
+        "general.targetStatuses": {
+          "note": "impossible: no hook on custom statuses. needs-host-API: custom status decoration"
+        },
+        "general.targetOwn": "own"
+      }
+    }
+  }
+}

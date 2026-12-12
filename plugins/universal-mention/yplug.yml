@@ -1,0 +1,21 @@
+# Universal Mention: /mention NAME puts the Discord mention <@snowflake> of someone seen writing in the draft;
+# a typed @<snowflake> is sent as <@snowflake>; with raw_ids off it is sent as typed.
+room: general
+steps:
+  - setting: {key: remember, value: true}
+  - wait: 800
+  - event: {kind: message_create, author: Marcus, body: "hello"}
+  - wait: 300
+  - command: {name: mention, options: {who: Marcus}}
+  - assert: {draft_contains: "<@1400000000000000011>"}
+  - send
+  - assert: {wire_contains: "<@1400000000000000011>", wire_not_contains: "discord:"}
+  - type: "hey @1400000000000000001 look"
+  - send
+  - assert: {wire_contains: "hey <@1400000000000000001> look", wire_not_contains: "discord:"}
+  - setting: {key: raw_ids, value: false}
+  - type: "again @1400000000000000001"
+  - send
+  - assert: {wire_contains: "again @1400000000000000001"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

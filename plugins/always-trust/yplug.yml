@@ -1,0 +1,17 @@
+# Always Trust: the plugin loads, tells the window to open masked links without asking (ui.link_options), follows its
+# switch, and takes the ask back when it is turned off. The rich fixture has no masked link to click, so what a click does
+# is covered by the host's own test of ui.link_options (host-r19 267ec2a55) and the harness test of the call itself.
+room: general
+steps:
+  - wait: 600
+  - assert: {no_fault: true}
+  - setting: {key: domain, value: false}
+  - wait: 300
+  - setting: {key: domain, value: true}
+  - wait: 300
+  - assert: {no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}
+  - enable
+  - wait: 400
+  - assert: {no_fault: true}

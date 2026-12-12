@@ -1,0 +1,47 @@
+{
+  "original": [
+    {
+      "name": "SilentMessageToggle",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/silentMessageToggle",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Nuckyz",
+        "CatNoir"
+      ]
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "composer",
+    "notifications"
+  ],
+  "icon": {
+    "symbol": "bell-off",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "Added: a keybind, a per-conversation switch, start-on, and a toast when it changes.",
+    "Keep the switch is Equicord's three-way choice (Vencord's Persist state is its first two); it is greyed out while the switch is kept per conversation.",
+    "The switch is Yapfast's bell icon beside the composer's own buttons: the plain bell while silent sending is on and the struck bell while it is off, as the original draws them. The strike is the icon's shape; Yapfast draws an icon button's glyph in one ink, so it is not red."
+  ],
+  "notes": [
+    "Yapfast already sends a message that starts with @silent without notifications; the plugin only adds it."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Vencord": {
+        "persistState": {
+          "to": "persist",
+          "accept": "the on/off became none, per conversation or across restarts"
+        },
+        "autoDisable": "auto_disable"
+      },
+      "Equicord": {
+        "persistState": "persist",
+        "autoDisable": "auto_disable"
+      }
+    }
+  }
+}

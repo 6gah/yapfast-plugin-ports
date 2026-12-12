@@ -1,0 +1,81 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.who-reacted",
+  "name": "Who Reacted",
+  "version": "1.0.0",
+  "description": "Shows the avatars of the people who reacted on each reaction of a message, after its count: up to five avatars (hover for names) and how many more, or the same in a card under the message. Yapfast already names the first three on a reaction's hover and lists everyone in View Reactions; this adds the avatars. Choose how many avatars, how many reactions a message may have, and whether blocked people show. A port of Vencord's WhoReacted.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/who-reacted",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {
+    "on": [
+      "startup",
+      "decorate",
+      "event:reaction_add",
+      "event:reaction_remove"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "messages.read",
+      "people.read"
+    ]
+  },
+  "settings": [
+    {
+      "key": "place",
+      "type": "select",
+      "label": "Draw the avatars",
+      "description": "On the reaction itself, after its count, as the original does; or in a card under the message, one line per reaction.",
+      "default": "chip",
+      "options": [
+        { "value": "chip", "label": "On each reaction" },
+        { "value": "card", "label": "In a card under it" }
+      ]
+    },
+    {
+      "key": "avatars",
+      "type": "slider",
+      "label": "Avatars per reaction",
+      "description": "How many people's avatars are drawn for each reaction; the rest are counted (+3).",
+      "default": 5,
+      "min": 1,
+      "max": 10,
+      "step": 1
+    },
+    {
+      "key": "most_reactions",
+      "type": "slider",
+      "label": "Skip messages with more reactions than",
+      "description": "The original draws nothing on a message with more than 10 different reactions. Each reaction costs one request to Discord, one every quarter second.",
+      "default": 10,
+      "min": 1,
+      "max": 25,
+      "step": 1
+    },
+    {
+      "key": "hide_blocked",
+      "type": "bool",
+      "label": "Leave out blocked people",
+      "description": "The original leaves out people No Blocked Messages ignores; this leaves out the people you blocked.",
+      "default": true
+    },
+    {
+      "key": "show_own",
+      "type": "bool",
+      "label": "Show my own avatar",
+      "default": true
+    },
+    {
+      "key": "show_count",
+      "type": "bool",
+      "label": "Count the rest (+3)",
+      "description": "Say how many more reacted than the avatars drawn.",
+      "default": true
+    }
+  ]
+}

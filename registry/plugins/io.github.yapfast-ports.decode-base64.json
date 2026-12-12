@@ -1,0 +1,48 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.decode-base64",
+  "name": "Decode Base64",
+  "version": "1.0.0",
+  "description": "A hover bar button and a menu row that find the Base64 in a message and show what it says, or copy it. Only text that decodes to readable text is shown. A port of Equicord's DecodeBase64 (BaseDecoder).",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/decode-base64",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "34ac291122d5e5903f41abda79019c4fbc3ef5ee2adf9ae1b7229f9b7a5433cd",
+  "category": "Chat",
+  "tags": [
+    "messages",
+    "utility"
+  ],
+  "ported_from": [
+    {
+      "mod": "Equicord",
+      "name": "DecodeBase64",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/baseDecoder"
+    }
+  ],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.decode-base64.webp",
+  "permissions": {
+    "capabilities": [
+      "messages.read",
+      "servers.read",
+      "clipboard.write"
+    ],
+    "network": []
+  },
+  "import": {
+    "settings": {
+      "Equicord": {
+        "clickMethod": {
+          "to": "action",
+          "accept": "a Yapfast hover button has one click: it opens a dialog or copies"
+        }
+      }
+    }
+  }
+}

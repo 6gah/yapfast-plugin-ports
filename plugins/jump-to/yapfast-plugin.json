@@ -1,0 +1,197 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.jump-to",
+  "name": "Jump To",
+  "version": "1.0.0",
+  "description": "Jump to the first message of a conversation from a button in its header, and to the first or last message of a channel, thread, DM or group chat from its menu. A message's menu also jumps to the first or last message that person wrote in the conversation. A port of Vencord's JumpToTop and Equicord's JumpTo.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/jump-to",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {
+    "on": [
+      "startup",
+      "menu"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "messages.read",
+      "messages.search",
+      "servers.read",
+      "keybinds"
+    ]
+  },
+  "menus": [
+    {
+      "target": "channel",
+      "label": "Jump to first message",
+      "action": "first",
+      "icon": "previous",
+      "when": {
+        "setting": {
+          "setting": "menu_channels",
+          "is": true
+        }
+      }
+    },
+    {
+      "target": "channel",
+      "label": "Jump to last message",
+      "action": "last",
+      "icon": "next",
+      "when": {
+        "setting": {
+          "setting": "menu_channels",
+          "is": true
+        }
+      }
+    },
+    {
+      "target": "thread",
+      "label": "Jump to first message",
+      "action": "first",
+      "icon": "previous",
+      "when": {
+        "setting": {
+          "setting": "menu_channels",
+          "is": true
+        }
+      }
+    },
+    {
+      "target": "thread",
+      "label": "Jump to last message",
+      "action": "last",
+      "icon": "next",
+      "when": {
+        "setting": {
+          "setting": "menu_channels",
+          "is": true
+        }
+      }
+    },
+    {
+      "target": "group_dm",
+      "label": "Jump to first message",
+      "action": "first",
+      "icon": "previous",
+      "when": {
+        "setting": {
+          "setting": "menu_channels",
+          "is": true
+        }
+      }
+    },
+    {
+      "target": "group_dm",
+      "label": "Jump to last message",
+      "action": "last",
+      "icon": "next",
+      "when": {
+        "setting": {
+          "setting": "menu_channels",
+          "is": true
+        }
+      }
+    },
+    {
+      "target": "user",
+      "label": "Jump to first message",
+      "action": "first",
+      "icon": "previous",
+      "when": {
+        "setting": {
+          "setting": "menu_dms",
+          "is": true
+        },
+        "dm": true
+      }
+    },
+    {
+      "target": "user",
+      "label": "Jump to last message",
+      "action": "last",
+      "icon": "next",
+      "when": {
+        "setting": {
+          "setting": "menu_dms",
+          "is": true
+        },
+        "dm": true
+      }
+    },
+    {
+      "target": "message",
+      "label": "Jump to their first message",
+      "action": "first-user",
+      "icon": "previous",
+      "when": {
+        "setting": {
+          "setting": "menu_messages",
+          "is": true
+        }
+      }
+    },
+    {
+      "target": "message",
+      "label": "Jump to their last message",
+      "action": "last-user",
+      "icon": "next",
+      "when": {
+        "setting": {
+          "setting": "menu_messages",
+          "is": true
+        }
+      }
+    }
+  ],
+  "settings": [
+    {
+      "key": "h_where",
+      "type": "heading",
+      "label": "Where it shows"
+    },
+    {
+      "key": "menu_channels",
+      "type": "bool",
+      "label": "In channel, thread and group chat menus",
+      "description": "Jump to first message and Jump to last message under a right click.",
+      "default": true
+    },
+    {
+      "key": "menu_dms",
+      "type": "bool",
+      "label": "In a DM person's menu",
+      "description": "The same two rows in the menu of the person you are chatting with, for the DM that is open.",
+      "default": true
+    },
+    {
+      "key": "menu_messages",
+      "type": "bool",
+      "label": "In a message's menu",
+      "description": "Jump to the first or last message that person wrote in the conversation. Uses Discord's search, so it can be slow in a big conversation and finds nothing in one Discord hasn't indexed yet.",
+      "default": true
+    }
+  ],
+  "header_buttons": [
+    {
+      "label": "Jump to first message",
+      "action": "first",
+      "icon": "previous"
+    }
+  ],
+  "keybinds": [
+    {
+      "action": "first",
+      "label": "Jump to the first message"
+    },
+    {
+      "action": "last",
+      "label": "Jump to the last message"
+    }
+  ]
+}

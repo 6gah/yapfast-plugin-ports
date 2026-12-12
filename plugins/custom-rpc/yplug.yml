@@ -1,0 +1,18 @@
+# Custom RPC: the plugin publishes the configured activity (name, details) with activity.set; /rpc off clears it
+# and /rpc on shows it again; changing the activity type or text republishes; a stream needs a Twitch/YouTube url.
+room: general
+steps:
+  - setting: {key: name, value: "Nethack"}
+  - setting: {key: details, value: "on level 7"}
+  - wait: 300
+  - assert: {ask_contains: "Nethack"}
+  - setting: {key: kind, value: watching}
+  - assert: {ask_contains: "watching", wire_not_contains: "discord:"}
+  - command: {name: rpc, options: {"on": "false"}}
+  - wait: 300
+  - assert: {ask_contains: "Activity(None)"}
+  - command: {name: rpc, options: {"on": "true"}}
+  - wait: 300
+  - assert: {ask_contains: "Nethack"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

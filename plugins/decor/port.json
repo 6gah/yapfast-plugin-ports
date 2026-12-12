@@ -1,0 +1,30 @@
+{
+  "original": [
+    {
+      "name": "Decor",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/decor",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "FieryFlames"
+      ]
+    }
+  ],
+  "category": "Appearance",
+  "tags": [
+    "profiles",
+    "decorations"
+  ],
+  "icon": {
+    "symbol": "sparkles",
+    "colour": "#d4559a"
+  },
+  "differs": [
+    "Shows decorations only. Choosing or uploading your own needs Decor's sign-in through Discord OAuth, which a plugin can't do; set yours in a client that has Decor and it shows here."
+  ],
+  "notes": [
+    "Yapfast draws a plugin's identity answers on the profile card only, so far; the author line, member list and DMs still show Discord's own.",
+    "A decoration found after the card opened is drawn at once."
+  ],
+  "status": "ported"
+}

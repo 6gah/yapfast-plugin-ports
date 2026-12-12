@@ -1,0 +1,32 @@
+{
+  "original": [
+    {
+      "name": "MarkdownTables",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/markdownTables",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "yafyx"
+      ]
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "markdown",
+    "messages"
+  ],
+  "icon": {
+    "symbol": "chart-bar",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "Yapfast draws a message's words itself, and a plugin can only show words as other words (a decoration's replace). So the table is not drawn where it stood: by default its pipes text is shown as nothing and a Yapfast table widget goes in a card under the message (Settings: Draw tables as). The other choice, Aligned text in place, shows the table where it stood as aligned columns in a code block.",
+    "The alignment colons (left, centre, right) are kept in Aligned text; the table widget draws every column the same way, so they are ignored there. needs-host-API: a table widget cell alignment (ui table column align).",
+    "Aligned text is a code block: bold, italic and code in cells show as plain words, long cells are cut at Longest cell, and its width is the code block's own (no sideways scroll fade; the original scrolls a wide table with edge fades). needs-host-API: a markdown table rule in Yapfast's own message renderer (pulldown-cmark ENABLE_TABLES is off in crates/yapfast-iced/src/markdown.rs:1284), which would draw it in place with cell markdown.",
+    "A table's text can only be found when each of its lines is under 500 characters (a replace's from) and a message holds 32 pieces of 500 characters in all; a bigger table keeps its text and, as a widget, is still drawn under it. The widget card holds 64 rows and cells, so a big table is cut at the rows you allow and says how many were left out.",
+    "Raw / Table: one toggle per message (shown when Hide toggle is off) instead of one per table. Raw shows the table's text in a markdown code block, as the original's Raw does.",
+    "Added: Draw tables as, Take the table's own text away, own messages on or off, Most tables in one message, Most rows drawn, Show bold/italic/code in cells, Longest cell in aligned text. The original has only Hide toggle.",
+    "Not matched: cell hover rows and the original's 440 px cell width cap; the table widget sets its own look from the theme."
+  ],
+  "status": "ported"
+}

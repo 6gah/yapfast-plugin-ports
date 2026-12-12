@@ -1,0 +1,76 @@
+{
+  "original": [
+    {
+      "name": "CustomRPC",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/customRPC",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "captain",
+        "AutumnVN",
+        "nin0dev",
+        "c0nnorgg"
+      ]
+    }
+  ],
+  "category": "Profile",
+  "tags": [
+    "activity",
+    "presence"
+  ],
+  "icon": {
+    "symbol": "gamepad",
+    "colour": "#d4559a"
+  },
+  "differs": [
+    "The timer starts when Yapfast started, or at times you give; a plugin has no clock of its own, so \"since now\" is the first event it sees.",
+    "Settings are one field per row in groups (Activity, Images, Buttons, Time), not Vencord's pairs side by side; times are Unix seconds, not milliseconds; the warning card when the presence is off has no Enable Presence button (the switch is below it), and there is no Activity Sharing card.",
+    "The preview is a card with what the activity says, its picture and its buttons, not Discord's own activity view.",
+    "No Detail URL, State URL or clickable image URLs: Yapfast's activity.set has no fields for them.",
+    "Vencord's profiles are here (Profile select with Add profile, Profile name, Delete profile with its confirm); Equicord's Save / Load / Delete presets are the same idea and aren't added beside them. Switching a profile writes its fields into the settings, so the form always shows the selected one."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Vencord": {
+        "enablePresence": "on",
+        "appID": "app_id",
+        "appName": "name",
+        "details": "details",
+        "state": "state",
+        "type": {
+          "to": "kind",
+          "how": "map",
+          "map": {
+            "0": "playing",
+            "1": "streaming",
+            "2": "listening",
+            "3": "watching",
+            "5": "competing"
+          }
+        },
+        "streamLink": "stream_url",
+        "timestampMode": {
+          "to": "timer",
+          "how": "map",
+          "map": {
+            "0": "none",
+            "1": "since_start",
+            "2": "time",
+            "3": "custom"
+          }
+        },
+        "imageBig": "large_image",
+        "imageBigTooltip": "large_text",
+        "imageSmall": "small_image",
+        "imageSmallTooltip": "small_text",
+        "buttonOneText": "button1",
+        "buttonOneURL": "url1",
+        "buttonTwoText": "button2",
+        "buttonTwoURL": "url2",
+        "partySize": "party_size",
+        "partyMaxSize": "party_max"
+      }
+    }
+  }
+}

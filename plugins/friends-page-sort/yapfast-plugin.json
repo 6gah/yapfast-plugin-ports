@@ -1,0 +1,34 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.friends-page-sort",
+  "name": "Friends Page Sort",
+  "version": "1.0.0",
+  "description": "Sorts the friends page by name, status, friends since or mutual servers, shows since when you have been friends and the mutual servers on each row, and lets you favorite or hide friends. A port of BetterDiscord's BetterFriendList and Vencord's SortFriendRequests and Equicord's SortFriends. Yapfast's friends page already has the Online and All tabs, a search and Pending.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/friends-page-sort",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 96 },
+  "activation": {"on": ["startup", "menu", "event:presence", "event:relationship_add", "event:relationship_remove"]},
+  "permissions": {"capabilities": ["people.read", "relationships.read", "servers.read", "storage", "ui.modify"]},
+  "menus": [
+    {"target": "user", "icon": "star", "label": "Favorite friend", "action": "favorite", "when": {"own": false, "is_bot": false, "setting": {"setting": "add_favorized_category", "is": true}}},
+    {"target": "user", "icon": "eye-off", "label": "Hide from friends list", "action": "hide", "when": {"own": false, "is_bot": false, "setting": {"setting": "add_hidden_category", "is": true}}}
+  ],
+  "settings": [
+    {"key": "section_sort", "type": "heading", "label": "Sorting"},
+    {"key": "sort_by", "type": "select", "label": "Sort friends by", "description": "Applies on the Online and All tabs. Yapfast's own order is kept for what the choice can't tell apart. Status: a friend counts as offline until Yapfast reports their status moving or they are in the open conversation.", "default": "yapfast",
+      "options": [{"value": "yapfast", "label": "Yapfast's order"}, {"value": "name", "label": "Name"}, {"value": "status", "label": "Status"}, {"value": "since", "label": "Friends since"}, {"value": "mutual_servers", "label": "Mutual servers"}]},
+    {"key": "sort_reverse", "type": "bool", "label": "Reverse the order", "description": "Z to A, offline first, newest friends first, fewest mutual servers first.", "default": false},
+    {"key": "add_favorized_category", "type": "bool", "label": "Favorites first", "description": "Adds Favorite friend to a friend's menu. Favorites sit above everyone else, sorted the same way.", "default": true},
+    {"key": "favorite_badge", "type": "bool", "label": "A star after a favorite's name", "default": true, "when": {"enable": {"setting": "add_favorized_category", "is": true}}},
+    {"key": "add_hidden_category", "type": "bool", "label": "Hiding friends", "description": "Adds Hide from friends list to a friend's menu. A hidden friend is off the Online and All tabs until you show them again here.", "default": true},
+    {"key": "section_rows", "type": "heading", "label": "On each friend"},
+    {"key": "add_relationship_date", "type": "bool", "label": "Since when you've been friends", "description": "After the name, with the date and how long in the tooltip.", "default": true},
+    {"key": "date_style", "type": "select", "label": "The friend badge reads", "default": "date",
+      "options": [{"value": "date", "label": "The date, 3 Mar 2024"}, {"value": "length", "label": "How long, 2 years"}], "when": {"enable": {"setting": "add_relationship_date", "is": true}}},
+    {"key": "add_mutual_guild", "type": "bool", "label": "Mutual servers", "description": "A count after the name, the servers in the tooltip, and a sort. Yapfast asks for one friend's profile at a time and keeps it: hundreds of friends take minutes and Discord can rate-limit the requests.", "default": false},
+    {"key": "lookup_seconds", "type": "number", "label": "Seconds between two lookups", "default": 2, "min": 1, "max": 60, "when": {"enable": {"setting": "add_mutual_guild", "is": true}}}
+  ]
+}

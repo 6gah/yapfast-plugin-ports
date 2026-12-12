@@ -1,0 +1,37 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.permissions-viewer",
+  "name": "Permissions Viewer",
+  "version": "1.0.0",
+  "description": "See what a member, a channel or a server's roles may do, even where you can't edit them. View permissions on a member's, a channel's, a server's or a role's menu opens a window with every permission a role grants or a channel overwrite allows or denies, who gives each one, and a search; a member's profile can list their permissions too. A port of Vencord's PermissionsViewer and BetterDiscord's PermissionsViewer.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/permissions-viewer",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 64, "storage_bytes": 65536 },
+  "activation": { "on": ["startup", "event:room_selected", "event:profile_open", "menu"] },
+  "permissions": { "capabilities": ["people.read", "servers.read", "clipboard.write", "storage"] },
+  "menus": [
+    { "target": "user", "icon": "shield", "label": "View permissions", "action": "user", "when": { "dm": false, "setting": { "setting": "context_menus", "is": true } } },
+    { "target": "user_profile", "icon": "shield", "label": "View permissions", "action": "user", "when": { "dm": false, "setting": { "setting": "context_menus", "is": true } } },
+    { "target": "channel", "icon": "shield", "label": "View permissions", "action": "channel", "when": { "setting": { "setting": "context_menus", "is": true } } },
+    { "target": "server", "icon": "shield", "label": "View permissions", "action": "server", "when": { "setting": { "setting": "context_menus", "is": true } } },
+    { "target": "server_header", "icon": "shield", "label": "View permissions", "action": "server", "when": { "setting": { "setting": "context_menus", "is": true } } },
+    { "target": "role", "icon": "shield", "label": "View permissions", "action": "role", "when": { "setting": { "setting": "context_menus", "is": true } } }
+  ],
+  "settings": [
+    { "key": "context_menus", "type": "bool", "label": "Menu rows", "description": "View permissions on a member's, a channel's, a server's and a role's menu.", "default": true },
+    { "key": "popouts", "type": "bool", "label": "Permissions on profiles", "description": "A Permissions section on a member's profile in a server, listing what their roles let them do. It reads the server's roles when a profile opens, and trusts them for a minute.", "default": true },
+    { "key": "popout_where", "type": "select", "label": "Which profiles", "description": "The small card, or only the full profile.", "default": "any",
+      "options": [{ "value": "any", "label": "Card and full profile" }, { "value": "full", "label": "Full profile only" }],
+      "when": { "show": { "setting": "popouts", "is": true } } },
+    { "key": "popout_which", "type": "select", "label": "Which permissions on a profile", "description": "Every permission their roles give, or only the powerful ones Discord asks moderators to protect with two-factor authentication.", "default": "all",
+      "options": [{ "value": "all", "label": "Every permission they hold" }, { "value": "key", "label": "Only the powerful ones" }],
+      "when": { "show": { "setting": "popouts", "is": true } } },
+    { "key": "permissions_sort_order", "type": "select", "label": "Which role gets the credit", "description": "The sort method used for defining which role grants a member a certain permission: the highest role that has it, or the lowest.", "default": "highest",
+      "options": [{ "value": "highest", "label": "Highest role" }, { "value": "lowest", "label": "Lowest role" }] },
+    { "key": "show_neutral", "type": "bool", "label": "Show neutral permissions", "description": "Also list the permissions a role or an overwrite neither allows nor denies, in the muted ink.", "default": false },
+    { "key": "channel_effective", "type": "bool", "label": "A member's permissions in the open channel", "description": "On a member's window: one more view of what they may do in the channel you have open, once its overwrites are worked in, in Discord's order. One extra read when the window opens.", "default": true }
+  ]
+}

@@ -1,0 +1,15 @@
+[package]
+name = "better-sessions"
+version = "1.0.1"
+description = "Notifies on new sessions, shows exact timestamps and lets you name sessions."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true

@@ -1,0 +1,83 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.one-ping-per-dm",
+  "name": "One Ping Per DM",
+  "version": "1.0.0",
+  "description": "After the first message of a DM you haven't read, the rest of that conversation's messages stay quiet (no sound, no pop-up) until you open it. Choose user DMs, group DMs or both, whether mentions and @everyone still ping, how long a conversation stays quiet, and people who always ping. A port of Vencord's and Equicord's OnePingPerDM.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/one-ping-per-dm",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {
+    "on": [
+      "startup",
+      "event:room_selected",
+      "event:app_focus"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "notifications.intercept",
+      "storage",
+      "servers.read",
+      "people.read"
+    ]
+  },
+  "settings": [
+    {
+      "key": "channel_to_affect",
+      "type": "select",
+      "label": "Which DMs get one ping",
+      "description": "The rest of a conversation of this kind stays quiet until you open it. Messages in servers are never touched.",
+      "default": "both_dms",
+      "options": [
+        {
+          "value": "both_dms",
+          "label": "Both"
+        },
+        {
+          "value": "user_dm",
+          "label": "User DMs"
+        },
+        {
+          "value": "group_dm",
+          "label": "Group DMs"
+        }
+      ]
+    },
+    {
+      "key": "allow_mentions",
+      "type": "bool",
+      "label": "Still ping for @mentions",
+      "description": "A message that mentions you (or replies to you with a ping) always makes its sound.",
+      "default": false
+    },
+    {
+      "key": "allow_everyone",
+      "type": "bool",
+      "label": "Still ping for @everyone and @here in group DMs",
+      "description": "Judged by the words @everyone or @here in a group DM message that mentions you.",
+      "default": false
+    },
+    {
+      "key": "forget_after",
+      "type": "integer",
+      "label": "Ping again after (minutes)",
+      "description": "Yapfast can't tell when you read a conversation on another device, so a conversation also pings again this long after its last ping. 0 waits until you open it here.",
+      "default": 0,
+      "min": 0,
+      "max": 10080
+    }
+  ],
+  "menus": [
+    {
+      "target": "user",
+      "icon": "bell",
+      "label": "Always ping for this person",
+      "action": "always"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+# Bypass Status: a person's menu row lists them (toast, shown on the page) and the same row takes them off, a server's
+# menu row does the same, and both settings change live. NOT covered here: yplug can't fire notification_pre_show, so
+# what is let through Do Not Disturb is covered by the harness tests in harness/tests/bypass_status.rs.
+room: general
+steps:
+  - assert: {no_fault: true, slot_contains: {settings.page: "People who break through"}}
+  - menu: {target: user, of: Marcus, row: "Bypass Do Not Disturb"}
+  - assert: {ui_contains: "can notify you in Do Not Disturb now", slot_contains: {settings.page: "People who break through"}}
+  - menu: {target: server, row: "Bypass Do Not Disturb"}
+  - assert: {ui_contains: "can notify you in Do Not Disturb now", no_fault: true}
+  - setting: {key: status_to_use, value: idle}
+  - setting: {key: respect_silent, value: false}
+  - setting: {key: play_sound, value: false}
+  - setting: {key: places_what, value: all}
+  - setting: {key: people_in_servers, value: true}
+  - menu: {target: user, of: Marcus, row: "Bypass Do Not Disturb"}
+  - assert: {ui_contains: "no longer breaks through Do Not Disturb"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

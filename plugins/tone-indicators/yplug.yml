@@ -1,0 +1,26 @@
+# Tone Indicators: the fixture has no "/srs", so the prefix is set to "cli" so that "clip" in "check out this clip from last night" reads as the
+# tone "p" (platonic). Proves: line under the message, the marks and their hover meaning, look=none, mine, custom prefix.
+# (yplug cannot add a message with a tone or a custom-indicator row; the built-in "/" path is covered by cargo tests.)
+room: general
+steps:
+  - wait: 300
+  - setting: {key: prefix, value: "cli"}
+  - setting: {key: line, value: true}
+  - wait: 500
+  - assert: {decoration_contains: "clip = platonic"}
+  - assert: {decoration_contains: "Platonic"}
+  - setting: {key: line, value: false}
+  - wait: 500
+  - setting: {key: look, value: bold}
+  - wait: 400
+  - assert: {decoration_contains: "style: Bold"}
+  - setting: {key: look, value: none}
+  - wait: 500
+  # look=none: the line under the message stays, the word itself is no longer marked
+  - assert: {decoration_contains: "clip = platonic"}
+  - assert: {decoration_contains: "marks: []"}
+  # a prefix that matches nothing: the plugin answers no decoration, but the row keeps the old one (HOST-BUGS "A decoration
+  # a plugin takes back stays on screen"), so its going is not asserted
+  - setting: {key: prefix, value: "zzz"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

@@ -1,0 +1,49 @@
+{
+  "original": [
+    {
+      "name": "MoreCommands",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/moreCommands",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "ArjixWasTaken",
+        "Amy",
+        "Samu",
+        "zyqunix",
+        "Shady Goat",
+        "thororen",
+        "Korbo",
+        "verticalsync.",
+        "Samwich",
+        "Fafa",
+        "Jacob.Tm",
+        "voidbbg"
+      ]
+    }
+  ],
+  "category": "Fun",
+  "tags": [
+    "commands",
+    "fun"
+  ],
+  "icon": {
+    "symbol": "slash",
+    "colour": "#e08a3c"
+  },
+  "differs": [
+    "Left out: systeminfo and getuptime (a plugin cannot read the computer), nekos, anime-boys, gifroulette and imgtogif (other services and pictures), friendcloud (Yapfast doesn't give plugins who you talk to most), countdown, the Unicode normalize option of transform, and uwuifying all of Discord's own text.",
+    "Added: a switch to show an answer only to you instead of sending it, your own answers for /ask, several dice at once, and more ways to transform text. The original's 23 face commands are one /face command with the face to pick.",
+    "The cat and dog pictures come from the same public services the original used; the link is sent, not the picture.",
+    "/ping and /echo answer only to you, as the original's did as Clyde."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Equicord": {
+        "uwuEverything": {
+          "note": "impossible: rewriting every message you read needs a replace-text decoration. needs-host-API: replace-text decoration"
+        }
+      }
+    }
+  }
+}

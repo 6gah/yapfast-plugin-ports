@@ -1,0 +1,29 @@
+{
+  "original": [
+    {
+      "name": "Ingtoninator",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/ingtoninator",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "zyqunix",
+        "BioTomateDE"
+      ]
+    }
+  ],
+  "category": "Fun",
+  "tags": [
+    "fun",
+    "composer"
+  ],
+  "icon": {
+    "symbol": "text-case",
+    "colour": "#e08a3c"
+  },
+  "differs": [
+    "Added: how many words to change, the ending itself, and leaving code alone.",
+    "The word is picked from a clock reading and the message, so the same message can come out differently each time.",
+    "As the original's isEnabled, Is Enabled is the switch the chat bar button flips; the button turns red when off, but it is a star (Yapfast has no leaf to draw) on a red wash rather than a red glyph. The state the button used to keep apart, and the old Start Enabled, move into Is Enabled once."
+  ],
+  "status": "ported"
+}

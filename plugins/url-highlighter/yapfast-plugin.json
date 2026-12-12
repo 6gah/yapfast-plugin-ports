@@ -1,0 +1,44 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.url-highlighter",
+  "name": "URL Highlighter",
+  "version": "1.0.0",
+  "description": "Points out the links in messages that match your patterns (wildcards, a domain, some text or a regular expression), each with its own label and colour: a line over the link on hover, and a line or a card under the message naming them in that colour. The link itself is recoloured in its pattern's colour. Everywhere, or only in the servers and channels you pick. A port of Equicord's UrlHighlighter.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/url-highlighter",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 128 },
+  "activation": { "on": ["startup", "decorate", "menu"] },
+  "permissions": { "capabilities": ["messages.read", "servers.read", "storage"] },
+  "menus": [
+    { "target": "server", "label": "Highlight URLs here", "icon": "link", "action": "allow-server" },
+    { "target": "server", "label": "Don't highlight URLs here", "icon": "eye-off", "action": "block-server" },
+    { "target": "channel", "label": "Highlight URLs here", "icon": "link", "action": "allow-channel" },
+    { "target": "channel", "label": "Don't highlight URLs here", "icon": "eye-off", "action": "block-channel" }
+  ],
+  "settings": [
+    { "key": "patterns", "type": "list", "label": "Patterns", "max_rows": 64,
+      "description": "The first pattern a link matches names it. Wildcards: * is any run of characters and ? one, as *.example.com/*.",
+      "fields": [
+        { "key": "kind", "type": "select", "label": "Kind", "default": "glob",
+          "options": [{ "value": "glob", "label": "Wildcards" }, { "value": "domain", "label": "Domain and its subdomains" }, { "value": "contains", "label": "Contains" }, { "value": "regex", "label": "Regular expression" }] },
+        { "key": "pattern", "type": "string", "label": "Pattern", "placeholder": "*.example.com", "max_length": 512 },
+        { "key": "label", "type": "string", "label": "Label", "placeholder": "Work", "max_length": 40 },
+        { "key": "colour", "type": "color", "label": "Colour", "default": "#eb7396" },
+        { "key": "on", "type": "bool", "label": "On", "default": true }
+      ] },
+    { "key": "case", "type": "bool", "label": "Patterns match case", "description": "Off, Example.COM matches example.com, as the original's patterns do.", "default": false },
+    { "key": "tooltip", "type": "bool", "label": "A line over each matching link, on hover", "default": true },
+    { "key": "list", "type": "select", "label": "Under a message with matching links", "description": "One line naming them in the first one's colour, or a card with each link and its label in its colour.", "default": "none",
+      "options": [{ "value": "none", "label": "Nothing" }, { "value": "line", "label": "One line" }, { "value": "card", "label": "A card" }] },
+    { "key": "masked", "type": "bool", "label": "Highlight embeds", "description": "Also highlight URLs in embed content, and masked links whose words aren't their address, such as [docs](https://…).", "default": false },
+    { "key": "plain", "type": "bool", "label": "Highlight addresses written without http(s)://", "description": "Such as example.com/page, which neither Discord nor Yapfast makes a link: their words are coloured as a matching link would be.", "default": false },
+    { "key": "bold", "type": "bool", "label": "Bold URLs", "description": "Make highlighted URLs bold.", "default": false },
+    { "key": "own", "type": "bool", "label": "In your own messages too", "default": true },
+    { "key": "scope", "type": "select", "label": "Where", "description": "Everywhere except listed skips the servers and channels listed; Only listed highlights just those.", "default": "block",
+      "options": [{ "value": "block", "label": "Everywhere except listed" }, { "value": "allow", "label": "Only listed" }] },
+    { "key": "dms", "type": "bool", "label": "In DMs and group DMs", "default": true }
+  ]
+}

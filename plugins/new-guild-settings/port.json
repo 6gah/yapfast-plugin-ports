@@ -1,0 +1,55 @@
+{
+  "original": [
+    {
+      "name": "NewGuildSettings",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/newGuildSettings",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Glitch",
+        "Nuckyz",
+        "carince",
+        "Mopi",
+        "GabiRP"
+      ]
+    }
+  ],
+  "category": "Servers",
+  "tags": [
+    "servers",
+    "notifications"
+  ],
+  "icon": {
+    "symbol": "bell-off",
+    "colour": "#7c5cd6"
+  },
+  "differs": [
+    "Mutes the server, and nothing else: Yapfast gives plugins no calls for the original's other settings (suppress @everyone and role mentions, mobile push, hide muted channels, message notification level).",
+    "Added: mute for an hour or a day instead of for good, and the plugin's own \"Apply NewGuildSettings\" row in a server's menu, which mutes that server now. To leave a server alone, turn the plugin off there (a server's menu, Plugins)."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Vencord": {
+        "messages": {
+          "note": "impossible: no call sets a server's notification level. needs-host-API: discord.set_notification_level"
+        },
+        "everyone": {
+          "note": "impossible: needs-host-API: discord.set_suppress_everyone"
+        },
+        "role": {
+          "note": "impossible: needs-host-API: discord.set_suppress_roles"
+        },
+        "highlights": {
+          "note": "impossible: needs-host-API: discord.set_suppress_highlights"
+        },
+        "events": {
+          "note": "impossible: needs-host-API: discord.set_mute_events"
+        },
+        "showAllChannels": {
+          "note": "impossible: needs-host-API: discord.set_show_all_channels"
+        }
+      }
+    }
+  }
+}

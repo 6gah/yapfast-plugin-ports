@@ -1,0 +1,68 @@
+{
+  "original": [
+    {
+      "name": "MemberCount",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/ff5810de5ac334c912321d7528d6d923d28c2db5/src/plugins/memberCount",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Ven",
+        "Commandtechno",
+        "Apexo"
+      ],
+      "commit": "ff5810de5ac334c912321d7528d6d923d28c2db5"
+    },
+    {
+      "name": "MemberCount",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c/src/plugins/memberCount",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Ven",
+        "Commandtechno",
+        "Apexo"
+      ],
+      "commit": "8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c"
+    }
+  ],
+  "category": "Servers",
+  "tags": [
+    "servers",
+    "members",
+    "counts"
+  ],
+  "icon": {
+    "symbol": "users",
+    "colour": "#7c5cd6"
+  },
+  "differs": [
+    "needs-host-API: a member list header slot. The original's widget sits at the top of the member list (Show member count in the member list). Yapfast draws no plugin widget there, so the counts are in the server tile's tooltip (as the original's tooltip option), as a number on the tile if you choose, and in a dialog from the server's menu and its header menu (Member count). The original's member list switch becomes the menu row switch.",
+    "The online count is how many of the open server's member list are not offline (idle and Do Not Disturb are switches), read from people.members, which holds the rows Yapfast has loaded: a very large server's list is loaded a part at a time, so its count can be lower than Discord's. The original keeps a count per server from Discord's member list updates and asks Discord for the others; Yapfast gives a plugin no online count for a server that isn't open, so its tile says ? until you open it (the dialog says so). It is kept for the session.",
+    "The total is Discord's member_count from servers.details, read once per server and again every refresh interval (15 to 600 s), five servers every 0.4 s.",
+    "Voice activity is the people rooms.list shows in the server's voice channels, which are the ones you can see (the original filters by View Channel); it refreshes when someone joins or leaves a call and on the interval. Like the original it is left off the tooltip, with a switch to add it.",
+    "Looks: the dialog uses Yapfast's own dialog and icons (a people icon with the number in green for online and the secondary ink for the rest, a headphones icon for voice) in place of the original's circles and voice glyph; the hover words the original puts on each count (N online in this channel, N total server members, N members in voice) are said out beside each count. The numbers group with commas as English does; Intl's other locales are not copied.",
+    "Added: a number on the server tile (total, online or voice), idle and Do Not Disturb switches, compact numbers (12.3K), which counts show, voice on the tooltip, the refresh interval."
+  ],
+  "notes": [
+    "Server Info's rail tooltip can also show the member count; this adds the online and voice counts."
+  ],
+  "status": "ported",
+  "import": {
+    "names": {
+      "Vencord": [
+        "MemberCount"
+      ],
+      "Equicord": [
+        "MemberCount"
+      ]
+    },
+    "settings": {
+      "Vencord": {
+        "toolTip": "tooltip",
+        "memberList": "menu_row",
+        "voiceActivity": "voice_activity"
+      },
+      "Equicord": "Vencord"
+    }
+  }
+}

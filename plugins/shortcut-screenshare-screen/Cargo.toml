@@ -1,0 +1,15 @@
+[package]
+name = "shortcut-screenshare-screen"
+version = "1.0.0"
+description = "Screenshare a screen, a camera or the running game from keyboard shortcuts"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true

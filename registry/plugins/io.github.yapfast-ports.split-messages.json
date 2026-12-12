@@ -1,0 +1,86 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.split-messages",
+  "name": "Split Large Messages",
+  "version": "1.0.0",
+  "description": "Sends a message that is over Discord's length limit as several, split at lines, then words, keeping code blocks fenced in every part, paced so Discord's rate limit isn't hit. A port of Equicord's and BetterDiscord's SplitLargeMessages.",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/split-messages",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "1a996d87aca5fbbe90c4a7ad6adeceb6f9bbc9a906680fa3d602aae9a0c95b38",
+  "category": "Chat",
+  "tags": [
+    "composer",
+    "automation"
+  ],
+  "ported_from": [
+    {
+      "mod": "Equicord",
+      "name": "SplitLargeMessages",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/splitLargeMessages"
+    },
+    {
+      "mod": "BetterDiscord",
+      "name": "SplitLargeMessages",
+      "url": "https://betterdiscord.app/plugin/SplitLargeMessages"
+    }
+  ],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.split-messages.webp",
+  "permissions": {
+    "capabilities": [
+      "messages.intercept",
+      "messages.send",
+      "messages.send.background",
+      "messages.attach"
+    ],
+    "network": []
+  },
+  "import": {
+    "settings": {
+      "Equicord": {
+        "sendDelay": "delay",
+        "splitMode": {
+          "to": "split_at",
+          "how": "map",
+          "map": {
+            "newlines": "lines",
+            "spaces": "words",
+            "characters": "anywhere"
+          }
+        },
+        "splitInSlowmode": {
+          "note": "impossible: Yapfast doesn't tell a plugin a channel's slowmode. needs-host-API: rooms.get slowmode"
+        },
+        "slowmodeMax": {
+          "note": "impossible: see splitInSlowmode"
+        }
+      },
+      "BetterDiscord": {
+        "general.byNewlines": {
+          "to": "split_at",
+          "accept": "the on/off became lines, words or anywhere"
+        },
+        "general.leaveGaps": "leave_gaps",
+        "amounts.splitCounter": {
+          "to": "limit",
+          "accept": "0 (Discord's limit) is written out as 2000 here"
+        },
+        "amounts.maxMessages": {
+          "to": "most",
+          "accept": "0 means no limit in both; the range goes to 50"
+        },
+        "amounts.attachmentLimit": "txt_after",
+        "amounts.maxMessageLength": {
+          "to": "limit",
+          "accept": "0 (Discord's limit) is written out as 2000 here"
+        }
+      }
+    }
+  }
+}

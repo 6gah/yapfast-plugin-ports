@@ -1,0 +1,34 @@
+{
+  "original": [
+    {
+      "name": "GitHubRepos",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/githubRepos",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "talhakf",
+        "Panniku",
+        "benjii"
+      ]
+    }
+  ],
+  "category": "Social",
+  "tags": [
+    "github",
+    "profiles",
+    "developers"
+  ],
+  "icon": {
+    "symbol": "github",
+    "colour": "#e08a3c"
+  },
+  "differs": [
+    "The GitHub Repositories card and the list are a section of the profile drawn for the person whose profile opened: the card on a profile card, the list (the original's GitHub tab) on the full profile, and the original's modal as a dialog from the card or the person's menu. Each lookup is 3 of GitHub's 60 hourly requests, so a setting says when they load; until then the card waits for a press.",
+    "Languages are named in small badges rather than drawn as devicon pictures and colour dots (SVG files on jsdelivr, which Yapfast's plugin pictures don't draw); a repository's card has no language art square, and its name and description wrap rather than end in an ellipsis.",
+    "The organisations' sub-tabs are Yapfast's tabs, each named with its count, without the accounts' avatars.",
+    "A repository, and View on GitHub, open through the leaving-link dialog, as every link in Yapfast does.",
+    "GitHub's public API is asked unsigned, as the original does, so its limit of 60 lookups an hour applies: the plugin keeps each account's answer for the minutes you choose and says how many lookups are left and when they start again in Refresh's tooltip (on the profile itself only once they are used up). No GitHub token is asked for.",
+    "Added: the order (stars, last pushed, forks or name), how many are shown, leaving out forks, organisations on or off, forks, description and last-pushed shown, how long answers are kept, a Refresh button, and a GitHub repositories row in a person's menu."
+  ],
+  "status": "ported"
+}

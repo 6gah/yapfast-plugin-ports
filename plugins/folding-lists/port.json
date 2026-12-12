@@ -1,0 +1,38 @@
+{
+  "original": [
+    {
+      "name": "Folding panels (Yapfast)",
+      "mod": "Yapfast",
+      "url": "https://github.com/yapfast/yapfast/pull/119",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "6gah"
+      ]
+    }
+  ],
+  "category": "Appearance",
+  "tags": [
+    "layout",
+    "sidebar",
+    "members"
+  ],
+  "icon": {
+    "symbol": "chevrons-right",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "A plugin, not part of Yapfast: the folding is Yapfast's own (ui.fold_panes), which does the hover, the delays, the sliver, the slide and the pins; the plugin asks for it with your settings and keeps the pins.",
+    "Fold the channel list and Fold the member list are on by default here (the pull request's are off): installing and enabling the plugin is the opt-in. Turn both off and the plugin does nothing.",
+    "Not ported: the account panel as a pill in the rail, with the call's controls sliding out beside it (the pull request's 'Account panel as a pill when folded'). Yapfast has no host API for it, so the account panel and the call's dock fold with the channel list and come back at its foot while it is unrolled. The setting is left out, as it would do nothing.",
+    "The settings are on the plugin's page, not in Appearance > Side panels; pins are kept in the plugin's own storage (pin_channels, pin_members), not layout.json.",
+    "Ctrl+Shift+B is a keybind of Settings > Keybinds that works inside Yapfast's window (scope: window), suggested at first and changeable there, rather than a fixed key.",
+    "Extra animations is the plugin's own switch for the slide (250 ms, or a snap); Yapfast's other motion stays as Yapfast's settings have it.",
+    "Not ported: the member list staying open under the card of someone clicked in it, and the channel list staying open under a device menu opened from it (that menu belongs to the account pill).",
+    "A theme that shows a server tree in place of the channel list, or hides or moves the member list to the left, keeps that pane as it is: Yapfast refuses to fold it and the plugin says so in its log.",
+    "The two delay sliders move in 10 ms steps (the pull request's in 50): Yapfast's sliders hold their default on a step, and the pull request's open delay is 120 ms."
+  ],
+  "notes": [
+    "The folding panels of Yapfast's own pull request #119 are owner work (written for the Slint client), so this port follows that pull request's wording and defaults: 34 px and 56 px slivers, 120 ms and 300 ms delays, a 250 ms slide, the shadow, the sliver's marks and the pin."
+  ],
+  "status": "ported"
+}

@@ -1,0 +1,471 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.channel-tabs",
+  "name": "Channel Tabs",
+  "version": "1.0.0",
+  "description": "Group the channels you visit in tabs over the conversation, like a browser: open a channel or DM in a new tab from its menu or the plus button, switch with a click or Ctrl+1 to 9, close with the X, a middle click or Ctrl+W, drag tabs into order, and keep a bookmark bar under them. Tabs come back at start as you left them, or as a set you saved. A port of ChannelTabs (Equicord, BetterDiscord).",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/channel-tabs",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {
+    "on": [
+      "startup",
+      "event:room_selected",
+      "menu"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "servers.read",
+      "messages.read",
+      "ui.modify",
+      "keybinds",
+      "storage"
+    ]
+  },
+  "menus": [
+    {
+      "target": "channel",
+      "label": "Open in new tab",
+      "action": "open_tab",
+      "icon": "link"
+    },
+    {
+      "target": "thread",
+      "label": "Open in new tab",
+      "action": "open_tab",
+      "icon": "link"
+    },
+    {
+      "target": "group_dm",
+      "label": "Open in new tab",
+      "action": "open_tab",
+      "icon": "link"
+    },
+    {
+      "target": "user",
+      "label": "Open DM in new tab",
+      "action": "open_dm_tab",
+      "icon": "link"
+    },
+    {
+      "target": "tab",
+      "label": "Mark as read",
+      "action": "tab_read",
+      "icon": "check"
+    },
+    {
+      "target": "tab",
+      "label": "Compact",
+      "action": "tab_compact"
+    },
+    {
+      "target": "tab",
+      "label": "Bookmark",
+      "action": "tab_bookmark",
+      "icon": "star"
+    },
+    {
+      "target": "tab",
+      "label": "Close tab",
+      "action": "tab_close",
+      "icon": "x"
+    },
+    {
+      "target": "tab",
+      "label": "Close other tabs",
+      "action": "tab_close_others"
+    },
+    {
+      "target": "tab",
+      "label": "Close tabs to the right",
+      "action": "tab_close_right"
+    },
+    {
+      "target": "tab",
+      "label": "Close tabs to the left",
+      "action": "tab_close_left"
+    },
+    {
+      "target": "tab",
+      "label": "Reopen closed tab",
+      "action": "tab_reopen",
+      "icon": "history"
+    },
+    {
+      "target": "tab",
+      "label": "Save open tabs as the start set",
+      "action": "tab_save_set",
+      "icon": "pin"
+    }
+  ],
+  "keybinds": [
+    {
+      "action": "close_tab",
+      "label": "Close the current tab",
+      "default": "Ctrl+W"
+    },
+    {
+      "action": "new_tab",
+      "label": "Open a new tab",
+      "default": "Ctrl+T"
+    },
+    {
+      "action": "next_tab",
+      "label": "Next tab",
+      "default": "Ctrl+Tab"
+    },
+    {
+      "action": "previous_tab",
+      "label": "Previous tab",
+      "default": "Ctrl+Shift+Tab"
+    },
+    {
+      "action": "reopen_tab",
+      "label": "Reopen the last closed tab",
+      "default": "Ctrl+Shift+T"
+    },
+    {
+      "action": "tab_1",
+      "label": "Switch to tab 1",
+      "default": "Ctrl+1"
+    },
+    {
+      "action": "tab_2",
+      "label": "Switch to tab 2",
+      "default": "Ctrl+2"
+    },
+    {
+      "action": "tab_3",
+      "label": "Switch to tab 3",
+      "default": "Ctrl+3"
+    },
+    {
+      "action": "tab_4",
+      "label": "Switch to tab 4",
+      "default": "Ctrl+4"
+    },
+    {
+      "action": "tab_5",
+      "label": "Switch to tab 5",
+      "default": "Ctrl+5"
+    },
+    {
+      "action": "tab_6",
+      "label": "Switch to tab 6",
+      "default": "Ctrl+6"
+    },
+    {
+      "action": "tab_7",
+      "label": "Switch to tab 7",
+      "default": "Ctrl+7"
+    },
+    {
+      "action": "tab_8",
+      "label": "Switch to tab 8",
+      "default": "Ctrl+8"
+    },
+    {
+      "action": "tab_9",
+      "label": "Switch to tab 9",
+      "default": "Ctrl+9"
+    }
+  ],
+  "settings": [
+    {
+      "key": "h_startup",
+      "type": "heading",
+      "label": "At start"
+    },
+    {
+      "key": "on_startup",
+      "type": "select",
+      "label": "On startup",
+      "description": "Which tabs open when Yapfast starts: one tab with the open conversation, the tabs of the last session, or the start set saved from a tab's menu (Save open tabs as the start set).",
+      "default": "nothing",
+      "options": [
+        {
+          "value": "nothing",
+          "label": "The open conversation"
+        },
+        {
+          "value": "remember",
+          "label": "Last session's tabs"
+        },
+        {
+          "value": "preset",
+          "label": "The saved start set"
+        }
+      ]
+    },
+    {
+      "key": "h_look",
+      "type": "heading",
+      "label": "Look"
+    },
+    {
+      "key": "tab_bar_position",
+      "type": "select",
+      "label": "Where to show the tab bar",
+      "default": "top",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ]
+    },
+    {
+      "key": "show_tab_bar",
+      "type": "bool",
+      "label": "Show the tab bar",
+      "description": "Off, the tabs are kept but not drawn; the keybinds still work.",
+      "default": true
+    },
+    {
+      "key": "show_bookmark_bar",
+      "type": "bool",
+      "label": "Show the bookmark bar",
+      "default": true
+    },
+    {
+      "key": "wider_tabs_and_bookmarks",
+      "type": "bool",
+      "label": "Wider tabs and bookmarks",
+      "description": "Extend the length of tabs and bookmarks for larger monitors.",
+      "default": false
+    },
+    {
+      "key": "tab_width_scale",
+      "type": "slider",
+      "label": "Tab width",
+      "description": "In percent of the usual width.",
+      "default": 100,
+      "min": 50,
+      "max": 200,
+      "step": 5
+    },
+    {
+      "key": "open_new_tabs_in_compact_mode",
+      "type": "bool",
+      "label": "Open new tabs in compact mode",
+      "description": "A compact tab is its icon alone; Compact in a tab's menu switches one.",
+      "default": false
+    },
+    {
+      "key": "compact_auto_expand_selected",
+      "type": "bool",
+      "label": "Expand a compact tab while it is selected",
+      "description": "The selected tab shows its full channel name even when compact.",
+      "default": true
+    },
+    {
+      "key": "show_tab_numbers",
+      "type": "bool",
+      "label": "Show tab numbers",
+      "description": "Numbered badges on the first nine tabs, for the Ctrl+1 to 9 keybinds.",
+      "default": false
+    },
+    {
+      "key": "tab_number_position",
+      "type": "select",
+      "label": "Where the number goes",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left, before the icon"
+        },
+        {
+          "value": "right",
+          "label": "Right, after the name"
+        }
+      ],
+      "when": {
+        "show": {
+          "setting": "show_tab_numbers",
+          "is": true
+        }
+      }
+    },
+    {
+      "key": "h_badges",
+      "type": "heading",
+      "label": "Badges"
+    },
+    {
+      "key": "show_tab_unread_badges",
+      "type": "bool",
+      "label": "Unread dot on tabs",
+      "default": true
+    },
+    {
+      "key": "show_tab_mention_badges",
+      "type": "bool",
+      "label": "Mention count on tabs",
+      "default": true
+    },
+    {
+      "key": "show_active_tab_unread_badges",
+      "type": "bool",
+      "label": "Unread dot on the selected tab",
+      "default": true
+    },
+    {
+      "key": "show_active_tab_mention_badges",
+      "type": "bool",
+      "label": "Mention count on the selected tab",
+      "default": true
+    },
+    {
+      "key": "bookmark_notification_dot",
+      "type": "bool",
+      "label": "Unread dot on bookmarks",
+      "default": true
+    },
+    {
+      "key": "show_fav_mention_badges",
+      "type": "bool",
+      "label": "Mention count on bookmarks",
+      "default": true
+    },
+    {
+      "key": "h_behaviour",
+      "type": "heading",
+      "label": "Behaviour"
+    },
+    {
+      "key": "switch_to_existing_tab",
+      "type": "bool",
+      "label": "Switch to an existing tab",
+      "description": "Switch to the tab if one already shows the channel you open from the sidebar.",
+      "default": false
+    },
+    {
+      "key": "create_new_tab_if_not_exists",
+      "type": "bool",
+      "label": "Open a new tab for each channel",
+      "description": "Create a new tab if none shows the channel you open; off, the current tab follows you.",
+      "default": false
+    },
+    {
+      "key": "enable_rapid_navigation",
+      "type": "bool",
+      "label": "Rapid navigation",
+      "description": "Quickly moving between channels replaces the current tab instead of opening new ones.",
+      "default": false,
+      "when": {
+        "show": {
+          "setting": "create_new_tab_if_not_exists",
+          "is": true
+        }
+      }
+    },
+    {
+      "key": "rapid_navigation_threshold",
+      "type": "slider",
+      "label": "Rapid navigation window",
+      "description": "Seconds within which a new channel replaces the current tab.",
+      "default": 3,
+      "min": 1,
+      "max": 60,
+      "step": 1,
+      "when": {
+        "show": {
+          "setting": "enable_rapid_navigation",
+          "is": true
+        }
+      }
+    },
+    {
+      "key": "one_tab_per_server",
+      "type": "bool",
+      "label": "One tab per server",
+      "description": "Opening another channel of a server reuses that server's tab.",
+      "default": false
+    },
+    {
+      "key": "max_open_tabs",
+      "type": "slider",
+      "label": "Most open tabs",
+      "description": "0 is no limit; past the limit a new tab replaces the current one.",
+      "default": 0,
+      "min": 0,
+      "max": 20,
+      "step": 1
+    },
+    {
+      "key": "open_in_new_tab_auto_switch",
+      "type": "bool",
+      "label": "Switch to a tab opened from a menu",
+      "description": "Open in new tab switches to the new tab at once.",
+      "default": true
+    },
+    {
+      "key": "always_focus_new_tabs",
+      "type": "bool",
+      "label": "Switch to a tab opened with the plus button or the new tab key",
+      "default": true
+    },
+    {
+      "key": "bookmarks_independent_from_tabs",
+      "type": "bool",
+      "label": "Bookmarks open apart from the tabs",
+      "description": "A bookmark opens its channel without changing the tabs; off, it opens in the current tab.",
+      "default": true
+    },
+    {
+      "key": "h_keys",
+      "type": "heading",
+      "label": "Keys",
+      "description": "The keys themselves are in Settings, Keybinds."
+    },
+    {
+      "key": "enable_number_key_switching",
+      "type": "bool",
+      "label": "Ctrl+1 to 9 switch tabs",
+      "default": true
+    },
+    {
+      "key": "number_key_switch_count",
+      "type": "slider",
+      "label": "How many tabs the number keys reach",
+      "default": 3,
+      "min": 1,
+      "max": 9,
+      "step": 1,
+      "when": {
+        "show": {
+          "setting": "enable_number_key_switching",
+          "is": true
+        }
+      }
+    },
+    {
+      "key": "enable_close_tab_shortcut",
+      "type": "bool",
+      "label": "Ctrl+W closes the tab",
+      "default": true
+    },
+    {
+      "key": "enable_new_tab_shortcut",
+      "type": "bool",
+      "label": "Ctrl+T opens a tab",
+      "default": true
+    },
+    {
+      "key": "enable_tab_cycle_shortcut",
+      "type": "bool",
+      "label": "Ctrl+Tab cycles tabs",
+      "default": true
+    }
+  ]
+}

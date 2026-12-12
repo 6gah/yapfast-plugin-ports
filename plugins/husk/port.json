@@ -1,0 +1,30 @@
+{
+  "original": [
+    {
+      "name": "Husk",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/husk",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "nin0dev"
+      ]
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "reactions",
+    "emoji"
+  ],
+  "icon": {
+    "symbol": "smile",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "Find In Server looks for an emoji of the same name among the conversation's server's emoji, as the original does; the plugin's page also picks one from your servers' emoji by its picture, which fills Emoji Name and Emoji ID.",
+    "The button is Yapfast's smile icon (your own words are its tooltip), not the husk icon, which Yapfast can't draw on the hover bar; the message menu has the same action."
+  ],
+  "notes": [
+    "The default husk is from the Vencord server; reacting with it needs an account that can use that emoji."
+  ],
+  "status": "ported"
+}

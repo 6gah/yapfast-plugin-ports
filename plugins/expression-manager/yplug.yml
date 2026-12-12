@@ -1,0 +1,41 @@
+# Expression Manager: the sticker menu (Copy sticker link, Open sticker link, Clone sticker) on the sticker message in
+# #memes, then (in #general) the emoji menu rows and the image menu's upload dialogs. Yapfast hands the plugin only a
+# sticker's id, so the link is built from it (media.discordapp.net/stickers/<id>.png) and the clone dialog fetches the
+# file through media.get (the ask is visible, its answer is not delivered by yplug).
+room: memes
+steps:
+  - wait: 300
+  - menu: {target: sticker, row: "Copy sticker link"}
+  - assert: {clipboard_contains: "https://media.discordapp.net/stickers/1600000000000000042.png?size=512&lossless=true", ui_added_contains: "Link copied!"}
+  - menu: {target: sticker, row: "Open sticker link"}
+  - wait: 400
+  - assert: {ui_contains: "media.discordapp.net"}
+  - key: escape
+  - menu: {target: sticker, row: "Clone sticker"}
+  - wait: 600
+  - assert: {ui_contains: "Clone the sticker", ui_not_contains: "Clone the sticker sticker", ask_contains: "media.discordapp.net/stickers/1600000000000000042.png"}
+  - assert: {ui_contains: "[Related emoji]"}
+  - key: escape
+  # --- the picture/emoji/person rows, in #general (the earlier group scenario) ---
+  - open: general
+  - menu: {target: emoji, of: "<:shipit:112233445566778899>", row: "Copy emoji link"}
+  - wait: 300
+  - assert: {clipboard_contains: "https://cdn.discordapp.com/emojis/112233445566778899.png?size=128&quality=lossless"}
+  - menu: {target: emoji, of: "<a:party:998877665544332211>", row: "Clone emoji"}
+  - wait: 400
+  - assert: {ui_contains: "Clone :party:", no_fault: true}
+  - key: escape
+  - menu: {target: emoji, of: "🔥", row: "Clone emoji"}
+  - assert: {ui_contains: "Unicode emoji"}
+  - menu: {target: image, of: picture, row: "Upload as emoji"}
+  - assert: {ui_contains: "Upload this picture as an emoji", slot_contains: {dialog: "Custom Name"}}
+  - key: escape
+  - menu: {target: image, of: picture, row: "Upload as sticker"}
+  - assert: {ui_contains: "Upload this picture as a sticker", slot_contains: {dialog: "Related emoji"}}
+  - key: escape
+  - setting: {key: links, value: false}
+  - setting: {key: last_first, value: false}
+  - setting: {key: sticker_tags, value: "🦊"}
+  - setting: {key: toasts, value: false}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true, wire_not_contains: "discord:"}

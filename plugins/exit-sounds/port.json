@@ -1,0 +1,39 @@
+{
+  "original": [
+    {
+      "name": "ExitSounds",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/exitSounds",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "prism"
+      ]
+    }
+  ],
+  "category": "Sounds",
+  "tags": [
+    "voice",
+    "sounds"
+  ],
+  "icon": {
+    "symbol": "log-out",
+    "colour": "#2a9da8"
+  },
+  "differs": [
+    "Yapfast asks the plugin as you leave a call (its button, or a plugin's leave) and holds the call open until Discord took the sound, as the original awaits its request in disconnect(); Yapfast refuses the sound while you're deafened or muted by the server, or when the call's soundboard doesn't offer it (Discord's own sounds, the call's server's, and with Nitro your other servers').",
+    "There is no Set as global exit sound row on soundboard sounds, because a plugin can't add a row to the soundboard's menu.",
+    "Added, and working today: files of your own (WAV, Ogg or MP3 up to 744 KB and 10 seconds, what Yapfast plays for a plugin), several sounds at random or in turn, a sound or silence per server and per voice channel (picked from your servers and the calls you've been in), a volume for them, DM calls on or off, and a sound when you switch channels if you want one. Your files play on your own speakers only; the soundboard sound plays into the call only as you leave it, not when you switch channels.",
+    "Like the original it stays quiet when you leave deafened, unless you turn that off (for your own files: Yapfast never sends the soundboard while you're deafened).",
+    "A call that ends without you leaving it (you were moved or disconnected) plays your own files as Yapfast notices it ended; the soundboard sound can't go into a call you're no longer in."
+  ],
+  "notes": [],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Equicord": {
+        "soundGuildId": "sound_guild",
+        "soundId": "sound_id"
+      }
+    }
+  }
+}

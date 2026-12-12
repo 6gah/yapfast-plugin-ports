@@ -1,0 +1,79 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.streaks",
+  "name": "Streaks",
+  "version": "1.0.1",
+  "description": "Counts how many days in a row you and someone in a DM have both written, and shows it after their name in chat. A port of Equicord's Streaks, kept on this computer.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/streaks",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 64,
+    "storage_bytes": 4194304
+  },
+  "activation": {
+    "on": [
+      "startup",
+      "event:message_create",
+      "event:room_selected",
+      "decorate",
+      "command"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "messages.read",
+      "servers.read",
+      "storage"
+    ]
+  },
+  "commands": [
+    {
+      "name": "streak",
+      "description": "Say how long your streak is in this conversation"
+    }
+  ],
+  "settings": [
+    {
+      "key": "own",
+      "type": "bool",
+      "label": "Show On Self",
+      "default": false,
+      "description": "Show the streak on your own messages in DMs"
+    },
+    {
+      "key": "outside_dms",
+      "type": "bool",
+      "label": "Show Outside DMs",
+      "description": "Show streaks on messages outside DMs",
+      "default": true
+    },
+    {
+      "key": "tiers",
+      "type": "bool",
+      "label": "Streak Colors",
+      "description": "Default (1+ days), Bronze (7+), Silver (14+), Gold (30+), Platinum (45+), Diamond (60+) and Elite (100+), each its own colour. Grey until you both wrote today.",
+      "default": true
+    },
+    {
+      "key": "every",
+      "type": "bool",
+      "label": "On Every Message",
+      "default": true,
+      "description": "Off, only on their latest message in a DM."
+    },
+    {
+      "key": "min",
+      "type": "integer",
+      "label": "Smallest Streak Shown",
+      "default": 1,
+      "min": 1,
+      "max": 365,
+      "description": "In days."
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.member-count",
+  "name": "Member Count",
+  "version": "1.0.0",
+  "description": "Shows how many members a server has, how many are online and how many are in voice: on the server's tooltip, as a count on its tile if you like, and in a dialog from the server menu (Member count). The online count is the open server's member list; Yapfast does not send a member list's header to plugins. A port of Vencord's MemberCount (Equicord's is the same).",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/member-count",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {
+    "on": [
+      "startup",
+      "menu",
+      "event:room_selected",
+      "event:presence",
+      "event:voice_join",
+      "event:voice_leave"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "servers.read",
+      "people.read",
+      "voice.read"
+    ]
+  },
+  "menus": [
+    {
+      "target": "server",
+      "icon": "users",
+      "label": "Member count",
+      "action": "count",
+      "when": {
+        "setting": {
+          "setting": "menu_row",
+          "is": true
+        }
+      }
+    },
+    {
+      "target": "server_header",
+      "icon": "users",
+      "label": "Member count",
+      "action": "count",
+      "when": {
+        "setting": {
+          "setting": "menu_row",
+          "is": true
+        }
+      }
+    }
+  ],
+  "settings": [
+    {
+      "key": "tooltip",
+      "type": "bool",
+      "label": "Show member count on the server tooltip",
+      "default": true,
+      "description": "Adds the counts under the server name when the pointer rests on its tile."
+    },
+    {
+      "key": "menu_row",
+      "type": "bool",
+      "label": "Show Member count in the server menu",
+      "default": true,
+      "description": "A row in the server tile menu and the server header menu that opens the counts as a dialog. This is where the original draws them in the member list."
+    },
+    {
+      "key": "rail_badge",
+      "type": "select",
+      "label": "Count on the server tile",
+      "description": "A small number on each server tile in the server list.",
+      "default": "off",
+      "options": [
+        {
+          "value": "off",
+          "label": "Nothing"
+        },
+        {
+          "value": "total",
+          "label": "Total members"
+        },
+        {
+          "value": "online",
+          "label": "Members online"
+        },
+        {
+          "value": "voice",
+          "label": "People in voice"
+        }
+      ]
+    },
+    {
+      "key": "show_online",
+      "type": "bool",
+      "label": "Show members online",
+      "default": true
+    },
+    {
+      "key": "show_total",
+      "type": "bool",
+      "label": "Show total members",
+      "default": true
+    },
+    {
+      "key": "voice_activity",
+      "type": "bool",
+      "label": "Show voice activity with member count",
+      "default": true,
+      "description": "People in the server's voice channels you can see, in the dialog. The original leaves it off the tooltip."
+    },
+    {
+      "key": "tooltip_voice",
+      "type": "bool",
+      "label": "Also put voice activity on the tooltip",
+      "default": false
+    },
+    {
+      "key": "count_idle",
+      "type": "bool",
+      "label": "Count idle members as online",
+      "default": true,
+      "description": "Discord counts everyone who is not offline."
+    },
+    {
+      "key": "count_dnd",
+      "type": "bool",
+      "label": "Count Do Not Disturb members as online",
+      "default": true
+    },
+    {
+      "key": "number_style",
+      "type": "select",
+      "label": "Numbers look like",
+      "default": "full",
+      "options": [
+        {
+          "value": "full",
+          "label": "12,345"
+        },
+        {
+          "value": "compact",
+          "label": "12.3K"
+        }
+      ]
+    },
+    {
+      "key": "refresh_seconds",
+      "type": "slider",
+      "label": "Read the counts again every",
+      "description": "Seconds. Voice activity and the open server's online count; the total is read once per server, and again by this.",
+      "default": 60,
+      "min": 15,
+      "max": 600,
+      "step": 15
+    }
+  ],
+  "limits": {
+    "memory_pages": 96
+  }
+}

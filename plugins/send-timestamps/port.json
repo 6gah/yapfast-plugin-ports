@@ -1,0 +1,65 @@
+{
+  "original": [
+    {
+      "name": "SendTimestamps",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/sendTimestamps",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Ven",
+        "Tyler",
+        "Grzesiek11"
+      ]
+    },
+    {
+      "name": "SendTimestamps",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/plugins/sendTimestamps",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Ven",
+        "Tyler",
+        "Grzesiek11"
+      ]
+    },
+    {
+      "name": "InsertTimestamps",
+      "mod": "BetterDiscord",
+      "url": "https://github.com/Vendicated/BetterDiscordPlugins/tree/main/Plugins/InsertTimestamps",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Vendicated"
+      ]
+    },
+    {
+      "name": "ReplaceTimestamps",
+      "mod": "BetterDiscord",
+      "url": "https://github.com/domi-btnr/BetterDiscordStuff/tree/development/src/plugins/ReplaceTimestamps",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "domi.btnr"
+      ]
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "composer",
+    "commands",
+    "time"
+  ],
+  "icon": {
+    "symbol": "timer",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "The format words follow Yapfast's language, not its own 12-hour clock and date-format settings. needs-host-API: app clock/date format read.",
+    "The originals' picker is a native date-and-time control; Yapfast has none, so the dialog has a date field (2026-12-24, or the order the Date order setting says) and a time field (18:30 or 6:30 pm), with Now, +1 hour, +1 day and +1 week buttons to move them. A field that can't be read is replaced by today's date or the time now, and the dialog says so.",
+    "The picker's format buttons show each format spelled out in English (the 24-hour clock and day-first dates, or the 12-hour clock and month-first dates when Yapfast's language is US English), not in the reader's language the way Discord draws a real timestamp; the message in the chat shows the real thing.",
+    "Yapfast can say its computer's offset from UTC now but not its calendar rules, so a time that would cross a daylight-saving change (a `HH:MM` that rolls to tomorrow, or a relative time days away) is worked out with today's offset and can be an hour off. Typed absolute times use the offset of now.",
+    "Vencord replaces `HH:MM` anywhere in the message, even inside a code block; this does the same for the backticked form (that is its syntax) but the plain shortcuts leave code, links, URLs and mentions as written, as ReplaceTimestamps does.",
+    "Vencord reads 12-hour times through the browser's date parser; this accepts 1 to 12 with am/pm and 0 to 24 without (24:00 is the next midnight), so `0:13PM` and `25:00` are sent as written, as in Vencord's own examples.",
+    "BetterDiscord's ReplaceTimestamps also converts the first message of a forum post; Yapfast has no hook for a new post, so only sent messages and edits are converted.",
+    "Added: the plain shortcuts as an opt-in with a switch each for times, dates and relative times; a switch for tomorrow-rolling per syntax; the picker's start moment, starting format, the short date-time formats (s and S) as a switch, a Copy button next to Insert, the raw Markdown as a switch, a space after the inserted timestamp as a switch; an Insert Timestamp row in the composer's menu, a keybind, and a Try it box on the settings page."
+  ],
+  "status": "ported"
+}

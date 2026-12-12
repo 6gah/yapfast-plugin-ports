@@ -1,0 +1,56 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.follow-voice-user",
+  "name": "Follow Voice User",
+  "version": "1.0.0",
+  "description": "Follow a friend in voice chat: pick Follow User on a friend, and when they move into another call a bar offers to follow them there, and leaving when they leave is an option. A port of Equicord's FollowVoiceUser.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/follow-voice-user",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {
+    "on": [
+      "startup",
+      "event:voice_join",
+      "event:voice_leave",
+      "menu"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "people.read",
+      "servers.read",
+      "voice.read",
+      "voice.control"
+    ]
+  },
+  "menus": [
+    {
+      "target": "user",
+      "label": "Follow User",
+      "action": "fvu-follow-user",
+      "icon": "users",
+      "when": {
+        "own": false
+      }
+    }
+  ],
+  "settings": [
+    {
+      "key": "only_when_in_voice",
+      "type": "bool",
+      "label": "Only follow the user when you are in a voice channel",
+      "default": true
+    },
+    {
+      "key": "leave_when_user_leaves",
+      "type": "bool",
+      "label": "Leave when user leaves",
+      "description": "Leave the voice channel when the user leaves. (That can cause you to sometimes enter infinite leave/join loop)",
+      "default": false
+    }
+  ]
+}

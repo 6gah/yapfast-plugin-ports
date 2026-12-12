@@ -1,0 +1,59 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.write-uppercase",
+  "name": "Write Uppercase",
+  "version": "1.0.0",
+  "description": "Capitalises the first letter of every sentence in what you send, with a list of words to leave alone, and code and links untouched. A port of Equicord's WriteUpperCase and BetterDiscord's WriteUppercase.",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/write-uppercase",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "04a142dac5e792ec47bc4525d4310e3b02b32b1a5788bb46ad5a2e202a119d87",
+  "category": "Chat",
+  "tags": [
+    "composer",
+    "text"
+  ],
+  "ported_from": [
+    {
+      "mod": "Equicord",
+      "name": "WriteUpperCase",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/writeUpperCase"
+    },
+    {
+      "mod": "BetterDiscord",
+      "name": "WriteUppercase",
+      "url": "https://betterdiscord.app/plugin/WriteUppercase"
+    }
+  ],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.write-uppercase.webp",
+  "permissions": {
+    "capabilities": [
+      "messages.intercept",
+      "servers.read",
+      "storage"
+    ],
+    "network": []
+  },
+  "import": {
+    "settings": {
+      "Equicord": {
+        "blockedWords": "blocked"
+      },
+      "BetterDiscord": {
+        "places.edit": "edits",
+        "places.form": {
+          "note": "mapped: normal (a message sent with a file is the same draft)"
+        },
+        "places.user_profile": {
+          "note": "impossible: Yapfast has no quick message box on a profile card"
+        }
+      }
+    }
+  }
+}

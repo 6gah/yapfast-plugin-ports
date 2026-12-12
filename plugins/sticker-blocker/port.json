@@ -1,0 +1,33 @@
+{
+  "original": [
+    {
+      "name": "StickerBlocker",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/stickerBlocker",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Samwich"
+      ]
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "stickers",
+    "filter"
+  ],
+  "icon": {
+    "symbol": "ban",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "Hiding a sticker hides that message's pictures and files too: Yapfast hides a message's media together (`hide_media`), so a message that carries a blocked sticker and a picture loses both until you press Show once or unblock it.",
+    "The sticker's menu row is one Hide or show this sticker row, since a plugin's menu rows can't change their words; the expression picker's own menu has no plugin rows in Yapfast.",
+    "Added: hide every sticker except the ones you always show, the stickers of people and of servers you list (from their menus or the page's pickers), a Show once button, and a page to pick blocked stickers from your servers' stickers.",
+    "The blocked list is kept by the plugin and edited on its page, not as a comma-separated text setting.",
+    "The picture is the first frame of the original's cat gif (160 px wide, 20 px round corners), still, as Yapfast draws a plugin's pictures without motion, and the Unblock button always names the sticker."
+  ],
+  "status": "ported",
+  "notes": [
+    "The blocked-sticker picture is the first frame of Equicord's StickerBlocker blocked.gif (equicord.org/assets/plugins/stickerBlocker/blocked.gif), used under the original's GPL-3.0."
+  ]
+}

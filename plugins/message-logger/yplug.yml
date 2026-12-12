@@ -1,0 +1,114 @@
+# Message Logger: a live message that is later edited and deleted is kept; the log shows it without raw
+# <@id>/<:e:id> markup; the server menu row toggles logging for the whole server (guild id shape fix a59bbab).
+room: general
+steps:
+  - wait: 300
+  - event: {kind: message_create, author: Bob, body: "first words <@1400000000000000001> <:wave:1500000000000000009>"}
+  - event:
+      envelope:
+        kind: message_update
+        network: discord
+        at: $now
+        room: $room
+        author: $person:Bob
+        own: false
+        payload: {id: "d:1500000000000000001", room: $room, author: {id: $person:Bob, name: Bob, display_name: Bob, own: false, bot: false}, body: "second words <@1400000000000000001>", body_raw: "second words <@1400000000000000001>", at: $now, edited: true, deleted: false, attachments: [], mentions_me: true, pinned: false, webhook: false, stickers: [], flags: 0, embeds: []}
+  - event:
+      envelope:
+        kind: message_delete
+        network: discord
+        at: $now
+        room: $room
+        author: $person:Bob
+        own: false
+        payload: {id: "d:1500000000000000001"}
+  - wait: 500
+  - command: {name: logger}
+  - wait: 500
+  - assert: {ui_contains: "second words", ui_not_contains: "<@"}
+  - click: "Edited"
+  - wait: 300
+  - assert: {ui_contains: "first words", ui_not_contains: "<@"}
+  - assert: {ui_contains: "Now: second words"}
+  - key: escape
+  # a link's preview arriving (an update without edited_timestamp, whatever words the host draws) is not an edit: nothing is logged and nothing is marked, as Vencord's logger.
+  - event:
+      envelope:
+        kind: message_create
+        network: discord
+        at: $now
+        room: $room
+        author: $person:Bob
+        own: false
+        payload: {id: "d:1500000000000000051", room: $room, author: {id: $person:Bob, name: Bob, display_name: Bob, own: false, bot: false}, body: "https://klipy.com/gifs/dance", body_raw: "https://klipy.com/gifs/dance", at: $now, edited: false, deleted: false, attachments: [], mentions_me: false, pinned: false, webhook: false, stickers: [], flags: 0, embeds: []}
+  - event:
+      envelope:
+        kind: message_update
+        network: discord
+        at: $now
+        room: $room
+        author: $person:Bob
+        own: false
+        payload: {id: "d:1500000000000000051", room: $room, author: {id: $person:Bob, name: Bob, display_name: Bob, own: false, bot: false}, body: "klipy preview words", body_raw: "klipy preview words", at: $now, edited: false, deleted: false, attachments: [], mentions_me: false, pinned: false, webhook: false, stickers: [], flags: 0, embeds: []}
+  - event:
+      envelope:
+        kind: message_update
+        network: discord
+        at: $now
+        room: $room
+        author: $person:Bob
+        own: false
+        payload: {id: "d:1500000000000000051", room: $room, author: {id: $person:Bob, name: Bob, display_name: Bob, own: false, bot: false}, body: "https://klipy.com/gifs/dance", body_raw: "https://klipy.com/gifs/dance", at: $now, edited: false, deleted: false, attachments: [], mentions_me: false, pinned: false, webhook: false, stickers: [], flags: 0, embeds: []}
+  - wait: 500
+  - command: {name: logger}
+  - wait: 500
+  - click: "Edited"
+  - wait: 300
+  - assert: {ui_not_contains: "klipy"}
+  - key: escape
+  # the same message really edited (edited_timestamp set) is logged.
+  - event:
+      envelope:
+        kind: message_update
+        network: discord
+        at: $now
+        room: $room
+        author: $person:Bob
+        own: false
+        payload: {id: "d:1500000000000000051", room: $room, author: {id: $person:Bob, name: Bob, display_name: Bob, own: false, bot: false}, body: "dance edited for real", body_raw: "dance edited for real", at: $now, edited: true, deleted: false, attachments: [], mentions_me: false, pinned: false, webhook: false, stickers: [], flags: 0, embeds: []}
+  - wait: 500
+  - command: {name: logger}
+  - wait: 500
+  - click: "Edited"
+  - wait: 300
+  - assert: {ui_contains: "dance edited for real"}
+  - key: escape
+  - menu: {target: server, row: Log or stop logging this}
+  - wait: 300
+  - assert: {slot_contains: {toast: "out of the log"}}
+  # the server is out of the log: a message deleted there now is not kept.
+  - event:
+      envelope:
+        kind: message_create
+        network: discord
+        at: $now
+        room: $room
+        author: $person:Marcus
+        own: false
+        payload: {id: "d:1500000000000000041", room: $room, author: {id: $person:Marcus, name: Marcus, display_name: Marcus, own: false, bot: false}, body: "gone from an unlogged server", body_raw: "gone from an unlogged server", at: $now, edited: false, deleted: false, attachments: [], mentions_me: false, pinned: false, webhook: false, stickers: [], flags: 0, embeds: []}
+  - event:
+      envelope:
+        kind: message_delete
+        network: discord
+        at: $now
+        room: $room
+        author: $person:Marcus
+        own: false
+        payload: {id: "d:1500000000000000041"}
+  - wait: 400
+  - command: {name: logger}
+  - wait: 500
+  - assert: {ui_not_contains: "gone from an unlogged server"}
+  - key: escape
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

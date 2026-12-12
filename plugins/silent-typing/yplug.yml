@@ -1,0 +1,17 @@
+# Silent Typing: the button, menu rows and commands flip what the list says and say so.
+# (Whether "is typing..." goes out is the typing hook; the harness tests drive it in the helper.)
+room: general
+steps:
+  - assert: {slot_contains: {composer: "Typing hidden (here)"}}
+  - type: "hello there"
+  - menu: {target: composer, row: "Hide or show my typing everywhere"}
+  - assert: {slot_contains: {composer: "hiding is off"}, ui_contains: "Your typing is shown everywhere"}
+  - command: {name: silenttype, options: {value: true}}
+  - assert: {slot_contains: {composer: "Typing hidden (here)"}, ui_contains: "Silent typing enabled!"}
+  - menu: {target: composer, row: "Hide or show my typing in this channel"}
+  - assert: {slot_contains: {composer: "Typing visible (this channel)"}, ui_contains: "shown in"}
+  - press: {slot: composer, button: toggle}
+  - assert: {slot_contains: {composer: "Typing hidden (here)"}}
+  - setting: {key: show_button, value: false}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

@@ -1,0 +1,19 @@
+# Message Latency: a live message that reached you long after its id's send time gets a badge with the delay;
+# the "show" setting switches it to a line under the message.
+room: general
+steps:
+  - wait: 300
+  - event: {kind: message_create, of: last-other}
+  - wait: 500
+  - assert: {decoration_contains: "delay of"}
+  - setting: {key: show, value: line}
+  - wait: 500
+  - assert: {decoration_contains: "Reached you"}
+  - wait: 700
+  - setting: {key: millis, value: true}
+  - wait: 700
+  # Milliseconds only changes a delay under a minute; the fixture rows are hours old, so only "no fault" here.
+  - assert: {no_fault: true}
+  - setting: {key: threshold, value: 100000000}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

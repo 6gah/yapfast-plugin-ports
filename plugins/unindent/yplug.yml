@@ -1,0 +1,17 @@
+# Unindent: a fenced block sent with a shared indent loses it (pre_send), inline code is left alone, tabs become four
+# spaces first, edits are fixed too (edits setting), trim_blank drops blank lines at the block's ends.
+room: general
+steps:
+  - wait: 400
+  - send: "hi\n```rs\n    fn a() {\n        1\n    }\n```\nand `  x`"
+  - assert: {wire_contains: "```rs\nfn a() {\n    1\n}\n```\nand `  x`", wire_not_contains: "    fn a"}
+  - setting: {key: trim_blank, value: true}
+  - send: "```\n\n\t\tkeep\n\t\t\tdeeper\n\n```"
+  - assert: {wire_contains: "```\nkeep\n    deeper\n```"}
+  - edit: {of: own, text: "e\n```\n    edited\n    two\n```"}
+  - assert: {wire_contains: "```\nedited\ntwo\n```"}
+  - setting: {key: edits, value: false}
+  - edit: {of: own, text: "e2\n```\n    kept\n    two\n```"}
+  - assert: {wire_contains: "```\n    kept\n    two\n```"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

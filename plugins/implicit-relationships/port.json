@@ -1,0 +1,28 @@
+{
+  "original": [
+    {
+      "name": "ImplicitRelationships",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/implicitRelationships",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Dolfies"
+      ]
+    }
+  ],
+  "category": "Social",
+  "tags": [
+    "friends"
+  ],
+  "icon": {
+    "symbol": "users",
+    "colour": "#e08a3c"
+  },
+  "differs": [
+    "A dialog from a server rail button or /implicit (a search, \"Implicit: N\", then the rows), not a section of the Friends tab.",
+    "Names come from people.get, which knows friends and the open conversation's members; anyone else shows by ID. The line under a name is their username, not their status: Yapfast doesn't give a plugin a stranger's presence.",
+    "A row's buttons are Profile, which opens their profile, and Copy User ID, in place of the original's Message and More: a plugin can't open a DM with someone it has no conversation with, or open Discord's user menu.",
+    "Added: which affinity to sort by (overall, DMs, calls or servers), friends included, and how many are shown."
+  ],
+  "status": "ported"
+}

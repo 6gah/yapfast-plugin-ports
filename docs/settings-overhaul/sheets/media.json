@@ -1,0 +1,170 @@
+[
+ {
+  "port": "dearrow",
+  "folder": "plugins/dearrow",
+  "original": [
+   {
+    "name": "Dearrow",
+    "mod": "Vencord",
+    "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/dearrow",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Ven"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/dearrow",
+  "original_shown": "docs/settings-overhaul/refs/dearrow/notes.md"
+ },
+ {
+  "port": "reverse-image-search",
+  "folder": "plugins/reverse-image-search",
+  "original": [
+   {
+    "name": "ReverseImageSearch",
+    "mod": "Vencord",
+    "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/reverseImageSearch",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Ven",
+     "Nuckyz"
+    ]
+   },
+   {
+    "name": "ImageUtilities",
+    "mod": "BetterDiscord",
+    "url": "https://github.com/mwittrien/BetterDiscordAddons/tree/master/Plugins/ImageUtilities",
+    "license": "see the original",
+    "authors": [
+     "DevilBro"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/reverse-image-search",
+  "original_shown": "docs/settings-overhaul/refs/reverse-image-search/notes.md"
+ },
+ {
+  "port": "zip-preview",
+  "folder": "plugins/zip-preview",
+  "original": [
+   {
+    "name": "ZipPreview",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/zipPreview",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "justjxke"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/zip-preview",
+  "original_shown": "docs/settings-overhaul/refs/zip-preview/notes.md"
+ },
+ {
+  "port": "copy-file-contents",
+  "folder": "plugins/copy-file-contents",
+  "original": [
+   {
+    "name": "CopyFileContents",
+    "mod": "Vencord",
+    "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/copyFileContents",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Obsidian",
+     "Nuckyz"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/copy-file-contents",
+  "original_shown": "docs/settings-overhaul/refs/copy-file-contents/screenshot.png"
+ },
+ {
+  "port": "save-favorite-gifs",
+  "folder": "plugins/save-favorite-gifs",
+  "original": [
+   {
+    "name": "SaveFavoriteGIFs",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/saveFavoriteGIFs",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "thororen"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/save-favorite-gifs",
+  "original_shown": "docs/settings-overhaul/refs/save-favorite-gifs/notes.md"
+ },
+ {
+  "port": "gif-provider-switcher",
+  "folder": "plugins/gif-provider-switcher",
+  "original": [
+   {
+    "name": "GifProviderSwitcher",
+    "mod": "Vencord",
+    "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/gifProviderSwitcher",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Lunascape",
+     "Ven"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/gif-provider-switcher",
+  "original_shown": "docs/settings-overhaul/refs/gif-provider-switcher/notes.md"
+ },
+ {
+  "port": "more-stickers",
+  "folder": "plugins/more-stickers",
+  "original": [
+   {
+    "name": "MoreStickers",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/moreStickers.desktop",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Leko",
+     "Arjix"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/more-stickers",
+  "original_shown": "docs/settings-overhaul/refs/more-stickers/notes.md"
+ },
+ {
+  "port": "copy-emoji-markdown",
+  "folder": "plugins/copy-emoji-markdown",
+  "original": [
+   {
+    "name": "CopyEmojiMarkdown",
+    "mod": "Vencord",
+    "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/copyEmojiMarkdown",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "HappyEnderman",
+     "Vishnya"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/copy-emoji-markdown",
+  "original_shown": "docs/settings-overhaul/refs/copy-emoji-markdown/screenshot.png"
+ },
+ {
+  "port": "copier",
+  "folder": "plugins/copier",
+  "original": [
+   {
+    "name": "Copier",
+    "mod": "BetterDiscord",
+    "url": "https://betterdiscord.app/plugin/Copier",
+    "license": "see the original",
+    "authors": [
+     "Strencher",
+     "domi.btnr"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/copier",
+  "original_shown": "docs/settings-overhaul/refs/copier/shot-J7SdXi0.png"
+ }
+]

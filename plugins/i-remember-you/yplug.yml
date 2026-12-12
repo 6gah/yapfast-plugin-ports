@@ -1,0 +1,37 @@
+# I Remember You: people who write in the open conversation are remembered per server; the dialog lists them,
+# search narrows it, a row copies the user id (bare), /remember-forget clears everything.
+room: general
+steps:
+  - event: {kind: message_create, author: Marcus, body: "hi <@1400000000000000001>"}
+  - event: {kind: message_create, author: Bob, body: "me too"}
+  - wait: 400
+  - command: {name: remember}
+  - wait: 400
+  - assert: {ui_contains: "I Remember You", ui_not_contains: "<@"}
+  - assert: {slot_contains: {dialog: "copy-user.1400000000000000011"}}
+  - press: {slot: dialog, button: "copy-user.1400000000000000011"}
+  - wait: 300
+  - assert: {clipboard_contains: "1400000000000000011"}
+  - key: escape
+  - command: {name: remember, options: {search: "nobodyhasthisname"}}
+  - wait: 300
+  - assert: {ui_contains: "empty right now"}
+  - key: escape
+  - setting: {key: places, value: false}
+  - wait: 1200
+  - setting: {key: dms_only, value: true}
+  - wait: 1200
+  # dms_only: a server message from someone new is not remembered.
+  - event: {kind: message_create, author: Wren, body: "dm only is on"}
+  - wait: 300
+  - command: {name: remember, options: {search: "Wren"}}
+  - wait: 300
+  - assert: {ui_contains: "empty right now"}
+  - key: escape
+  - setting: {key: dms_only, value: false}
+  - wait: 1200
+  - command: {name: remember-forget}
+  - wait: 300
+  - assert: {ui_contains: "Forgot everyone"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

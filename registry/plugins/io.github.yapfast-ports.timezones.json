@@ -1,0 +1,48 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.timezones",
+  "name": "Timezones",
+  "version": "1.0.1",
+  "description": "Shows the local time of users in profiles and message headers. Set someone's timezone from their menu, and read the timezones people shared on timezone.creations.works. A port of Equicord's Timezones.",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/timezones",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "8cf4b9215c74f49ea15a4964aa149015f0f1e7dbfd2100a4c7c110d65bee3928",
+  "category": "Utility",
+  "tags": [
+    "time",
+    "timezones",
+    "profiles"
+  ],
+  "ported_from": [
+    {
+      "mod": "Equicord",
+      "name": "Timezones",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/timezones"
+    }
+  ],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.timezones.webp",
+  "permissions": {
+    "capabilities": [
+      "storage",
+      "network",
+      "people.read"
+    ],
+    "network": [
+      "timezone.creations.works"
+    ]
+  },
+  "import": {
+    "settings": {
+      "Equicord": {
+        "databaseUrl": "database_url"
+      }
+    }
+  }
+}

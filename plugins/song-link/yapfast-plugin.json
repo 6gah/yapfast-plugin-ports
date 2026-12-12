@@ -1,0 +1,268 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.song-link",
+  "name": "Song Link",
+  "version": "1.0.0",
+  "description": "Under a Spotify, Apple Music, YouTube Music or Tidal link, shows buttons that open the same song on the other streaming services, found through song.link. /songlink looks any music link up. Heads up: each link you see is sent to song.link to be looked up. A port of Equicord's SongLink.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/song-link",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 96,
+    "storage_bytes": 1048576
+  },
+  "activation": {
+    "on": [
+      "decorate",
+      "command"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "messages.read",
+      "network",
+      "open.app",
+      "storage"
+    ],
+    "network": [
+      "api.song.link"
+    ],
+    "schemes": [
+      "https",
+      "spotify",
+      "itunes",
+      "music",
+      "tidal",
+      "deezer",
+      "soundcloud",
+      "pandora"
+    ]
+  },
+  "commands": [
+    {
+      "name": "songlink",
+      "description": "Find a music link on the other streaming services",
+      "options": [
+        {
+          "name": "url",
+          "type": "string",
+          "required": true,
+          "description": "A Spotify, Apple Music, YouTube, Tidal, Deezer or SoundCloud link"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "key": "country",
+      "type": "string",
+      "label": "User country",
+      "description": "Country used for lookup (Two letter country code)",
+      "default": "US",
+      "max_length": 2,
+      "pattern": "[A-Za-z]{2}",
+      "pattern_message": "Two letters."
+    },
+    {
+      "key": "metadata",
+      "type": "bool",
+      "label": "Include metadata",
+      "description": "Include the track title and artist name as a header.",
+      "default": true
+    },
+    {
+      "key": "show_amazon_music",
+      "type": "bool",
+      "label": "Amazon Music",
+      "description": "Show if available",
+      "default": true
+    },
+    {
+      "key": "show_spotify",
+      "type": "bool",
+      "label": "Spotify",
+      "description": "Show if available",
+      "default": true
+    },
+    {
+      "key": "native_spotify",
+      "type": "bool",
+      "label": "Open Spotify in the desktop app",
+      "default": true,
+      "when": {
+        "enable": {
+          "setting": "show_spotify",
+          "is": true
+        }
+      }
+    },
+    {
+      "key": "show_itunes",
+      "type": "bool",
+      "label": "iTunes",
+      "description": "Show if available",
+      "default": true
+    },
+    {
+      "key": "native_itunes",
+      "type": "bool",
+      "label": "Open iTunes in the desktop app",
+      "default": true,
+      "when": {
+        "enable": {
+          "setting": "show_itunes",
+          "is": true
+        }
+      }
+    },
+    {
+      "key": "show_apple_music",
+      "type": "bool",
+      "label": "Apple Music",
+      "description": "Show if available",
+      "default": true
+    },
+    {
+      "key": "native_apple_music",
+      "type": "bool",
+      "label": "Open Apple Music in the desktop app",
+      "default": true,
+      "when": {
+        "enable": {
+          "setting": "show_apple_music",
+          "is": true
+        }
+      }
+    },
+    {
+      "key": "show_youtube",
+      "type": "bool",
+      "label": "YouTube",
+      "description": "Show if available",
+      "default": true
+    },
+    {
+      "key": "show_youtube_music",
+      "type": "bool",
+      "label": "YouTube Music",
+      "description": "Show if available",
+      "default": true
+    },
+    {
+      "key": "show_google",
+      "type": "bool",
+      "label": "Google",
+      "description": "Show if available",
+      "default": true
+    },
+    {
+      "key": "show_google_store",
+      "type": "bool",
+      "label": "Google Music",
+      "description": "Show if available",
+      "default": true
+    },
+    {
+      "key": "show_pandora",
+      "type": "bool",
+      "label": "Pandora",
+      "description": "Show if available",
+      "default": true
+    },
+    {
+      "key": "show_deezer",
+      "type": "bool",
+      "label": "Deezer",
+      "description": "Show if available",
+      "default": true
+    },
+    {
+      "key": "show_tidal",
+      "type": "bool",
+      "label": "Tidal",
+      "description": "Show if available",
+      "default": true
+    },
+    {
+      "key": "show_amazon_store",
+      "type": "bool",
+      "label": "Amazon Store",
+      "description": "Show if available",
+      "default": true
+    },
+    {
+      "key": "show_soundcloud",
+      "type": "bool",
+      "label": "SoundCloud",
+      "description": "Show if available",
+      "default": true
+    },
+    {
+      "key": "show_napster",
+      "type": "bool",
+      "label": "Napster",
+      "description": "Show if available",
+      "default": true
+    },
+    {
+      "key": "show_yandex",
+      "type": "bool",
+      "label": "Yandex",
+      "description": "Show if available",
+      "default": true
+    },
+    {
+      "key": "show_spinrilla",
+      "type": "bool",
+      "label": "Spinrilla",
+      "description": "Show if available",
+      "default": true
+    },
+    {
+      "key": "show_audius",
+      "type": "bool",
+      "label": "Audius",
+      "description": "Show if available",
+      "default": true
+    },
+    {
+      "key": "show_audiomack",
+      "type": "bool",
+      "label": "Audiomack",
+      "description": "Show if available",
+      "default": true
+    },
+    {
+      "key": "show_anghami",
+      "type": "bool",
+      "label": "Anghami",
+      "description": "Show if available",
+      "default": true
+    },
+    {
+      "key": "show_boomplay",
+      "type": "bool",
+      "label": "Boomplay",
+      "description": "Show if available",
+      "default": true
+    },
+    {
+      "key": "show_bandcamp",
+      "type": "bool",
+      "label": "Bandcamp",
+      "description": "Show if available",
+      "default": true
+    },
+    {
+      "key": "native",
+      "type": "bool",
+      "label": "Open every service in its desktop app",
+      "description": "Also the services without their own switch above, when song.link knows their app's address.",
+      "default": false
+    }
+  ]
+}

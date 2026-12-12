@@ -1,0 +1,13 @@
+# Image Zoom: four settings that become the viewer's wheel-zoom options; no surface of its own.
+room: general
+steps:
+  - assert: {no_fault: true}
+  - setting: {key: invert_scroll, value: false}
+  - setting: {key: zoom_speed, value: 2}
+  - setting: {key: max_zoom, value: 30}
+  - assert: {no_fault: true}
+  - setting: {key: wheel_zoom, value: false}
+  - assert: {no_fault: true}
+  - setting: {key: wheel_zoom, value: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

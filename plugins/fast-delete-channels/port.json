@@ -1,0 +1,49 @@
+{
+  "original": [
+    {
+      "name": "FastDeleteChannels",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c/src/equicordplugins/fastDeleteChannels",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "thororen"
+      ],
+      "commit": "8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c"
+    }
+  ],
+  "category": "Servers",
+  "tags": [
+    "channels",
+    "servers",
+    "utility"
+  ],
+  "icon": {
+    "symbol": "trash-2",
+    "colour": "#7c5cd6"
+  },
+  "differs": [
+    "Checked against Yapfast's own features: a channel's menu has Delete Channel with Yapfast's confirmation (place_menus.rs), but there is no quick trash button on the channel list's rows, so the plugin is ported.",
+    "The original shows a red trash icon on each row while a key (Ctrl+Shift+Z by default, any key with Ctrl, Shift and Alt switches) is HELD. A plugin hears a keybind once, not its release, so the key in Settings > Keybinds (default Ctrl+Shift+Z) flips the Show the trash buttons switch instead, and the original's key, Ctrl, Shift and Alt settings are gone: you set the keys in Keybinds.",
+    "The trash is a button on the channel list's rows (ui.mark_row), drawn like Create invite and Open chat while the pointer is on the row, for the open server's channels (a switch marks every server's). The original draws it only for channels you have Manage Channels on; the row doesn't know that, so Discord's refusal is shown in a note. Threads' rows and categories get no button: a thread's row isn't one a plugin can mark apart.",
+    "The original deletes with no question. That stays the default; Ask before deleting shows a confirmation first. Deleting a channel can't be undone."
+  ],
+  "notes": [
+    "Deleting a channel can't be undone and the default asks nothing: turn on Ask before deleting if you want a question first."
+  ],
+  "status": "ported",
+  "import": {
+    "names": {
+      "Equicord": [
+        "FastDeleteChannels"
+      ]
+    },
+    "settings": {
+      "Equicord": {
+        "keyBind": "key_bind",
+        "reqCtrl": "req_ctrl",
+        "reqShift": "req_shift",
+        "reqAlt": "req_alt"
+      }
+    }
+  }
+}

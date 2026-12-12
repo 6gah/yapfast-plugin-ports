@@ -1,0 +1,20 @@
+# Unread Count Badge: messages arriving in a room that isn't open count up as a badge on its sidebar row (ui.mark_row),
+# opening the room takes it away. The row's number is in the screen text.
+room: general
+steps:
+  - wait: 500
+  - assert: {ui_contains: "1+"}
+  - event: {kind: message_create, author: Marcus, body: "one", room: bot-spam}
+  - event: {kind: message_create, author: Bob, body: "two", room: bot-spam}
+  - event: {kind: message_create, author: Bob, body: "three", room: bot-spam}
+  - wait: 500
+  - assert: {no_fault: true}
+  - open: bot-spam
+  - wait: 500
+  - assert: {no_fault: true}
+  - setting: {key: limit, value: true}
+  - setting: {key: show_muted, value: true}
+  - setting: {key: dms, value: false}
+  - setting: {key: tone, value: success}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

@@ -1,0 +1,36 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.edit-channels",
+  "name": "Edit Channels",
+  "version": "1.1.0",
+  "description": "Rename a channel, a category or a DM for your own eyes, and give it a colour. Right-click it and choose Local channel settings, or pick one on the plugin's page. The new name shows in the sidebar and for the channel's mentions in messages; Discord and everyone else keep seeing the real one, and Reset takes it back. A port of BetterDiscord's EditChannels.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/edit-channels",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 48 },
+  "activation": { "on": ["startup", "menu", "decorate", "event:room_selected"] },
+  "permissions": {
+    "capabilities": ["servers.read", "messages.read", "messages.filter", "channels.decorate", "ui.modify", "storage"]
+  },
+  "menus": [
+    { "target": "channel", "label": "Local channel settings", "action": "edit", "icon": "pencil" },
+    { "target": "channel", "label": "Reset local channel settings", "action": "reset", "icon": "pencil-off" },
+    { "target": "thread", "label": "Local channel settings", "action": "edit", "icon": "pencil" },
+    { "target": "thread", "label": "Reset local channel settings", "action": "reset", "icon": "pencil-off" },
+    { "target": "group_dm", "label": "Local channel settings", "action": "edit", "icon": "pencil" },
+    { "target": "group_dm", "label": "Reset local channel settings", "action": "reset", "icon": "pencil-off" },
+    { "target": "category", "label": "Local category settings", "action": "edit", "icon": "pencil" },
+    { "target": "category", "label": "Reset local category settings", "action": "reset", "icon": "pencil-off" }
+  ],
+  "settings": [
+    { "key": "h_general", "type": "heading", "label": "Look" },
+    { "key": "change_channel_name", "type": "bool", "label": "Colour the name", "description": "The channel's, thread's or DM's name in the list, and a category's heading, in the colour you chose.", "default": true },
+    { "key": "change_channel_icon", "type": "bool", "label": "Colour the channel icon", "description": "A # mark in the colour you chose after the channel's name (the original colours the icon itself).", "default": true },
+    { "key": "add_original_tooltip", "type": "bool", "label": "Add original tooltip", "description": "Hovering over a renamed channel also says the name Discord gives it.", "default": true },
+    { "key": "h_places", "type": "heading", "label": "Change channels in" },
+    { "key": "channel_list", "type": "bool", "label": "Channel and DM list", "description": "The sidebar's channels, categories, threads and the DM list.", "default": true },
+    { "key": "mentions", "type": "bool", "label": "Mentions", "description": "A channel mentioned in a message reads with its new name. The mention becomes plain words, so it no longer opens the channel.", "default": true }
+  ]
+}

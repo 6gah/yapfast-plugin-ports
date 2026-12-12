@@ -1,0 +1,44 @@
+# Random Voice: the button over the account joins a random voice channel that has people in it (notice names it); filters
+# that nothing meets say "Failed to find a voice channel."; the filters button opens the original's menu as a dialog whose
+# switches change the settings; when everyone else leaves your call a notice offers to find another one.
+room: general
+steps:
+  - wait: 500
+  - setting: {key: notify_join, value: true}
+  - press: {slot: account.panel, button: random}
+  - wait: 600
+  - assert: {ui_contains: "Joining a random voice channel", no_fault: true}
+  - setting: {key: user_amount, value: 15}
+  - press: {slot: account.panel, button: random}
+  - wait: 600
+  - assert: {ui_contains: "Failed to find a voice channel."}
+  - setting: {key: user_amount, value: 0}
+  - setting: {key: vc_limit_operation, value: less}
+  - setting: {key: vc_limit, value: 10}
+  - press: {slot: account.panel, button: random}
+  - wait: 600
+  - assert: {ui_contains: "Failed to find a voice channel."}
+  - setting: {key: vc_limit_operation, value: more}
+  - setting: {key: self_deafen, value: true}
+  - press: {slot: account.panel, button: random}
+  - wait: 600
+  - assert: {ui_contains: "Joining a random voice channel", no_fault: true}
+  - setting: {key: self_deafen, value: false}
+  - setting: {key: user_amount, value: 3}
+  - press: {slot: account.panel, button: filters}
+  - wait: 300
+  - assert: {slot_contains: {dialog: "Join settings"}}
+  - shot: filters
+  - press: {slot: dialog, button: "t:leave_empty"}
+  - press: {slot: dialog, button: "t:prioritize_friends"}
+  - wait: 300
+  - event: {kind: voice_state, payload: {room: "$room:Lounge", server: "$server", phase: connected, people: [{id: "1400000000000000001", name: Me, own: true}, {id: "$person:Marcus", name: Marcus, own: false}]}}
+  - event: {kind: voice_state, payload: {room: "$room:Lounge", server: "$server", phase: connected, people: [{id: "1400000000000000001", name: Me, own: true}]}}
+  - wait: 400
+  - assert: {ui_contains: "Everyone left"}
+  - setting: {key: user_amount, value: 0}
+  - click: "Find one"
+  - wait: 600
+  - assert: {ui_contains: "Joining a random voice channel", no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

@@ -1,0 +1,47 @@
+{
+  "original": [
+    {
+      "name": "ServerListIndicators",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/ff5810de5ac334c912321d7528d6d923d28c2db5/src/plugins/serverListIndicators",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Rini"
+      ],
+      "commit": "ff5810de5ac334c912321d7528d6d923d28c2db5"
+    }
+  ],
+  "category": "Servers",
+  "tags": [
+    "servers",
+    "friends",
+    "rail"
+  ],
+  "icon": {
+    "symbol": "chart-bar",
+    "colour": "#7c5cd6"
+  },
+  "differs": [
+    "Checked: not built in (searched crates/yapfast-iced/src/rail, sidebar, settings pages): the rail shows no friend or server count.",
+    "The original draws two lines of small uppercase text above the server list (\"12 ONLINE\", \"34 SERVERS\"). Yapfast's rail takes buttons, not text, so each count is one of the plugin's own rail buttons at the rail's foot, with the number in its pill and the words (\"12 online\", \"34 servers\") as its label and tooltip. Pressing a button reads the count again. The pill is drawn in the host's own pill colour, not the plugin's tone.",
+    "The original counts friends whose status is not offline from Discord's presence store. Yapfast tells a plugin about a status change only for the open conversation's members, so the plugin asks each friend's sign-in clients with people.platforms (one call per 200 friends) on a timer (60 seconds by default, 15 to 600) and counts a friend with any client online, idle or Do Not Disturb.",
+    "The original's server count adds pending server join requests to the servers you are in; Yapfast has no join request list, so it is the servers you are in.",
+    "Added: idle and Do Not Disturb friends can be left out of the count, and how often it is read can be chosen.",
+    "Cost: one servers.list and one people.friends per read, plus one people.platforms per 200 friends, every refresh interval; nothing between reads."
+  ],
+  "notes": [],
+  "status": "ported",
+  "import": {
+    "names": {
+      "Vencord": [
+        "ServerListIndicators"
+      ]
+    },
+    "settings": {
+      "Vencord": {
+        "mode": "mode"
+      },
+      "Equicord": "Vencord"
+    }
+  }
+}

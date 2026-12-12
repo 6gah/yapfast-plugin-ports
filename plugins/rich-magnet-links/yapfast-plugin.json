@@ -1,0 +1,34 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.rich-magnet-links",
+  "name": "Rich Magnet Links",
+  "version": "1.1.0",
+  "description": "Shows each magnet link in a message as the file's name in place of the long link (on your screen only; copying or replying takes the real text), with its size, hash and trackers in a card under the message with Copy and Open in your torrent app. Opening one hands it to the app your system opens magnet links with, after Yapfast asks. A port of Equicord's RichMagnetLinks.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/rich-magnet-links",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 64 },
+  "activation": { "on": ["startup", "decorate"] },
+  "permissions": {
+    "capabilities": ["messages.read", "messages.filter", "open.app", "clipboard.write"],
+    "schemes": ["magnet"]
+  },
+  "settings": [
+    { "key": "show", "type": "select", "label": "Show each magnet link", "description": "In a card under the message with buttons, as one line under the text, or only by highlighting its text.", "default": "card",
+      "options": [{ "value": "card", "label": "A card with buttons" }, { "value": "line", "label": "One line under it" }, { "value": "mark", "label": "Only highlight its text" }] },
+    { "key": "replace", "type": "bool", "label": "Show the file's name in place of the link", "description": "As the original's pill does. Only on your screen: copying or replying takes the real link. A link over 500 characters keeps its words.", "default": true },
+    { "key": "highlight", "type": "bool", "label": "Highlight a link's text, with the file's name on hover", "description": "For a link that stays as text, such as one over 500 characters.", "default": false },
+    { "key": "hash", "type": "bool", "label": "Show the info hash", "default": false,
+      "when": { "show": { "setting": "show", "is": "card" } } },
+    { "key": "trackers", "type": "bool", "label": "List the trackers", "description": "Off, the card says how many there are.", "default": false,
+      "when": { "show": { "setting": "show", "is": "card" } } },
+    { "key": "open", "type": "bool", "label": "An Open button", "description": "Hands the link to the app your system opens magnet links with, after Yapfast asks.", "default": true,
+      "when": { "show": { "setting": "show", "is": "card" } } },
+    { "key": "copy", "type": "bool", "label": "A Copy button", "default": false,
+      "when": { "show": { "setting": "show", "is": "card" } } },
+    { "key": "most", "type": "integer", "label": "Most magnet links shown under one message", "default": 4, "min": 1, "max": 8 },
+    { "key": "own", "type": "bool", "label": "In your own messages too", "default": true }
+  ]
+}

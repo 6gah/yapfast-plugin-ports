@@ -1,0 +1,26 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.voice-stats",
+  "name": "Voice Stats",
+  "version": "1.0.0",
+  "description": "Counts how long you spend in voice calls with each person, while you are in the call together, and shows it on their profile and in a Voice time together menu row. /voicestats lists the people you have talked with the longest. Everything stays on this computer. A port of Equicord's VoiceStats.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/voice-stats",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 64, "storage_bytes": 1048576 },
+  "activation": { "on": ["startup", "command", "menu", "event:voice_state", "event:profile_open"] },
+  "permissions": { "capabilities": ["voice.read", "people.read", "storage"] },
+  "menus": [{ "target": "user", "label": "Voice time together", "icon": "clock", "action": "together" }],
+  "commands": [
+    { "name": "voicestats", "description": "List the people you have spent the most time in calls with",
+      "options": [{ "name": "search", "type": "string", "description": "A name or an ID" }] },
+    { "name": "voicestats-reset", "description": "Forget all voice time" }
+  ],
+  "settings": [
+    { "key": "profile", "type": "bool", "label": "Show it on profiles", "description": "Adds a line to the profile of anyone you've spent call time with.", "default": true },
+    { "key": "top", "type": "integer", "label": "People listed by /voicestats", "default": 10, "min": 3, "max": 30 },
+    { "key": "alone", "type": "bool", "label": "Count time when it is only the two of you", "description": "Off counts only calls with three people or more.", "default": true }
+  ]
+}

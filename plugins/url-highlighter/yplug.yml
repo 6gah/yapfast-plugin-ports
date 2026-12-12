@@ -1,0 +1,33 @@
+# URL Highlighter (fix 44a1288: a server's menu hands discord:<guild>, the scope stores the bare guild). yplug cannot
+# add a pattern row, so no link is coloured here; this drives the scope part: the server and channel menu rows put the
+# place on the page's skip list, the "keep to" mode flips the meaning, a second pick of the opposite row takes it off.
+room: general
+steps:
+  - wait: 400
+  - menu: {target: server, row: "Don't highlight URLs here"}
+  - wait: 400
+  - assert: {slot_contains: {settings.page: "remove.servers.0"}, no_fault: true}
+  # the server is kept by its bare guild id (44a1288), not discord:<guild>
+  - assert: {slot_contains: {settings.page: 'tip=\"1500000000000000100\"'}}
+  - menu: {target: channel, row: "Don't highlight URLs here"}
+  - wait: 400
+  - assert: {slot_contains: {settings.page: "remove.channels.0"}}
+  # the channel's tooltip is its bare snowflake, never the discord:<guild>:<channel> room id
+  - assert: {slot_contains: {settings.page: 'tip=\"3102\"'}}
+  - menu: {target: server, row: "Highlight URLs here"}
+  - wait: 400
+  # the server is off the skip list again (the channel stays on it)
+  - assert: {no_fault: true, slot_contains: {settings.page: "None yet, so links are pointed out in all of them."}}
+  - assert: {slot_contains: {settings.page: "remove.channels.0"}}
+  - setting: {key: scope, value: allow}
+  - wait: 300
+  # "keep to" mode: the same list now names the only places, and an empty server list means nowhere
+  - assert: {slot_contains: {settings.page: "None yet. Links are pointed out nowhere until you add one."}}
+  - menu: {target: channel, row: "Highlight URLs here"}
+  - wait: 400
+  - assert: {slot_contains: {settings.page: "Only in these"}}
+  - assert: {slot_contains: {settings.page: "remove.channels.0"}}
+  - setting: {key: list, value: card}
+  - setting: {key: plain, value: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

@@ -1,0 +1,8 @@
+# Fix File Extensions: renames on attach (uploads.intercept). NOTE: yplug cannot attach a file, so the rename itself is covered by the
+# unit test and the harness test; here the plugin must start, accept its settings (built-in list on/off) and leave nothing behind.
+room: general
+steps:
+  - setting: {key: defaults, value: false}
+  - setting: {key: defaults, value: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

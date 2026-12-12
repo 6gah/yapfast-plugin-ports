@@ -1,0 +1,21 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.more-quick-reactions",
+  "name": "More Quick Reactions",
+  "version": "1.0.0",
+  "description": "One-click reactions of your own choosing: the first two on a message's hover bar and up to four more as rows in its menu. Reacting again with the same emoji takes yours back. A port of Vencord's MoreQuickReactions.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/more-quick-reactions",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 48 },
+  "activation": { "on": ["startup", "event:room_selected"] },
+  "permissions": { "capabilities": ["messages.send", "servers.read"] },
+  "settings": [
+    { "key": "emojis", "type": "string", "label": "Reactions", "description": "Emoji separated by spaces. The first two go on the hover bar, the next four in the message's menu. A custom emoji is written name:id.", "default": "👍 ❤️ 😂 😮 😢 🔥", "max_length": 400 },
+    { "key": "reaction_count", "type": "slider", "label": "Number of reactions", "description": "The first two go on the hover bar and the rest in the message's menu.", "default": 5, "min": 0, "max": 6, "step": 1 },
+    { "key": "bar", "type": "bool", "label": "Show them on the hover bar", "default": true },
+    { "key": "menu", "type": "bool", "label": "Show the rest in the message menu", "default": true }
+  ]
+}

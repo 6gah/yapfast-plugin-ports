@@ -1,0 +1,111 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.reaction-timestamps",
+  "name": "Reaction Timestamps",
+  "version": "1.0.1",
+  "description": "Remembers when each reaction was added while Yapfast is open and shows it: a Reaction times row on a message's menu opens a list of each person's reaction, their name, username and the time (\"ada at 29 Nov 2026, 01:02:03\"). Only reactions added while Yapfast was open have a time, as in the original. A port of Equicord's ReactionTimestamps.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/reaction-timestamps",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {
+    "on": [
+      "startup",
+      "menu",
+      "event:reaction_add",
+      "event:reaction_remove"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "messages.read",
+      "people.read",
+      "storage"
+    ]
+  },
+  "settings": [
+    {
+      "key": "show_date",
+      "type": "bool",
+      "label": "Show the date",
+      "description": "The original shows the date and the time; off shows only the time.",
+      "default": true
+    },
+    {
+      "key": "show_seconds",
+      "type": "bool",
+      "label": "Show seconds",
+      "default": true
+    },
+    {
+      "key": "clock",
+      "type": "select",
+      "label": "Clock",
+      "description": "Follow the language is what the original does: 12 hours in US English, 24 hours elsewhere.",
+      "default": "auto",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Follow the language"
+        },
+        {
+          "value": "24",
+          "label": "24 hours"
+        },
+        {
+          "value": "12",
+          "label": "12 hours"
+        }
+      ]
+    },
+    {
+      "key": "date_order",
+      "type": "select",
+      "label": "Date order",
+      "description": "Follow the language is what the original does: Nov 29, 2026 in US English, 29 Nov 2026 elsewhere.",
+      "default": "auto",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Follow the language"
+        },
+        {
+          "value": "mdy",
+          "label": "Nov 29, 2026"
+        },
+        {
+          "value": "dmy",
+          "label": "29 Nov 2026"
+        }
+      ]
+    },
+    {
+      "key": "keep",
+      "type": "slider",
+      "label": "Reactions remembered",
+      "description": "The original remembers 2000; the oldest are forgotten first.",
+      "default": 2000,
+      "min": 100,
+      "max": 20000,
+      "step": 100
+    },
+    {
+      "key": "remember_across_restarts",
+      "type": "bool",
+      "label": "Keep times after Yapfast closes",
+      "description": "Stores the times on this computer; off forgets them when the plugin stops, as the original does.",
+      "default": false
+    }
+  ],
+  "menus": [
+    {
+      "target": "message",
+      "label": "Reaction times",
+      "action": "times",
+      "icon": "clock"
+    }
+  ]
+}

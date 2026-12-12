@@ -1,0 +1,15 @@
+[package]
+name = "auto-dnd-while-playing"
+version = "1.0.1"
+description = "Switch your status while a game runs, and put it back after."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true

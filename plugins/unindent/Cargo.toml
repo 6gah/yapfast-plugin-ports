@@ -1,0 +1,15 @@
+[package]
+name = "unindent"
+version = "1.0.0"
+description = "Trims the shared leading indentation inside the code blocks you send, so pasted code is not pushed to the right. A port of Vencord's Unindent."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true

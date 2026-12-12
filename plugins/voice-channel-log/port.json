@@ -1,0 +1,55 @@
+{
+  "original": [
+    {
+      "name": "VoiceChannelLog",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/voiceChannelLog",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Sqaaakoi",
+        "thororen",
+        "verticalsync.",
+        "Moxxie",
+        "fres",
+        "Amy"
+      ]
+    }
+  ],
+  "category": "Voice",
+  "tags": [
+    "voice",
+    "log"
+  ],
+  "icon": {
+    "symbol": "history",
+    "colour": "#2fa66a"
+  },
+  "differs": [
+    "Not logged: soundboard sounds and embedded activities, which Yapfast does not tell plugins about, so Log Soundboard, Log Activity, Soundboard File Type and Soundboard Volume aren't offered.",
+    "The log opens from a button in the call's controls (or with /vclog) rather than the call header, and is kept per channel on this computer.",
+    "People already in the call when you join are logged as already here.",
+    "Only the call you are in is logged; Yapfast tells plugins nothing about other voice channels.",
+    "Each entry shows the person's initial instead of their avatar (Yapfast's call state carries no avatars), and a muted Yapfast icon for the kind of event (an arrow in or out, a slashed microphone or speaker, a picture for a camera, an eye for a screen) instead of the original's coloured ones, with the time and how far into the call it is (\"12m into the call\") at the row's end instead of before the icon.",
+    "Times are in this computer's time zone, as Yapfast tells it; a switch turns that off for hours from UTC of your own.",
+    "Added: logging people's own mutes and deafens apart from server ones, leaving out what you do yourself, and how many entries a channel keeps."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Equicord": {
+        "logSoundboard": {
+          "note": "impossible: Yapfast sends no soundboard events. needs-host-API: soundboard_play event"
+        },
+        "logActivity": {
+          "note": "impossible: Yapfast sends no embedded-activity events. needs-host-API: voice activity_start event"
+        },
+        "soundboardFileType": {
+          "note": "impossible: see logSoundboard"
+        },
+        "soundboardVolume": {
+          "note": "impossible: see logSoundboard"
+        }
+      }
+    }
+  }
+}

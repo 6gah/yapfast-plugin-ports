@@ -1,0 +1,21 @@
+# Unit Converter: the hover bar's Convert units button converts the message's own text and draws it under the message with a
+# Dismiss (the fixture's message may have no units, so it shows the same words; asserted on the decoration, since the
+# sandbox timeline opens at the unread line and that message is below the fold); /convert does the original's rules on
+# "5 km, 20 C, 3 lb" with digits=1: 3.1mi, 68.0°F and, with weights switched off, the pounds left as they are.
+room: general
+steps:
+  - wait: 300
+  - hover: {of: last-other, button: ""}
+  - wait: 500
+  - assert: {decoration_contains: "Dismiss", no_fault: true}
+  - setting: {key: digits, value: 1}
+  - setting: {key: weight, value: false}
+  - wait: 300
+  - command: {name: convert, options: {text: "5 km, 20 C, 3 lb"}}
+  - wait: 400
+  - assert: {ui_contains: "3.1mi", ui_not_contains: "kg"}
+  - assert: {ui_contains: "68.0°F"}
+  - setting: {key: button, value: false}
+  - wait: 300
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

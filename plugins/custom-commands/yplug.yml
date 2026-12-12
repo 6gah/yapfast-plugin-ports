@@ -1,0 +1,25 @@
+# Custom Commands: /tag-add makes a tag, /tag sends it to the conversation it was typed in (arguments filled),
+# private shows only to you, /tag-delete removes it, and the inline prefix expands ;;name as you send.
+room: general
+steps:
+  - command: {name: tag-add, options: {name: hi, text: "hello {{who=there}}, mood {{mood=ok}}"}}
+  - assert: {ui_contains: "Saved the tag"}
+  - command: {name: tags}
+  - assert: {ui_contains: "Your tags"}
+  - command: {name: tag, options: {name: hi, private: true}}
+  - assert: {ui_contains: "hello there, mood ok", wire_count: 0}
+  - command: {name: tag-add, options: {name: tmp, text: "gone soon"}}
+  - command: {name: tag-delete, options: {name: tmp}}
+  - assert: {ui_contains: "Removed the tag"}
+  - command: {name: tag, options: {name: tmp}}
+  - assert: {ui_contains: "No tag called"}
+  - command: {name: tag, options: {name: nothere}}
+  - assert: {ui_contains: "No tag called"}
+  - setting: {key: inline, value: ";;"}
+  - send: "well ;;hi friend"
+  - assert: {wire_contains: "well hello there, mood ok friend", wire_not_contains: "{{"}
+  - command: {name: tag, options: {name: hi, args: "who=Ada"}}
+  - wait: 300
+  - assert: {wire_contains: "hello Ada, mood ok"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

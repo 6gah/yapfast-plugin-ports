@@ -1,0 +1,38 @@
+{
+  "original": [
+    {
+      "name": "KeywordNotify",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/keywordNotify",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "camila314",
+        "x3rt",
+        "benjas333"
+      ]
+    }
+  ],
+  "category": "Notifications",
+  "tags": [
+    "notifications",
+    "keywords"
+  ],
+  "icon": {
+    "symbol": "text-select",
+    "colour": "#e0553f"
+  },
+  "differs": [
+    "Matches are shown as a toast (the author's avatar, their name and the channel, and the message; a click opens it) and listed by /keyword-log; the original marks them as mentions, so Discord notifies, and lists them in an extra Keywords tab of the inbox, which Yapfast has no place for.",
+    "Regular expressions are Rust's regex-lite syntax: no lookaround. Only a message's text is matched, not its embeds, and only as it arrives, not when edited or loaded later.",
+    "Added: not for the conversation on screen, and a system notification as well.",
+    "Keywords is the original's editor on the plugin's page: one Keyword Entry at a time is open (the rest are one row each), with its pattern, Ignore Case, Ignore Bots, List priority, and a Whitelist and Blacklist of people, channels and servers picked by name with avatars and icons instead of one ID field per row. Entries of older versions (typed ids) are moved in once."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Equicord": {
+        "amountToKeep": "log_size"
+      }
+    }
+  }
+}

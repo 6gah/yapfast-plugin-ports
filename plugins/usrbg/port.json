@@ -1,0 +1,47 @@
+{
+  "original": [
+    {
+      "name": "USRBG",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/usrbg",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "AutumnVN",
+        "katlyn",
+        "pylix",
+        "TheKodeToad"
+      ]
+    }
+  ],
+  "category": "Appearance",
+  "tags": [
+    "profiles",
+    "banners"
+  ],
+  "icon": {
+    "symbol": "image",
+    "colour": "#d4559a"
+  },
+  "differs": [
+    "Vencord downloads USRBG's whole list (6 MB, 212,000 people); a Yapfast plugin's answer carries at most 752 KiB, so each person is checked with a HEAD request when first shown and remembered for a day.",
+    "No Nitro-banner preference: Yapfast doesn't tell a plugin whether someone has a banner of their own.",
+    "No voice chat backgrounds (the original's Voice Background): Yapfast has no plugin surface on voice tiles."
+  ],
+  "notes": [
+    "Yapfast draws a plugin's identity answers on the profile card only, so far; the author line, member list and DMs still show Discord's own.",
+    "A banner found after the card opened is drawn at once: the plugin asks Yapfast to look again."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Vencord": {
+        "nitroFirst": {
+          "note": "dropped: a person's own Nitro banner isn't told apart from none; leftover (people.profile banner)"
+        },
+        "voiceBackground": {
+          "note": "impossible: the call tiles are Yapfast's. needs-host-API: voice tile background"
+        }
+      }
+    }
+  }
+}

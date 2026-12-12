@@ -1,0 +1,23 @@
+# Song Link (THIN): /songlink looks the link up on song.link (stubbed) and shows the card in a dialog: the song
+# heading and a button per service; a service switched off in the settings is left out; the country goes into the lookup. The chat-row card
+# (decorate) can't be driven: events don't add rows and the fixture has no Spotify/Apple/YouTube Music/Tidal
+# TRACK link (yplug needs: such a message in the rich fixture).
+room: general
+net:
+  "https://api.song.link/": {status: 200, body: '{"linksByPlatform":{"spotify":{"url":"https://open.spotify.com/track/abc","nativeAppUriDesktop":"spotify:track:abc"},"appleMusic":{"url":"https://music.apple.com/us/album/x/1"},"youtubeMusic":{"url":"https://music.youtube.com/watch?v=abc"}},"entitiesByUniqueId":{"SPOTIFY_SONG::abc":{"title":"Midnight Test","artistName":"Yplug Band"}}}'}
+steps:
+  - wait: 300
+  - setting: {key: show_apple_music, value: false}
+  - wait: 300
+  - setting: {key: show_spotify, value: false}
+  - wait: 300
+  - setting: {key: country, value: gb}
+  - wait: 300
+  - command: {name: songlink, options: {url: "https://open.spotify.com/track/6GyFP1nfCDB8lbD2bG0Hq9"}}
+  - wait: 1000
+  - assert: {net_contains: "api.song.link/v1-alpha.1/links?url=", ui_contains: "Midnight Test - Yplug Band"}
+  - assert: {net_contains: "userCountry=GB", slot_contains: {dialog: "button #dlg.youtubeMusic"}}
+  - assert: {ui_contains: "YouTube Music", ui_not_contains: "Spotify"}
+  - assert: {ui_not_contains: "Apple Music"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

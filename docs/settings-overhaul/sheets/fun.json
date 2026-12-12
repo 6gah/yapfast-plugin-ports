@@ -1,0 +1,177 @@
+[
+ {
+  "port": "oneko",
+  "folder": "plugins/oneko",
+  "original": [
+   {
+    "name": "oneko",
+    "mod": "Vencord",
+    "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/oneko",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Ven",
+     "adryd"
+    ]
+   },
+   {
+    "name": "oneko.js",
+    "mod": "oneko.js (loaded by Vencord)",
+    "url": "https://github.com/adryd325/oneko.js",
+    "license": "MIT",
+    "authors": [
+     "adryd"
+    ]
+   },
+   {
+    "name": "oneko (Unix) 1.2.sakura.5: tora and dog bitmaps",
+    "mod": "oneko for X11",
+    "url": "http://www.daidouji.com/oneko/",
+    "license": "public domain",
+    "authors": [
+     "Tatsuya Kato",
+     "Masayuki Koba (xneko)"
+    ]
+   },
+   {
+    "name": "spicetify-oneko (Maia, Vaporwave)",
+    "mod": "Spicetify",
+    "url": "https://github.com/kyrie25/spicetify-oneko",
+    "license": "MIT repository; the two sheets' licence unclear",
+    "authors": [
+     "kyrie25",
+     "maia.crimew.gay",
+     "nya.rest"
+    ]
+   },
+   {
+    "name": "neko-ts breeds",
+    "mod": "neko-ts",
+    "url": "https://github.com/ABSanthosh/neko-ts",
+    "license": "MIT repository; the breeds' licence unclear",
+    "authors": [
+     "ABSanthosh",
+     "Neko98 / webneko breed artists"
+    ]
+   },
+   {
+    "name": "oneko_db (lots-o-nekos)",
+    "mod": "lots-o-nekos",
+    "url": "https://github.com/raynepaws/oneko_db",
+    "license": "no licence; unclear",
+    "authors": [
+     "raynepaws",
+     "coolesding/onekocord"
+    ]
+   },
+   {
+    "name": "oneko 1.2.sakura.5: BSD daemon, Sakura, Tomoyo",
+    "mod": "oneko for X11",
+    "url": "http://www.daidouji.com/oneko/",
+    "license": "BSD daemon \u00a9 Marshall Kirk McKusick; Sakura and Tomoyo \u00a9 CLAMP; unclear",
+    "authors": [
+     "Kiichiroh Mukose",
+     "Akihiro Kayama"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/oneko",
+  "original_shown": "docs/settings-overhaul/refs/oneko/notes.md"
+ },
+ {
+  "port": "ingtoninator",
+  "folder": "plugins/ingtoninator",
+  "original": [
+   {
+    "name": "Ingtoninator",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/ingtoninator",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "zyqunix",
+     "BioTomateDE"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/ingtoninator",
+  "original_shown": "docs/settings-overhaul/refs/ingtoninator/notes.md"
+ },
+ {
+  "port": "talk-in-reverse",
+  "folder": "plugins/talk-in-reverse",
+  "original": [
+   {
+    "name": "TalkInReverse",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/talkInReverse",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Tolgchu"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/talk-in-reverse",
+  "original_shown": "docs/settings-overhaul/refs/talk-in-reverse/notes.md"
+ },
+ {
+  "port": "more-commands",
+  "folder": "plugins/more-commands",
+  "original": [
+   {
+    "name": "MoreCommands",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/moreCommands",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "ArjixWasTaken",
+     "Amy",
+     "Samu",
+     "zyqunix",
+     "Shady Goat",
+     "thororen",
+     "Korbo",
+     "verticalsync.",
+     "Samwich",
+     "Fafa",
+     "Jacob.Tm",
+     "voidbbg"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/more-commands",
+  "original_shown": "docs/settings-overhaul/refs/more-commands/notes.md"
+ },
+ {
+  "port": "trivia-ai",
+  "folder": "plugins/trivia-ai",
+  "original": [
+   {
+    "name": "TriviaAI",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/triviaAI",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "yash"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/trivia-ai",
+  "original_shown": "docs/settings-overhaul/refs/trivia-ai/notes.md"
+ },
+ {
+  "port": "wiggly-text",
+  "folder": "plugins/wiggly-text",
+  "original": [
+   {
+    "name": "WigglyText",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/wigglyText",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "nexpid"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/wiggly-text",
+  "original_shown": "docs/settings-overhaul/refs/wiggly-text/notes.md"
+ }
+]

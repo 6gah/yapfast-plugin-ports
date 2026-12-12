@@ -1,0 +1,14 @@
+# Hop On: a live message matching the pattern in the open room shows a toast (who said what, what it opens) with an Open button;
+# pressing it opens the url; own messages only count with the setting; mentions read as words in the toast.
+room: general
+steps:
+  - event: {kind: message_create, author: Marcus, body: "<@1400000000000000001> everyone hop on FN now"}
+  - assert: {slot_contains: {toast: "Marcus: @user everyone hop on FN now"}}
+  - assert: {ui_contains: "Opens Fortnite", ui_not_contains: "<@"}
+  - setting: {key: url, value: "steam://run/1"}
+  - event: {kind: message_create, author: Bob, body: "hop on fortnite??"}
+  - assert: {ui_contains: "Opens Steam"}
+  - press: {slot: toast, button: hop}
+  - assert: {ui_contains: "steam://run/1"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

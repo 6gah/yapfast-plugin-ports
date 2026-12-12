@@ -1,0 +1,30 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.clear-urls",
+  "name": "ClearURLs",
+  "version": "1.0.1",
+  "description": "Adds to the tracking removal Yapfast already does (utm_ tags, fbclid, gclid and the like, under Settings > Messages): ClearURLs' rules for 205 sites, referral tags, redirect links, and parameters of your own to always keep or remove, with a choice of where it works. The rule list is ClearURLs' own, fetched from GitHub each time the plugin starts, as Vencord's does. A port of Vencord's and Equicord's ClearURLs and BetterDiscord's LinkCleaner, trimmed to what Yapfast doesn't do itself.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/clear-urls",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 64 },
+  "activation": { "on": ["startup", "command"] },
+  "permissions": { "capabilities": ["messages.intercept", "servers.read", "storage", "network"], "network": ["raw.githubusercontent.com"] },
+  "commands": [
+    { "name": "clean-url", "description": "Show what ClearURLs would make of a link, without sending anything", "options": [{ "name": "url", "type": "string", "required": true }] }
+  ],
+  "settings": [
+    { "key": "edits", "type": "bool", "label": "Clean links in edits too", "description": "The same for a message you edit. Off, only new messages are cleaned.", "default": true },
+    { "key": "skip_code", "type": "bool", "label": "Leave code alone", "description": "Links inside inline code and code blocks go as you wrote them. Off, they are cleaned too, as the originals do.", "default": true },
+    { "key": "notify", "type": "bool", "label": "Say when a link was cleaned", "description": "A line at the top after a message goes out with cleaned links.", "default": false },
+    { "key": "whole_name", "type": "bool", "label": "Match whole parameter names", "description": "Off, as in Vencord: a rule matches a parameter when it is found anywhere in its name (the rule ei also takes out height). On, as ClearURLs itself does: only a parameter named exactly so.", "default": false },
+    { "key": "repair", "type": "bool", "label": "Mend broken queries", "description": "LinkCleaner's repair: a second ? in a link becomes &, and youtu.be/id&t=5 becomes youtu.be/id?t=5.", "default": true },
+    { "key": "referral", "type": "bool", "label": "Remove referral and affiliate tags", "description": "ClearURLs keeps these apart from tracking (Amazon's tag, a site's ref). Off, as in Vencord, they stay: they can be how a friend credits a link, or what makes it work.", "default": false },
+    { "key": "redirects", "type": "bool", "label": "Open redirect links", "description": "A link that only bounces you through a site (google.com/url?q=...) is swapped for the page it leads to. Off, as in Vencord and LinkCleaner.", "default": false },
+    { "key": "skip_sites", "type": "list", "label": "Sites to leave alone", "description": "Links on these sites, and their subdomains, are sent exactly as they are.", "max_rows": 256, "fields": [{ "key": "site", "type": "string", "label": "Site", "max_length": 253, "placeholder": "example.com" }, { "key": "on", "type": "bool", "label": "On", "default": true }] },
+    { "key": "keep", "type": "list", "label": "Parameters to always keep", "description": "Never taken out, whatever the rule list says. Leave the site empty for every site.", "max_rows": 256, "fields": [{ "key": "site", "type": "string", "label": "Site", "max_length": 253, "placeholder": "Any site" }, { "key": "param", "type": "string", "label": "Parameter", "max_length": 256, "placeholder": "t" }, { "key": "regex", "type": "bool", "label": "Regular expression" }, { "key": "on", "type": "bool", "label": "On", "default": true }] },
+    { "key": "custom", "type": "list", "label": "Parameters to always remove", "description": "Your own rules, on top of ClearURLs'. A parameter is matched by its whole name, ignoring case. Leave the site empty for every site.", "max_rows": 256, "fields": [{ "key": "site", "type": "string", "label": "Site", "max_length": 253, "placeholder": "Any site" }, { "key": "param", "type": "string", "label": "Parameter", "max_length": 256, "placeholder": "session_id" }, { "key": "regex", "type": "bool", "label": "Regular expression" }, { "key": "on", "type": "bool", "label": "On", "default": true }] }
+  ]
+}

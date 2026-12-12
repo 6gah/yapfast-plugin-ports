@@ -1,0 +1,28 @@
+# Message Translate: the menu row translates a message through the (stubbed) service and shows it under the message;
+# auto translate does it as messages appear; the people / place menus and the language / engine settings change it.
+room: general
+net:
+  "https://translate.googleapis.com/": {status: 200, body: '{"sentences":[{"trans":"hello from the yplug stub","orig":"x"}],"src":"fr"}'}
+steps:
+  - wait: 300
+  - setting: {key: auto_translate, value: false}
+  - menu: {target: message, of: last-other, row: "Translate this message"}
+  - wait: 800
+  - assert: {net_contains: "translate.googleapis.com", decoration_contains: "hello from the yplug stub"}
+  - menu: {target: message, of: last-other, row: "Remove this translation"}
+  - wait: 300
+  - menu: {target: user, of: Marcus, row: "Add or remove from Message Translate's people"}
+  - wait: 300
+  - menu: {target: channel, of: general, row: "Turn translating here on or off"}
+  - wait: 300
+  - setting: {key: target_language, value: de}
+  - wait: 1200
+  - setting: {key: show_original, value: both}
+  - wait: 1200
+  - menu: {target: message, of: last-other, row: "Translate this message"}
+  - wait: 800
+  - assert: {net_contains: "tl=de"}
+  # show_original=both: the original words are drawn under the translation (absent before)
+  - assert: {decoration_contains: "camp stove or nah"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

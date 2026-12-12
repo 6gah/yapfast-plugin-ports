@@ -1,0 +1,21 @@
+# In Role: the role menu, the server menu and /inrole ask Discord for the server's roles (bare guild id).
+# NOTE: yplug's discord_answers never reach the plugin (the answer is applied before the helper has the call),
+# so the dialog's copied mentions (<@id>) are covered by the harness test in_role_function, not here.
+room: general
+steps:
+  - wait: 800
+  - menu: {target: role, of: "1500000000000000100:1500000000000000201", row: "View members in role"}
+  - assert: {ask_contains: "ServerDetails"}
+  - key: escape
+  - command: {name: inrole, options: {role: "<@&1500000000000000201>"}}
+  - assert: {ask_contains: "ServerDetails { server: \\\"1500000000000000100\\\" }", no_fault: true}
+  - key: escape
+  - setting: {key: bots, value: false}
+  - setting: {key: offline, value: false}
+  - setting: {key: sort, value: name}
+  - setting: {key: counts, value: true}
+  - menu: {target: server, row: "Role members"}
+  - assert: {ask_contains: "ServerDetails", no_fault: true}
+  - key: escape
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

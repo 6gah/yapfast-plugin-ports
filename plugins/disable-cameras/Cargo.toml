@@ -1,0 +1,15 @@
+[package]
+name = "disable-cameras"
+version = "1.0.1"
+description = "Disables cameras in a call by default"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true

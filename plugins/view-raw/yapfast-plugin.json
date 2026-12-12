@@ -1,0 +1,45 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.view-raw",
+  "name": "ViewRaw",
+  "version": "1.0.0",
+  "description": "View and copy the raw data of a message, person, profile, conversation, server or role: a View raw row in their menus, and a button on a message's hover bar. A port of Vencord's and Equicord's ViewRaw.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/view-raw",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 48 },
+  "activation": { "on": ["startup", "menu", "event:room_selected"] },
+  "permissions": { "capabilities": ["clipboard.write", "messages.read", "people.read", "servers.read"] },
+  "menus": [
+    { "target": "message", "icon": "code", "label": "View raw", "action": "message", "when": { "setting": { "setting": "message_menu", "is": true } } },
+    { "target": "message", "icon": "copy", "label": "Copy raw content", "action": "message_copy", "when": { "setting": { "setting": "message_menu", "is": true } } },
+    { "target": "user", "icon": "code", "label": "View raw", "action": "user", "when": { "setting": { "setting": "user_menu", "is": true } } },
+    { "target": "user_profile", "icon": "code", "label": "View raw profile", "action": "profile", "when": { "setting": { "setting": "profile_menu", "is": true } } },
+    { "target": "channel", "icon": "code", "label": "View raw", "action": "channel", "when": { "setting": { "setting": "channel_menu", "is": true } } },
+    { "target": "thread", "icon": "code", "label": "View raw", "action": "channel", "when": { "setting": { "setting": "channel_menu", "is": true } } },
+    { "target": "group_dm", "icon": "code", "label": "View raw", "action": "channel", "when": { "setting": { "setting": "channel_menu", "is": true } } },
+    { "target": "server", "icon": "code", "label": "View raw", "action": "server", "when": { "setting": { "setting": "server_menu", "is": true } } },
+    { "target": "role", "icon": "code", "label": "View raw", "action": "role", "when": { "setting": { "setting": "role_menu", "is": true } } }
+  ],
+  "settings": [
+    { "key": "hover_heading", "type": "heading", "label": "Message toolbar", "description": "The button on a message's hover bar." },
+    { "key": "hover_button", "type": "bool", "label": "Show the button", "description": "A Raw button on a message's hover bar.", "default": true },
+    { "key": "click_method", "type": "select", "label": "What the button does", "description": "The original's left click and right click: the button does one, and the message's menu rows do the other.", "default": "view",
+      "options": [
+        { "value": "view", "label": "View the raw data" },
+        { "value": "copy", "label": "Copy the raw content" }
+      ],
+      "when": { "enable": { "setting": "hover_button", "is": true } } },
+    { "key": "menus_heading", "type": "heading", "label": "Menu rows", "description": "Where View raw is added." },
+    { "key": "message_menu", "type": "bool", "label": "Messages", "description": "View raw and Copy raw content in a message's menu.", "default": true },
+    { "key": "user_menu", "type": "bool", "label": "People", "description": "View raw in a person's menu.", "default": true },
+    { "key": "profile_menu", "type": "bool", "label": "Profiles", "description": "View raw profile in a profile's menu (their bio, roles, connections and mutual servers).", "default": true },
+    { "key": "channel_menu", "type": "bool", "label": "Conversations", "description": "View raw in a channel's, thread's or group DM's menu.", "default": true },
+    { "key": "server_menu", "type": "bool", "label": "Servers", "description": "View raw in a server's menu, with its roles, emojis and stickers.", "default": true },
+    { "key": "role_menu", "type": "bool", "label": "Roles", "description": "View raw in a role's menu.", "default": true },
+    { "key": "data_heading", "type": "heading", "label": "Data", "description": "What the raw view holds." },
+    { "key": "strip_sensitive_data", "type": "bool", "label": "Remove sensitive data", "description": "Leaves out email, phone and other private fields of a person, such as your own email and phone number.", "default": true }
+  ]
+}

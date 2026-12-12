@@ -1,0 +1,35 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.private-notifications",
+  "name": "Private Notifications",
+  "version": "1.1.0",
+  "description": "Hides what your notifications say, so a message never shows on a screen someone else can see. Five levels: show everything, hide the message text, hide the text and who sent it, hide even the server and channel, or don't show it at all. Its own level for chosen servers, channels and DMs, and an option to work only while you share your screen.",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/private-notifications",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "27a9268139c4cffc21012326e1e06da2271e958bea19b4d6b44e0d8ca8e1fcf1",
+  "category": "Privacy",
+  "tags": [
+    "privacy",
+    "notifications",
+    "screen sharing"
+  ],
+  "ported_from": [],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.private-notifications.webp",
+  "permissions": {
+    "capabilities": [
+      "notifications.intercept",
+      "voice.read",
+      "servers.read",
+      "keybinds",
+      "storage"
+    ],
+    "network": []
+  }
+}

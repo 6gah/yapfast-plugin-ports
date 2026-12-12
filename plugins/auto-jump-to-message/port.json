@@ -1,0 +1,40 @@
+{
+  "original": [
+    {
+      "name": "AutoJumpToMessage",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/autoJumpToMessage",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "k304"
+      ]
+    }
+  ],
+  "category": "Notifications",
+  "tags": [
+    "messages",
+    "navigation",
+    "notifications"
+  ],
+  "icon": {
+    "symbol": "forward",
+    "colour": "#e0553f"
+  },
+  "differs": [
+    "Yapfast already sends a desktop notification for DMs and mentions while Yapfast isn't in front (Settings > Notifications, crates/yapfast-iced/src/settings/pages/notifications.rs; a click opens the conversation, with 'Show what messages say' for its words), so this port doesn't send one and offers its toast only while Yapfast is in front ('Also while Yapfast isn't in front' offers it then too). It adds only what Yapfast lacks: an in-app toast while you're in Yapfast, jumping to the message itself, every-message mode, bot filtering and server/channel allow or block lists.",
+    "Not automatic: the original switches to the channel by itself. Yapfast lets a plugin open a conversation (discord.open_room, messages.jump_to) only right after the person did something for that plugin, so it can't move the window while nobody is there. Each message puts up a toast naming its conversation instead, and one click on it opens the conversation and shows the message. The original's 'Only when unfocused' is turned round: that is the case Yapfast's own notification covers.",
+    "The original acts on whatever Discord would notify about. Yapfast doesn't tell plugins its notification choices, so this offers mentions of you and DMs (or every message, if you choose), leaving out muted servers and channels as the original does; a channel muted only through its category isn't known to be muted.",
+    "Added: every message instead of only notified ones, leaving out bots and webhooks, a conversation waiting a while after an offer, the message's words or not, scrolling to the message itself, and servers and channels picked from the sidebar as a blocklist or an allowlist.",
+    "A message's @mentions, #channels and dates read as the real name, channel and day (a person is looked up with people.read when not seen yet); a role reads as @role, as the host gives no role names for a live message. needs-host-API: a role's name in a message."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Equicord": {
+        "onlyWhenUnfocused": {
+          "note": "turned round: Yapfast's own desktop notification covers the unfocused case, so the port offers while Yapfast is in front and 'Also while Yapfast isn't in front' (when_away) adds the original's case; a plugin cannot move the window by itself (needs-host-API: discord.open_room without a gesture)"
+        }
+      }
+    }
+  }
+}

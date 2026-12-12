@@ -1,0 +1,27 @@
+{
+  "original": [
+    {
+      "name": "Unindent",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/unindent",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Ven"
+      ]
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "code",
+    "composer"
+  ],
+  "icon": {
+    "symbol": "arrow-left",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "Vencord also trims code blocks in messages other people sent, as they are drawn. Yapfast has no hook that rewrites how a received block is laid out, so this port trims the blocks you send and edit.",
+    "Added: tabs, edits and blank edge lines as switches."
+  ],
+  "status": "ported"
+}

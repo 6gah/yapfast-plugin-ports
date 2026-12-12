@@ -1,0 +1,80 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.send-timestamps",
+  "name": "Send Timestamps",
+  "version": "1.0.0",
+  "description": "Send Discord timestamps easily: a calendar button beside the composer opens a picker with every format, and a time typed in backticks (`18:30`), or plainly (5pm, 17.11.2003, in 2 hours), is sent as a timestamp each reader sees in their own time zone. A port of Vencord's and Equicord's SendTimestamps and BetterDiscord's InsertTimestamps and ReplaceTimestamps.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/send-timestamps",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 48 },
+  "activation": { "on": ["startup", "menu", "event:room_selected"] },
+  "permissions": { "capabilities": ["messages.intercept", "clipboard.write", "keybinds", "servers.read"] },
+  "keybinds": [{ "action": "picker", "label": "Open the timestamp picker" }],
+  "menus": [
+    { "target": "composer", "label": "Insert timestamp", "action": "picker", "icon": "calendar",
+      "when": { "setting": { "setting": "composer_menu", "is": true } } }
+  ],
+  "settings": [
+    { "key": "replace_message_contents", "type": "bool", "label": "Replace times in backticks (`18:30`)", "default": true,
+      "description": "A time in backticks, like `18:30` or `6:30 pm` (the backticks included), is sent as a timestamp that shows in each reader's own time zone. A time that isn't real, like `25:00`, is sent as written." },
+    { "key": "roll_backtick", "type": "bool", "label": "A time that has passed means tomorrow", "default": true,
+      "description": "At 20:00, `18:30` becomes tomorrow's 18:30, as Vencord does it. Off keeps it today.",
+      "when": { "enable": { "setting": "replace_message_contents", "is": true } } },
+    { "key": "plain_shortcuts", "type": "bool", "label": "Replace times and dates written without backticks", "default": false,
+      "description": "BetterDiscord's ReplaceTimestamps: 5pm, 17:30, 2003-11-17 and in 2 hours become timestamps. Code, links and mentions are left alone; a backslash (\\17:30) keeps one as typed. Off by default: \"v1.2 17:30 build\" would be converted too." },
+    { "key": "plain_times", "type": "bool", "label": "Times (5pm, 5:30 pm, 17:30)", "default": true,
+      "when": { "enable": { "setting": "plain_shortcuts", "is": true } } },
+    { "key": "plain_dates", "type": "bool", "label": "Dates (2003-11-17, 17.11.2003, 17.11.03)", "default": true,
+      "description": "A date and a time next to each other become one timestamp.",
+      "when": { "enable": { "setting": "plain_shortcuts", "is": true } } },
+    { "key": "plain_relative", "type": "bool", "label": "Relative times (in 5 min, 2 days ago)", "default": true,
+      "description": "Units can combine (in 1h 30m, 2 days, 3 hours ago) and are counted from now.",
+      "when": { "enable": { "setting": "plain_shortcuts", "is": true } } },
+    { "key": "roll_plain", "type": "bool", "label": "A plain time that has passed means tomorrow", "default": false,
+      "description": "BetterDiscord keeps a time that has passed on today's date; turn this on to move it to tomorrow.",
+      "when": { "enable": { "setting": "plain_shortcuts", "is": true } } },
+    { "key": "apply_to_edits", "type": "bool", "label": "Apply to message edits", "default": true,
+      "description": "Also convert what you write when you edit a message." },
+
+    { "key": "date_order", "type": "select", "label": "Date order", "default": "day",
+      "description": "Whether the day or the month comes first in the dates you type. Dates starting with the year always work, and . / - all work as separators. Also read by the picker's date field.",
+      "options": [{ "value": "day", "label": "Day first (17.11.2003)" }, { "value": "month", "label": "Month first (11/17/2003)" }] },
+    { "key": "yearless_dates", "type": "bool", "label": "Dates without a year (17.11.)", "default": true,
+      "description": "Converts dates like 17.11. to this year. Turn it off if prices or versions like 12.05. get converted by mistake." },
+    { "key": "style", "type": "select", "label": "How converted times show", "default": "short",
+      "description": "Relative times like in 5 min are always shown relative.",
+      "options": [
+        { "value": "short", "label": "Short (05:30, 17/11/2003)" },
+        { "value": "long", "label": "Long (17 November 2003)" },
+        { "value": "relative", "label": "Relative (in 2 hours)" }
+      ] },
+
+    { "key": "show_button", "type": "bool", "label": "Show the Insert timestamp button beside the composer", "default": true },
+    { "key": "composer_menu", "type": "bool", "label": "Add Insert timestamp to the composer's menu", "default": true },
+    { "key": "start_at", "type": "select", "label": "The picker starts at", "default": "now",
+      "options": [
+        { "value": "now", "label": "Now" },
+        { "value": "hour", "label": "The next full hour" },
+        { "value": "tomorrow", "label": "Tomorrow, at this time" }
+      ] },
+    { "key": "extra_formats", "type": "bool", "label": "Offer the short date and time formats (s and S)", "default": true,
+      "description": "Vencord's picker offers nine formats; Discord's own documentation lists seven (R t T d D f F)." },
+    { "key": "default_format", "type": "select", "label": "The format the picker starts with", "default": "f",
+      "options": [
+        { "value": "R", "label": "R: relative (in 2 hours)" },
+        { "value": "t", "label": "t: short time" },
+        { "value": "T", "label": "T: long time" },
+        { "value": "d", "label": "d: short date" },
+        { "value": "s", "label": "s: short date and time" },
+        { "value": "S", "label": "S: short date, long time" },
+        { "value": "D", "label": "D: long date" },
+        { "value": "f", "label": "f: long date, short time" },
+        { "value": "F", "label": "F: full date and time" }
+      ] },
+    { "key": "show_raw", "type": "bool", "label": "Show the raw Markdown in the picker", "default": true },
+    { "key": "add_space", "type": "bool", "label": "Put a space after an inserted timestamp", "default": true }
+  ]
+}

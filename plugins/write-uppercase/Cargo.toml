@@ -1,0 +1,15 @@
+[package]
+name = "write-uppercase"
+version = "1.0.0"
+description = "Capitalises the first letter of each sentence in what you send"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true

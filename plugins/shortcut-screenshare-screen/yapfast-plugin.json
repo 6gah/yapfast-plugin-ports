@@ -1,0 +1,110 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.shortcut-screenshare-screen",
+  "name": "Shortcut Screenshare Screen",
+  "version": "1.0.0",
+  "description": "Start and stop a screenshare of a screen, a camera or the game you are playing from keyboard shortcuts, switch between them, and turn the share's sound on and off, while you are in a call. A port of ShortcutScreenshareScreen for BetterDiscord. Similar: Instant Screenshare.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/shortcut-screenshare-screen",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {
+    "on": [
+      "startup",
+      "event:voice_state",
+      "event:game_start",
+      "event:game_stop"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "keybinds",
+      "activity.read",
+      "voice.read",
+      "voice.control",
+      "voice.screen",
+      "voice.camera"
+    ]
+  },
+  "settings": [
+    {
+      "key": "screen_to_stream",
+      "type": "string",
+      "label": "Default display",
+      "description": "Part of the name of the display to share, any case. Empty shares the whole screen. On Wayland the system's own dialog opens each time a share starts and picks the screen.",
+      "default": "",
+      "max_length": 100
+    },
+    {
+      "key": "device_to_stream",
+      "type": "string",
+      "label": "Default device",
+      "description": "Part of the name of the camera or capture card to share, any case. Empty takes the first one.",
+      "default": "",
+      "max_length": 100
+    },
+    {
+      "key": "share_audio",
+      "type": "bool",
+      "label": "Share audio",
+      "description": "If on, the share's sound is shared: everything for a screen, the game's own for a game. Changing it while you share updates the share.",
+      "default": true
+    },
+    {
+      "key": "behavior_if_streaming",
+      "type": "select",
+      "label": "Keybind behavior if already streaming",
+      "description": "What happens when a share key is pressed while you already share.",
+      "default": "stop_stream",
+      "options": [
+        {
+          "value": "stop_stream",
+          "label": "Stop stream"
+        },
+        {
+          "value": "toggle_source",
+          "label": "Toggle source"
+        }
+      ]
+    },
+    {
+      "key": "show_toast",
+      "type": "bool",
+      "label": "Show toasts",
+      "description": "If on, a toast is shown when the stream is started, switched, updated or stopped.",
+      "default": true
+    }
+  ],
+  "keybinds": [
+    {
+      "action": "stream_screen",
+      "label": "Toggle stream screen"
+    },
+    {
+      "action": "stream_device",
+      "label": "Toggle stream device"
+    },
+    {
+      "action": "stream_game",
+      "label": "Toggle stream game"
+    },
+    {
+      "action": "stream_stop",
+      "label": "Stop stream"
+    },
+    {
+      "action": "toggle_switch_source",
+      "label": "Toggle switch source"
+    },
+    {
+      "action": "toggle_share_audio",
+      "label": "Toggle audio"
+    }
+  ],
+  "limits": {
+    "memory_pages": 48
+  }
+}

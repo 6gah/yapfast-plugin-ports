@@ -1,0 +1,77 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.message-colors",
+  "name": "Message Colors",
+  "version": "1.0.0",
+  "description": "Shows colour codes like #FF0042, rgb(255, 0, 66) or hsl(340, 100%, 50%) in their own colour, right in the message. A port of Equicord's MessageColors.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/message-colors",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 48
+  },
+  "activation": {
+    "on": [
+      "decorate"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "messages.read"
+    ]
+  },
+  "settings": [
+    {
+      "key": "render",
+      "type": "select",
+      "label": "Render type",
+      "description": "How to show the colour of a code",
+      "default": "text",
+      "options": [
+        { "value": "text", "label": "Text color" },
+        { "value": "block", "label": "Block nearby" },
+        { "value": "background", "label": "Background color" }
+      ]
+    },
+    { "key": "short_hex", "type": "bool", "label": "Enable short hex codes", "description": "Enable 3 char hex-code like #39f", "default": true },
+    {
+      "key": "forms",
+      "type": "select",
+      "label": "Which codes count",
+      "description": "Short hex codes like #39f count when the switch above is on, except with Only long hex codes.",
+      "default": "all",
+      "options": [
+        {
+          "value": "all",
+          "label": "Hex codes, rgb() and hsl()"
+        },
+        {
+          "value": "long",
+          "label": "Only long hex codes"
+        },
+        {
+          "value": "hex",
+          "label": "Only hex codes"
+        }
+      ]
+    },
+    {
+      "key": "most",
+      "type": "integer",
+      "label": "Most codes coloured in one message",
+      "default": 16,
+      "min": 1,
+      "max": 16
+    },
+    {
+      "key": "mine",
+      "type": "bool",
+      "label": "Colour codes in your own messages too",
+      "default": true
+    }
+  ]
+}

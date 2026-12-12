@@ -1,0 +1,23 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.write-uppercase",
+  "name": "Write Uppercase",
+  "version": "1.0.0",
+  "description": "Capitalises the first letter of every sentence in what you send, with a list of words to leave alone, and code and links untouched. A port of Equicord's WriteUpperCase and BetterDiscord's WriteUppercase.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/write-uppercase",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 48 },
+  "activation": { "on": ["startup", "event:room_selected"] },
+  "permissions": { "capabilities": ["messages.intercept", "servers.read", "storage"] },
+  "settings": [
+    { "key": "blocked", "type": "string", "label": "Words to leave alone", "description": "Separated by commas. A sentence that starts with one of them keeps its first letter as you typed it.", "default": "http, https, ok", "max_length": 500 },
+    { "key": "quick_toggle", "type": "bool", "label": "Add a quick toggle to the message input", "description": "A button beside the composer turns it off or on in that conversation.", "default": false },
+    { "key": "normal", "type": "bool", "label": "Normal messages", "description": "Capitalise what you send from the message box.", "default": true },
+    { "key": "edits", "type": "bool", "label": "Edited messages", "default": true, "description": "Capitalise a message you edit too." },
+    { "key": "lines", "type": "bool", "label": "Also capitalise after a line break", "default": false },
+    { "key": "skip_code", "type": "bool", "label": "Leave code alone", "description": "Inline code and code blocks are sent as you wrote them.", "default": true }
+  ]
+}

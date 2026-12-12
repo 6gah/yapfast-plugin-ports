@@ -1,0 +1,16 @@
+# Better Plus Reacts: "+👍" reacts to the last message instead of sending, "++👍" to the one above that.
+room: general
+steps:
+  - event: {kind: message_create, author: Marcus, body: "first message"}
+  - event: {kind: message_create, author: Marcus, body: "second message"}
+  - send: "+<:wave:1500000000000000555>"
+  # a reaction on the last message (the second event row), nothing sent
+  - assert: {wire_contains: "messages/1500000000000000002/reactions/wave:1500000000000000555/@me", wire_not_contains: "<:wave", wire_count: 0, no_fault: true}
+  - assert: {ui_contains: "Reacted"}
+  - send: "++<:heart:1500000000000000556>"
+  - assert: {wire_contains: "messages/1500000000000000001/reactions/heart:1500000000000000556/@me", wire_count: 0}
+  - setting: {key: most, value: 1}
+  - send: "++<:fire:1500000000000000557>"
+  - assert: {wire_not_contains: "fire:", ui_contains: "Nothing that far up"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

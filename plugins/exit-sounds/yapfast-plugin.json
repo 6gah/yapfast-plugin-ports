@@ -1,0 +1,93 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.exit-sounds",
+  "name": "Exit Sounds",
+  "version": "1.2.0",
+  "description": "Plays a soundboard sound into the call as you disconnect from voice, so everyone there hears it, named by its server and sound ID as in the original, and stays quiet while you are deafened. Files of your own, several sounds, and per server and channel rules are added on top; those play on this computer. A port of Equicord's ExitSounds.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/exit-sounds",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 96,
+    "storage_bytes": 16777216
+  },
+  "activation": {
+    "on": [
+      "event:voice_state"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "voice.read",
+      "audio.play",
+      "files.open",
+      "servers.read",
+      "storage",
+      "voice.control",
+      "voice.soundboard"
+    ]
+  },
+  "settings": [
+    {
+      "key": "sound_guild",
+      "type": "server",
+      "label": "Server",
+      "description": "Select the server containing the sound."
+    },
+    {
+      "key": "sound_id",
+      "type": "string",
+      "label": "Sound ID",
+      "description": "Enter the ID of the sound you want to play.",
+      "default": "",
+      "max_length": 40
+    },
+    {
+      "key": "volume",
+      "type": "slider",
+      "label": "Volume",
+      "default": 70,
+      "min": 0,
+      "max": 100
+    },
+    {
+      "key": "order",
+      "type": "select",
+      "label": "When several sounds are on",
+      "default": "random",
+      "options": [
+        {
+          "value": "random",
+          "label": "Pick one at random"
+        },
+        {
+          "value": "turns",
+          "label": "Take turns, in order"
+        }
+      ]
+    },
+    {
+      "key": "deafened",
+      "type": "bool",
+      "label": "Play it even when you leave deafened",
+      "description": "The original stays quiet while you're deafened.",
+      "default": false
+    },
+    {
+      "key": "move",
+      "type": "bool",
+      "label": "Also when you switch to another channel",
+      "default": false
+    },
+    {
+      "key": "dm_calls",
+      "type": "bool",
+      "label": "Also when you leave a DM or group call",
+      "default": true
+    }
+  ]
+}

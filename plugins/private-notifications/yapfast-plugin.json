@@ -1,0 +1,79 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.private-notifications",
+  "name": "Private Notifications",
+  "version": "1.1.0",
+  "description": "Hides what your notifications say, so a message never shows on a screen someone else can see. Five levels: show everything, hide the message text, hide the text and who sent it, hide even the server and channel, or don't show it at all. Its own level for chosen servers, channels and DMs, and an option to work only while you share your screen.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/private-notifications",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 48 },
+  "activation": { "on": ["startup", "event:voice_state"] },
+  "permissions": { "capabilities": ["notifications.intercept", "voice.read", "servers.read", "keybinds", "storage"] },
+  "keybinds": [
+    { "action": "toggle", "label": "Turn private notifications on or off" }
+  ],
+  "commands": [
+    {
+      "name": "private-notifications",
+      "description": "Turn private notifications on or off, or set what they hide (default is toggle)",
+      "options": [
+        { "name": "value", "type": "bool", "description": "Whether notifications are private" },
+        { "name": "level", "type": "choice", "choices": ["show", "text", "sender", "place", "none"], "description": "What they hide: nothing, the text, the text and sender, everything, or don't show" }
+      ]
+    }
+  ],
+  "menus": [
+    { "target": "server", "icon": "bell-off", "label": "Private notifications: next level for this server", "action": "server", "when": { "setting": { "setting": "menus", "is": true } } },
+    { "target": "channel", "icon": "bell-off", "label": "Private notifications: next level here", "action": "room", "when": { "setting": { "setting": "menus", "is": true } } },
+    { "target": "thread", "icon": "bell-off", "label": "Private notifications: next level here", "action": "room", "when": { "setting": { "setting": "menus", "is": true } } },
+    { "target": "group_dm", "icon": "bell-off", "label": "Private notifications: next level here", "action": "room", "when": { "setting": { "setting": "menus", "is": true } } },
+    { "target": "composer", "icon": "bell-off", "label": "Turn private notifications on or off", "action": "toggle", "when": { "setting": { "setting": "menus", "is": true } } }
+  ],
+  "settings": [
+    { "key": "enabled", "type": "bool", "label": "Private notifications", "description": "The master switch. Off, notifications say what Yapfast would say, whatever else is set here.", "default": true },
+    {
+      "key": "level", "type": "select", "label": "What a notification hides", "default": "text",
+      "description": "The level for every server, channel and DM with no level of its own below. Hide the text keeps who and where; Hide text and sender keeps only where; Hide everything keeps nothing; Don't show it holds the notification back.",
+      "options": [
+        { "value": "show", "label": "Show everything" },
+        { "value": "text", "label": "Hide the text" },
+        { "value": "sender", "label": "Hide text and sender" },
+        { "value": "place", "label": "Hide everything" },
+        { "value": "none", "label": "Don't show it" }
+      ]
+    },
+    {
+      "key": "when", "type": "select", "label": "When it hides", "default": "always",
+      "options": [
+        { "value": "always", "label": "Always" },
+        { "value": "sharing", "label": "Only while sharing" }
+      ]
+    },
+    {
+      "key": "sharing_level", "type": "select", "label": "While I'm sharing my screen", "default": "same",
+      "description": "A level for places that have none of their own, while you share. The stricter of this and the level above is used.",
+      "options": [
+        { "value": "same", "label": "Same as above" },
+        { "value": "text", "label": "Hide the text" },
+        { "value": "sender", "label": "Hide text and sender" },
+        { "value": "place", "label": "Hide everything" },
+        { "value": "none", "label": "Don't show it" }
+      ]
+    },
+    { "key": "hide_avatar", "type": "bool", "label": "Leave the sender's picture out", "description": "At Hide text and sender and above: the picture would give the sender away. Yapfast's notifications and other plugins' toasts alike.", "default": true },
+    { "key": "other_plugins", "type": "bool", "label": "Other plugins' toasts and notifications too", "description": "A toast or notification another plugin posts (Toast Notifications, a reminder) is hidden the same way, by the room it is about or the level for everything.", "default": true },
+    { "key": "also_camera", "type": "bool", "label": "Count my camera as sharing", "description": "Also treat a call with your camera on as sharing.", "default": false },
+    { "key": "title_text", "type": "string", "label": "Title when the text is hidden", "description": "{title} is Yapfast's own title, {sender} the name and {place} the channel and server.", "default": "{title}", "max_length": 200 },
+    { "key": "body_text", "type": "string", "label": "Words instead of the message", "description": "Empty shows a blank line.", "default": "New message from {sender}", "max_length": 400 },
+    { "key": "title_sender", "type": "string", "label": "Title when the sender is hidden too", "default": "New message in {place}", "max_length": 200 },
+    { "key": "body_sender", "type": "string", "label": "Words instead of the message and sender", "default": "Open Yapfast to read it", "max_length": 400 },
+    { "key": "title_place", "type": "string", "label": "Title when everything is hidden", "default": "New message", "max_length": 200 },
+    { "key": "body_place", "type": "string", "label": "Words instead of everything", "default": "Open Yapfast to read it", "max_length": 400 },
+    { "key": "show_button", "type": "bool", "label": "Show the button beside the composer", "description": "A shield: red while notifications are not private. One click turns private notifications on or off.", "default": true },
+    { "key": "menus", "type": "bool", "label": "Rows in the menus", "description": "Right-click a server, channel or DM to give it the next level, or the composer to turn the plugin on or off.", "default": true },
+    { "key": "toast", "type": "bool", "label": "Say what was hidden", "description": "A line each time a notification or another plugin's toast was changed or held back, naming who it was from.", "default": false }
+  ]
+}

@@ -1,0 +1,27 @@
+# Silent Toggle: the composer bell switches silent sending for the OPEN room (the plugin starts with a room
+# already open: it must ask which room, not use an empty one). When on, the send goes out silent (the host
+# takes "@silent " off the text and sets the flag, so the wire text is the plain message: the "silent": true
+# flag is checked by hand in the report json, yplug asserts no flag) and the switch turns itself off again
+# (auto-disable); with auto-disable off it stays on. The bell's tooltip is the asserted state.
+# yplug needs: wire_silent / wire_flag assert.
+room: general
+steps:
+  - wait: 300
+  - assert: {slot_contains: {composer: "Enable Silent Message"}}
+  - send: "plain before"
+  - assert: {wire_contains: "plain before", slot_contains: {composer: "Enable Silent Message"}}
+  - press: {slot: composer, button: toggle}
+  - assert: {slot_contains: {composer: "Disable Silent Message"}}
+  - send: "quiet one"
+  - assert: {wire_contains: "quiet one", wire_not_contains: "@silent", slot_contains: {composer: "Enable Silent Message"}}
+  - setting: {key: auto_disable, value: false}
+  - press: {slot: composer, button: toggle}
+  - send: "quiet two"
+  - send: "quiet three"
+  - assert: {wire_contains: "quiet three", slot_contains: {composer: "Disable Silent Message"}}
+  - setting: {key: toast, value: true}
+  - press: {slot: composer, button: toggle}
+  - assert: {slot_contains: {composer: "Enable Silent Message", toast: "Silent sending is off"}}
+  - setting: {key: show_button, value: false}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

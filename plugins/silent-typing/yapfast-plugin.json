@@ -1,0 +1,48 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.silent-typing",
+  "name": "Silent Typing",
+  "version": "1.0.0",
+  "description": "Hides that you are typing: the \"is typing...\" line never goes out. Everywhere, or only in the servers, channels and DMs you pick (or everywhere except them), with a button beside the composer, menu rows, commands and keybinds to hide or show it on the go, and exceptions for a while after you send a message and for the call you are in. A port of Vencord's and Equicord's SilentTyping and BetterDiscord's InvisibleTyping.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/silent-typing",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 48 },
+  "activation": { "on": ["startup", "event:room_selected", "event:voice_state"] },
+  "permissions": { "capabilities": ["typing.intercept", "messages.intercept", "voice.read", "servers.read", "keybinds", "storage"] },
+  "keybinds": [
+    { "action": "toggle", "label": "Hide or show my typing everywhere" },
+    { "action": "toggle_channel", "label": "Hide or show my typing in this channel" },
+    { "action": "toggle_server", "label": "Hide or show my typing in this server" }
+  ],
+  "commands": [
+    { "name": "silenttype", "description": "Hide or show that you're typing (default is toggle)", "options": [{ "name": "value", "type": "bool", "description": "Whether to hide that you're typing" }] },
+    { "name": "silent-typing", "description": "Hide your typing indicator, here or everywhere", "options": [
+      { "name": "toggle", "type": "choice", "choices": ["global", "channel", "server"], "description": "Hide or show it everywhere, in this channel or in this server" },
+      { "name": "hidden_by_default", "type": "bool", "description": "Hide it everywhere except the list (on) or only where the list says (off)" },
+      { "name": "button", "type": "bool", "description": "Show the button beside the composer" },
+      { "name": "menu", "type": "bool", "description": "Show the rows in the composer's menu" }
+    ] }
+  ],
+  "menus": [
+    { "target": "composer", "icon": "pencil-off", "label": "Hide or show my typing everywhere", "action": "global", "when": { "setting": { "setting": "composer_menu", "is": true } } },
+    { "target": "composer", "icon": "hash", "label": "Hide or show my typing in this channel", "action": "composer_channel", "when": { "setting": { "setting": "composer_menu", "is": true } } },
+    { "target": "composer", "icon": "globe", "label": "Hide or show my typing in this server", "action": "composer_server", "when": { "dm": false, "setting": { "setting": "composer_menu", "is": true } } },
+    { "target": "channel", "icon": "pencil-off", "label": "Hide or show my typing here", "action": "channel" },
+    { "target": "thread", "icon": "pencil-off", "label": "Hide or show my typing here", "action": "channel" },
+    { "target": "group_dm", "icon": "pencil-off", "label": "Hide or show my typing here", "action": "channel" },
+    { "target": "server", "icon": "pencil-off", "label": "Hide or show my typing in this server", "action": "server" }
+  ],
+  "settings": [
+    { "key": "hide", "type": "bool", "label": "Hide that I'm typing", "description": "The master switch. Off, your typing shows everywhere as usual, whatever the list below says.", "default": true },
+    { "key": "after_servers", "type": "integer", "label": "Show it after I send in a server, for (seconds)", "description": "After you send a message in a server channel your typing shows for this long, so people see that more is coming. 0 never shows it. Where it already shows, this changes nothing.", "default": 0, "min": 0, "max": 3600, "step": 1 },
+    { "key": "after_dms", "type": "integer", "label": "Show it after I send in a DM, for (seconds)", "description": "The same for DMs and group DMs.", "default": 0, "min": 0, "max": 3600, "step": 1 },
+    { "key": "in_voice", "type": "bool", "label": "Always show it in the chat of the call I'm in", "description": "While you are connected to a voice channel, your typing shows in that channel's own chat.", "default": false },
+    { "key": "show_button", "type": "bool", "label": "Show the button beside the composer", "description": "The struck pencil while your typing is hidden in this conversation, the plain pencil while it shows. Its tooltip says why.", "default": true },
+    { "key": "click", "type": "select", "label": "Clicking the button hides or shows it in", "default": "channel", "options": [{ "value": "channel", "label": "This channel" }, { "value": "server", "label": "This server" }, { "value": "global", "label": "Everywhere" }] },
+    { "key": "composer_menu", "type": "bool", "label": "Rows in the composer's menu", "description": "Right-click the composer: hide or show your typing everywhere, in this channel or in this server.", "default": true },
+    { "key": "toast", "type": "bool", "label": "Say what changed", "description": "A line at the top when a click, menu row, command or keybind hides or shows your typing.", "default": true }
+  ]
+}

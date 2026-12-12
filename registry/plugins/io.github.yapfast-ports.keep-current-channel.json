@@ -1,0 +1,47 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.keep-current-channel",
+  "name": "Keep Current Channel",
+  "version": "1.0.0",
+  "description": "Opens the channel you were in when you last closed Yapfast. A port of Vencord's KeepCurrentChannel (also in Equicord).",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/keep-current-channel",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "181a714124846bcc2baf8990f9b2f5885c9531379c1c3bac804d3b298c9098b7",
+  "category": "Utility",
+  "tags": [
+    "startup",
+    "channels",
+    "navigation"
+  ],
+  "ported_from": [
+    {
+      "mod": "Vencord",
+      "name": "KeepCurrentChannel",
+      "url": "https://github.com/Vendicated/Vencord/tree/ff5810de5ac334c912321d7528d6d923d28c2db5/src/plugins/keepCurrentChannel"
+    }
+  ],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.keep-current-channel.webp",
+  "permissions": {
+    "capabilities": [
+      "servers.read",
+      "storage",
+      "startup.open"
+    ],
+    "network": []
+  },
+  "import": {
+    "names": {
+      "Vencord": [
+        "KeepCurrentChannel"
+      ]
+    },
+    "settings": {}
+  }
+}

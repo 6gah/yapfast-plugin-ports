@@ -1,0 +1,79 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.audio-options",
+  "name": "Audio Options",
+  "version": "1.0.0",
+  "description": "Download a voice message or copy its address from its menu, play voice messages at a speed you choose (0.5 to 2 times, pitch kept) and start them, sounds and videos in the timeline again when they end. A port of BetterDiscord's AudioOptions, which adds an options button to voice messages.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/audio-options",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {
+    "on": [
+      "startup",
+      "menu"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "clipboard.write",
+      "files.save",
+      "media.read",
+      "messages.read",
+      "servers.read",
+      "ui.modify"
+    ]
+  },
+  "menus": [
+    {
+      "target": "voice_message",
+      "icon": "download",
+      "label": "Download Audio",
+      "action": "download"
+    },
+    {
+      "target": "voice_message",
+      "icon": "copy",
+      "label": "Copy Audio URL",
+      "action": "copy_url"
+    }
+  ],
+  "settings": [
+    {
+      "key": "set_speed",
+      "type": "bool",
+      "label": "Choose the voice message speed",
+      "description": "Each voice message starts at the speed below. Yapfast's own speed button still shows and changes its own speed for the message playing; the next one starts at this speed again. Off leaves the speed as Yapfast has it.",
+      "default": false
+    },
+    {
+      "key": "voice_speed",
+      "type": "slider",
+      "label": "Voice message speed",
+      "description": "0.5 to 2 times as fast; the pitch is kept.",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2,
+      "step": 0.05,
+      "when": {
+        "enable": {
+          "setting": "set_speed",
+          "is": true
+        }
+      }
+    },
+    {
+      "key": "loop_sounds",
+      "type": "bool",
+      "label": "Play again when it ends",
+      "description": "Voice messages, and sound files and videos in the timeline, start again when they end. Off leaves it as Yapfast has it.",
+      "default": false
+    }
+  ],
+  "limits": {
+    "memory_pages": 32
+  }
+}

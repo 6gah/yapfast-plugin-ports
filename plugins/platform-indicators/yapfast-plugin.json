@@ -1,0 +1,162 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.platform-indicators",
+  "name": "Platform Indicators",
+  "version": "1.0.1",
+  "description": "Shows where someone is signed in, with a small badge for each of Desktop, Mobile, Web and Console, in the member list, beside the name on their messages and on the friends page. Coloured by their status there. A port of Vencord's and Equicord's PlatformIndicators and BetterDiscord's PlatformIndicators.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/platform-indicators",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {
+    "on": [
+      "startup",
+      "member.decorate",
+      "decorate",
+      "event:presence"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "people.read",
+      "ui.modify"
+    ]
+  },
+  "settings": [
+    {
+      "key": "h_where",
+      "type": "heading",
+      "label": "Where to show it"
+    },
+    {
+      "key": "list",
+      "type": "bool",
+      "label": "In the member list",
+      "description": "One badge after the name, with every platform they are on.",
+      "default": true
+    },
+    {
+      "key": "messages",
+      "type": "bool",
+      "label": "Beside the name in messages",
+      "description": "One badge per platform on the author line.",
+      "default": true
+    },
+    {
+      "key": "friends",
+      "type": "bool",
+      "label": "On the friends page",
+      "description": "Badges after each friend's name, in every tab.",
+      "default": true
+    },
+    {
+      "key": "show_bots",
+      "type": "bool",
+      "label": "Show on bots",
+      "description": "Bots are usually on the web, so it adds little.",
+      "default": false
+    },
+    {
+      "key": "h_platforms",
+      "type": "heading",
+      "label": "Which platforms"
+    },
+    {
+      "key": "show_desktop",
+      "type": "bool",
+      "label": "Desktop",
+      "default": true
+    },
+    {
+      "key": "show_mobile",
+      "type": "bool",
+      "label": "Mobile",
+      "default": true
+    },
+    {
+      "key": "show_web",
+      "type": "bool",
+      "label": "Web",
+      "default": true
+    },
+    {
+      "key": "show_console",
+      "type": "bool",
+      "label": "Console or game",
+      "description": "Someone playing on a console or in a game, which Discord calls embedded.",
+      "default": true
+    },
+    {
+      "key": "h_look",
+      "type": "heading",
+      "label": "How it looks"
+    },
+    {
+      "key": "style",
+      "type": "select",
+      "label": "Badge",
+      "description": "Yapfast has no desktop or phone icon, so Icon uses its globe for Web and its gamepad for Console, and words for the rest.",
+      "default": "both",
+      "options": [
+        {
+          "value": "both",
+          "label": "Icon and words"
+        },
+        {
+          "value": "words",
+          "label": "Words"
+        },
+        {
+          "value": "icons",
+          "label": "Icon where there is one"
+        }
+      ]
+    },
+    {
+      "key": "look",
+      "type": "select",
+      "label": "Badge face",
+      "default": "tint",
+      "options": [
+        {
+          "value": "tint",
+          "label": "Tinted"
+        },
+        {
+          "value": "solid",
+          "label": "Solid"
+        },
+        {
+          "value": "plain",
+          "label": "Plain"
+        }
+      ]
+    },
+    {
+      "key": "by_status",
+      "type": "bool",
+      "label": "Colour by status",
+      "description": "Green for online, yellow for idle, red for do not disturb, as the original's icons are. Off makes them all the same tone.",
+      "default": true
+    },
+    {
+      "key": "dnd_colour",
+      "type": "string",
+      "label": "Do not disturb colour",
+      "description": "A hex colour such as #f23f43: Discord's red, which the original's do not disturb icons have. Empty takes the theme's accent.",
+      "default": "#f23f43",
+      "placeholder": "#f23f43",
+      "max_length": 7
+    },
+    {
+      "key": "dnd_follow_theme",
+      "type": "bool",
+      "label": "Follow the theme for do not disturb",
+      "description": "Do not disturb's badges take the theme's accent and ignore the colour above.",
+      "default": false
+    }
+  ]
+}

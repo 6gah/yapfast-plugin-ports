@@ -1,0 +1,53 @@
+{
+  "original": [
+    {
+      "name": "LimitlessScreenshare",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/limitlessScreenshare",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "KawaiianPizza"
+      ],
+      "commit": "8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c"
+    }
+  ],
+  "category": "Voice",
+  "tags": [
+    "voice",
+    "screenshare"
+  ],
+  "icon": {
+    "symbol": "trending-up",
+    "colour": "#2fa66a"
+  },
+  "differs": [
+    "Yapfast's own share menu already offers 480p, 720p, 1080p, 1440p and Source at 15, 30 or 60 fps, with no Nitro check (go-live.md; call/popups/share.rs), so the original's unlocking of Nitro-only 1080p/60 isn't needed. This port adds what that menu lacks: any frame rate from 1 to 120 (a typed number and presets of your own).",
+    "It is a dialog opened by a button in the voice panel (or the call's controls), not sliders inside Discord's stream menus: Yapfast's share menu takes no plugin rows. Go live in the dialog shares the screen or window you picked last (on Wayland, what the system's dialog picks); to stop sharing use the call's own control.",
+    "Resolutions are Yapfast's five (480p, 720p, 1080p, 1440p, Source); the original's custom resolution slider (3p up, steps of 1 or 10), its Max Resolution and Round Resolution settings are not offered. needs-host-API: voice.go_live with a free resolution height.",
+    "The settings are max FPS (1 to 120), frame rate presets, which resolutions are offered, a starting resolution and frame rate, remembering the last pick, and where the button sits. The original's resolution and frame rate preset editors are the presets setting and the resolutions switches here.",
+    "Changing the pick during a live share doesn't retune it on the spot (the original does, throttled a second). Yapfast starts a share only when none is running, so while you share the button reads Restart live: it stops the share and starts a new one at the new pick (on Wayland the system asks again what to share). needs-host-API: voice.set_stream_quality (retune a live share without stopping it).",
+    "Sharing at a high frame rate takes a fast connection and a strong computer; the port warns in its dialog and doesn't cap it.",
+    "The button's icon is Yapfast's sparkles: it has no screen-share icon in its plugin set.",
+    "Go live needs Yapfast's voice.screen permission, shown in red at install; the first share asks you once, and the answer is kept (Revoke on the plugin's page)."
+  ],
+  "notes": [],
+  "status": "ported",
+  "import": {
+    "names": {
+      "Equicord": [
+        "LimitlessScreenshare"
+      ]
+    },
+    "settings": {
+      "Equicord": {
+        "maxFPS": "max_fps",
+        "maxResolution": {
+          "note": "mapped: the Offer 480p..1440p and Offer Source switches; Yapfast's quality picker has presets, not a slider"
+        },
+        "roundResolution": {
+          "note": "not needed: presets only"
+        }
+      }
+    }
+  }
+}

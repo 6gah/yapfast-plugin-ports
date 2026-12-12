@@ -1,0 +1,15 @@
+[package]
+name = "file-pills"
+version = "1.0.1"
+description = "A link to a file sent on Discord shows as its file name instead of the long CDN address."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true

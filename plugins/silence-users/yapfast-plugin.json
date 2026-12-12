@@ -1,0 +1,62 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.silence-users",
+  "name": "Silence Users",
+  "version": "1.0.0",
+  "description": "Silences the pop-ups and sounds of chosen people's messages without blocking them: pick the people by name or from their menu, whether it is every notification or only their mentions of you, whether DMs count too, and which servers, channels and DMs it covers. A port of Equicord's SilenceUsers.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/silence-users",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {
+    "on": [
+      "startup",
+      "menu"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "notifications.intercept",
+      "storage",
+      "servers.read",
+      "people.read"
+    ]
+  },
+  "settings": [
+    {
+      "key": "what",
+      "type": "select",
+      "label": "What to silence",
+      "description": "Every notification from them, or only the ones where they mention you (a @mention, a reply to you, @everyone). Yapfast tells you about DMs and mentions, so in a server the two are the same unless a channel notifies for every message.",
+      "default": "all",
+      "options": [
+        {
+          "value": "all",
+          "label": "Every notification from them"
+        },
+        {
+          "value": "mentions",
+          "label": "Only when they mention me"
+        }
+      ]
+    },
+    {
+      "key": "in_dms",
+      "type": "bool",
+      "label": "Silence their DMs too",
+      "description": "Off leaves direct and group messages from them as they are.",
+      "default": true
+    }
+  ],
+  "menus": [
+    {
+      "target": "user",
+      "icon": "bell-off",
+      "label": "Silence or unsilence this person",
+      "action": "toggle"
+    }
+  ]
+}

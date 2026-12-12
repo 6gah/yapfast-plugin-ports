@@ -1,0 +1,34 @@
+{
+  "original": [
+    {
+      "name": "UniversalMention",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/universalMention",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "justjxke"
+      ]
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "mentions",
+    "composer"
+  ],
+  "icon": {
+    "symbol": "globe",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "The original widens Discord’s @ autocomplete. Yapfast’s autocomplete is its own, so this port adds a /mention command that searches everyone this plugin has seen write (a name or an id) and puts the mention in the message box, and turns a typed @<id> into a real mention when you send.",
+    "Its two switches map onto Remember people from messages you see (the global list) and Only remember people who wrote to you in DMs.",
+    "Remember people from messages you see starts off like Equicord's Mention users from any server."
+  ],
+  "notes": [
+    "A mention of someone who cannot see the channel pings nobody and shows as their id on the server side; it works as it does on Discord."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {}
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.message-burst",
+  "name": "Message Burst",
+  "version": "1.0.0",
+  "description": "Sends a quick follow-up as an edit of your last message, when nobody has spoken in between. Heads up: it edits your messages without a click, so it asks to send on its own, and readers see the message grow. A port of Equicord's MessageBurst.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/message-burst",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 64 },
+  "on_failure": "block",
+  "activation": { "on": ["startup", "event:message_create", "event:message_update"] },
+  "permissions": { "capabilities": ["messages.intercept", "messages.read", "messages.send", "messages.send.background", "servers.read"] },
+  "settings": [
+    { "key": "window", "type": "integer", "label": "The duration of bursts, in seconds", "default": 3, "min": 1, "max": 86400, "description": "A message sent within this long of your last one is added to it." },
+    { "key": "separator", "type": "select", "label": "Join with", "default": "newline", "options": [{ "value": "newline", "label": "A new line" }, { "value": "space", "label": "A space" }, { "value": "blank", "label": "A blank line" }], "description": "What goes between your last message and the one added to it." },
+    { "key": "replies", "type": "bool", "label": "Merge replies too", "description": "A reply is merged into your last message, and loses its reply.", "default": false },
+    { "key": "dms", "type": "bool", "label": "In DMs", "default": true },
+    { "key": "servers", "type": "bool", "label": "In servers", "default": true },
+    { "key": "attachments", "type": "bool", "label": "Merge when the last message has an attachment", "description": "Also add to your last message when it carries a file.", "default": false },
+    { "key": "toast", "type": "bool", "label": "Say when a message was merged", "default": false }
+  ]
+}

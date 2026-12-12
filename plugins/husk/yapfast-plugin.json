@@ -1,0 +1,23 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.husk",
+  "name": "Husk",
+  "version": "1.0.0",
+  "description": "A button on the message hover bar that reacts with one emoji, a husk by default. Pick any custom emoji from your servers on the plugin's page, give its name and ID, or use a plain emoji. A port of Equicord's Husk.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/husk",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 48 },
+  "activation": { "on": ["startup", "event:room_selected"] },
+  "permissions": { "capabilities": ["messages.send", "servers.read"] },
+  "menus": [{ "target": "message", "label": "React with husk", "icon": "smile", "action": "husk" }],
+  "settings": [
+    { "key": "find_in_server", "type": "bool", "label": "Find In Server", "description": "Attempt to find emoji of same name in server before using ID in settings (useful if no nitro)", "default": true },
+    { "key": "emoji_name", "type": "string", "label": "Emoji Name", "description": "Emoji name (default (from Vencord Server): husk). A plain emoji works too.", "default": "husk", "max_length": 64 },
+    { "key": "emoji_id", "type": "string", "label": "Emoji ID", "description": "Emoji ID (default (from Vencord Server): 1026532993923293184). Empty reacts with the name as a plain emoji.", "default": "1026532993923293184", "max_length": 24 },
+    { "key": "label", "type": "string", "label": "Button Label", "description": "The hover bar button's tooltip: the button is a smile icon, as Yapfast can't draw the husk icon there.", "default": "Husk", "max_length": 16 },
+    { "key": "button", "type": "bool", "label": "Show Husk Button", "description": "The Husk button on the message hover bar.", "default": true }
+  ]
+}

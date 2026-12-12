@@ -1,0 +1,100 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.streaming-channels",
+  "name": "Streaming Channels",
+  "version": "1.0.0",
+  "description": "Hides the channels and categories you mark while you are streaming: their rows leave the channel list and their messages are folded away (with Show Message to load one anyway), so nothing private shows on your stream. Mark a channel or category from its right-click menu. Choose what starts it (streaming, camera, any call, always) and what is hidden. A port of BetterDiscord's StreamingChannels.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/streaming-channels",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {
+    "on": [
+      "startup",
+      "menu",
+      "decorate",
+      "event:voice_state",
+      "event:room_selected"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "voice.read",
+      "servers.read",
+      "messages.filter",
+      "channels.decorate",
+      "storage"
+    ]
+  },
+  "settings": [
+    {
+      "key": "trigger",
+      "type": "select",
+      "label": "Hide while",
+      "description": "The original hides while you stream or have streamer mode on; Yapfast has no streamer mode.",
+      "default": "streaming",
+      "options": [
+        {
+          "value": "streaming",
+          "label": "I am streaming (Go Live)"
+        },
+        {
+          "value": "video",
+          "label": "Streaming or camera on"
+        },
+        {
+          "value": "call",
+          "label": "I am in any call"
+        },
+        {
+          "value": "always",
+          "label": "Always (to test your marks)"
+        }
+      ]
+    },
+    {
+      "key": "hide_rows",
+      "type": "bool",
+      "label": "Hide the channels in the list",
+      "description": "Marked channels and the channels of marked categories leave the channel list. The open channel and your call's stay.",
+      "default": true
+    },
+    {
+      "key": "hide_messages",
+      "type": "bool",
+      "label": "Hide their messages",
+      "description": "The messages of a marked channel are folded away.",
+      "default": true
+    },
+    {
+      "key": "placeholder",
+      "type": "bool",
+      "label": "Leave a Show Message line",
+      "description": "A muted line stands in for each hidden message with Show Message, as the original's Load Anyway; off hides them without a trace.",
+      "default": true
+    },
+    {
+      "key": "toast",
+      "type": "bool",
+      "label": "Say when a mark changes",
+      "default": true
+    }
+  ],
+  "menus": [
+    {
+      "target": "channel",
+      "label": "Streaming channel",
+      "action": "mark_channel",
+      "icon": "eye-off"
+    },
+    {
+      "target": "category",
+      "label": "Streaming category",
+      "action": "mark_category",
+      "icon": "eye-off"
+    }
+  ]
+}

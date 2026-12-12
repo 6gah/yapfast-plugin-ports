@@ -1,0 +1,33 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.more-stickers",
+  "name": "More Stickers",
+  "version": "1.0.0",
+  "description": "A tab of its own in the emoji and sticker picker with sticker and emoji packs from LINE, added by their store link, and packs from MoreStickers files: search, recently used and favourites, and a pick sends the sticker as a picture, or its link. Heads up: the packs and pictures come from LINE's servers, which see your address. A port of Equicord's MoreStickers.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/more-stickers",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 128, "storage_bytes": 4194304 },
+  "activation": { "on": ["startup"] },
+  "permissions": {
+    "capabilities": ["network", "images.web", "messages.send", "messages.attach", "storage", "files.save", "files.open"],
+    "network": ["store.line.me", "stickershop.line-scdn.net"]
+  },
+  "settings": [
+    { "key": "when_picked", "type": "select", "label": "When you pick a sticker", "default": "send",
+      "options": [
+        { "value": "send", "label": "Send it as a picture" },
+        { "value": "link", "label": "Send its link" },
+        { "value": "insert", "label": "Put its link in your message" }
+      ] },
+    { "key": "size", "type": "select", "label": "Sticker size", "description": "LINE keeps each sticker at two sizes; Large is what LINE's iPhone app shows.", "default": "large",
+      "options": [{ "value": "large", "label": "Large" }, { "value": "small", "label": "Small" }] },
+    { "key": "animated", "type": "bool", "label": "Send animated stickers moving", "description": "As LINE's animated PNG. Discord may show an animated PNG still, as its first frame.", "default": true },
+    { "key": "language", "type": "select", "label": "Pack names in", "default": "en",
+      "options": [{ "value": "en", "label": "English" }, { "value": "ja", "label": "Japanese" }, { "value": "ko", "label": "Korean" }, { "value": "zh_TW", "label": "Chinese (Traditional)" }, { "value": "zh_CN", "label": "Chinese (Simplified)" }, { "value": "th", "label": "Thai" }, { "value": "id", "label": "Indonesian" }] },
+    { "key": "columns", "type": "integer", "label": "Stickers in a row", "default": 4, "min": 2, "max": 8 },
+    { "key": "recent", "type": "integer", "label": "Recent stickers kept", "default": 16, "min": 0, "max": 48 }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.invite-defaults",
+  "name": "Invite Defaults",
+  "version": "1.0.0",
+  "description": "Remembered defaults for server invites: choose the expiry, the number of uses and temporary membership once, then make an invite with them in one click from a server's or channel's menu (Quick Invite). Yapfast's Invite People dialog offers expiry and uses but forgets them each time. A port of Equicord's InviteDefaults.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/invite-defaults",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {
+    "on": [
+      "menu"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "servers.manage",
+      "servers.read",
+      "clipboard.write"
+    ]
+  },
+  "settings": [
+    {
+      "key": "invite_duration",
+      "type": "select",
+      "label": "Invite expires after",
+      "default": "0",
+      "options": [
+        {
+          "value": "1800",
+          "label": "30 minutes"
+        },
+        {
+          "value": "3600",
+          "label": "1 hour"
+        },
+        {
+          "value": "21600",
+          "label": "6 hours"
+        },
+        {
+          "value": "43200",
+          "label": "12 hours"
+        },
+        {
+          "value": "86400",
+          "label": "1 day"
+        },
+        {
+          "value": "604800",
+          "label": "7 days"
+        },
+        {
+          "value": "0",
+          "label": "Forever"
+        }
+      ],
+      "description": "Used by Quick Invite."
+    },
+    {
+      "key": "max_uses",
+      "type": "select",
+      "label": "Invite can be used",
+      "default": "0",
+      "options": [
+        {
+          "value": "0",
+          "label": "Any number of times"
+        },
+        {
+          "value": "1",
+          "label": "1 time"
+        },
+        {
+          "value": "5",
+          "label": "5 times"
+        },
+        {
+          "value": "10",
+          "label": "10 times"
+        },
+        {
+          "value": "25",
+          "label": "25 times"
+        },
+        {
+          "value": "50",
+          "label": "50 times"
+        },
+        {
+          "value": "100",
+          "label": "100 times"
+        }
+      ]
+    },
+    {
+      "key": "temporary_membership",
+      "type": "bool",
+      "label": "Temporary membership",
+      "default": false,
+      "description": "People who join by it are removed when they go offline, unless a role is given."
+    },
+    {
+      "key": "copy_link",
+      "type": "bool",
+      "label": "Copy the link",
+      "description": "Put the new invite's link on the clipboard.",
+      "default": true
+    },
+    {
+      "key": "say_done",
+      "type": "bool",
+      "label": "Say what was made",
+      "description": "A short note with the link. A refusal from Discord is always said.",
+      "default": true
+    }
+  ],
+  "menus": [
+    {
+      "target": "channel",
+      "icon": "link",
+      "label": "Quick Invite",
+      "action": "quick",
+      "when": {
+        "permission": "create_instant_invite"
+      }
+    },
+    {
+      "target": "server",
+      "icon": "link",
+      "label": "Quick Invite",
+      "action": "quick",
+      "when": {
+        "permission": "create_instant_invite"
+      }
+    },
+    {
+      "target": "server_header",
+      "icon": "link",
+      "label": "Quick Invite",
+      "action": "quick",
+      "when": {
+        "permission": "create_instant_invite"
+      }
+    }
+  ]
+}

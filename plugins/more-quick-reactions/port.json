@@ -1,0 +1,35 @@
+{
+  "original": [
+    {
+      "name": "MoreQuickReactions",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/moreQuickReactions",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "iamme"
+      ]
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "reactions",
+    "hover bar"
+  ],
+  "icon": {
+    "symbol": "smile-plus",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "Vencord widens the quick reactions Discord already shows. Yapfast has no such strip to widen, so this offers reactions of your own choosing instead: two on the hover bar and four in the message's menu, which is what a plugin's slots hold.",
+    "Reacts as you, one click each.",
+    "Number of reactions goes up to six, not Vencord's 42, and Equicord's frequent-emoji source, rows, columns, compact mode and scrolling have no strip to apply to; the emoji are typed, as Yapfast has no emoji picker for a setting."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Vencord": {
+        "reactionCount": "reaction_count"
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "original": [
+    {
+      "name": "HomeTyping",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c/src/equicordplugins/homeTyping",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Samwich"
+      ],
+      "commit": "8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c"
+    }
+  ],
+  "category": "Notifications",
+  "tags": [
+    "notifications",
+    "messages"
+  ],
+  "icon": {
+    "symbol": "ellipsis",
+    "colour": "#e0553f"
+  },
+  "differs": [
+    "Yapfast already shows Discord's typing dots on a DM's own row in the sidebar (crates/yapfast-iced/src/sidebar/dms.rs) and a typing strip above the composer; only the Home button had no indicator, so this port adds just that.",
+    "The original swaps the Home button's logo for Discord's three animated dots. Yapfast's home mark takes one of its own icons instead, so the logo is replaced by an icon you choose (speech bubble by default) while someone types; the dots themselves can't be drawn there. needs-host-API: an animated or custom glyph for ui.mark_place place=home.",
+    "Discord says when someone starts typing, never when they stop, so a person counts for a hold time (10 seconds by default, 3 to 30) after their last keystroke, or until their message arrives; the original reads Discord's own typing store, which expires the same way.",
+    "The typing event covers every conversation the account can read; the plugin keeps only DMs and group DMs (the original's private channels) and never your own typing.",
+    "Added: a count badge, a tooltip naming who is typing, a choice of icon (or keep the logo), the hold time, and people to ignore. The original has no settings.",
+    "Cost: one wake per typing or message event, and a one-second timer only while someone is typing."
+  ],
+  "notes": [],
+  "status": "ported",
+  "import": {
+    "names": {
+      "Equicord": [
+        "HomeTyping"
+      ]
+    },
+    "settings": {}
+  }
+}

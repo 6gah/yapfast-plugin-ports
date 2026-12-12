@@ -1,0 +1,27 @@
+# Streaks: days in a row that you and someone in a DM both wrote, counted from the DM's messages (own and theirs
+# seen as message_create today), shown as a flame badge after the name. In the DM it decorates the rows; OUTSIDE
+# DMs the author is a display NAME, which is matched to the DM partner learnt from their message (the fixed
+# bug: it was read as an id): the sandbox keeps the window in the general channel, so the badges asserted are
+# exactly the outside-DM ones, on Juno's rows there (both written today: the warning tone). The partner is Juno (1400000000000000010, the DM's person; the old scenario
+# used Priya's id, so the badges landed on Priya's rows). "Show On Self" only adds badges inside the DM (not on
+# screen here) and "Smallest Streak Shown" above the streak takes the badge back, which stays drawn (HOST-BUGS),
+# so the switches are flipped for faults only.
+# (/streak is not asserted: the sandbox sends a typed command in the first room, not the opened DM.)
+room: general
+steps:
+  - open: "discord:@me:1600000000000000121"
+  - wait: 300
+  - event: {kind: message_create, envelope: {kind: message_create, network: discord, at: "$now", room: "discord:@me:1600000000000000121", author: "1400000000000000001", own: true, payload: {id: "d:157648416669696900", room: "discord:@me:1600000000000000121", at: "$now", body: "mine today", body_raw: "mine today", author: {id: "1400000000000000001", name: "me", display_name: "me", own: true, bot: false}, attachments: [], embeds: [], stickers: [], flags: 0, mentions_me: false, pinned: false, webhook: false, deleted: false, edited: false}}}
+  - event: {kind: message_create, envelope: {kind: message_create, network: discord, at: "$now", room: "discord:@me:1600000000000000121", author: "1400000000000000010", own: false, payload: {id: "d:157648416669696901", room: "discord:@me:1600000000000000121", at: "$now", body: "theirs today", body_raw: "theirs today", author: {id: "1400000000000000010", name: "Juno", display_name: "Juno", own: false, bot: false}, attachments: [], embeds: [], stickers: [], flags: 0, mentions_me: false, pinned: false, webhook: false, deleted: false, edited: false}}}
+  - wait: 600
+  - assert: {decoration_contains: "1 day streak"}
+  - assert: {decoration_contains: "text: \\\"🔥 1\\\", tone: \\\"warning\\\", tooltip: \\\"1 day streak\\\""}
+  - setting: {key: own, value: true}
+  - wait: 300
+  - setting: {key: tiers, value: false}
+  - wait: 300
+  - setting: {key: every, value: false}
+  - wait: 300
+  - assert: {no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

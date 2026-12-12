@@ -1,0 +1,33 @@
+{
+  "original": [
+    {
+      "name": "SedEnhanced",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/sedEnhanced",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "dawn",
+        "Willow",
+        "kat"
+      ]
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "messages",
+    "editing"
+  ],
+  "icon": {
+    "symbol": "pencil",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "Your recent messages are remembered from the events the plugin sees and one page of history when a conversation opens, because a send hook has 25 ms; a message older than that page can't be edited this way.",
+    "Yapfast shows the reason a send was stopped, so the hint \"Edited your message\" appears where you typed.",
+    "Added: /sed, which does the same from a command."
+  ],
+  "notes": [
+    "Editing while you type a message counts as the plugin acting on its own in Yapfast, so it asks for the permission that allows that (messages.send.background); it only ever edits or deletes your own messages and only when you send an s/…/…/ line."
+  ],
+  "status": "ported"
+}

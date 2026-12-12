@@ -1,0 +1,32 @@
+{
+  "original": [
+    {
+      "name": "File link pills (invite cards, file link pills, embed fold and mentions, reply hover, image viewer through the conversation)",
+      "mod": "Yapfast",
+      "url": "https://github.com/yapfast/yapfast/pull/342",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "6gah"
+      ]
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "links",
+    "files",
+    "messages"
+  ],
+  "icon": {
+    "symbol": "file",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "The PR draws the link as a pill of the mention colour with Discord's outline paperclip (Lucide's) and the file name. A plugin can't set a link's look: this port shows the file's name as a link of its own, in the colour and style of any masked link. needs-host-API: link pill (a link run drawn as a mention-style pill with a kit icon before it, or `marks` that may dress a link).",
+    "No paperclip: the decoration `pictures` take Discord CDN addresses or custom emoji only, so Yapfast's own icon cannot sit before the name, and a typed emoji would break the native look, so the clip is left out. needs-host-API: native icon in decoration pictures.",
+    "The PR's pill is a bare link: a click opens the file as any link. This port's name is a masked link, so a click asks before it leaves, as every masked link does.",
+    "An address that also appears inside a masked link, a code span, a spoiler or both bare and in angle brackets in one message is left as it is, because a decoration replaces every appearance of its words and would break the masked one. The PR pills each bare link on its own.",
+    "The name is shown as the address spells it (percent codes and all), as the PR does; added: a switch that shows %20 and the like as the characters they spell.",
+    "Only the file pill of the PR is ported. The invite cards are the Invite Cards port; file cards, embed folds, reply hover and the image viewer are core Yapfast."
+  ],
+  "status": "ported"
+}

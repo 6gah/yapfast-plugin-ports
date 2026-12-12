@@ -1,0 +1,42 @@
+{
+  "original": [
+    {
+      "name": "ShowBadgesInChat",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/showBadgesInChat",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Inbestigator",
+        "KrystalSkull"
+      ]
+    },
+    {
+      "name": "ShowBadgesInChat",
+      "mod": "BetterDiscord",
+      "url": "https://betterdiscord.app/plugin/ShowBadgesInChat",
+      "license": "see the original"
+    }
+  ],
+  "category": "Appearance",
+  "tags": [
+    "badges",
+    "profile"
+  ],
+  "icon": {
+    "symbol": "star",
+    "colour": "#d4559a"
+  },
+  "differs": [
+    "The badge pictures are drawn by Yapfast: Discord's own pictures from its CDN through Yapfast's picture store, and the Vencord and Equicord donor pictures from the hosts those lists name. This needed a small host addition (a badge may carry pictures, each with its own words on hover); a host without it refuses the badges and shows none.",
+    "Discord's profile badges come from Yapfast's own profile read (`people.badges`), the badges Discord's profile card shows, with Discord's own names on hover, asked as BetterDiscord's queue asks for profiles (one person at a time, the next a second after the answer, a request given up after 30 seconds) and kept for 30 days as BetterDiscord's cache is. Each person is asked once and their badges reused on every message and row after that. The people on screen in chat and the member list are asked first, and the DM list asks only for its first 20 rows (BetterDiscord asks only for the rows it draws). A row shows no badges, and keeps no room for them, until they are known, as BetterDiscord's. Equicord reads the badge flags and the Nitro tier from the user object, which a plugin doesn't see; Discord's profile list is a superset, so the badges BetterDiscord shows beyond them (Active Developer, Server Booster, quests, Originally known as) are in the `Discord profile badges` kind, each with its own `where` setting as BetterDiscord's per-badge chat, member list and DM list columns are.",
+    "The layout row where badges are dragged to order and clicked to hide is a position number and a show switch for each of the six kinds (Equicord's own six, with its default positions); equal positions keep Equicord's order. Plugin settings can't draw a drag row.",
+    "BetterDiscord's three per-badge columns (chat, member list, DM list) are one `where` choice for each Discord badge, and its three header switches are `Show badges in`.",
+    "The DM list shows badges on one-to-one DMs only (a group DM has no one person), and the member list shows what the member list asks for: scrolled into view.",
+    "Not in this port, on purpose: the more-user-tags port draws staff, bot and role tags (OWNER, ADMIN, MOD, BOT, the top role), and show-roles-in-chat draws role names; the first version of this port invented those as its own badges, which the original never had and which doubled up with more-user-tags. They and their four switches are gone; the old keys are ignored.",
+    "BetterDiscord's `Reset cached Badge Data` button is a switch that turns itself off after it clears the cache."
+  ],
+  "status": "ported",
+  "notes": [
+    "Equicord's contributor lists are its `Devs` and `EquicordDevs` ids as of commit 8d63e96 (src/ids.rs); a later contributor shows after the list is refreshed in a new version of this port."
+  ]
+}

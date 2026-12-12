@@ -1,0 +1,175 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.ghosted",
+  "name": "Ghosted",
+  "version": "1.0.0",
+  "description": "A ghost button at the foot of the server rail counts the direct messages you haven't answered, and opens a list of them. A DM is a ghost while its last message is theirs: your reply clears it. Leave out bots and chosen people, only count recent conversations, and unghost a DM from its menu. A port of Equicord's Ghosted.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/ghosted",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 48
+  },
+  "activation": {
+    "on": [
+      "startup",
+      "menu",
+      "event:message_create",
+      "event:message_update"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "messages.read",
+      "servers.read",
+      "storage",
+      "ui.modify",
+      "channels.decorate"
+    ]
+  },
+  "rail_items": [
+    {
+      "label": "Ghosted",
+      "action": "ghosts",
+      "icon": "eye-off"
+    }
+  ],
+  "menus": [
+    {
+      "target": "group_dm",
+      "label": "Unghost",
+      "action": "unghost",
+      "icon": "eye"
+    }
+  ],
+  "settings": [
+    {
+      "key": "h_who",
+      "type": "heading",
+      "label": "What counts as a ghost",
+      "description": "A direct message or group chat whose last message is someone else's. Your reply, or Unghost in its menu, clears it until they write again. Yapfast sees messages only while it runs, so a ghost is found when its message arrives."
+    },
+    {
+      "key": "ignore_bots",
+      "type": "bool",
+      "label": "Ignore bots",
+      "description": "DMs whose last message is from a bot never count.",
+      "default": true
+    },
+    {
+      "key": "exclude_groups",
+      "type": "bool",
+      "label": "Exclude group DMs",
+      "description": "Group chats never count as ghosts, only one to one DMs.",
+      "default": false
+    },
+    {
+      "key": "exempt_people",
+      "type": "person",
+      "multiple": true,
+      "label": "Never ghost these people",
+      "description": "Their messages never count, in a DM or in a group chat."
+    },
+    {
+      "key": "max_inactive",
+      "type": "select",
+      "label": "Only count recent messages",
+      "description": "A message older than this no longer counts as a ghost.",
+      "default": "0",
+      "options": [
+        {
+          "value": "0",
+          "label": "No limit"
+        },
+        {
+          "value": "3600000",
+          "label": "1 hour"
+        },
+        {
+          "value": "86400000",
+          "label": "1 day"
+        },
+        {
+          "value": "604800000",
+          "label": "1 week"
+        },
+        {
+          "value": "2592000000",
+          "label": "1 month"
+        }
+      ]
+    },
+    {
+      "key": "h_button",
+      "type": "heading",
+      "label": "The button"
+    },
+    {
+      "key": "show_indicator",
+      "type": "bool",
+      "label": "Show indicator",
+      "description": "The ghost button on the rail. Off takes it away; it also goes away by itself when nobody is waiting.",
+      "default": true
+    },
+    {
+      "key": "icon",
+      "type": "select",
+      "label": "Button icon",
+      "default": "eye-off",
+      "options": [
+        {
+          "value": "eye-off",
+          "label": "Hidden eye"
+        },
+        {
+          "value": "message",
+          "label": "Speech bubble"
+        },
+        {
+          "value": "smile",
+          "label": "Smile"
+        },
+        {
+          "value": "bell",
+          "label": "Bell"
+        },
+        {
+          "value": "bot",
+          "label": "Bot"
+        }
+      ]
+    },
+    {
+      "key": "badge",
+      "type": "bool",
+      "label": "Count on the button",
+      "description": "A badge with how many DMs are waiting.",
+      "default": true
+    },
+    {
+      "key": "question_dot",
+      "type": "bool",
+      "label": "Dot for questions",
+      "description": "The button's dot lights while a waiting message has a question mark, as the original's orange ghost does.",
+      "default": true
+    },
+    {
+      "key": "tooltip_names",
+      "type": "bool",
+      "label": "Name them in the tooltip",
+      "description": "Up to five names; more are counted.",
+      "default": true
+    },
+    {
+      "key": "dm_marks",
+      "type": "bool",
+      "label": "Ghost beside each waiting DM",
+      "description": "A small hidden-eye badge after the name of every DM or group chat that is waiting on you, in the sidebar. A question lights it in the accent.",
+      "default": true
+    }
+  ]
+}

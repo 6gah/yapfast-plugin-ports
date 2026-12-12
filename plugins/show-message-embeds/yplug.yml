@@ -1,0 +1,25 @@
+# Show Message Embeds: Show embed reads the chosen message and asks Discord for the embed of each link that has none.
+# The fixture's messages carry no web links, so here the lookup stops at its first step and says so in a toast; the
+# unfurl call itself and the card it draws are covered by harness/tests/show_message_embeds.rs (yplug cannot answer
+# discord.unfurl with an embed). Remove embed on a message with no embeds says so (the hide_embeds case is in the harness test).
+room: general
+steps:
+  - wait: 800
+  - menu: {target: message, of: last-other, row: "Show embed"}
+  - wait: 500
+  - assert: {no_fault: true, ui_contains: "No links in this message"}
+  # Remove Embed shows only on a message that has embeds (menu when has_embeds, host-r19): this one has none; the hide
+  # itself is in the harness test.
+  - menu: {target: message, of: last-other, row: "Remove embed", absent: true}
+  - wait: 200
+  - assert: {no_fault: true}
+  - setting: {key: failure_toast, value: false}
+  - menu: {target: message, of: last-other, row: "Show embed"}
+  - wait: 400
+  - setting: {key: remove_row, value: false}
+  - setting: {key: pictures, value: false}
+  - setting: {key: max_links, value: 2}
+  - wait: 300
+  - assert: {no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

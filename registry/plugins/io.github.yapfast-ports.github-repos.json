@@ -1,0 +1,42 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.github-repos",
+  "name": "GitHub Repos",
+  "version": "1.0.0",
+  "description": "Displays a user's public GitHub repositories in their profile: a GitHub Repositories card that opens them, the list on the full profile with their organisations' as tabs, and the same from their menu. A port of Equicord's GitHubRepos.",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/github-repos",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "9cbb20fe4890cc6ad255749f30bc8756923bd07d01172e4cefb1aafcc929efb3",
+  "category": "Social",
+  "tags": [
+    "github",
+    "profiles",
+    "developers"
+  ],
+  "ported_from": [
+    {
+      "mod": "Equicord",
+      "name": "GitHubRepos",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/githubRepos"
+    }
+  ],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.github-repos.webp",
+  "permissions": {
+    "capabilities": [
+      "people.read",
+      "network",
+      "storage",
+      "open.app"
+    ],
+    "network": [
+      "api.github.com"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+# Animalese: a message in the open room babbles (audio.play); one over the length limit, or with a link, is skipped as in the original.
+# The 30 samples come from raw.githubusercontent.com, which yplug doesn't serve, so the babble here is silent; the harness test feeds samples.
+room: general
+steps:
+  - setting: {key: max_length, value: 5}
+  - event: {kind: message_create, author: Marcus, body: "this message is far too long to babble"}
+  - assert: {ui_not_contains: "playing a sound", no_fault: true}
+  - setting: {key: max_length, value: 100}
+  - event: {kind: message_create, author: Marcus, body: "look https://example.com"}
+  - assert: {ui_not_contains: "playing a sound", no_fault: true}
+  - event: {kind: message_create, author: Marcus, body: "this message is far too long to babble"}
+  - assert: {ui_contains: "playing a sound"}
+  - setting: {key: volume, value: 20}
+  - event: {kind: message_create, author: Marcus, body: "hi"}
+  - assert: {no_fault: true}
+  - wait: 3000   # the host's "playing a sound" line leaves by itself; disabling while it plays leaves it (host)
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

@@ -1,0 +1,58 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.reveal-all-spoilers",
+  "name": "Reveal All Spoilers",
+  "version": "1.0.0",
+  "description": "Click a message while holding Ctrl and every spoiler in it is uncovered at once, spoiler text and spoiler pictures alike; with Shift too, every spoiler on screen in that conversation. Yapfast already uncovers one spoiler when you click it and covers it again when you switch conversation, so this adds only the reveal-all. Yapfast treats a click on a spoiler as its own click, so hold the key and click the message beside the spoiler. A port of Vencord's and BetterDiscord's RevealAllSpoilers.",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/reveal-all-spoilers",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "f92b370caace745f2b2aee335618d96cffe4bc3e31a2bb84584c5a74a730b0cf",
+  "category": "Chat",
+  "tags": [
+    "messages",
+    "spoilers",
+    "shortcuts"
+  ],
+  "ported_from": [
+    {
+      "mod": "Vencord",
+      "name": "RevealAllSpoilers",
+      "url": "https://github.com/Vendicated/Vencord/tree/ff5810de5ac334c912321d7528d6d923d28c2db5/src/plugins/revealAllSpoilers"
+    },
+    {
+      "mod": "Equicord",
+      "name": "RevealAllSpoilers",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/plugins/revealAllSpoilers"
+    },
+    {
+      "mod": "BetterDiscord",
+      "name": "RevealAllSpoilers",
+      "url": "https://github.com/mwittrien/BetterDiscordAddons/blob/c561c50fadf8ce7e7862e6a090e48196f6069b9b/Plugins/RevealAllSpoilers/RevealAllSpoilers.plugin.js"
+    }
+  ],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.reveal-all-spoilers.webp",
+  "permissions": {
+    "capabilities": [
+      "messages.read"
+    ],
+    "network": []
+  },
+  "import": {
+    "names": {
+      "Vencord": [
+        "RevealAllSpoilers"
+      ],
+      "BetterDiscord": [
+        "RevealAllSpoilers"
+      ]
+    },
+    "settings": {}
+  }
+}

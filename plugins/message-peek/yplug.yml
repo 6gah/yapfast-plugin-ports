@@ -1,0 +1,24 @@
+# Message Peek: the real window asks for the last message of the DMs (messages.history, one each) and feeds the plugin a DM's
+# live message; settings flip; disable leaves nothing. The sandbox sits on a server channel, so the DM list's own rows
+# (the line and the age under a DM's name) are covered by harness/tests/message_peek.rs.
+room: general
+steps:
+  - wait: 600
+  - event:
+      envelope:
+        kind: message_create
+        network: discord
+        at: $now
+        room: "discord:@me:1600000000000000120"
+        author: $person:Bob
+        own: false
+        payload: {id: "d:1500000000000000778", room: "discord:@me:1600000000000000120", author: {id: $person:Bob, name: Bob, display_name: Bob, own: false, bot: false}, body: "meet at the park at 8?", body_raw: "meet at the park at 8?", at: $now, edited: false, deleted: false, attachments: [], mentions_me: false, pinned: false, webhook: false, stickers: [], flags: 0, embeds: []}
+  - wait: 500
+  - assert: {no_fault: true, ask_contains: "limit: Some(1)"}
+  - setting: {key: preview, value: false}
+  - wait: 400
+  - assert: {no_fault: true}
+  - setting: {key: hide_muted, value: true}
+  - setting: {key: max_age, value: "3600000"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

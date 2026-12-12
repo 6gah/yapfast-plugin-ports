@@ -1,0 +1,23 @@
+# Fake Nitro, receiving side, end to end on the rich fixture's #memes (yplug fixture rows added for this port):
+# rory's message is only a fake emoji link (Discord leaves the link out of the text and shows its picture),
+# kai's has a fake emoji link inside a sentence, lux's is only a fake sticker link.
+# Default settings: the lone emoji link shows as the animated custom emoji (large, as an emoji alone) with its
+# picture hidden, the lone sticker link shows as a sticker, the sentence is left alone (compound sentences off).
+# Turning compound sentences on puts the owl inline in kai's sentence. Turning both transforms off leaves the links.
+# Sending: not driven (Yapfast can't pick a locked emoji or sticker yet; port.json differs).
+room: memes
+steps:
+  - wait: 600
+  - assert: {no_fault: true, decoration_contains: "<a:partyblob:1700000000000000002>", ui_contains: "fake nitro moment https://cdn.discordapp.com/emojis/"}
+  - shot: alone
+  - setting: {key: transform_compound_sentence, value: true}
+  - wait: 600
+  - assert: {no_fault: true, decoration_contains: "<:owl:1700000000000000000>", ui_not_contains: "fake nitro moment https://"}
+  - shot: compound
+  - setting: {key: transform_emojis, value: false}
+  - setting: {key: transform_stickers, value: false}
+  - wait: 600
+  - assert: {no_fault: true, decoration_count: 0}
+  - shot: off
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

@@ -1,0 +1,123 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.message-logger",
+  "name": "Message Logger",
+  "version": "1.1.0",
+  "description": "Keeps deleted messages on screen in the look you choose, remembers edits, and keeps deleted pictures. Log everything except a blocklist, or only an allowlist, of servers, channels, DMs and people, picked by name or from their menu. /logger opens a searchable, exportable log. A port of Vencord's MessageLogger, Equicord's MessageLoggerEnhanced and BetterDiscord's MessageLoggerV2. Similar: Message Logger Enhanced (running both logs every message twice, so use one).",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/message-logger",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 256,
+    "storage_bytes": 16777216
+  },
+  "activation": {
+    "on": [
+      "startup",
+      "event:message_create",
+      "event:message_update",
+      "event:message_delete",
+      "decorate",
+      "command",
+      "menu",
+      "event:server_join"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "messages.read",
+      "messages.retain",
+      "messages.filter",
+      "storage",
+      "files.save", "files.open",
+      "media.read",
+      "servers.read",
+      "people.read",
+      "notifications"
+    ]
+  },
+  "header_buttons": [{ "label": "Open logs", "action": "open-logs", "icon": "history" }],
+  "menus": [
+    {
+      "target": "message",
+      "label": "Message edit history",
+      "icon": "history",
+      "action": "history"
+    },
+    {
+      "target": "message",
+      "label": "Clear message history",
+      "icon": "history",
+      "action": "clear-history"
+    },
+    {
+      "target": "channel",
+      "label": "Clear message log",
+      "icon": "history",
+      "action": "clear-log"
+    },
+    {
+      "target": "thread",
+      "label": "Clear message log",
+      "icon": "history",
+      "action": "clear-log"
+    },
+    {
+      "target": "group_dm",
+      "label": "Clear message log",
+      "icon": "history",
+      "action": "clear-log"
+    },
+    {
+      "target": "server",
+      "label": "Log or stop logging this",
+      "icon": "eye-off",
+      "action": "toggle-server"
+    },
+    {
+      "target": "channel",
+      "label": "Log or stop logging this",
+      "icon": "eye-off",
+      "action": "toggle-channel"
+    },
+    {
+      "target": "thread",
+      "label": "Log or stop logging this",
+      "icon": "eye-off",
+      "action": "toggle-channel"
+    },
+    {
+      "target": "group_dm",
+      "label": "Log or stop logging this",
+      "icon": "eye-off",
+      "action": "toggle-dm"
+    },
+    {
+      "target": "user",
+      "label": "Log or stop logging this",
+      "icon": "eye-off",
+      "action": "toggle-person"
+    }
+  ],
+  "commands": [
+    {
+      "name": "logger",
+      "description": "Open the log of deleted and edited messages",
+      "options": [
+        {
+          "name": "search",
+          "type": "string",
+          "description": "Only entries that say this, or are by this name"
+        }
+      ]
+    },
+    {
+      "name": "logger-clear",
+      "description": "Forget everything the log holds"
+    }
+  ]
+}

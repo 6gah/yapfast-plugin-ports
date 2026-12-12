@@ -1,0 +1,19 @@
+# Decode Base64: the hover button and the menu row look for readable Base64 in a message; with none they say so.
+# (The rich fixture has no Base64 message; decoded text and the copy are covered by decode_base64_function.)
+room: general
+steps:
+  - hover: {of: last-other, button: ""}
+  - wait: 400
+  - assert: {ui_contains: "No Base64"}
+  - menu: {target: message, of: last-other, row: "Decode Base64"}
+  - wait: 400
+  - assert: {ui_contains: "No Base64"}
+  - setting: {key: action, value: copy}
+  - setting: {key: min_length, value: 6}
+  - menu: {target: message, of: author:Marcus, row: "Decode Base64"}
+  - wait: 400
+  - assert: {ui_contains: "No Base64", wire_count: 0}
+  - setting: {key: button, value: false}
+  - wait: 300
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

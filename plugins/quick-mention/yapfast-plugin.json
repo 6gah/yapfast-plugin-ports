@@ -1,0 +1,24 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.quick-mention",
+  "name": "Quick Mention",
+  "version": "1.0.0",
+  "description": "A Mention button on every message's hover bar that puts the author's mention in your composer, and optionally starts a reply to the message as well. A port of Vencord's QuickMention.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/quick-mention",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 48 },
+  "activation": { "on": ["startup", "event:room_selected", "event:message_create"] },
+  "permissions": { "capabilities": ["messages.read", "servers.read"] },
+  "menus": [{ "target": "message", "label": "Quick Mention", "icon": "at", "action": "mention" }],
+  "settings": [
+    { "key": "button", "type": "bool", "label": "Show the hover bar button", "default": true },
+    { "key": "format", "type": "select", "label": "Insert", "description": "Mention and quote writes a mention of the author and a quote of the message.", "default": "mention",
+      "options": [{ "value": "mention", "label": "A mention (pings them)" }, { "value": "name", "label": "Their name as plain text" }, { "value": "quote", "label": "Mention and quote" }] },
+    { "key": "reply", "type": "bool", "label": "Also start a reply to the message", "default": false },
+    { "key": "space", "type": "bool", "label": "Add a space after it", "default": true },
+    { "key": "skip_self", "type": "bool", "label": "Do nothing on your own messages", "default": true }
+  ]
+}

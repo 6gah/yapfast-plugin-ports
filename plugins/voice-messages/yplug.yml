@@ -1,0 +1,16 @@
+# Voice Messages (fix b85e1d5: the keybind and the composer button use the open room, not ""): the composer button
+# asks for the microphone (a site question, answered Allow once); what the sandbox's microphone does next is shown.
+room: general
+consent: allow
+steps:
+  - wait: 300
+  - press: {slot: composer, button: record}
+  - wait: 600
+  - assert: {no_fault: true, slot_contains: {composer: "Stop recording"}}
+  - press: {slot: composer, button: record}
+  - wait: 500
+  - assert: {no_fault: true}
+  - setting: {key: button, value: false}
+  - wait: 300
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

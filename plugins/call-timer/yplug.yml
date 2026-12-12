@@ -1,0 +1,20 @@
+# Call Timer: each person in a server voice channel gets their time as a badge on their own row under the channel in
+# the sidebar (ui.mark_row with person), in every voice channel, not only yours. Format, seconds and the clock/time
+# choice are settings; disabling takes every badge away.
+room: general
+steps:
+  - size: {w: 1400, h: 1500}
+  - wait: 1500
+  - assert: {no_fault: true}
+  - shot: clock
+  - setting: {key: show_without_hover, value: true}
+  - wait: 800
+  - assert: {ui_contains: "00:0", no_fault: true}
+  - shot: time
+  - setting: {key: format, value: human}
+  - setting: {key: show_seconds, value: true}
+  - wait: 1500
+  - assert: {ui_contains: "s", no_fault: true}
+  - shot: human
+  - disable
+  - assert: {no_fault: true, no_leftovers: true, ui_not_contains: "00:0"}

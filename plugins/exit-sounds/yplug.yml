@@ -1,0 +1,25 @@
+# Exit Sounds: the soundboard sound goes into the call from Yapfast's voice_pre_leave hook, which this sandbox's
+# steps can't raise (no call to leave), so here a call ending by itself (voice_state to null) sends nothing and says
+# nothing: the soundboard sound can't go into a call that is gone. Leaving deafened and switching channel stay quiet.
+# The hook, the send and the leave waiting for it are checked in the harness and the host's tests. Settings are accepted.
+room: general
+steps:
+  - setting: {key: sound_id, value: "555"}
+  - wait: 800
+  - event: {kind: voice_state, payload: {room: "$room", server: "1500000000000000100", name: "Lounge", deafened: true, people: []}}
+  - event: {kind: voice_state, payload: {room: null, people: []}}
+  - wait: 300
+  - assert: {ui_not_contains: "Something went wrong"}
+  - event: {kind: voice_state, payload: {room: "$room", server: "1500000000000000100", name: "Lounge", people: []}}
+  - event: {kind: voice_state, payload: {room: "discord:1500000000000000100:3103", server: "1500000000000000100", name: "Music", people: []}}
+  - wait: 300
+  - event: {kind: voice_state, payload: {room: null, people: []}}
+  - wait: 300
+  - assert: {ui_not_contains: "Something went wrong", no_fault: true}
+  - setting: {key: deafened, value: true}
+  - setting: {key: move, value: true}
+  - setting: {key: dm_calls, value: false}
+  - setting: {key: volume, value: 20}
+  - setting: {key: order, value: turns}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

@@ -1,0 +1,17 @@
+# PetPet: "Petpet their avatar" on a person builds the petting GIF from their avatar and hands it over (sends it, or
+# saves it, as the setting says). Thin in the sandbox: avatars come from a stubbed media fetch, and files.save is dropped.
+room: general
+steps:
+  - wait: 300
+  - setting: {key: deliver, value: save}
+  - wait: 500
+  - menu: {target: user, of: Marcus, row: "Petpet their avatar"}
+  - wait: 3000
+  - assert: {ui_contains: "no avatar picture for", no_fault: true}
+  - menu: {target: image, of: picture, row: "Petpet this picture"}
+  - wait: 3000
+  - assert: {ui_added_contains: "Couldn't make the petpet"}
+  - setting: {key: menu_user, value: false}
+  - wait: 500
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

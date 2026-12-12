@@ -1,0 +1,99 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.userpfp",
+  "name": "UserPFP",
+  "version": "1.0.0",
+  "description": "Custom avatars for people, from the shared UserPFP database and from a list of your own, shown on their profile card, the one place Yapfast draws a plugin's avatar today. A port of Equicord's UserPFP.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/userpfp",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 128,
+    "storage_bytes": 2097152
+  },
+  "activation": {
+    "on": [
+      "identity",
+      "menu"
+    ]
+  },
+  "menus": [
+    {
+      "target": "user",
+      "icon": "image",
+      "label": "Set avatar",
+      "action": "set"
+    }
+  ],
+  "permissions": {
+    "capabilities": [
+      "people.read",
+      "network",
+      "storage",
+      "open.app"
+    ],
+    "network": [
+      "userpfp.github.io"
+    ]
+  },
+  "settings": [
+    {
+      "key": "database",
+      "type": "bool",
+      "label": "Use the shared UserPFP database",
+      "description": "Downloads its list (about half a megabyte) from userpfp.github.io now and then.",
+      "default": true
+    },
+    {
+      "key": "database_url",
+      "type": "string",
+      "label": "Database address",
+      "description": "Where the avatar list is read from.",
+      "default": "https://userpfp.github.io/UserPFP/source/data.json",
+      "max_length": 512,
+      "pattern": "https://.+",
+      "pattern_message": "An https:// address."
+    },
+    {
+      "key": "hours",
+      "type": "integer",
+      "label": "Hours before the database is fetched again",
+      "default": 24,
+      "min": 1,
+      "max": 720
+    },
+    {
+      "key": "own",
+      "type": "bool",
+      "label": "Show your own database avatar too",
+      "default": true
+    },
+    {
+      "key": "mine",
+      "type": "list",
+      "label": "Avatars of your own (old)",
+      "description": "Moved to Avatars of your own on the plugin's page.",
+      "when": { "show": [{ "setting": "database", "is": true }, { "setting": "database", "is": false }] },
+      "max_rows": 256,
+      "fields": [
+        {
+          "key": "person",
+          "type": "string",
+          "label": "User ID",
+          "max_length": 24
+        },
+        {
+          "key": "url",
+          "type": "string",
+          "label": "PNG/GIF URL",
+          "max_length": 1000,
+          "placeholder": "https://example.com/image.png"
+        }
+      ]
+    }
+  ]
+}

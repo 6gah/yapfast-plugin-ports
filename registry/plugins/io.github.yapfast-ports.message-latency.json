@@ -1,0 +1,55 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.message-latency",
+  "name": "Message Latency",
+  "version": "1.0.0",
+  "description": "Marks a message that reached you more than a few seconds after it was sent, with how long it took, so a quiet connection or a slow Discord explains why a reply looks late. A port of Vencord's MessageLatency.",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/message-latency",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "a4a1d5df840c4bbac32c044aba8ad554641709a80437ff4631eb2bd0333cdaf7",
+  "category": "Chat",
+  "tags": [
+    "messages",
+    "diagnostics"
+  ],
+  "ported_from": [
+    {
+      "mod": "Vencord",
+      "name": "MessageLatency",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/messageLatency"
+    }
+  ],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.message-latency.webp",
+  "permissions": {
+    "capabilities": [
+      "messages.read"
+    ],
+    "network": []
+  },
+  "import": {
+    "settings": {
+      "Vencord": {
+        "latency": "threshold",
+        "showMillis": "millis",
+        "ignoreSelf": {
+          "to": "own",
+          "map": {
+            "True": false,
+            "False": true
+          }
+        },
+        "detectDiscordKotlin": {
+          "note": "impossible: a message carries no client information. needs-host-API: message nonce/client flags"
+        }
+      },
+      "Equicord": "Vencord"
+    }
+  }
+}

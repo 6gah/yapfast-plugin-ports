@@ -1,0 +1,31 @@
+# Custom Timestamps: the message times on the author lines follow the patterns set (by day), a change redraws them,
+# clearing the patterns gives Yapfast's own back, and disabling leaves nothing behind.
+room: general
+steps:
+  - wait: 800
+  - assert: {ui_not_contains: "Stamped", no_fault: true}
+  - assert: {slot_contains: {settings.page: "settingsform"}}
+  # the fixture's messages are dated 29 November, so as days pass they fall under last_week, then other: set all three
+  - setting: {key: last_day, value: "[Page set] HH:mm"}
+  - setting: {key: last_week, value: "[Page set] HH:mm"}
+  - setting: {key: other, value: "[Page set] HH:mm"}
+  - wait: 600
+  - assert: {ui_contains: "Page set", slot_contains: {settings.page: "settingsform"}, no_fault: true}
+  - setting: {key: last_day, value: ""}
+  - setting: {key: last_week, value: ""}
+  - setting: {key: other, value: ""}
+  - wait: 400
+  - setting: {key: every_day, value: "[Stamped] HH:mm"}
+  - wait: 600
+  - assert: {ui_contains: "Stamped", no_fault: true}
+  - setting: {key: every_day, value: "[Second] HH:mm"}
+  - wait: 600
+  - assert: {ui_contains: "Second", ui_not_contains: "Stamped"}
+  - setting: {key: every_day, value: ""}
+  - wait: 600
+  - assert: {ui_not_contains: "Second", no_fault: true}
+  - setting: {key: preset, value: "weekday"}
+  - wait: 600
+  - assert: {ui_contains: "01:4", ui_not_contains: "Yesterday at", no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

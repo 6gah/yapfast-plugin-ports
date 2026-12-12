@@ -1,0 +1,25 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.message-latency",
+  "name": "Message Latency",
+  "version": "1.0.0",
+  "description": "Marks a message that reached you more than a few seconds after it was sent, with how long it took, so a quiet connection or a slow Discord explains why a reply looks late. A port of Vencord's MessageLatency.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/message-latency",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 48 },
+  "activation": { "on": ["event:message_create", "decorate"] },
+  "permissions": { "capabilities": ["messages.read"] },
+  "settings": [
+    { "key": "threshold", "type": "number", "label": "Latency", "description": "Threshold in seconds for latency indicator", "default": 2, "min": 0 },
+    { "key": "show", "type": "select", "label": "Show the delay as", "default": "badge", "options": [
+      { "value": "badge", "label": "A badge on the author line" },
+      { "value": "line", "label": "A line under the message" },
+      { "value": "both", "label": "Both" }
+    ] },
+    { "key": "millis", "type": "bool", "label": "Show milliseconds", "default": false },
+    { "key": "own", "type": "bool", "label": "Mark your own messages", "description": "Off: don't add the indicator to your own messages (the original's Ignore self)", "default": true }
+  ]
+}

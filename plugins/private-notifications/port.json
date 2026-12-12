@@ -1,0 +1,29 @@
+{
+  "original": [],
+  "made_for": "yapfast",
+  "credit": "Written for this repository, GPL-3.0-or-later. Nothing in Vencord, Equicord or BetterDiscord does this; their notification plugins change sounds, titles or when a notification shows, not what it says about a private message.",
+  "category": "Privacy",
+  "tags": [
+    "privacy",
+    "notifications",
+    "screen sharing"
+  ],
+  "icon": {
+    "symbol": "lock",
+    "colour": "#c9962a"
+  },
+  "differs": [
+    "Toasts and notifications that other plugins make (ui.toast, notify.send) are gated too (toast_pre_show, host-r20): a plugin's toast about a room takes that room's level, any other the level for everything; Hide the text replaces its words, Hide text and sender its title and picture too, Hide everything its source line as well, Don't show it keeps it from showing (the switch Other plugins' toasts and notifications too). This plugin's own toasts are never asked about.",
+    "The sender's picture: at Hide text and sender and above the notification's picture is left out (the answer's avatar, host-r20), a switch.",
+    "An empty title or words show blank (host-r20), so each level's words can be emptied; the defaults say what the originals of this idea say.",
+    "Hide the place needs Yapfast's own title to be in its usual shape (Name in #channel (Server)); a title in any other shape is taken as having no place.",
+    "Only notifications about a message are asked. Calls and friend requests show as Yapfast has them.",
+    "While Do Not Disturb holds a notification back it stays held back, with the private words; one another plugin shows through Do Not Disturb stays shown, but private. This plugin never shows one through on its own.",
+    "Sharing is read from the call panel's state: your screen share, and your camera if you ask for that. A share Yapfast doesn't count as streaming isn't seen."
+  ],
+  "notes": [
+    "The message is never touched: only the words of the notification change, and a click on it opens the same conversation. A notification that is hidden still plays its sound unless Yapfast or another plugin quiets it.",
+    "Places are matched by the conversation's id: a channel's own level beats its server's, and a place is on one list at a time."
+  ],
+  "status": "ported"
+}

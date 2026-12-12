@@ -1,0 +1,143 @@
+# Message Logger Enhanced: live message edited then deleted is logged; log window/history show readable text;
+# user filter menu works on the bare author id (5253afa).
+room: general
+steps:
+  - event: {kind: message_create, author: Bob, body: "first words <@1400000000000000001> <:wave:1500000000000000009>"}
+  - event:
+      envelope:
+        kind: message_update
+        network: discord
+        at: $now
+        room: $room
+        author: $person:Bob
+        own: false
+        payload: {id: "d:1500000000000000001", room: $room, author: {id: $person:Bob, name: Bob, display_name: Bob, own: false, bot: false}, body: "second words <@1400000000000000001>", body_raw: "second words <@1400000000000000001>", at: $now, edited: true, deleted: false, attachments: [], mentions_me: false, pinned: false, webhook: false, stickers: [], flags: 0, embeds: []}
+  - event:
+      envelope:
+        kind: message_delete
+        network: discord
+        at: $now
+        room: $room
+        author: $person:Bob
+        own: false
+        payload: {id: "d:1500000000000000001"}
+  - wait: 500
+  - command: {name: messagelog}
+  - wait: 500
+  - assert: {ui_contains: "second words", ui_not_contains: "<@"}
+  - assert: {ui_not_contains: "<:wave"}
+  - key: escape
+  # a link's preview arriving (an update without edited_timestamp, whatever words the host draws) is not an edit: nothing is logged and nothing is marked, as Vencord's logger.
+  - event:
+      envelope:
+        kind: message_create
+        network: discord
+        at: $now
+        room: $room
+        author: $person:Bob
+        own: false
+        payload: {id: "d:1500000000000000051", room: $room, author: {id: $person:Bob, name: Bob, display_name: Bob, own: false, bot: false}, body: "https://klipy.com/gifs/dance", body_raw: "https://klipy.com/gifs/dance", at: $now, edited: false, deleted: false, attachments: [], mentions_me: false, pinned: false, webhook: false, stickers: [], flags: 0, embeds: []}
+  - event:
+      envelope:
+        kind: message_update
+        network: discord
+        at: $now
+        room: $room
+        author: $person:Bob
+        own: false
+        payload: {id: "d:1500000000000000051", room: $room, author: {id: $person:Bob, name: Bob, display_name: Bob, own: false, bot: false}, body: "klipy preview words", body_raw: "klipy preview words", at: $now, edited: false, deleted: false, attachments: [], mentions_me: false, pinned: false, webhook: false, stickers: [], flags: 0, embeds: []}
+  - event:
+      envelope:
+        kind: message_update
+        network: discord
+        at: $now
+        room: $room
+        author: $person:Bob
+        own: false
+        payload: {id: "d:1500000000000000051", room: $room, author: {id: $person:Bob, name: Bob, display_name: Bob, own: false, bot: false}, body: "https://klipy.com/gifs/dance", body_raw: "https://klipy.com/gifs/dance", at: $now, edited: false, deleted: false, attachments: [], mentions_me: false, pinned: false, webhook: false, stickers: [], flags: 0, embeds: []}
+  - wait: 500
+  - command: {name: messagelog}
+  - wait: 500
+  - click: "Edited"
+  - wait: 300
+  - assert: {ui_not_contains: "klipy"}
+  - key: escape
+  # the same message really edited (edited_timestamp set) is logged.
+  - event:
+      envelope:
+        kind: message_update
+        network: discord
+        at: $now
+        room: $room
+        author: $person:Bob
+        own: false
+        payload: {id: "d:1500000000000000051", room: $room, author: {id: $person:Bob, name: Bob, display_name: Bob, own: false, bot: false}, body: "dance edited for real", body_raw: "dance edited for real", at: $now, edited: true, deleted: false, attachments: [], mentions_me: false, pinned: false, webhook: false, stickers: [], flags: 0, embeds: []}
+  - wait: 500
+  - command: {name: messagelog}
+  - wait: 500
+  - click: "Edited"
+  - wait: 300
+  - assert: {ui_contains: "dance edited for real"}
+  - key: escape
+  - menu: {target: message, of: last-other, row: Blacklist user}
+  - wait: 300
+  - assert: {no_fault: true, ui_added_contains: "Put the user on the blacklist"}
+  # Bob is blacklisted: his next deleted message is not logged.
+  - event:
+      envelope:
+        kind: message_create
+        network: discord
+        at: $now
+        room: $room
+        author: $person:Bob
+        own: false
+        payload: {id: "d:1500000000000000031", room: $room, author: {id: $person:Bob, name: Bob, display_name: Bob, own: false, bot: false}, body: "bob after blacklist", body_raw: "bob after blacklist", at: $now, edited: false, deleted: false, attachments: [], mentions_me: false, pinned: false, webhook: false, stickers: [], flags: 0, embeds: []}
+  - event:
+      envelope:
+        kind: message_delete
+        network: discord
+        at: $now
+        room: $room
+        author: $person:Bob
+        own: false
+        payload: {id: "d:1500000000000000031"}
+  - wait: 400
+  - command: {name: messagelog}
+  - wait: 500
+  - assert: {ui_not_contains: "bob after blacklist"}
+  - key: escape
+  - menu: {target: message, of: last-other, row: Open logs for user}
+  - wait: 400
+  - assert: {ui_not_contains: "<@", ui_contains: "second words"}
+  - assert: {ui_not_contains: "user:discord"}
+  - key: escape
+  - menu: {target: channel, row: Blacklist channel}
+  - wait: 300
+  - assert: {ui_added_contains: "Put the channel on the blacklist"}
+  # the channel is blacklisted: nobody's deleted message there is logged any more.
+  - event:
+      envelope:
+        kind: message_create
+        network: discord
+        at: $now
+        room: $room
+        author: $person:Marcus
+        own: false
+        payload: {id: "d:1500000000000000032", room: $room, author: {id: $person:Marcus, name: Marcus, display_name: Marcus, own: false, bot: false}, body: "marcus in a blacklisted channel", body_raw: "marcus in a blacklisted channel", at: $now, edited: false, deleted: false, attachments: [], mentions_me: false, pinned: false, webhook: false, stickers: [], flags: 0, embeds: []}
+  - event:
+      envelope:
+        kind: message_delete
+        network: discord
+        at: $now
+        room: $room
+        author: $person:Marcus
+        own: false
+        payload: {id: "d:1500000000000000032"}
+  - wait: 400
+  - command: {name: messagelog}
+  - wait: 500
+  - assert: {ui_not_contains: "marcus in a blacklisted channel"}
+  - key: escape
+  - setting: {key: log_edits, value: false}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

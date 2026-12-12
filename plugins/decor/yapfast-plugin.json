@@ -1,0 +1,20 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.decor",
+  "name": "Decor",
+  "version": "1.0.0",
+  "description": "Shows the custom avatar decorations people set with Decor, the free decoration library shared among its users, on their profiles. A port of Vencord's Decor.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/decor",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 64 },
+  "activation": { "on": ["identity"] },
+  "permissions": { "capabilities": ["people.read", "network", "storage"], "network": ["decor.fieryflames.dev"] },
+  "settings": [
+    { "key": "animate", "type": "bool", "label": "Animated decorations", "default": true },
+    { "key": "own", "type": "bool", "label": "Show yours too", "default": true },
+    { "key": "hours", "type": "integer", "label": "Hours before a person is looked up again", "default": 6, "min": 1, "max": 720 }
+  ]
+}

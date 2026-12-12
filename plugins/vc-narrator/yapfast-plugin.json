@@ -1,0 +1,94 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.vc-narrator",
+  "name": "VC Narrator",
+  "version": "1.0.1",
+  "description": "Says out loud, in your system's voice, who joins and leaves your voice call and who mutes, deafens, starts streaming or turns their camera on, with every line's words yours to change. A port of Vencord's VcNarrator.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/vc-narrator",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 64
+  },
+  "activation": {
+    "on": ["event:voice_state", "command"]
+  },
+  "permissions": {
+    "capabilities": ["voice.read", "audio.speak", "people.read"]
+  },
+  "commands": [
+    { "name": "narrator-test", "description": "Say a test line in the narrator's voice" }
+  ],
+  "settings": [
+    {
+      "key": "voice",
+      "type": "string",
+      "label": "Voice",
+      "description": "One of your system's voices by name (spd-say -L, say -v '?', or Windows' voices). Empty is the default.",
+      "default": "",
+      "max_length": 64,
+      "placeholder": "Default voice"
+    },
+    { "key": "volume", "type": "slider", "label": "Volume", "description": "Narrator Volume", "default": 100, "min": 0, "max": 100 },
+    {
+      "key": "rate",
+      "type": "slider",
+      "label": "Rate",
+      "description": "Narrator Speed, in percent of the voice's normal speed.",
+      "default": 100,
+      "min": 50,
+      "max": 200,
+      "step": 1
+    },
+    { "key": "say_own_name", "type": "bool", "label": "Say Own Name", "description": "Say own name", "default": false },
+    {
+      "key": "latin",
+      "type": "bool",
+      "label": "Latin Only",
+      "description": "Strip non latin characters from names before saying them",
+      "default": false
+    },
+    { "key": "join", "type": "string", "label": "Join Message", "description": "Join Message", "default": "{{USER}} joined", "max_length": 200 },
+    { "key": "leave", "type": "string", "label": "Leave Message", "description": "Leave Message", "default": "{{USER}} left", "max_length": 200 },
+    { "key": "move", "type": "string", "label": "Move Message", "description": "Move Message: when you switch to another channel.", "default": "{{USER}} moved to {{CHANNEL}}", "max_length": 200 },
+    { "key": "mute", "type": "string", "label": "Mute Message", "description": "Mute Message (only self for now)", "default": "{{USER}} muted", "max_length": 200 },
+    { "key": "unmute", "type": "string", "label": "Unmute Message", "description": "Unmute Message (only self for now)", "default": "{{USER}} unmuted", "max_length": 200 },
+    { "key": "deafen", "type": "string", "label": "Deafen Message", "description": "Deafen Message (only self for now)", "default": "{{USER}} deafened", "max_length": 200 },
+    { "key": "undeafen", "type": "string", "label": "Undeafen Message", "description": "Undeafen Message (only self for now)", "default": "{{USER}} undeafened", "max_length": 200 },
+    {
+      "key": "you_join",
+      "type": "string",
+      "label": "Your join message",
+      "description": "When you join a call.",
+      "default": "You joined {{CHANNEL}}",
+      "max_length": 200
+    },
+    {
+      "key": "stream",
+      "type": "string",
+      "label": "Stream message",
+      "default": "{{USER}} started streaming",
+      "max_length": 200
+    },
+    { "key": "camera", "type": "string", "label": "Camera message", "default": "", "max_length": 200 },
+    { "key": "self", "type": "bool", "label": "Narrate what you do yourself", "description": "Your own streams and cameras too. Your own mutes and deafens are always said, as in the original.", "default": false },
+    {
+      "key": "unknown",
+      "type": "string",
+      "label": "Name for someone Yapfast can't name",
+      "default": "Someone",
+      "max_length": 64
+    },
+    {
+      "key": "most",
+      "type": "integer",
+      "label": "Most lines at once",
+      "description": "When many people join together, say how many instead.",
+      "default": 3,
+      "min": 1,
+      "max": 20
+    }
+  ]
+}

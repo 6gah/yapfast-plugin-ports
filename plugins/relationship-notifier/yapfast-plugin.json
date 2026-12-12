@@ -1,0 +1,137 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.relationship-notifier",
+  "name": "Relationship Notifier",
+  "version": "1.0.0",
+  "description": "Notifies you when a friend, group chat, or server removes you, and keeps a log of them you can open with /relationships. A port of Vencord's RelationshipNotifier.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/relationship-notifier",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 64
+  },
+  "activation": {
+    "on": [
+      "startup",
+      "event:relationship_add",
+      "event:relationship_remove",
+      "event:relationship_request",
+      "command",
+      "event:server_remove",
+      "event:group_dm_remove"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "relationships.read",
+      "people.read",
+      "notifications",
+      "storage",
+      "servers.read"
+    ]
+  },
+  "commands": [
+    {
+      "name": "relationships",
+      "description": "Friends, requests, servers and groups you lost lately"
+    },
+    {
+      "name": "relationships-clear",
+      "description": "Forget the log"
+    }
+  ],
+  "settings": [
+    {
+      "key": "notices",
+      "type": "bool",
+      "label": "Notices",
+      "description": "Also show a notice at the top of your screen when removed (use this if you don't want to miss any notifications).",
+      "default": false
+    },
+    {
+      "key": "offline_removals",
+      "type": "bool",
+      "label": "Offline Removals",
+      "default": true,
+      "description": "Notify you when starting Yapfast if you were removed while offline."
+    },
+    {
+      "key": "friend_removed",
+      "type": "bool",
+      "label": "Friends",
+      "default": true,
+      "description": "Notify when a friend removes you"
+    },
+    {
+      "key": "request_gone",
+      "type": "bool",
+      "label": "Friend Request Cancels",
+      "default": true,
+      "description": "Notify when a friend request is cancelled"
+    },
+    {
+      "key": "server_gone",
+      "type": "bool",
+      "label": "Servers",
+      "default": true,
+      "description": "Notify when removed from a server"
+    },
+    {
+      "key": "group_gone",
+      "type": "bool",
+      "label": "Groups",
+      "default": true,
+      "description": "Notify when removed from a group chat"
+    },
+    {
+      "key": "friend_added",
+      "type": "bool",
+      "label": "New Friends",
+      "default": false,
+      "description": "Notify when someone becomes your friend"
+    },
+    {
+      "key": "request_in",
+      "type": "bool",
+      "label": "Friend Requests",
+      "default": false,
+      "description": "Notify when a friend request arrives"
+    },
+    {
+      "key": "how",
+      "type": "select",
+      "label": "Tell me with",
+      "default": "both",
+      "options": [
+        {
+          "value": "notify",
+          "label": "A system notification"
+        },
+        {
+          "value": "toast",
+          "label": "A toast in Yapfast"
+        },
+        {
+          "value": "both",
+          "label": "Both"
+        },
+        {
+          "value": "log",
+          "label": "Only the log"
+        }
+      ]
+    },
+    {
+      "key": "keep",
+      "type": "integer",
+      "label": "Log entries kept",
+      "default": 100,
+      "min": 0,
+      "max": 1000
+    }
+  ]
+}

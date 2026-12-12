@@ -1,0 +1,15 @@
+[package]
+name = "view-raw"
+version = "1.0.0"
+description = "View the raw data of a message, person, conversation, server or role, and copy it."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true

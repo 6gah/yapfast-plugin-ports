@@ -1,0 +1,108 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.animalese",
+  "name": "Animalese",
+  "version": "1.0.1",
+  "description": "Plays animal crossing animalese for every message that arrives in the conversation you have open (they yap a lot): each letter is said with Equicord's own Animalese voice samples, at the pitch, speed and volume you choose. Heads up: when it starts it downloads its 30 voice samples from GitHub (raw.githubusercontent.com, Equicord's Equibored repository), as the original does, and it plays a sound for every message, which gets noisy in a busy channel. A port of Equicord's Animalese.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/animalese",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 128
+  },
+  "activation": {
+    "on": [
+      "startup",
+      "event:room_selected",
+      "event:message_create"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "messages.read",
+      "servers.read",
+      "audio.play",
+      "network"
+    ],
+    "network": [
+      "raw.githubusercontent.com"
+    ]
+  },
+  "settings": [
+    {
+      "key": "volume",
+      "type": "slider",
+      "label": "Volume",
+      "description": "Volume of the animalese sound",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 5
+    },
+    {
+      "key": "speed",
+      "type": "slider",
+      "label": "Speed",
+      "description": "Speed of the animalese sound",
+      "default": 1,
+      "min": 0.5,
+      "max": 1.5,
+      "step": 0.25
+    },
+    {
+      "key": "pitch",
+      "type": "slider",
+      "label": "Pitch",
+      "description": "Pitch multiplier",
+      "default": 1,
+      "min": 0.75,
+      "max": 1.5,
+      "step": 0.05
+    },
+    {
+      "key": "max_length",
+      "type": "integer",
+      "label": "Message Length Limit",
+      "description": "Maximum length of message to process",
+      "default": 50,
+      "min": 0,
+      "max": 4000
+    },
+    {
+      "key": "own",
+      "type": "bool",
+      "label": "Process Own Messages",
+      "description": "Enable to yap your own messages too",
+      "default": true
+    },
+    {
+      "key": "quality",
+      "type": "select",
+      "label": "Sound Quality",
+      "description": "Quality of sound to use",
+      "default": "high",
+      "options": [
+        {
+          "value": "high",
+          "label": "High"
+        },
+        {
+          "value": "med",
+          "label": "Medium"
+        },
+        {
+          "value": "low",
+          "label": "Low"
+        },
+        {
+          "value": "lowest",
+          "label": "Lowest"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "original": [
+    {
+      "name": "Ghosted",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c/src/equicordplugins/ghosted",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "vei",
+        "sadan",
+        "justjxke",
+        "iamme"
+      ],
+      "commit": "8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c"
+    }
+  ],
+  "category": "Utility",
+  "tags": [
+    "utility",
+    "dms",
+    "rail"
+  ],
+  "icon": {
+    "symbol": "inbox",
+    "colour": "#5b6b85"
+  },
+  "differs": [
+    "Equicord puts the ghost at the top of the server list; Yapfast draws a plugin's rail button at the rail's foot. The button goes away when nobody is waiting, as the original's ghost does, and the Show indicator switch takes it away for good.",
+    "Equicord also draws a small ghost beside each unanswered DM in the sidebar, orange when the message asks something. Here a hidden-eye badge sits after the name of each waiting DM or group chat (ui.mark_row on DM rows; the accent when the message asks something; a switch turns it off); the ghost glyph is not among Yapfast's icons. The waiting DMs are also listed in the dialog the rail button opens (name, avatar, how long ago, Open and Clear per DM, Clear all).",
+    "A ghost is found when its message arrives while Yapfast is running (message_create) and kept in the plugin's storage across restarts; the original reads whatever messages Discord's client has loaded. A DM nobody wrote in since Yapfast started is not counted until it gets a new message.",
+    "Exclude group DMs is there: a group chat's message is not counted when it is on. Never ghost these people is a picker of people by name and picture instead of a list of channel ids you copy by hand (it also keeps their group-chat messages from counting).",
+    "The list's dates read as \"3 hours ago\" instead of mm/dd/yy; the dialog is Yapfast's own list rows and buttons, not Discord's modal. Added: Unghost in a DM's and a group chat's menu, a choice of button icon (Equicord has none: the default is the hidden eye), a count badge switch, a dot switch and a names-in-the-tooltip switch. At most 200 ghosts are kept (storage), the oldest drop first.",
+    "Timer cost: while a time limit is set and ghosts exist, one local check a minute that calls nothing on Discord."
+  ],
+  "notes": [],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Equicord": {
+        "ignoreBots": "ignore_bots",
+        "maxInactiveTimeMs": "max_inactive",
+        "showDmIcons": {
+          "note": "impossible: no plugin mark on a DM's row. needs-host-API: DM row mark"
+        },
+        "ignoreGroupDms": "exclude_groups",
+        "exemptedChannels": {
+          "note": "mapped: exempt_people (people picked by name, rather than DM channel ids)"
+        }
+      }
+    },
+    "names": {
+      "Equicord": [
+        "Ghosted"
+      ]
+    }
+  }
+}

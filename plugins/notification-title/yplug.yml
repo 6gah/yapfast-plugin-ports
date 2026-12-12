@@ -1,0 +1,13 @@
+# Notification Title: the settings page draws the title options and the scope picker, every setting can be changed
+# live without a fault, and nothing is left behind once disabled. The title itself is built in notification_pre_show,
+# which yplug cannot fire: harness/tests/notification_title.rs covers it (layouts, reply, place, scope, DND).
+room: general
+steps:
+  - assert: {no_fault: true, slot_contains: {settings.page: "Where titles are changed"}}
+  - setting: {key: layout, value: one_line}
+  - setting: {key: show_server, value: false}
+  - setting: {key: show_place, value: false}
+  - setting: {key: show_reply, value: false}
+  - assert: {no_fault: true, slot_contains: {settings.page: "Title"}}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

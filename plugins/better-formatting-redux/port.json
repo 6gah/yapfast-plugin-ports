@@ -1,0 +1,103 @@
+{
+  "original": [
+    {
+      "name": "BetterFormattingRedux",
+      "mod": "BetterDiscord",
+      "url": "https://betterdiscord.app/plugin/BetterFormattingRedux",
+      "license": "see the original",
+      "authors": [
+        "Zerebos"
+      ]
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "formatting",
+    "composer"
+  ],
+  "icon": {
+    "symbol": "bold",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "A plugin is not told where the cursor or the selection is, so the original’s wrapping of the selected text is replaced by a choice of the whole draft, its last line or its last word.",
+    "The composer takes three plugin buttons, so the toolbar is three buttons whose format you choose (any of the eighteen); every format has a key binding in Settings > Keybinds. There is no toolbar to open on hover or click, to close on send, to move left or right, or to set the opacity and font size of: Yapfast draws the composer's buttons.",
+    "Added: a Quote format, what a button formats (draft, last line or last word) and taking a format off again.",
+    "Wrappers are not converted inside code, after a backslash, or inside <...> (mentions, emoji)."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "BetterDiscord": {
+        "settings.superscriptFormat": "superscript_format",
+        "settings.superscriptWrapper": "superscript_wrapper",
+        "settings.smallcapsFormat": "smallcaps_format",
+        "settings.smallcapsWrapper": "smallcaps_wrapper",
+        "settings.fullwidthFormat": "fullwidth_format",
+        "settings.fullwidthWrapper": "fullwidth_wrapper",
+        "settings.upsidedownFormat": "upsidedown_format",
+        "settings.upsidedownWrapper": "upsidedown_wrapper",
+        "settings.variedFormat": "varied_format",
+        "settings.variedWrapper": "varied_wrapper",
+        "settings.leetFormat": "leet_format",
+        "settings.leetWrapper": "leet_wrapper",
+        "settings.thiccFormat": "thicc_format",
+        "settings.thiccWrapper": "thicc_wrapper",
+        "settings.firstcapsFormat": "firstcaps_format",
+        "settings.firstcapsWrapper": "firstcaps_wrapper",
+        "settings.uppercaseFormat": "uppercase_format",
+        "settings.uppercaseWrapper": "uppercase_wrapper",
+        "settings.lowercaseFormat": "lowercase_format",
+        "settings.lowercaseWrapper": "lowercase_wrapper",
+        "settings.reorderUpsidedown": "reorder_upsidedown",
+        "settings.startCaps": "start_caps",
+        "settings.fullWidthMap": {
+          "to": "fullwidth_style",
+          "how": "map",
+          "map": {
+            "true": "wide",
+            "false": "spaced"
+          }
+        },
+        "settings.chainFormats": {
+          "to": "chain_formats",
+          "how": "map",
+          "map": {
+            "true": "outer",
+            "false": "inner"
+          }
+        },
+        "settings.useIcons": {
+          "to": "button_style",
+          "how": "map",
+          "map": {
+            "true": "icons",
+            "false": "text"
+          }
+        },
+        "plugin.hoverOpen": {
+          "note": "impossible: the composer's plugin buttons are always shown; nothing opens on hover. needs-host-API: collapsible composer toolbar"
+        },
+        "plugin.closeOnSend": {
+          "note": "impossible: see plugin.hoverOpen"
+        },
+        "style.rightSide": {
+          "note": "impossible: a plugin's composer buttons sit where Yapfast puts them. needs-host-API: composer button side"
+        },
+        "style.toolbarOpacity": {
+          "note": "built in: the buttons take the theme's look"
+        },
+        "style.fontSize": {
+          "note": "built in: the buttons take the theme's size"
+        },
+        "formatting.fullWidthMap": {
+          "to": "fullwidth_style",
+          "map": {
+            "True": "wide",
+            "False": "spaced"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "original": [
+    {
+      "name": "ShortcutScreenshareScreen",
+      "mod": "BetterDiscord",
+      "url": "https://github.com/nicola02nb/BetterDiscord-Stuff/blob/e1a7fe7fe99567b5b74e60d3decc8f31eb2a9704/Plugins/ShortcutScreenshareScreen/ShortcutScreenshareScreen.plugin.js",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "nicola02nb"
+      ],
+      "commit": "e1a7fe7fe99567b5b74e60d3decc8f31eb2a9704"
+    }
+  ],
+  "category": "Voice",
+  "tags": [
+    "voice",
+    "screenshare",
+    "keybinds"
+  ],
+  "icon": {
+    "symbol": "screen-share",
+    "colour": "#3f8f9f"
+  },
+  "differs": [
+    "The original's seven keys are recorded on its own settings page. Here six of them are Yapfast keybinds (Settings > Keybinds, under Shortcut Screenshare Screen), bound there and shared with Yapfast's own conflict check; the settings page has a button that opens that page. They work at once, with no restart.",
+    "Not ported: Disable Preview and the Toggle Preview key. Yapfast has no call that turns the share's preview in the call on or off (voice.go_live takes a source, a sound, a size and a rate only), so the switch and the key would do nothing. needs-host-API: voice.go_live preview flag ({ preview?: bool })",
+    "Default Display and Default Device are text boxes with part of a name (any case), not dropdowns of 'Display 1 - name' and the cameras found: a plugin can't list the screens or cameras. Empty takes the whole screen or the first camera, as the original's 'Default' does. On Wayland the system's own dialog opens each time a screen or window share starts and picks the screen, whatever is named. needs-host-API: a list of screens and cameras (voice.sources)",
+    "'Game' shares the window of the game Yapfast sees you playing (the game_start and game_stop events, from the moment the plugin runs), by its name, with the game's own sound, in place of Discord's running game. A game that was already running when the plugin started is not known until it starts again. With none known the key says 'No available sources to start stream with for type game!', as the original does with none running.",
+    "The original reads which kind of share runs from Discord (whatIsStreaming). Here the plugin remembers the kind it started; a share you started yourself from Yapfast's menu counts as a screen when a key switches its source.",
+    "Share audio is 'all' sound for a screen and the game's own for a game, as 'sound: true' shares the game's sound in Discord; a camera is asked for no sound. Changing Share audio on the page while you share, or the Toggle audio key, starts the same share again with the new sound, as the original's updateStream does.",
+    "The toasts say what the original's toasts say, as Yapfast's corner toasts with an icon in place of the type's colour. A permission refusal is always said, even with Show toasts off, since the share doesn't start.",
+    "Sharing needs Yapfast's voice.screen permission (voice.camera for a camera or capture card), shown in red at install; the first share asks you once, and the answer is kept (Revoke on the plugin's page). Seeing the game needs activity.read. The original runs inside Discord and asks nothing.",
+    "Cost: one voice.state read and one voice.go_live or voice.stop_live per key press, nothing while idle."
+  ],
+  "notes": [],
+  "status": "ported",
+  "import": {
+    "names": {
+      "BetterDiscord": [
+        "ShortcutScreenshareScreen"
+      ]
+    },
+    "settings": {
+      "BetterDiscord": {
+        "streamScreenKeybind": { "note": "a Yapfast keybind: Settings > Keybinds, Toggle stream screen" },
+        "streamDeviceKeybind": { "note": "a Yapfast keybind: Settings > Keybinds, Toggle stream device" },
+        "streamGameKeybind": { "note": "a Yapfast keybind: Settings > Keybinds, Toggle stream game" },
+        "streamStopKeybind": { "note": "a Yapfast keybind: Settings > Keybinds, Stop stream" },
+        "toggleSwitchSourceKeybind": { "note": "a Yapfast keybind: Settings > Keybinds, Toggle switch source" },
+        "toggleShareAudioKeybind": { "note": "a Yapfast keybind: Settings > Keybinds, Toggle audio" },
+        "toggleSharePreviewKeybind": { "note": "impossible: no preview control. needs-host-API: voice.go_live preview flag" },
+        "streamOptions.disablePreview": { "note": "impossible: no preview control. needs-host-API: voice.go_live preview flag" },
+        "screenToStream": "screen_to_stream",
+        "deviceToStream": "device_to_stream",
+        "shareAudio": "share_audio",
+        "behaviorWhileIfAlreadyStreaming": "behavior_if_streaming",
+        "showToast": "show_toast"
+      }
+    }
+  }
+}

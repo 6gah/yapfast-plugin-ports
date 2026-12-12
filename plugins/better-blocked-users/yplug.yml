@@ -1,0 +1,25 @@
+# Better Blocked Users: the page lists the blocked people; Show profile asks Yapfast to open the profile, Copy puts the
+# username on the clipboard, Unblock asks Discord to end the block and takes the row off; switching the buttons off
+# takes them off the rows; with Priya and rory blocked, rory's row right after Priya's hides and Priya's says one more hides (host-r20).
+room: general
+discord_answers: {"Relations": [{id: "1400000000000000051", name: "Ann Lee", username: annlee, avatar: null}, {id: "1400000000000000052", name: "Bob", username: bobby, avatar: null}, {id: "1400000000000000012", name: "Priya", username: priya.k, avatar: null}, {id: "1400000000000000017", name: "rory", username: rorschach_, avatar: null}], "Unfriend": true}
+steps:
+  - wait: 300
+  - assert: {slot_contains: {settings.page: "Ann Lee"}, no_fault: true}
+  - press: {slot: settings.page, button: "copy:1400000000000000051"}
+  - assert: {clipboard_contains: "annlee", ui_contains: "Copied annlee"}
+  - press: {slot: settings.page, button: "profile:1400000000000000052"}
+  - key: escape
+  - press: {slot: settings.page, button: "unblock:1400000000000000051"}
+  - wait: 400
+  - assert: {ask_contains: "Unfriend", ui_contains: "Unblocked Ann Lee", no_fault: true}
+  - setting: {key: show_unblock_button, value: false}
+  - setting: {key: show_ids, value: true}
+  - wait: 200
+  - assert: {slot_contains: {settings.page: "1400000000000000052"}}
+  - size: {w: 1240, h: 1300}
+  - wait: 2500
+  - assert: {decoration_contains: "hide", decoration_contains: "and 1 more blocked message", ui_not_contains: "you forgot", ui_contains: "and 1 more blocked message", no_fault: true}
+  - shot: grouped
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

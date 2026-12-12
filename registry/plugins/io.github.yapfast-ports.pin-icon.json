@@ -1,0 +1,37 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.pin-icon",
+  "name": "Pin Icon",
+  "version": "1.0.0",
+  "description": "Puts a pin on pinned messages, after the author's name or on a small card under the message: the pin, another icon or words of your own, in the tone and with the tooltip you choose. Everywhere except the servers and channels you pick, or only in those. It never reads what messages say. A port of Equicord's PinIcon.",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/pin-icon",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "cc39bfaf7c95652a39874200e6281ef5baa6c000c4c5a9edf9bbf59d7a4191b0",
+  "category": "Chat",
+  "tags": [
+    "messages",
+    "pins"
+  ],
+  "ported_from": [
+    {
+      "mod": "Equicord",
+      "name": "PinIcon",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/pinIcon"
+    }
+  ],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.pin-icon.webp",
+  "permissions": {
+    "capabilities": [
+      "storage",
+      "servers.read"
+    ],
+    "network": []
+  }
+}

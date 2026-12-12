@@ -1,0 +1,12 @@
+[package]
+name = "yapfast-ports-kit"
+version = "0.1.0"
+description = "What every port shares: widget-tree builders, the optional exports, settings and pending calls"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+yapfast-pdk.workspace = true
+serde = { version = "1", features = ["derive"] }

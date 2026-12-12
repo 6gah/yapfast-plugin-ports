@@ -1,0 +1,42 @@
+# Quick Mention: the hover button / message menu row puts the AUTHOR's Discord mention <@snowflake> in the
+# composer (the owner's bug: it once sent <@discord:...>). Each case starts from an empty draft and checks the
+# exact text, then what Discord gets on send.
+room: general
+steps:
+  - hover: {of: last-other, button: mention}
+  - assert: {draft_equals: "<@1400000000000000002> "}
+  - send
+  - assert: {wire_contains: "<@1400000000000000002>", wire_not_contains: "discord:"}
+  # another author: their own id, not the last row's
+  - menu: {target: message, of: "text:THE 1V4", row: Quick Mention}
+  - assert: {draft_equals: "<@1400000000000000011> "}
+  - send
+  - assert: {wire_contains: "<@1400000000000000011>", wire_not_contains: "discord:"}
+  - setting: {key: space, value: false}
+  - menu: {target: message, of: last-other, row: Quick Mention}
+  - assert: {draft_equals: "<@1400000000000000002>"}
+  - type: ""
+  - setting: {key: format, value: quote}
+  - menu: {target: message, of: last-other, row: Quick Mention}
+  - assert: {draft_equals: "> Great\n<@1400000000000000002>"}
+  - type: ""
+  # a quote after text already in the draft starts its own line
+  - type: "hello"
+  - menu: {target: message, of: last-other, row: Quick Mention}
+  - assert: {draft_equals: "hello\n> Great\n<@1400000000000000002>"}
+  - type: ""
+  - setting: {key: format, value: name}
+  - menu: {target: message, of: last-other, row: Quick Mention}
+  - assert: {draft_equals: "@Bob"}
+  - type: ""
+  # your own message: nothing by default
+  - setting: {key: format, value: mention}
+  - menu: {target: message, of: own, row: Quick Mention}
+  - assert: {draft_equals: ""}
+  - setting: {key: reply, value: true}
+  - menu: {target: message, of: last-other, row: Quick Mention}
+  - assert: {draft_equals: "<@1400000000000000002>", ui_contains: "Replying to"}
+  - setting: {key: button, value: false}
+  - assert: {no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

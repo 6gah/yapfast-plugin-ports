@@ -1,0 +1,35 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.show-hidden-channels",
+  "name": "Show Hidden Channels",
+  "version": "1.1.0",
+  "description": "Lists the channels of a server you can't see, who is connected to the private voice ones and who may see them, and marks them with an eye or a lock in the channel list. A port of Vencord's ShowHiddenChannels (also Equicord's).",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/show-hidden-channels",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {"on": ["startup", "event:room_selected", "menu"]},
+  "permissions": {"capabilities": ["servers.read", "channels.decorate"]},
+  "menus": [
+    {"target": "server", "icon": "eye-off", "label": "Hidden channels", "action": "list"},
+    {"target": "server_header", "icon": "eye-off", "label": "Hidden channels", "action": "list"}
+  ],
+  "settings": [
+    {"key": "channel_style", "type": "select", "label": "Channel style", "description": "The style used to display hidden channels: as any other, or faded as a muted channel is.", "default": "classic",
+     "options": [
+       {"value": "classic", "label": "Classic"},
+       {"value": "muted", "label": "Muted"}
+     ]},
+    {"key": "show_mode", "type": "select", "label": "How hidden channels are marked", "description": "The mode used to display hidden channels. Yapfast's own Settings > Discord > Show channels you can't access lists them with a lock in place of the channel's icon; this adds a mark after the name. Marks show only where Yapfast lists the channel.", "default": "lock_icon",
+     "options": [
+       {"value": "lock_icon", "label": "Lock in the icon's place"},
+       {"value": "eye_right", "label": "Eye icon on the right"},
+       {"value": "lock_right", "label": "Lock icon on the right"}
+     ]},
+    {"key": "info_button", "type": "bool", "label": "Info button on the row", "description": "A button on a hidden channel's row, shown under the pointer, opens what is known of it.", "default": true},
+    {"key": "group_by_category", "type": "bool", "label": "Group the list by category", "description": "The Hidden channels list puts each channel under its category.", "default": true},
+    {"key": "show_access", "type": "bool", "label": "Show who can see a channel", "description": "The roles that may see it, as far as Discord says (it often says nothing).", "default": true},
+    {"key": "show_connected", "type": "bool", "label": "Show who is connected", "description": "The people in a hidden voice channel's call, as the sidebar knows them.", "default": true}
+  ]
+}

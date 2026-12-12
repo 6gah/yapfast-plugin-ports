@@ -1,0 +1,31 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.open-in-app",
+  "name": "Open In App",
+  "version": "1.0.0",
+  "description": "When you click a Spotify, Steam, Epic Games, Tidal, Apple Music, VRChat, Telegram or Roblox link, the leaving dialog offers to open it in the app. Each service can be turned off. A port of Vencord's OpenInApp, with Equicord's VRCX and Telegram.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/open-in-app",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 48 },
+  "activation": { "on": ["startup"] },
+  "permissions": {
+    "capabilities": ["links.offer"],
+    "link-hosts": ["open.spotify.com", "steamcommunity.com", "store.steampowered.com", "help.steampowered.com",
+      "store.epicgames.com", "tidal.com", "listen.tidal.com", "music.apple.com", "geo.music.apple.com", "www.roblox.com", "roblox.com",
+      "vrchat.com", "t.me"],
+    "schemes": ["spotify", "steam", "com.epicgames.launcher", "tidal", "itunes", "roblox", "vrcx", "tg"]
+  },
+  "settings": [
+    { "key": "spotify", "type": "bool", "label": "Spotify", "description": "Open Spotify links in the Spotify app", "default": true },
+    { "key": "steam", "type": "bool", "label": "Steam", "description": "Open Steam links in the Steam app", "default": true },
+    { "key": "epic", "type": "bool", "label": "Epic", "description": "Open Epic Games links in the Epic Games Launcher", "default": true },
+    { "key": "tidal", "type": "bool", "label": "Tidal", "description": "Open Tidal links in the Tidal app", "default": true },
+    { "key": "apple", "type": "bool", "label": "iTunes", "description": "Open Apple Music links in the iTunes app", "default": true },
+    { "key": "vrcx", "type": "bool", "label": "VRCX", "description": "Open VRChat links in the VRCX app", "default": true },
+    { "key": "telegram", "type": "bool", "label": "Telegram", "description": "Open Telegram links in the Telegram app", "default": true },
+    { "key": "roblox", "type": "bool", "label": "Roblox", "description": "Open Roblox game links in Roblox", "default": true }
+  ]
+}

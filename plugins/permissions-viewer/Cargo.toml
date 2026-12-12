@@ -1,0 +1,15 @@
+[package]
+name = "permissions-viewer"
+version = "1.0.0"
+description = "See what a member, a channel or a server's roles may do, with each permission allowed or denied"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true

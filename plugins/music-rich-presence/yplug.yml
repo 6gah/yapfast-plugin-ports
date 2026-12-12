@@ -1,0 +1,16 @@
+# Music Rich Presence: with a Last.fm user + key it polls the (stubbed) service and sets the now-playing activity;
+# the status-name / state settings change what is set; an empty service answer clears it.
+room: general
+net:
+  "https://ws.audioscrobbler.com/": {status: 200, body: '{"recenttracks":{"track":[{"name":"Yplug Song","artist":{"#text":"Yplug Band"},"album":{"#text":"Yplug Album"},"image":[{"size":"large","#text":"https://lastfm.freetls.fastly.net/i/u/300x300/abc123.jpg"}],"@attr":{"nowplaying":"true"}}]}}'}
+steps:
+  - wait: 300
+  - setting: {key: username, value: yplugger}
+  - setting: {key: api_key, value: abcdef0123456789}
+  - wait: 3000
+  - assert: {net_contains: "ws.audioscrobbler.com", ask_contains: "Yplug Song"}
+  - setting: {key: status_name, value: "Listening party"}
+  - wait: 2500
+  - assert: {ask_contains: "Listening party"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

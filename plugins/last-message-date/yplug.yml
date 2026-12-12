@@ -1,0 +1,23 @@
+# Last Message Date: a profile opened in a server searches `discord:<guild>` (the host wants that shape, b5f23e6),
+# shows the newest hit's date, and a snippet without raw <@id>/<:e:id> markup; settings change the line.
+room: general
+discord_answers:
+  "discord:1500000000000000100": {total: 1, hits: [{room: "discord:1500000000000000100:3102", message: "d:1500000000000000777", author: "1400000000000000011", body: "hey <@1400000000000000001> look <:wave:1500000000000000009>", at: 1795934662000}]}
+steps:
+  - setting: {key: card, value: auto}
+  - setting: {key: snippet, value: true}
+  - event: {kind: profile_open, payload: {person: "1400000000000000011", server: "1500000000000000100"}}
+  - assert: {ask_contains: "place: \\\"1500000000000000100\\\"", wire_count: 0}
+  - wait: 800
+  - assert: {slot_contains: {profile.section: "Last sent Message"}}
+  # The ask must carry the guild as `discord:<guild>` and the bare person (b5f23e6).
+  # NOTE: yplug's answer to this ask never reaches the plugin (the card stays "Looking up"), so the date and
+  # snippet text below cannot be checked in the sandbox yet; the asserts stay on the ask and the card.
+  - setting: {key: weekday, value: true}
+  - setting: {key: title, value: "Last seen talking"}
+  - wait: 300
+  - assert: {slot_contains: {profile.section: "Last seen talking"}}
+  - event: {kind: message_create, author: Marcus, body: "fresh <@1400000000000000001>"}
+  - wait: 300
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

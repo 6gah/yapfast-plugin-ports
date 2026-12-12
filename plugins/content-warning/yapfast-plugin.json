@@ -1,0 +1,28 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.content-warning",
+  "name": "Content Warning",
+  "version": "1.0.0",
+  "description": "Allows you to specify certain trigger words that will be covered by default. Clicking on the covered content will reveal it. Words can be plain words or regular expressions, whole words or inside them, with or without matching case. It can cover the whole message instead, cover its pictures too, and say under the text that something was covered. Works everywhere except the servers and channels you pick, or only in those. A port of Equicord's ContentWarning. Similar: Block Keywords (hides the message instead of covering the words).",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/content-warning",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 64 },
+  "activation": { "on": ["startup", "decorate"] },
+  "permissions": { "capabilities": ["messages.read", "messages.filter", "storage", "servers.read"] },
+  "settings": [
+    { "key": "words", "type": "list", "label": "Flagged words", "max_rows": 256,
+      "fields": [{ "key": "word", "type": "string", "label": "Word", "max_length": 200 }] },
+    { "key": "regex", "type": "bool", "label": "Treat each as a regular expression", "description": "Advanced. Off, each is matched as it is written.", "default": false },
+    { "key": "whole_word", "type": "bool", "label": "Whole words only", "description": "Off, a word is covered inside longer words too, as the original does.", "default": false },
+    { "key": "case", "type": "bool", "label": "Match case", "default": false },
+    { "key": "cover", "type": "select", "label": "What is covered", "description": "Covered text shows when you click it.", "default": "words",
+      "options": [{ "value": "words", "label": "Only the trigger words" }, { "value": "message", "label": "The whole message's text" }] },
+    { "key": "notice", "type": "select", "label": "Line under the message", "description": "Warning with the words names the matched words in the notice.", "default": "warn",
+      "options": [{ "value": "warn", "label": "Content warning" }, { "value": "words", "label": "Warning with the words" }, { "value": "off", "label": "None" }] },
+    { "key": "blur_media", "type": "bool", "label": "Cover its pictures too", "description": "A message with a trigger word has its pictures blurred until clicked.", "default": true },
+    { "key": "own", "type": "bool", "label": "Cover your own messages too", "default": true }
+  ]
+}

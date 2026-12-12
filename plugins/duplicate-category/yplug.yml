@@ -1,0 +1,14 @@
+# Duplicate Category: the row is for people who may Manage Channels. The sandbox's account may not, so the row stays off
+# the category's menu; settings can change live and the plugin leaves nothing behind. The dialog, the
+# overwrites copy and the create call need a category as the target and Manage Channels, which yplug cannot give: they
+# are covered by harness/tests/duplicate_category.rs (rooms.get answers the category, rooms.overwrites and channels.create
+# answered later).
+room: general
+steps:
+  - wait: 800
+  - assert: {no_fault: true, slot_contains: {settings.page: "New category"}}
+  - setting: {key: copy_permissions, value: false}
+  - setting: {key: default_name, value: "Archive"}
+  - assert: {no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

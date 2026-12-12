@@ -1,0 +1,22 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.talk-in-reverse",
+  "name": "Talk In Reverse",
+  "version": "1.0.1",
+  "description": "A composer switch that sends what you write backwards, by letter or by word, leaving code and links as written if you like. A port of Equicord's TalkInReverse.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/talk-in-reverse",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 48 },
+  "activation": { "on": ["startup"] },
+  "permissions": { "capabilities": ["messages.intercept", "keybinds"] },
+  "keybinds": [{ "action": "toggle", "label": "Turn sending backwards on or off" }],
+  "settings": [
+    { "key": "mode", "type": "select", "label": "Mode", "description": "What gets reversed", "default": "letters",
+      "options": [{ "value": "letters", "label": "Every letter" }, { "value": "words", "label": "The order of the words" }, { "value": "each_word", "label": "Each word on its own" }] },
+    { "key": "keep", "type": "bool", "label": "Keep Code And Links", "description": "Leave code, links and mentions as written", "default": false },
+    { "key": "show_button", "type": "bool", "label": "Show Icon", "description": "Show a button in the chat bar to toggle reversing", "default": true }
+  ]
+}

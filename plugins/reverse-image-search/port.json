@@ -1,0 +1,126 @@
+{
+  "original": [
+    {
+      "name": "ReverseImageSearch",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/reverseImageSearch",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Ven",
+        "Nuckyz"
+      ]
+    },
+    {
+      "name": "ImageUtilities",
+      "mod": "BetterDiscord",
+      "url": "https://github.com/mwittrien/BetterDiscordAddons/tree/master/Plugins/ImageUtilities",
+      "license": "see the original",
+      "authors": [
+        "DevilBro"
+      ]
+    }
+  ],
+  "category": "Media",
+  "tags": [
+    "images",
+    "search",
+    "menus"
+  ],
+  "icon": {
+    "symbol": "search",
+    "colour": "#2a9da8"
+  },
+  "differs": [
+    "Vencord's row opens a submenu of engines; a Yapfast menu row can't hold one, so the row opens a small list of the engines that are on (or, as you choose, opens them all or goes straight to one).",
+    "Vencord's seven engines are on from the start; ImageUtilities' Google Images, Baidu, Sogou and KarmaDecay, with trace.moe and ascii2d, can be turned on, and you can add engines of your own.",
+    "The row is on a message's pictures, stickers, a reaction's custom emoji (its menu's Search Emoji), a server's icon and a person's avatar (their menu's Search avatar, at its biggest size). ImageUtilities' group icons and stream previews aren't: Yapfast's menus give no picture for them. ImageUtilities' switches for User Avatars, Server Icons and Custom Emojis are here; Group Icons and Stream Previews aren't, as those places aren't.",
+    "ImageUtilities' other parts (zoom, gallery, resizing, image details) are separate features this port doesn't take on.",
+    "Vencord's submenu shows each engine's site icon (DuckDuckGo's .ico favicons); a plugin's picture can't be an .ico, so each row leads with Yapfast's search icon (All with its globe) instead."
+  ],
+  "notes": [],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "BetterDiscord": {
+        "places.userAvatars": "user_avatars",
+        "places.guildIcons": "server_icons",
+        "places.emojis": "custom_emojis",
+        "engines.GoogleLens": "google_lens",
+        "engines.Yandex": "yandex",
+        "engines.SauceNAO": "saucenao",
+        "engines.IQDB": "iqdb",
+        "engines.Bing": "bing",
+        "engines.TinEye": "tineye",
+        "engines.ImgOps": "imgops",
+        "engines.Google": {
+          "to": "google",
+          "accept": "see engines.Baidu"
+        },
+        "engines.Baidu": {
+          "to": "baidu",
+          "accept": "Vencord's seven engines are on from the start; ImageUtilities' extra engines can be turned on"
+        },
+        "engines.Sogou": {
+          "to": "sogou",
+          "accept": "see engines.Baidu"
+        },
+        "engines.Reddit": {
+          "to": "karmadecay",
+          "accept": "see engines.Baidu"
+        },
+        "engines.WhatAnime": {
+          "to": "tracemoe",
+          "accept": "see engines.Baidu"
+        },
+        "general.nsfwMode": {
+          "note": "mapped: the Image Utilities port (nsfw_mode) and the Blur NSFW port"
+        },
+        "viewerSettings.zoomMode": {
+          "note": "mapped: the Image Utilities port (zoom_mode)"
+        },
+        "viewerSettings.galleryMode": {
+          "note": "mapped: the Image Utilities port (gallery_mode)"
+        },
+        "viewerSettings.details": {
+          "note": "mapped: the Image Utilities port (details)"
+        },
+        "zoomSettings.pixelMode": {
+          "note": "mapped: the Image Utilities port (pixel_mode)"
+        },
+        "zoomSettings.clickMode": {
+          "note": "impossible: see the Image Utilities port"
+        },
+        "zoomSettings.lensSize": {
+          "note": "impossible: see the Image Utilities port"
+        },
+        "zoomSettings.zoomLevel": {
+          "note": "mapped: the Image Utilities port (zoom_level)"
+        },
+        "zoomSettings.zoomSpeed": {
+          "note": "impossible: see the Image Utilities port"
+        },
+        "rescaleSettings.messages": {
+          "note": "impossible: see the Image Utilities port (no hook on message pictures)"
+        },
+        "rescaleSettings.imageViewer": {
+          "note": "mapped: the Image Utilities port (viewer_resize)"
+        },
+        "rescaleSettings.rescaleEmbeds": {
+          "note": "impossible: see the Image Utilities port"
+        },
+        "detailsSettings.tooltip": {
+          "note": "impossible: see the Image Utilities port"
+        },
+        "detailsSettings.tooltipDelay": {
+          "note": "impossible: see the Image Utilities port"
+        },
+        "places.groupIcons": {
+          "note": "impossible: rooms.get has no group DM icon. needs-host-API: group DM icon"
+        },
+        "places.streamPreviews": {
+          "note": "impossible: stream menus aren't drawn for plugins. needs-host-API: stream preview menu"
+        }
+      }
+    }
+  }
+}

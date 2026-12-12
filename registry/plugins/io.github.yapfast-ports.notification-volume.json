@@ -1,0 +1,61 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.notification-volume",
+  "name": "Notification Volume",
+  "version": "1.0.0",
+  "description": "Set a separate volume for message notification sounds, as a share of the Notifications loudness set in Settings > Sounds, so they stop startling you. One slider for all of them, or a different one for direct messages, mentions and server messages, and only in the servers, channels and DMs you pick. A port of Vencord's and Equicord's NotificationVolume. Yapfast has part of this built in (Settings > Sounds: Event volume, and Adjust each sound with A message and A mention); this port adds a separate volume for direct messages, mentions and server messages, and limits it to the servers, channels and DMs you pick.",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/notification-volume",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "1dab762b9e913c1625ecf749c7d0122bbf4b509db43e488d2d547ce29396a9c1",
+  "category": "Notifications",
+  "tags": [
+    "notifications",
+    "sounds"
+  ],
+  "ported_from": [
+    {
+      "mod": "Vencord",
+      "name": "NotificationVolume",
+      "url": "https://github.com/Vendicated/Vencord/tree/ff5810de5ac334c912321d7528d6d923d28c2db5/src/plugins/notificationVolume"
+    },
+    {
+      "mod": "Equicord",
+      "name": "NotificationVolume",
+      "url": "https://github.com/Equicord/Equicord/tree/8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c/src/plugins/notificationVolume"
+    }
+  ],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.notification-volume.webp",
+  "permissions": {
+    "capabilities": [
+      "notifications.intercept",
+      "servers.read",
+      "storage"
+    ],
+    "network": []
+  },
+  "import": {
+    "settings": {
+      "Vencord": {
+        "notificationVolume": "notification_volume"
+      },
+      "Equicord": {
+        "notificationVolume": "notification_volume"
+      }
+    },
+    "names": {
+      "Vencord": [
+        "NotificationVolume"
+      ],
+      "Equicord": [
+        "NotificationVolume"
+      ]
+    }
+  }
+}

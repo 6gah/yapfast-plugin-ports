@@ -1,0 +1,30 @@
+{
+  "original": [
+    {
+      "name": "TextReplace",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/textReplace",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "AutumnVN",
+        "TheKodeToad"
+      ]
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "composer",
+    "automation"
+  ],
+  "icon": {
+    "symbol": "refresh-cw",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "One list instead of Vencord's two (string rules and regex rules): each rule has a Regular expression switch, and Export JSON writes Vencord's two lists back out.",
+    "Added: Match case, Whole words only, Leave code alone, Leave links alone, Don't replace in DMs, and the /replace-test dry run beside the page's Test rules.",
+    "Regular expressions are Rust's regex-lite syntax, close to JavaScript's: `$1` or `${1}` for groups, no lookaround.",
+    "The rule list has no search field (Vencord's Search for a rule): Yapfast's list setting draws none. Import JSON is still to come."
+  ],
+  "status": "ported"
+}

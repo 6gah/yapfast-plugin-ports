@@ -1,0 +1,49 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.start-up-page",
+  "name": "Start Up Page",
+  "version": "1.1.0",
+  "description": "Choose which page Yapfast opens to when it starts: Home, a direct message or group, a server or a channel. A port of BetterDiscord's StartUpPage.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/start-up-page",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {"on": ["startup", "event:account_ready", "timer"]},
+  "permissions": {"capabilities": ["servers.read", "startup.open"]},
+  "settings": [
+    {"key": "startup_page", "type": "select", "label": "Startup page", "description": "The page Yapfast opens to when it starts. Yapfast has no Quests, Discover, Nitro, Shop or Family Center page, so those of the original aren't here.", "default": "own",
+     "options": [
+       {"value": "own", "label": "Where Yapfast starts"},
+       {"value": "friends", "label": "Friends"},
+       {"value": "requests", "label": "Requests"},
+       {"value": "dms", "label": "Direct messages"},
+       {"value": "favorites", "label": "Favorites"},
+       {"value": "dm", "label": "Direct message or group"},
+       {"value": "server", "label": "Server"},
+       {"value": "channel", "label": "Channel"},
+       {"value": "settings", "label": "Settings"}
+     ]},
+    {"key": "settings_page", "type": "select", "label": "Settings page", "description": "Which settings page to load when Settings is your startup page.", "default": "account", "when": {"show": {"setting": "startup_page", "is": "settings"}},
+     "options": [
+       {"value": "account", "label": "My account"},
+       {"value": "voice", "label": "Voice"},
+       {"value": "messages", "label": "Messages"},
+       {"value": "accessibility", "label": "Accessibility"},
+       {"value": "notifications", "label": "Notifications"},
+       {"value": "discord", "label": "Discord"},
+       {"value": "sounds", "label": "Sounds"},
+       {"value": "advanced", "label": "Advanced"},
+       {"value": "appearance", "label": "Appearance"},
+       {"value": "themes", "label": "Themes"},
+       {"value": "games", "label": "Games"},
+       {"value": "keybinds", "label": "Keybinds"},
+       {"value": "plugins", "label": "Plugins"},
+       {"value": "about", "label": "About"}
+     ]},
+    {"key": "dm_room", "type": "string", "label": "Direct message or group", "description": "Drawn on the plugin's page.", "default": "", "max_length": 128, "hidden": true},
+    {"key": "server", "type": "server", "label": "Server", "description": "Opens the server's first channel. Only used when the startup page is Server.", "when": {"show": {"setting": "startup_page", "is": "server"}}},
+    {"key": "channel", "type": "channel", "label": "Channel", "description": "A text channel of any server you are in. Only used when the startup page is Channel.", "when": {"show": {"setting": "startup_page", "is": "channel"}}},
+    {"key": "notify", "type": "bool", "label": "Show a notice when the page opens", "description": "A short toast: Opened <page>. Also tells you when the chosen page is not set or can't be opened.", "default": true}
+  ]
+}

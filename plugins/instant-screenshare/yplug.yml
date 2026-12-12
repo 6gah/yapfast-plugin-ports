@@ -1,0 +1,23 @@
+# Instant Screenshare: joining a call starts a share once; the settings page shows the settings and the scope;
+# the switch and quality settings change what is asked. yplug cannot press a plugin keybind (no step for it), so the
+# two keys (start/stop a share, turn it on/off), the exact go_live payloads, the scope and the refusal toast are
+# covered by harness/tests/instant_screenshare.rs; here the events and settings run in the real host.
+room: general
+steps:
+  - event: {kind: voice_state, payload: {room: null, people: []}}
+  - assert: {no_fault: true}
+  - event: {kind: voice_state, payload: {room: "$room", server: "$server", phase: joining, streaming: false, people: []}}
+  - assert: {no_fault: true}
+  - event: {kind: voice_state, payload: {room: "$room", server: "$server", phase: connected, streaming: false, people: []}}
+  - assert: {no_fault: true}
+  - setting: {key: source_kind, value: window}
+  - setting: {key: source_name, value: "Game"}
+  - setting: {key: audio, value: window}
+  - setting: {key: resolution, value: "720"}
+  - setting: {key: fps, value: 30}
+  - setting: {key: instant_screenshare, value: false}
+  - event: {kind: voice_state, payload: {room: null, people: []}}
+  - event: {kind: voice_state, payload: {room: "$room", server: "$server", phase: connected, streaming: false, people: []}}
+  - assert: {no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

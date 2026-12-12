@@ -1,0 +1,33 @@
+{
+  "original": [
+    {
+      "name": "FriendshipRanks",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/friendshipRanks",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Samwich",
+        "lucabeyer"
+      ]
+    }
+  ],
+  "category": "Social",
+  "tags": [
+    "friends",
+    "badges",
+    "profiles"
+  ],
+  "icon": {
+    "symbol": "trophy",
+    "colour": "#e08a3c"
+  },
+  "differs": [
+    "The rank's pictures are the original's (equicord.org's 22 px icons, packed with the plugin); a rank you add or rename has no picture, so it shows as its mark and name.",
+    "A friend's profile gets their rank's picture in the plugin's badge area as it opens (drawn for that person alone), named on hover; a click opens the rank's dialog, as the original's badge does.",
+    "Show Friends In Chat's friend icon is a small Friend badge after the name: Yapfast's author line takes plugin badges as words, not icons.",
+    "When a friendship began comes from the friends list, all at once and kept on this computer; a friend it has no date for is looked up in Discord's profile of them, the first time they show on screen, one at a time 1.5 seconds apart.",
+    "A friendship of exactly a rank's days has that rank (the original's showed none on that day).",
+    "Added: the ranks, their days, words and marks as a list you edit; the rank in chat (a third choice of Show Friends In Chat) and in the member list (its name alone by default, so a crown mark isn't read as Discord's owner crown), as mark, name or both; a Friendship rank row in a person's menu; a count of friends per rank; looking up every friend at once."
+  ],
+  "status": "ported"
+}

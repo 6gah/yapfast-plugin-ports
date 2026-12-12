@@ -1,0 +1,34 @@
+{
+  "original": [
+    {
+      "name": "RichMagnetLinks",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/richMagnetLinks",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "cassie",
+        "mochienya",
+        "secp192k1"
+      ]
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "links",
+    "torrents",
+    "messages"
+  ],
+  "icon": {
+    "symbol": "download",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "The link is shown as the file's name in bold, as the original's pill shows the name, through a decoration's replace: on your screen only, and copying, replying or editing take the real link. The pill's magnet icon and its click are not possible in replaced text (replaced words are markdown, and a magnet address is not an autolink), so the card under the message carries the Open in torrent app button; Open asks first, as every link Yapfast opens does.",
+    "A link over 500 characters can't be found by replace, so it keeps its own words: they are highlighted with the name on hover when that setting is on, and a link written in <angle brackets> gets the summary as a tooltip.",
+    "A link written inside `code` is never replaced (the bold marks would show), and a replaced link's name carries the highlight and the summary on hover when the highlight is on or Show is Mark only.",
+    "Show the file's name in place of the link (on by default) can be turned off to leave the link's words as sent.",
+    "The card under the message carries the size, trackers, web seeds, hash and Copy / Open buttons; with the name replaced into the text it no longer repeats the name as a title (a link that stays as text keeps its card title). One line under the message and only the highlight are other ways to show it.",
+    "Needs messages.filter as well as messages.read, since replace changes what a message says on your screen."
+  ],
+  "status": "ported"
+}

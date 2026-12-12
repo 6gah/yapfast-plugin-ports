@@ -1,0 +1,88 @@
+{
+  "original": [
+    {
+      "name": "ViewIcons",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/viewIcons",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Ven",
+        "TheKodeToad",
+        "Nuckyz",
+        "nyx"
+      ]
+    },
+    {
+      "name": "ViewIcons",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/plugins/viewIcons",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Ven",
+        "TheKodeToad",
+        "Nuckyz",
+        "nyx"
+      ]
+    },
+    {
+      "name": "ViewProfilePicture",
+      "mod": "BetterDiscord",
+      "url": "https://github.com/Skamt/BDAddons/tree/main/ViewProfilePicture",
+      "license": "see the original",
+      "authors": [
+        "Skamt"
+      ]
+    }
+  ],
+  "category": "Profile",
+  "tags": [
+    "avatars",
+    "banners",
+    "images",
+    "menus"
+  ],
+  "icon": {
+    "symbol": "eye",
+    "colour": "#d4559a"
+  },
+  "differs": [
+    "The originals make the avatar, banner and icon pictures themselves clickable and ViewProfilePicture adds a button on the profile; Yapfast's profile and server icons can't take a plugin's click, so each is a row on the person's or server's menu instead (View Avatar, View Banner, View Icon).",
+    "The window shows the picture at 512 px a side (a banner at 512 x 205), the most a picture cell takes, in the format you chose; the originals' viewer shows the chosen size itself, which can be up to 4096 px. Its Open full size button opens the file at the chosen format and size through Yapfast's leaving-link window.",
+    "View Server Avatar compares the server's picture of a person with their main avatar and says so when they match; it relies on people.member giving the server avatar, which isn't confirmed.",
+    "needs-host-API: banner and splash of a server (servers.list gives only the icon), so Vencord's View Banner on a server has no row.",
+    "needs-host-API: a group DM's icon (rooms.get has no icon), so Vencord's View Icon on a group DM has no row.",
+    "needs-host-API: a person's avatar decoration address (people.get has none), so View Avatar Decoration has no row.",
+    "Not possible: clicking the pictures in a DM's header, its start-of-conversation avatar or the profile popout; ViewProfilePicture's button on hover and its carousel (the window shows one picture, banner and its colour together).",
+    "Added: WebP, PNG or JPG for still pictures and WebP or GIF for moving ones, any size from 16 to 4096 px, a row that opens the browser or only copies the link, a Copy link button, a Copy colour button, and a switch for each row."
+  ],
+  "notes": [],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Vencord": {
+        "format": "format",
+        "imgSize": {
+          "to": "size",
+          "accept": "a select of Discord's sizes instead of a typed number; 1024 is the original's choice"
+        }
+      },
+      "Equicord": {
+        "format": "format",
+        "imgSize": {
+          "to": "size",
+          "accept": "see Vencord"
+        }
+      },
+      "BetterDiscord": {
+        "bannerColor": {
+          "to": "banner_colour",
+          "how": "map",
+          "map": {
+            "true": "always",
+            "false": "no_banner"
+          }
+        }
+      }
+    }
+  }
+}

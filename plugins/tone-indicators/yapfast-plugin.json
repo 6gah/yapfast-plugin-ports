@@ -1,0 +1,44 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.tone-indicators",
+  "name": "Tone Indicators",
+  "version": "1.0.0",
+  "description": "Spells out tone indicators like /srs, /j and /gen when you point at them in a message, with a list of your own. A port of Equicord's ToneIndicators.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/tone-indicators",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 48
+  },
+  "activation": {
+    "on": [
+      "decorate"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "messages.read"
+    ]
+  },
+  "settings": [
+    { "key": "prefix", "type": "string", "label": "Prefix", "description": "Prefix character(s) for tone indicators.", "default": "/", "max_length": 16 },
+    { "key": "custom", "type": "list", "label": "Custom indicators", "description": "Custom tone indicators, checked before the built-in list.", "max_rows": 64,
+      "fields": [
+        { "key": "short", "type": "string", "label": "Indicator (without the prefix)", "placeholder": "jk", "max_length": 16 },
+        { "key": "meaning", "type": "string", "label": "Meaning", "placeholder": "Joking", "max_length": 64 }
+      ] },
+    { "key": "look", "type": "select", "label": "How indicators look", "description": "The meaning shows on hover over each one. Yapfast has no way to add a hover without a style, so pick the quietest you like, or none for the line under the message alone.", "default": "italic",
+      "options": [
+        { "value": "italic", "label": "Italic" },
+        { "value": "bold", "label": "Bold" },
+        { "value": "highlight", "label": "Highlighted" },
+        { "value": "none", "label": "Unchanged (no hover)" }
+      ] },
+    { "key": "line", "type": "bool", "label": "Also list the meanings under the message", "default": false },
+    { "key": "mine", "type": "bool", "label": "Explain the ones in your own messages too", "default": true }
+  ]
+}

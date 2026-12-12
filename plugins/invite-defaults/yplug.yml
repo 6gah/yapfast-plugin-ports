@@ -1,0 +1,19 @@
+# Invite Defaults: the Quick Invite rows show only to someone holding Create Invite, and invites.create needs a real
+# click and a real server, which the sandbox account does not give in every fixture. The menu steps are therefore
+# optional (skipped, not failed); the rows, the invites.create payload from each setting, the clipboard write and the
+# toasts are covered by harness/tests/invite_defaults.rs. Here: the plugin loads, settings changes run without a fault.
+room: general
+steps:
+  - wait: 500
+  - menu: {target: server, row: "Quick Invite", optional: true}
+  - menu: {target: channel, row: "Quick Invite", optional: true}
+  - assert: {no_fault: true}
+  - setting: {key: invite_duration, value: "604800"}
+  - setting: {key: max_uses, value: "10"}
+  - setting: {key: temporary_membership, value: true}
+  - setting: {key: copy_link, value: false}
+  - wait: 200
+  - menu: {target: server_header, row: "Quick Invite", optional: true}
+  - assert: {no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

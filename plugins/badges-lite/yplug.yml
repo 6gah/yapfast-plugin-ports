@@ -1,0 +1,10 @@
+# Badges: the person's menu row asks Discord for THEIR badges (bare id) and opens a window titled with their name.
+# (The stubbed Discord answer never reaches the plugin in the sandbox, so the window stays on "Loading".)
+room: general
+steps:
+  - wait: 800   # the first menu click on a just-loaded (Idle) plugin can land before it runs
+  - menu: {target: user, of: Marcus, row: Badges}
+  - assert: {ask_contains: "Badges { person: \\\"1400000000000000011\\\"", wire_not_contains: "discord:", slot_contains: {dialog: "mvrcus's Badges"}, no_fault: true}
+  - key: escape
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

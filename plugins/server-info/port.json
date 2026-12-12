@@ -1,0 +1,109 @@
+{
+  "original": [
+    {
+      "name": "ServerInfo",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/ff5810de5ac334c912321d7528d6d923d28c2db5/src/plugins/serverInfo",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Ven",
+        "Nuckyz"
+      ],
+      "commit": "ff5810de5ac334c912321d7528d6d923d28c2db5"
+    },
+    {
+      "name": "ServerInfo",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/plugins/serverInfo",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Ven",
+        "Nuckyz"
+      ]
+    },
+    {
+      "name": "ServerDetails",
+      "mod": "BetterDiscord",
+      "url": "https://github.com/mwittrien/BetterDiscordAddons/blob/3010da472dda22cf9744a13616a8e0b3f3a5afb2/Plugins/ServerDetails/ServerDetails.plugin.js",
+      "license": "see the original",
+      "authors": [
+        "DevilBro"
+      ],
+      "commit": "3010da472dda22cf9744a13616a8e0b3f3a5afb2"
+    }
+  ],
+  "category": "Servers",
+  "tags": [
+    "servers",
+    "menus",
+    "info"
+  ],
+  "icon": {
+    "symbol": "circle-info-filled",
+    "colour": "#7c5cd6"
+  },
+  "differs": [
+    "Already in Yapfast: the server card shows the member and channel counts; the counts are repeated here only because they belong to the same list. Nothing else the plugin shows (owner, dates, boosts, features) is anywhere in Yapfast.",
+    "The original opens a modal with a server icon, banner and a Server Info / Friends / Blocked / Ignored tab bar; ours opens Yapfast's own dialog from the same two menus (server list and server header) with the icon, name, banner and the facts as label and value rows, the owner a link to their profile.",
+    "needs-host-API: servers.details preferred_locale, vanity_url, description, verification_level: the original's Preferred Locale, Vanity Link, description and Verification Level rows (and BetterDiscord's Language row) are left out, as Yapfast does not send them. Yapfast sends a verified/community/age-restricted/2FA/invites summary instead, shown as badges.",
+    "needs-host-API: servers.members (a server's member ids with the account's friends, blocked and ignored): the original's Friends, Blocked Users and Ignored Users tabs listing who of them is in the server are left out.",
+    "How many members are online is not sent to plugins (abi: servers.details), so there is no Online line. The member count is what Discord last said, and shows a dash for a server never opened this session.",
+    "BetterDiscord's ServerDetails is a tooltip on the server tile: ours is the Rail tooltip option (off by default), which fills Yapfast's own tile tooltip with up to 4 lines and 200 characters in all, your choice of facts. Its show-only-on-Shift, tooltip delay, width and colour options are not possible (a plugin's tooltip text takes no key state, delay, width or colour; Yapfast's tooltip follows the theme). It reads each server once at start, 5 per 0.4 s, from what Yapfast already holds.",
+    "Added: a switch for every fact in the dialog, a second set for the tooltip, the date look (Discord's own by default, as the original shows; or 3 Mar 2024, Mar 3, 2024, 2024-03-03) with an optional time of day in your computer's time zone, the icon and banner as switches.",
+    "The created date comes from the server's id and the owner's name from Yapfast's people lookup (friends and the open member list), then the server's member profile; an owner it cannot name shows as \"Unknown user\" (the link still opens their profile), and a tooltip leaves the Owner line out until a name is known; a server whose details Yapfast cannot read says why in the dialog.",
+    "Drawn with Yapfast's own dialog rows, badges and links in the theme's colours; the original's CSS (a three-column grid, 334 px banner, 48 px icon) is not copied.",
+    "Discord's own look is written here for English only (Today at, Yesterday at, Last Friday at, then 03/03/2024 or 3/3/2024 by language): Yapfast does not give plugins the system's date formatting."
+  ],
+  "notes": [
+    "The server card already shows member and channel counts; this adds the rest."
+  ],
+  "status": "ported",
+  "import": {
+    "names": {
+      "Vencord": [
+        "ServerInfo"
+      ],
+      "Equicord": [
+        "ServerInfo"
+      ],
+      "BetterDiscord": [
+        "ServerDetails"
+      ]
+    },
+    "settings": {
+      "BetterDiscord": {
+        "settings.items.icon": "show_icon",
+        "settings.items.owner": "owner",
+        "settings.items.creationDate": "creation_date",
+        "settings.items.joinDate": "join_date",
+        "settings.items.members": "members",
+        "settings.items.channels": "channels",
+        "settings.items.roles": "roles",
+        "settings.items.boosts": "boosts",
+        "general.onlyShowOnShift": {
+          "note": "impossible: the rail tooltip is Yapfast's; a plugin fills it, not its trigger. needs-host-API: tooltip trigger"
+        },
+        "items.language": {
+          "note": "impossible: needs-host-API: servers.details preferred_locale"
+        },
+        "dates.tooltipDates": {
+          "note": "mapped: date_format and show_time"
+        },
+        "colors.tooltipColor": {
+          "note": "built in: the tooltip takes the theme's colours"
+        },
+        "amounts.tooltipDelay": {
+          "note": "impossible: Yapfast's tooltip timing. needs-host-API: tooltip trigger"
+        },
+        "amounts.tooltipWidth": {
+          "note": "impossible: Yapfast's tooltip size. needs-host-API: tooltip trigger"
+        }
+      },
+      "Equicord": {
+        "sorting": {
+          "note": "impossible: no Friends/Blocked/Ignored member tabs. needs-host-API: servers.members"
+        }
+      }
+    }
+  }
+}

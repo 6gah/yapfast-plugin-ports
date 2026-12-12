@@ -1,0 +1,117 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.better-activities",
+  "name": "Better Activities",
+  "version": "1.0.1",
+  "description": "What people are doing as a bare green icon beside their name in the member list (a gamepad for playing, music for Spotify, a globe for streaming, an eye for watching…), each kind on or off (playing and listening start off, since Yapfast already draws those), people and activities left out by pick. Yapfast already shows each member's activity icon and name under their name, and every activity on their profile, so this adds only the per-kind mark and the filters. A port of Equicord's BetterActivities and BetterDiscord's ActivityIcons.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/better-activities",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 96
+  },
+  "activation": {
+    "on": [
+      "startup",
+      "member.decorate",
+      "menu"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "people.read",
+      "storage"
+    ]
+  },
+  "menus": [
+    {
+      "target": "user",
+      "label": "Hide their activity icons",
+      "icon": "eye-off",
+      "action": "hide"
+    }
+  ],
+  "settings": [
+    {
+      "key": "member_list",
+      "type": "bool",
+      "label": "Member list",
+      "description": "Show activity icons in the member list",
+      "default": true
+    },
+    {
+      "key": "names",
+      "type": "bool",
+      "label": "Names",
+      "description": "Show the activity's name beside its icon, within the member list's 16 characters",
+      "default": false
+    },
+    {
+      "key": "special_first",
+      "type": "bool",
+      "label": "Special first",
+      "description": "Show special activities first (Currently Spotify and Twitch)",
+      "default": true
+    },
+    {
+      "key": "bots",
+      "type": "bool",
+      "label": "Ignore bots",
+      "description": "Show no icons for bots",
+      "default": true
+    },
+    {
+      "key": "playing",
+      "type": "bool",
+      "label": "Normal activity icons",
+      "description": "Show icons for normal activities (games and other activities).",
+      "default": true
+    },
+    {
+      "key": "spotify",
+      "type": "bool",
+      "label": "Listening icons",
+      "description": "Show icons for listening activities (Spotify).",
+      "default": true
+    },
+    {
+      "key": "listening",
+      "type": "bool",
+      "label": "Other listening icons",
+      "description": "Show icons for listening activities other than Spotify.",
+      "default": true
+    },
+    {
+      "key": "streaming",
+      "type": "bool",
+      "label": "Streaming icons",
+      "description": "Show icons for streaming activities (Twitch, YouTube).",
+      "default": true
+    },
+    {
+      "key": "watching",
+      "type": "bool",
+      "label": "Watching icons",
+      "description": "Show icons for watching activities (YouTube Watch Together, etc.).",
+      "default": true
+    },
+    {
+      "key": "competing",
+      "type": "bool",
+      "label": "Competing icons",
+      "description": "Show icons for competing activities.",
+      "default": true
+    },
+    {
+      "key": "hang",
+      "type": "bool",
+      "label": "Hang out icons",
+      "description": "Show icons for hanging out.",
+      "default": true
+    }
+  ]
+}

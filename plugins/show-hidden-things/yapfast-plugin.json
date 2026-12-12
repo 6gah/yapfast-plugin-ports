@@ -1,0 +1,32 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.show-hidden-things",
+  "name": "Show Hidden Things",
+  "version": "1.0.0",
+  "description": "Shows things Discord only shows to moderators, whatever your permissions: the clock on timed-out members (on their messages) and a server's paused or switched-off invites on its tile in the server list, with the server's age restriction and 2FA requirement if you want them. Yapfast already shows the timeout clock when you may time the member out; this adds it for everyone else. A port of Vencord's and Equicord's ShowHiddenThings.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/show-hidden-things",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 48 },
+  "activation": { "on": ["startup", "decorate", "event:room_selected", "event:member_join", "event:member_leave"] },
+  "permissions": { "capabilities": ["people.read", "servers.read", "storage"] },
+  "settings": [
+    { "key": "show_timeouts", "type": "bool", "label": "Show Timeouts", "description": "Show a clock beside the name of a member who is timed out, on their messages.", "default": true },
+    { "key": "timeout_words", "type": "select", "label": "Clock written as", "default": "icon",
+      "options": [{ "value": "icon", "label": "Clock only" }, { "value": "words", "label": "Clock and Timed out" }],
+      "when": { "show": { "setting": "show_timeouts", "is": true } } },
+    { "key": "timeouts_for_moderators", "type": "bool", "label": "Also where Yapfast shows it", "description": "Yapfast already draws its own clock on messages when you may time the member out. Turn this on to add this clock there too.", "default": false },
+    { "key": "show_invites_paused", "type": "bool", "label": "Show Invites Paused", "description": "Say on a server's tile in the server list when its invites are paused or switched off.", "default": true },
+    { "key": "paused_format", "type": "select", "label": "Pause written as", "default": "date",
+      "options": [{ "value": "date", "label": "Until 3 Dec 14:05" }, { "value": "left", "label": "2h 13m left" }],
+      "when": { "show": { "setting": "show_invites_paused", "is": true } } },
+    { "key": "rail_badge", "type": "bool", "label": "Badge on the tile", "description": "A small pill at the tile's corner (Paused or Off) as well as the words on hover. It takes the corner the server's own count uses.", "default": false,
+      "when": { "show": { "setting": "show_invites_paused", "is": true } } },
+    { "key": "show_age_restricted", "type": "bool", "label": "Age-restricted servers", "description": "Add Age-restricted to a server's tile on hover.", "default": false },
+    { "key": "show_mfa", "type": "bool", "label": "Servers that need 2FA", "description": "Add Two-factor authentication needed for moderators to a server's tile on hover.", "default": false },
+    { "key": "refresh_minutes", "type": "select", "label": "Read servers again", "description": "Each server is read once at start, and the open server each time you open it. A paused invite that ends is dropped from the tile within five minutes.", "default": "60",
+      "options": [{ "value": "30", "label": "Every 30 minutes" }, { "value": "60", "label": "Every hour" }, { "value": "360", "label": "Every 6 hours" }] }
+  ]
+}

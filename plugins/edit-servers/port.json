@@ -1,0 +1,69 @@
+{
+  "original": [
+    {
+      "name": "EditServers",
+      "mod": "BetterDiscord",
+      "url": "https://betterdiscord.app/plugin/EditServers",
+      "license": "see the original",
+      "authors": [
+        "DevilBro"
+      ],
+      "commit": "c561c50fadf8ce7e7862e6a090e48196f6069b9b"
+    }
+  ],
+  "category": "Servers",
+  "tags": [
+    "servers",
+    "local",
+    "menus"
+  ],
+  "icon": {
+    "symbol": "pen",
+    "colour": "#7c5cd6"
+  },
+  "differs": [
+    "Checked, not built in: Yapfast has no local server rename or icon (its Edit Server Profile and folder names and colours are saved on your Discord account for everyone, and 'Server nickname' is your own nickname in a server). Hide Servers only hides. So this adds a local name, icon and tint for any server.",
+    "The new name and icon show on the server's tile on the rail (its tooltip, initials and picture), nowhere else. BetterDiscord's other places (server header, invites, chat welcome message, mutual servers, recent mentions, quick switcher) have no switch here because Yapfast gives a plugin no way to change them: needs-host-API: server name override in headers, menus, quick switcher, invites and mutual servers (ui.mark_place place=server name only reaches the rail). Only its Server List switch is kept.",
+    "The original's server banner, its remove-icon and remove-banner switches and its Acronym field are not ported: needs-host-API: server banner override (servers.details is read-only, ui.mark_place has no banner), ui.mark_place icon clear (an empty icon means no change), and ui.mark_place initials separate from name (the tile's initials follow the new name).",
+    "The icon must be a picture on Discord's CDN (cdn.discordapp.com or media.discordapp.net), as the host's rail loads only those. A local file needs uploading to Discord first. Anything else is not kept, and Save says so. BetterDiscord takes any address.",
+    "BetterDiscord's tooltip colours (background and text) are one Server Colour here: Yapfast's tint on the tile while it sits in an open folder (a user-chosen colour, so it is the one hard-coded colour; everything else follows the theme).",
+    "'Add original tooltip' puts 'Originally <name>' under the new name when you hover the tile, as the original shows the real name when hovering the changed header.",
+    "Yapfast's server menu has no submenus, so BetterDiscord's Local Server Settings submenu is two rows, Local Server Settings and Reset Local Server Settings (the second does nothing for a server you never changed; the original greys it out). Both are in the rail menu and the server-header menu; no confirm, as shift-click in the original.",
+    "The page lists Changed Servers (each with Edit and Remove), a picker of your servers by name and picture (two servers with the same name show their id too), kept up to date when you join or leave a server, and Reset all, which asks first. The window has a Server tab (name, icon) and a Colour tab."
+  ],
+  "notes": [
+    "Yapfast marks a rail tile when the plugin says so; a server the account left keeps its saved edit but nothing is drawn for it."
+  ],
+  "status": "ported",
+  "import": {
+    "names": {
+      "BetterDiscord": [
+        "EditServers"
+      ]
+    },
+    "settings": {
+      "BetterDiscord": {
+        "settings.general.addOriginalTooltip": "add_original_tooltip",
+        "settings.places.guildList": "guild_list",
+        "places.guildHeader": {
+          "note": "impossible: no hook on the server header's name. needs-host-API: header identity"
+        },
+        "places.invites": {
+          "note": "impossible: no hook on invite cards' server names. needs-host-API: invite identity"
+        },
+        "places.chat": {
+          "note": "impossible: no hook on system messages' server names. needs-host-API: system message identity"
+        },
+        "places.mutualGuilds": {
+          "note": "impossible: no hook on the profile's mutual servers. needs-host-API: profile mutual servers identity"
+        },
+        "places.recentMentions": {
+          "note": "impossible: no hook on the inbox. needs-host-API: inbox identity"
+        },
+        "places.quickSwitcher": {
+          "note": "impossible: no hook on the switcher's names. needs-host-API: switcher identity"
+        }
+      }
+    }
+  }
+}

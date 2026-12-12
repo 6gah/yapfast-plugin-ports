@@ -1,0 +1,15 @@
+[package]
+name = "more-quick-reactions"
+version = "1.0.0"
+description = "More one-click reactions on a message's hover bar and menu"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true

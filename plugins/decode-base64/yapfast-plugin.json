@@ -1,0 +1,22 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.decode-base64",
+  "name": "Decode Base64",
+  "version": "1.0.0",
+  "description": "A hover bar button and a menu row that find the Base64 in a message and show what it says, or copy it. Only text that decodes to readable text is shown. A port of Equicord's DecodeBase64 (BaseDecoder).",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/decode-base64",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 48 },
+  "activation": { "on": ["startup", "menu", "event:room_selected"] },
+  "permissions": { "capabilities": ["messages.read", "servers.read", "clipboard.write"] },
+  "menus": [{ "target": "message", "label": "Decode Base64", "icon": "eye", "action": "decode" }],
+  "settings": [
+    { "key": "action", "type": "select", "label": "Click method", "description": "Change the button to decode base64 content of any message.", "default": "dialog",
+      "options": [{ "value": "dialog", "label": "Decode" }, { "value": "copy", "label": "Copy decoded text" }] },
+    { "key": "min_length", "type": "integer", "label": "Shortest piece of Base64 to try", "description": "Shorter words are mostly ordinary words that happen to look like Base64.", "default": 8, "min": 4, "max": 64 },
+    { "key": "button", "type": "bool", "label": "Show the hover bar button", "default": true }
+  ]
+}

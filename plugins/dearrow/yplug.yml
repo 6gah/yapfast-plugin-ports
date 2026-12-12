@@ -1,0 +1,19 @@
+# DeArrow: with the stubbed branding answer ready, the plugin stays quiet for messages that link nothing from
+# YouTube (no lookup, no card) and takes its settings. The rich fixture has no YouTube link and a message made by
+# yplug never reaches the timeline, so the card itself is covered by the harness test dearrow_function.
+room: general
+net:
+  "https://sponsor.ajay.app/": {status: 200, body: '{"titles":[{"title":">Honest title >here","votes":2,"original":false}],"thumbnails":[{"timestamp":12.5,"original":false,"votes":1}]}'}
+steps:
+  - wait: 600
+  - assert: {no_fault: true}
+  - setting: {key: replace_elements, value: thumbnails}
+  - setting: {key: replace_elements, value: titles}
+  - setting: {key: hide_button, value: true}
+  - setting: {key: dearrow_by_default, value: false}
+  - setting: {key: mine, value: false}
+  - setting: {key: most, value: 4}
+  - wait: 400
+  - assert: {no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

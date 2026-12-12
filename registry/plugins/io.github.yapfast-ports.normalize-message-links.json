@@ -1,0 +1,34 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.normalize-message-links",
+  "name": "Normalize Message Links",
+  "version": "1.0.1",
+  "description": "Yapfast's Copy Message Link already gives a plain discord.com link, with no ptb. or canary. in it, which is all the original does (Equicord's NormalizeMessageLinks changes what Copy Message Link copies), so this port has nothing left to change. It stays so the original's name is found, and does nothing.",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/normalize-message-links",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "525178497c0b9bcc4c46b8a1b5d3155fa4504666a862f9f8cc6dd34b166ba038",
+  "category": "Chat",
+  "tags": [
+    "links",
+    "composer"
+  ],
+  "ported_from": [
+    {
+      "mod": "Equicord",
+      "name": "NormalizeMessageLinks",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/normalizeMessageLinks"
+    }
+  ],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.normalize-message-links.webp",
+  "permissions": {
+    "capabilities": [],
+    "network": []
+  }
+}

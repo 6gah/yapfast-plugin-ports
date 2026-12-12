@@ -1,0 +1,21 @@
+# Strip Image Metadata: the composer button, menu rows, keybind-style actions and command follow the settings and say so.
+# (The upload hook and the cleaning have no step in yplug: harness/tests/strip_image_metadata.rs sends real JPEG, PNG,
+# WebP and GIF files through the helper and compares the picture bytes.)
+room: general
+steps:
+  - assert: {slot_contains: {composer: "lose their hidden data"}, no_fault: true}
+  - menu: {target: composer, row: "Turn removing hidden data from pictures on or off"}
+  - assert: {slot_contains: {composer: "removing it is off"}, ui_contains: "Pictures go up as they are"}
+  - press: {slot: composer, button: toggle}
+  - assert: {slot_contains: {composer: "lose their hidden data"}, ui_contains: "Pictures lose their hidden data"}
+  - menu: {target: composer, row: "Change what is removed from pictures"}
+  - assert: {slot_contains: {composer: "place they were taken"}, ui_contains: "Only where a picture was taken is removed"}
+  - menu: {target: composer, row: "Change what is removed from pictures"}
+  - assert: {slot_contains: {composer: "asked about each"}}
+  - command: {name: strip-image-metadata, options: {mode: all}}
+  - assert: {slot_contains: {composer: "lose their hidden data"}, ui_contains: "All hidden data is removed"}
+  - command: {name: strip-image-metadata, options: {value: false}}
+  - assert: {slot_contains: {composer: "removing it is off"}}
+  - setting: {key: show_button, value: false}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

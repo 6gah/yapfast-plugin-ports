@@ -1,0 +1,23 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.spotify-share-commands",
+  "name": "Spotify Share Commands",
+  "version": "1.0.1",
+  "description": "/track shares a link to the song your linked Spotify is playing, /album and /artist share its album or artist, each with an optional message in front. A port of Vencord's SpotifyShareCommands.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/spotify-share-commands",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 48 },
+  "activation": { "on": ["command"] },
+  "permissions": { "capabilities": ["spotify.control", "messages.send"] },
+  "commands": [
+    { "name": "track", "description": "Share your current Spotify track in chat",
+      "options": [{ "name": "message", "type": "string", "description": "Said before the link" }] },
+    { "name": "album", "description": "Share your current Spotify album in chat",
+      "options": [{ "name": "message", "type": "string", "description": "Said before the link" }] },
+    { "name": "artist", "description": "Share your current Spotify artist in chat",
+      "options": [{ "name": "message", "type": "string", "description": "Said before the link" }] }
+  ]
+}

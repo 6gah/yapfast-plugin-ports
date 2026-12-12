@@ -1,0 +1,107 @@
+{
+  "original": [
+    {
+      "name": "oneko",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/oneko",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Ven",
+        "adryd"
+      ]
+    },
+    {
+      "name": "oneko.js",
+      "mod": "oneko.js (loaded by Vencord)",
+      "url": "https://github.com/adryd325/oneko.js",
+      "license": "MIT",
+      "authors": [
+        "adryd"
+      ]
+    },
+    {
+      "name": "oneko (Unix) 1.2.sakura.5: tora and dog bitmaps",
+      "mod": "oneko for X11",
+      "url": "http://www.daidouji.com/oneko/",
+      "license": "public domain",
+      "authors": [
+        "Tatsuya Kato",
+        "Masayuki Koba (xneko)"
+      ]
+    },
+    {
+      "name": "spicetify-oneko (Maia, Vaporwave)",
+      "mod": "Spicetify",
+      "url": "https://github.com/kyrie25/spicetify-oneko",
+      "license": "MIT repository; the two sheets' licence unclear",
+      "authors": [
+        "kyrie25",
+        "maia.crimew.gay",
+        "nya.rest"
+      ]
+    },
+    {
+      "name": "neko-ts breeds",
+      "mod": "neko-ts",
+      "url": "https://github.com/ABSanthosh/neko-ts",
+      "license": "MIT repository; the breeds' licence unclear",
+      "authors": [
+        "ABSanthosh",
+        "Neko98 / webneko breed artists"
+      ]
+    },
+    {
+      "name": "oneko_db (lots-o-nekos)",
+      "mod": "lots-o-nekos",
+      "url": "https://github.com/raynepaws/oneko_db",
+      "license": "no licence; unclear",
+      "authors": [
+        "raynepaws",
+        "coolesding/onekocord"
+      ]
+    },
+    {
+      "name": "oneko 1.2.sakura.5: BSD daemon, Sakura, Tomoyo",
+      "mod": "oneko for X11",
+      "url": "http://www.daidouji.com/oneko/",
+      "license": "BSD daemon © Marshall Kirk McKusick; Sakura and Tomoyo © CLAMP; unclear",
+      "authors": [
+        "Kiichiroh Mukose",
+        "Akihiro Kayama"
+      ]
+    }
+  ],
+  "credits": "Sprites: Neko by Masayuki Koba and oneko by Tatsuya Kato; Sakura and Tomoyo skins from Cardcaptor Sakura (CLAMP), drawn by Kiichiroh Mukose and Akihiro Kayama. The BSD daemon is (c) 1988 Marshall Kirk McKusick. Maia and Vaporwave come from spicetify-oneko, the other breeds from neko-ts and oneko_db; the sheet-by-sheet sources are in sheets/LICENSE-sheets.txt.",
+  "category": "Fun",
+  "tags": [
+    "overlay",
+    "cat"
+  ],
+  "icon": {
+    "colour": "#f59e0b",
+    "sprite": {
+      "image": "oneko.gif",
+      "crop": [
+        96,
+        96,
+        32,
+        32
+      ]
+    }
+  },
+  "differs": [
+    "Nothing in how it looks or moves: the original sheet (oneko.gif, shipped as an asset under oneko.js's MIT licence, see LICENSE-oneko.js.txt) and oneko.js's logic line by line: sprite coordinates, the 100 ms tick, nekoSpeed 10, the alert before running, the idle animations with their 1-in-200 chance and frame counts, the 48 px distance and the start at 32,32.",
+    "Asleep, it is asked for half as many frames a second (5 at the usual 10 ticks; each sleeping sprite still shows): Yapfast's overlay sends the pointer only with a frame, so 0 would never wake it.",
+    "Added: 66 sheets in four sources (classic Neko, Tora, Dog and Kuroneko; the Unix oneko's; spicetify-oneko's; neko-ts's 35 breeds; oneko_db's 22), your own 256 x 128 sheet, size (scaled without smoothing), speed, Fps (ticks a second, from Equicord's CursorBuddy, 10 by default as oneko.js) and petting. Every sheet is laid out as oneko.gif and checked against oneko.js's sprite map.",
+    "From Equicord's CursorBuddy: Fur Color and Outline Color recolour the chosen sheet as its oneko.js does (pure white to the fur colour, pure black to the outline's), made in the plugin and handed to Yapfast as a picture; at white and black the sheet is drawn as shipped.",
+    "Not here from Equicord's CursorBuddy: its other buddy, Fatass Horse."
+  ],
+  "notes": [
+    "Its settings page picks the cat from a tile per sheet (67, by source, with search), each its sitting frame pixel-sharp, the run frame under the pointer; the chosen one is ringed and shown large.",
+    "Unlike the rest of this repository, the logic here is a port of oneko.js's code, not a re-implementation from behaviour; oneko.js is MIT, which GPL-3.0 takes.",
+    "Your own sheet: replace sheets/custom.png in a copy of this folder, load the folder from Settings → Plugins → Advanced, and choose My own sheet. It must be 256 x 128 in oneko.gif's layout; anything else shows the classic cat and says why. A plugin can't draw a picture you pick at run time on the overlay, which takes only the package's own pictures.",
+    "Sheets with an unclear licence (spicetify-oneko's Maia and Vaporwave, neko-ts's breeds, oneko_db's sheets, and the Unix oneko's BSD daemon, Sakura and Tomoyo) are shipped with credit, and will be removed if an author asks. Each one's source is in sheets/LICENSE-sheets.txt.",
+    "62 sheets are packed eight to a row into one picture per source (a plugin carries at most 32 assets); they come to about 650 KB together."
+  ],
+  "status": "ported"
+}

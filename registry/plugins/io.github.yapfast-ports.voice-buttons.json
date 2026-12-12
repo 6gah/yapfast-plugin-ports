@@ -1,0 +1,65 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.voice-buttons",
+  "name": "Voice Buttons",
+  "version": "1.0.1",
+  "description": "Lists the people in your voice call over your account, each with a Message button that opens your DM with them; a People button in the voice panel opens the same list. Yapfast already shows who is muted, deafened, live or on camera (on the call's tiles and in the sidebar's list of the call), so this doesn't repeat it. Yapfast doesn't let plugins mute or deafen people, so those two buttons of the original aren't here: use the person's menu. A port of Equicord's VoiceButtons.",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/voice-buttons",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "68f8672b8b015bed3a00ade0413cf6aa1d69aef2bd0bd3a4e359ef2f3b20acd7",
+  "category": "Voice",
+  "tags": [
+    "voice",
+    "dm"
+  ],
+  "ported_from": [
+    {
+      "mod": "Equicord",
+      "name": "VoiceButtons",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/voiceButtons"
+    }
+  ],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.voice-buttons.webp",
+  "permissions": {
+    "capabilities": [
+      "voice.read",
+      "servers.read",
+      "people.read"
+    ],
+    "network": []
+  },
+  "import": {
+    "settings": {
+      "Equicord": {
+        "showMuteButton": {
+          "note": "impossible: no host call mutes another person for you. needs-host-API: voice.set_person_mute"
+        },
+        "showDeafenButton": {
+          "note": "impossible: needs-host-API: voice.set_person_deafen"
+        },
+        "muteSoundboard": {
+          "note": "impossible: needs-host-API: voice.set_person_soundboard"
+        },
+        "disableVideo": {
+          "note": "impossible: needs-host-API: voice.set_person_video"
+        },
+        "useServer": {
+          "note": "impossible: needs-host-API: discord.moderate server mute/deafen from a voice row"
+        },
+        "serverSelf": {
+          "note": "impossible: see useServer"
+        },
+        "buttonPosition": {
+          "note": "impossible: a row's actions sit at its end in Yapfast's list rows"
+        }
+      }
+    }
+  }
+}

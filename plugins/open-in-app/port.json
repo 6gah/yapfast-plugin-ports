@@ -1,0 +1,52 @@
+{
+  "original": [
+    {
+      "name": "OpenInApp",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/openInApp",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Ven",
+        "surgedevs"
+      ]
+    },
+    {
+      "name": "OpenInApp",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/plugins/openInApp",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Ven",
+        "surgedevs"
+      ]
+    }
+  ],
+  "category": "Utility",
+  "tags": [
+    "links"
+  ],
+  "icon": {
+    "symbol": "external-link",
+    "colour": "#5b6b85"
+  },
+  "differs": [
+    "Vencord opens the app directly; Yapfast always shows its leaving dialog, and the plugin's offer is a button there beside Visit site.",
+    "Short links (spotify.link, s.team) aren't followed to where they lead, and a connected account on a profile card isn't offered: Yapfast asks a plugin only about a link on one of its hosts, as it is clicked.",
+    "The settings are grouped under Music, Games and Other apps. Added: Roblox game links open in Roblox."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Vencord": {
+        "spotify": "spotify",
+        "steam": "steam",
+        "epic": "epic",
+        "tidal": "tidal",
+        "itunes": "apple",
+        "vrcx": "vrcx",
+        "telegram": "telegram"
+      },
+      "Equicord": "Vencord"
+    }
+  }
+}

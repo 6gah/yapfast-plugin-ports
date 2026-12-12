@@ -1,0 +1,21 @@
+# Better Role Context: every row of the role menu reads the server's roles first (bare guild id).
+# NOTE: yplug's discord_answers never reach the plugin, so the copied `<@&id>` / id / colour text is covered
+# by the harness test better_role_context_function, not here.
+room: general
+steps:
+  - wait: 800
+  - menu: {target: role, of: "1500000000000000100:1500000000000000201", row: "Copy role mention"}
+  - assert: {ask_contains: "ServerDetails { server: \\\"1500000000000000100\\\" }", no_fault: true}
+  - key: escape
+  - menu: {target: role, of: "1500000000000000100:1500000000000000201", row: "Copy Role ID"}
+  - assert: {no_fault: true}
+  - key: escape
+  - setting: {key: colour_format, value: rgb}
+  - menu: {target: role, of: "1500000000000000100:1500000000000000201", row: "Copy role color"}
+  - key: escape
+  - menu: {target: role, of: "1500000000000000100:1500000000000000201", row: "Role details"}
+  - key: escape
+  - menu: {target: role, of: "1500000000000000100:1500000000000000201", row: "View role members"}
+  - key: escape
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

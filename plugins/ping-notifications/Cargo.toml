@@ -1,0 +1,16 @@
+[package]
+name = "ping-notifications"
+version = "1.0.0"
+description = "System notifications for DMs and mentions that say who wrote, where, and what, with mentions, channels, roles and emoji turned into readable words. A port of Equicord's PingNotifications."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true
+serde = { version = "1", features = ["derive"] }

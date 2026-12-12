@@ -1,0 +1,36 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.unindent",
+  "name": "Unindent",
+  "version": "1.0.0",
+  "description": "Trims the shared leading indentation inside the code blocks you send, so pasted code is not pushed to the right. A port of Vencord's Unindent.",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/unindent",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "6a86133f10f03b1edea48031319f22916cdf7cb685391ffce401d3515f713274",
+  "category": "Chat",
+  "tags": [
+    "code",
+    "composer"
+  ],
+  "ported_from": [
+    {
+      "mod": "Vencord",
+      "name": "Unindent",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/unindent"
+    }
+  ],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.unindent.webp",
+  "permissions": {
+    "capabilities": [
+      "messages.intercept"
+    ],
+    "network": []
+  }
+}

@@ -1,0 +1,18 @@
+# Better Volume: a person's menu has Set user volume / Set stream volume, which open a number dialog
+# (0-400, Reset, Done); Done closes it.
+room: general
+steps:
+  - menu: {target: user, of: Marcus, row: "Set user volume"}
+  - wait: 300
+  - assert: {no_fault: true, ui_contains: "User Volume", slot_contains: {dialog: "Volume (%)"}}
+  - click: "Done"
+  - wait: 300
+  - assert: {no_fault: true, ui_not_contains: "Volume (%)"}
+  - menu: {target: user, of: Marcus, row: "Set stream volume"}
+  - wait: 300
+  - assert: {no_fault: true, slot_contains: {dialog: "Stream Volume"}}
+  - click: "Reset"
+  - wait: 300
+  - assert: {no_fault: true, slot_contains: {dialog: "Stream Volume"}}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

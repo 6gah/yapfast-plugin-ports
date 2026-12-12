@@ -1,0 +1,58 @@
+{
+  "original": [
+    {
+      "name": "NotificationVolume",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/ff5810de5ac334c912321d7528d6d923d28c2db5/src/plugins/notificationVolume",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "philipbry"
+      ],
+      "commit": "ff5810de5ac334c912321d7528d6d923d28c2db5"
+    },
+    {
+      "name": "NotificationVolume",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c/src/plugins/notificationVolume",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "philipbry"
+      ],
+      "commit": "8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c"
+    }
+  ],
+  "category": "Notifications",
+  "tags": [
+    "notifications",
+    "sounds"
+  ],
+  "icon": {
+    "symbol": "volume-2",
+    "colour": "#e0553f"
+  },
+  "differs": [
+    "PARTLY BUILT IN: Settings > Sounds already has Event volume (0 to 200, for every sound) and Adjust each sound, which sets A message and A mention separately. This plugin multiplies with them: its percent is a share of whatever that page gives the sound, so the original's single slider works, and the extras (a different volume for DMs, mentions and server messages, and only in the servers, channels and DMs you pick) are what the Sounds page doesn't have.",
+    "The original scales every in-app sound (call tones, mute and unmute, messages) with one slider because it patches Discord's sound player. Yapfast lets a plugin set the volume of a message notification's sound only (notification_pre_show answer volume, 0 to 100), so call and mute sounds stay under Settings > Sounds.",
+    "The slider only lowers: 100 is as loud as the Sounds page says, there is no boost past it. A notification Yapfast already holds back, or shows quietly, is left as it is. Added: a volume per kind (DMs, mentions, server messages) and a where-it-works scope with server and channel pickers."
+  ],
+  "notes": [],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Vencord": {
+        "notificationVolume": "notification_volume"
+      },
+      "Equicord": {
+        "notificationVolume": "notification_volume"
+      }
+    },
+    "names": {
+      "Vencord": [
+        "NotificationVolume"
+      ],
+      "Equicord": [
+        "NotificationVolume"
+      ]
+    }
+  }
+}

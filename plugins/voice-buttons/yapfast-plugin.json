@@ -1,0 +1,83 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.voice-buttons",
+  "name": "Voice Buttons",
+  "version": "1.0.1",
+  "description": "Lists the people in your voice call over your account, each with a Message button that opens your DM with them; a People button in the voice panel opens the same list. Yapfast already shows who is muted, deafened, live or on camera (on the call's tiles and in the sidebar's list of the call), so this doesn't repeat it. Yapfast doesn't let plugins mute or deafen people, so those two buttons of the original aren't here: use the person's menu. A port of Equicord's VoiceButtons.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/voice-buttons",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 48
+  },
+  "activation": {
+    "on": ["startup", "event:voice_state"]
+  },
+  "permissions": {
+    "capabilities": ["voice.read", "servers.read", "people.read"]
+  },
+  "settings": [
+    {
+      "key": "show_chat_button",
+      "type": "bool",
+      "label": "Show Chat Button",
+      "description": "Whether you want to display the chat button",
+      "default": true
+    },
+    {
+      "key": "self",
+      "type": "select",
+      "label": "Show Buttons Self",
+      "description": "Whether you want to display buttons for your own user. Your row never has a chat button here: Yapfast doesn't let a plugin open your DM list, so Display and Disable are the same.",
+      "default": "display",
+      "options": [
+        { "value": "display", "label": "Display" },
+        { "value": "hide", "label": "Hide" },
+        { "value": "disable", "label": "Disable" }
+      ]
+    },
+    {
+      "key": "names",
+      "type": "select",
+      "label": "Which Name To Show",
+      "description": "Choose whether to show nickname or username in tooltip.",
+      "default": "both",
+      "options": [
+        { "value": "both", "label": "Both" },
+        { "value": "global", "label": "Global Name" },
+        { "value": "username", "label": "Username" }
+      ]
+    },
+    {
+      "key": "list",
+      "type": "bool",
+      "label": "Show the call's people over your account",
+      "description": "Yapfast's sidebar already lists the call. On adds Message buttons over your account, each with a chat button, while you're in a call.",
+      "default": true
+    },
+    {
+      "key": "most",
+      "type": "integer",
+      "label": "Most people shown there",
+      "default": 8,
+      "min": 1,
+      "max": 14,
+      "when": { "show": {"setting": "list", "is": true} }
+    },
+    {
+      "key": "button",
+      "type": "select",
+      "label": "People button",
+      "description": "Opens everyone in the call in a dialog.",
+      "default": "panel",
+      "options": [
+        { "value": "panel", "label": "In the voice panel" },
+        { "value": "call", "label": "In the call's controls" },
+        { "value": "off", "label": "No button" }
+      ]
+    },
+    { "key": "close", "type": "bool", "label": "Close the dialog once a DM opens", "default": true }
+  ]
+}

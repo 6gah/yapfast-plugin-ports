@@ -1,0 +1,25 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.edit-servers",
+  "name": "Edit Servers",
+  "version": "1.0.0",
+  "description": "Rename a server, give it another icon or tint on your rail, for your eyes only. Right-click a server, Local server settings, or pick one on the plugin's page. Discord and everyone else keep seeing the real name and icon. Yapfast has no local server rename of its own (its Edit Server Profile and folder names are saved on your Discord account). The new name and icon show on the rail tile (tooltip, initials, picture); Yapfast gives plugins no way to change them in headers, the quick switcher or invites. A port of BetterDiscord's EditServers.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/edit-servers",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 48 },
+  "activation": { "on": ["startup", "menu", "event:server_join", "event:server_remove"] },
+  "permissions": { "capabilities": ["servers.read", "storage", "ui.modify"] },
+  "menus": [
+    { "target": "server", "icon": "pencil", "label": "Local server settings", "action": "edit" },
+    { "target": "server", "icon": "pencil-off", "label": "Reset local server settings", "action": "reset" },
+    { "target": "server_header", "icon": "pencil", "label": "Local server settings", "action": "edit" },
+    { "target": "server_header", "icon": "pencil-off", "label": "Reset local server settings", "action": "reset" }
+  ],
+  "settings": [
+    { "key": "guild_list", "type": "bool", "label": "Server list", "description": "Show the changed names, icons and tints on the server rail. Off, the rail shows every server as Discord names it and your changes stay saved.", "default": true },
+    { "key": "add_original_tooltip", "type": "bool", "label": "Add original tooltip", "description": "Hovering over a renamed server on the rail also says the name Discord gives it.", "default": true }
+  ]
+}

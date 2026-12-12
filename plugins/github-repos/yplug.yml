@@ -1,0 +1,14 @@
+# GitHub Repositories: the user menu opens a dialog titled with the person's name that reads their profile (the profile ask goes to Discord),
+# the settings are accepted, Close clears the dialog. NOTE: yplug's discord_answers never reach the plugin (the answer is applied before the
+# helper has the call), so the GitHub lookups themselves (api.github.com) are covered by the harness test, not here.
+room: general
+steps:
+  - menu: {target: user, of: Marcus, row: GitHub repositories}
+  - wait: 500
+  - assert: {ui_contains: "GitHub Repositories", ask_contains: "PersonProfile", wire_not_contains: "discord:"}
+  - click: "Close"
+  - setting: {key: show_forks, value: true}
+  - setting: {key: show_stars, value: false}
+  - setting: {key: sort, value: name}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

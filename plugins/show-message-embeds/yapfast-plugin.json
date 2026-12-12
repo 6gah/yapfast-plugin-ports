@@ -1,0 +1,28 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.show-message-embeds",
+  "name": "Show Message Embeds",
+  "version": "1.0.1",
+  "description": "Adds a message menu row that shows the embeds of the links in a message that have none (a suppressed or never-unfurled link), and one that hides a message's embeds for you. A port of Equicord's ShowMessageEmbeds.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/show-message-embeds",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 48 },
+  "activation": { "on": ["startup", "menu", "decorate"] },
+  "permissions": {
+    "capabilities": ["messages.read", "messages.filter", "images.web", "net.any"],
+    "network": ["images-ext-1.discordapp.net", "images-ext-2.discordapp.net"]
+  },
+  "menus": [
+    { "target": "message", "icon": "image", "label": "Show embed", "action": "sme-show" },
+    { "target": "message", "icon": "eye-off", "label": "Remove embed", "action": "sme-remove", "when": { "has_embeds": true, "setting": { "setting": "remove_row", "is": true } } }
+  ],
+  "settings": [
+    { "key": "max_links", "type": "integer", "label": "Most links per message", "description": "How many of a message's links without an embed Show embed looks up at once (Discord answers up to ten).", "default": 10, "min": 1, "max": 10, "step": 1 },
+    { "key": "pictures", "type": "bool", "label": "Show pictures", "description": "Draw an embed's picture or thumbnail. Off, an embed is its words only.", "default": true },
+    { "key": "remove_row", "type": "bool", "label": "Remove embed row", "description": "Keep the Remove embed row in the message menu. It hides the message's embeds, the ones shown here too, for you alone.", "default": true },
+    { "key": "failure_toast", "type": "bool", "label": "Say when it fails", "description": "A toast when Discord gives no embed for a link, or the lookup fails.", "default": true }
+  ]
+}

@@ -1,0 +1,347 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.game-activity-toggle",
+  "name": "Game Activity Toggle",
+  "version": "1.2.0",
+  "description": "A button to show or hide the game you're playing, over your account, in the voice panel or in a call's controls, as well as a row in your own menu and a key binding. It remembers its own state because Yapfast can't tell a plugin whether your game is shown. The original's Spotify switch isn't here. Heads up: the enable and disable sounds are Discord's own sound files, which Yapfast can't play for a plugin yet, so they stay silent until it can. A port of Vencord and Equicord's GameActivityToggle and BetterDiscord's GameActivityToggle.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/game-activity-toggle",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 48
+  },
+  "activation": {
+    "on": [
+      "startup",
+      "menu"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "presence.write",
+      "audio.play",
+      "keybinds",
+      "storage"
+    ]
+  },
+  "keybinds": [
+    {
+      "action": "toggle",
+      "label": "Show or hide your game activity"
+    },
+    {
+      "action": "enable",
+      "label": "Show your game activity"
+    },
+    {
+      "action": "disable",
+      "label": "Hide your game activity"
+    }
+  ],
+  "menus": [
+    {
+      "target": "user",
+      "label": "Toggle Game Activity",
+      "icon": "gamepad",
+      "action": "toggle",
+      "when": {
+        "own": true,
+        "setting": {
+          "setting": "show_item",
+          "is": true
+        }
+      }
+    }
+  ],
+  "settings": [
+    {
+      "key": "show_button",
+      "type": "bool",
+      "label": "Show Quick Toggle Button",
+      "description": "A button that shows or hides the game you're playing, lit in red while it is hidden.",
+      "default": true
+    },
+    {
+      "key": "place",
+      "type": "select",
+      "label": "Where the button goes",
+      "description": "Over your account is always there, as the original's is next to the mute and deafen buttons; the other two show only in a call.",
+      "default": "account",
+      "options": [
+        {
+          "value": "account",
+          "label": "Over your account"
+        },
+        {
+          "value": "voice",
+          "label": "In the voice panel"
+        },
+        {
+          "value": "call",
+          "label": "In a call's controls"
+        }
+      ],
+      "when": {
+        "show": {
+          "setting": "show_button",
+          "is": true
+        }
+      }
+    },
+    {
+      "key": "icon",
+      "type": "select",
+      "label": "Icon",
+      "description": "Yapfast has no crossed-out gamepad, so the eye icon is the one that changes shape when your game is hidden; a gamepad stays a gamepad and only its colour changes.",
+      "default": "gamepad",
+      "options": [
+        {
+          "value": "gamepad",
+          "label": "Gamepad"
+        },
+        {
+          "value": "eye",
+          "label": "Eye (crossed out when hidden)"
+        }
+      ],
+      "when": {
+        "show": {
+          "setting": "show_button",
+          "is": true
+        }
+      }
+    },
+    {
+      "key": "glow",
+      "type": "bool",
+      "label": "Red glow while hidden",
+      "description": "The original lights its button red while your game activity is off. A call's controls light their own colour, so this is for the other two places.",
+      "default": true,
+      "when": {
+        "show": [
+          {
+            "setting": "show_button",
+            "is": true
+          },
+          {
+            "setting": "place",
+            "not": "call"
+          }
+        ]
+      }
+    },
+    {
+      "key": "show_item",
+      "type": "bool",
+      "label": "Show Quick Toggle Item",
+      "description": "A Toggle Game Activity row in your own menu (right-click yourself).",
+      "default": false
+    },
+    {
+      "key": "notice",
+      "type": "bool",
+      "label": "Say it in a notice",
+      "description": "A notice on each change. The button already shows it, so this is for the key bindings and the menu row.",
+      "default": false
+    },
+    {
+      "key": "play_enable",
+      "type": "bool",
+      "label": "Play Enable Sound",
+      "default": true
+    },
+    {
+      "key": "enable_sound",
+      "type": "select",
+      "label": "Enable Sound",
+      "default": "stream_started",
+      "options": [
+        {
+          "value": "deafen",
+          "label": "Deafen"
+        },
+        {
+          "value": "disconnect",
+          "label": "Disconnect"
+        },
+        {
+          "value": "mention1",
+          "label": "Mention1"
+        },
+        {
+          "value": "mention2",
+          "label": "Mention2"
+        },
+        {
+          "value": "mention3",
+          "label": "Mention3"
+        },
+        {
+          "value": "message1",
+          "label": "Message1"
+        },
+        {
+          "value": "message2",
+          "label": "Message2"
+        },
+        {
+          "value": "message3",
+          "label": "Message3"
+        },
+        {
+          "value": "mute",
+          "label": "Mute"
+        },
+        {
+          "value": "stream_ended",
+          "label": "Stream Ended"
+        },
+        {
+          "value": "stream_started",
+          "label": "Stream Started"
+        },
+        {
+          "value": "stream_user_joined",
+          "label": "Stream User Joined"
+        },
+        {
+          "value": "stream_user_left",
+          "label": "Stream User Left"
+        },
+        {
+          "value": "undeafen",
+          "label": "Undeafen"
+        },
+        {
+          "value": "unmute",
+          "label": "Unmute"
+        },
+        {
+          "value": "user_join",
+          "label": "User Join"
+        },
+        {
+          "value": "user_leave",
+          "label": "User Leave"
+        }
+      ],
+      "when": {
+        "show": {
+          "setting": "play_enable",
+          "is": true
+        }
+      },
+      "description": "Discord's own sound played when your game activity is shown, as Yapfast plays it."
+    },
+    {
+      "key": "play_disable",
+      "type": "bool",
+      "label": "Play Disable Sound",
+      "default": true
+    },
+    {
+      "key": "disable_sound",
+      "type": "select",
+      "label": "Disable Sound",
+      "default": "stream_ended",
+      "options": [
+        {
+          "value": "deafen",
+          "label": "Deafen"
+        },
+        {
+          "value": "disconnect",
+          "label": "Disconnect"
+        },
+        {
+          "value": "mention1",
+          "label": "Mention1"
+        },
+        {
+          "value": "mention2",
+          "label": "Mention2"
+        },
+        {
+          "value": "mention3",
+          "label": "Mention3"
+        },
+        {
+          "value": "message1",
+          "label": "Message1"
+        },
+        {
+          "value": "message2",
+          "label": "Message2"
+        },
+        {
+          "value": "message3",
+          "label": "Message3"
+        },
+        {
+          "value": "mute",
+          "label": "Mute"
+        },
+        {
+          "value": "stream_ended",
+          "label": "Stream Ended"
+        },
+        {
+          "value": "stream_started",
+          "label": "Stream Started"
+        },
+        {
+          "value": "stream_user_joined",
+          "label": "Stream User Joined"
+        },
+        {
+          "value": "stream_user_left",
+          "label": "Stream User Left"
+        },
+        {
+          "value": "undeafen",
+          "label": "Undeafen"
+        },
+        {
+          "value": "unmute",
+          "label": "Unmute"
+        },
+        {
+          "value": "user_join",
+          "label": "User Join"
+        },
+        {
+          "value": "user_leave",
+          "label": "User Leave"
+        }
+      ],
+      "when": {
+        "show": {
+          "setting": "play_disable",
+          "is": true
+        }
+      },
+      "description": "Discord's own sound played when your game activity is hidden, as Yapfast plays it."
+    },
+    {
+      "key": "volume",
+      "type": "slider",
+      "label": "Sound volume",
+      "default": 40,
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "description": "The original plays them at 0.4 (40)."
+    },
+    {
+      "key": "restore",
+      "type": "bool",
+      "label": "Put it back as I left it",
+      "description": "Sends the last state you chose again as Yapfast starts, as the original does (for up to three days there). Yapfast can't read whether your game is shown, so this keeps Discord and the button the same.",
+      "default": true
+    }
+  ]
+}

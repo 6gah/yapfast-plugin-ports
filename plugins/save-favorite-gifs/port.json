@@ -1,0 +1,39 @@
+{
+  "original": [
+    {
+      "name": "SaveFavoriteGIFs",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/saveFavoriteGIFs",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "thororen"
+      ]
+    }
+  ],
+  "category": "Utility",
+  "tags": [
+    "gifs",
+    "export"
+  ],
+  "icon": {
+    "symbol": "gif",
+    "colour": "#5b6b85"
+  },
+  "differs": [
+    "The file goes where you choose in the save dialog, with the name filled in.",
+    "Added: JSON, CSV, Markdown and an HTML page as well as plain text, which address goes in (the link Discord keeps or the file itself), and the date in the name as a choice.",
+    "The working check reaches Tenor, Giphy and Imgur, which the manifest lists, and Discord's own files through Yapfast (each downloaded, up to about 750 KB, to see it is there); a GIF on any other site can't be checked and is kept or left out as you choose. The original asks every site.",
+    "The buttons are on the plugin's settings page; Equicord's Toolbox has no counterpart here, so its setting isn't either.",
+    "When a check takes longer than a few seconds, the file waits for a click on a toast before the save dialog opens, since Yapfast opens one only behind a click of yours. A list too long for one file (over 760 KB) is saved in numbered parts, a click each."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Equicord": {
+        "showToolboxButton": {
+          "note": "impossible: no toolbox; the command and the page do it. needs-host-API: a toolbox"
+        }
+      }
+    }
+  }
+}

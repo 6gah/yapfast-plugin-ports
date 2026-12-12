@@ -1,0 +1,91 @@
+{
+  "original": [
+    {
+      "name": "ImageZoom",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/ff5810de5ac334c912321d7528d6d923d28c2db5/src/plugins/imageZoom",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Aria"
+      ],
+      "commit": "ff5810de5ac334c912321d7528d6d923d28c2db5"
+    },
+    {
+      "name": "ImageZoom",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/plugins/imageZoom",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Aria"
+      ]
+    }
+  ],
+  "category": "Media",
+  "tags": [
+    "media",
+    "zoom",
+    "images"
+  ],
+  "icon": {
+    "symbol": "maximize",
+    "colour": "#2a9da8"
+  },
+  "differs": [
+    "Yapfast already has part of this: its own picture viewer has a Zoom toggle (click zooms 2.5 times about the point clicked) and Zoom In/Out, with drag to pan (docs/client/timeline.md:124-131, iced/image_viewer.rs). So this port adds only what is missing: zooming with the mouse wheel in the viewer, about the point under the pointer, with a zoom speed, a most zoom and the wheel's direction (host ui.media_options viewer_zoom, zoom_speed, max_zoom, invert_scroll). The first plugin to set one of these wins it.",
+    "The original is a lens that follows the pointer over a picture in Discord's viewer (hold to show it, wheel to zoom it, Shift + wheel to resize it). Yapfast's viewer zooms the whole picture instead, and drags pan it, so there is no lens: Square Lens, Lens Size, Nearest Neighbour, Zoom of the lens and Save zoom values have no match and are not settings here. needs-host-API: a lens (a zoom region with a size and shape) over a picture in the viewer or the timeline. needs-host-API: nearest-neighbour scaling for the viewer's picture. needs-host-API: viewer zoom level (a start zoom, and keeping the last zoom between pictures; the viewer starts over at each picture).",
+    "The original's lens also works on GIFs and pictures in the timeline; here only the viewer zooms, since a plugin can't act on a picture's cell in the timeline. needs-host-API: hover or hold zoom on a timeline picture.",
+    "Zoom speed and the most zoom are Yapfast's numbers (0.1 to 5 times, 1 to 50 times); the original's zoom of the lens (1 to 50) is the nearest match, as the most zoom. Invert scroll is on by default, as in the original (wheel up zooms in); the plugin sends the host the opposite, since the host's own invert_scroll turns wheel up into zoom out.",
+    "Added: a switch for the wheel zoom itself, so the plugin can leave Yapfast's viewer as it is."
+  ],
+  "notes": [
+    "Open a picture, then use the wheel to zoom and drag to pan. Yapfast's own Zoom button is still there."
+  ],
+  "status": "ported",
+  "import": {
+    "names": {
+      "Vencord": [
+        "ImageZoom"
+      ]
+    },
+    "settings": {
+      "Vencord": {
+        "invertScroll": "invert_scroll",
+        "zoomSpeed": "zoom_speed",
+        "saveZoomValues": {
+          "note": "not needed: the zoom settings are always kept; the lens has no wheel-changed values here"
+        },
+        "nearestNeighbour": {
+          "note": "impossible: the viewer is Yapfast's. needs-host-API: viewer interpolation"
+        },
+        "square": {
+          "note": "impossible: no lens, the viewer zooms the whole picture. needs-host-API: lens over a picture"
+        },
+        "zoom": {
+          "note": "mapped: max_zoom (the most the picture zooms in, 1 to 50 as the original's lens zoom)"
+        },
+        "size": {
+          "note": "impossible: no lens (see square)"
+        }
+      },
+      "Equicord": {
+        "invertScroll": "invert_scroll",
+        "zoomSpeed": "zoom_speed",
+        "saveZoomValues": {
+          "note": "not needed: see Vencord"
+        },
+        "nearestNeighbour": {
+          "note": "impossible: see Vencord"
+        },
+        "square": {
+          "note": "impossible: see Vencord"
+        },
+        "zoom": {
+          "note": "mapped: max_zoom"
+        },
+        "size": {
+          "note": "impossible: see Vencord"
+        }
+      }
+    }
+  }
+}

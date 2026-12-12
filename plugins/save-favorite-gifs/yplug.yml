@@ -1,0 +1,17 @@
+# Save Favorite GIFs: /savegifs reads your favourite GIFs and saves them as a file; /saveworkinggifs first
+# checks each link. THIN: discord_answers never reach the plugin, so the favourites list never arrives and
+# files.save is dropped; only the request for the favourites and the settings page are asserted.
+# yplug needs: answers reaching plugins; a recorded files.save.
+room: general
+discord_answers: {"FavouriteGifs": [{"url": "https://tenor.com/view/x-1", "src": "https://media.tenor.com/x.gif", "width": 200, "height": 100}]}
+steps:
+  - wait: 300
+  - setting: {key: format, value: json}
+  - command: {name: savegifs}
+  - assert: {ask_contains: "FavouriteGifs", no_fault: true}
+  - wait: 800
+  - setting: {key: format, value: md}
+  - setting: {key: address, value: file}
+  - assert: {slot_contains: {settings.page: "Save favorite GIFs"}}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

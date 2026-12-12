@@ -1,0 +1,40 @@
+{
+  "original": [
+    {
+      "name": "KeyboardSounds",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/keyboardSounds",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "HypedDomi",
+        "Etorix"
+      ]
+    }
+  ],
+  "category": "Fun",
+  "tags": [
+    "sound",
+    "typing"
+  ],
+  "icon": {
+    "symbol": "keyboard",
+    "colour": "#e08a3c"
+  },
+  "differs": [
+    "Yapfast doesn't tell a plugin when a sound has finished playing, so the random pick doesn't lean away from a sound that is still playing (the original keeps three copies of each sound and prefers one that isn't). Sounds still overlap, as the original's copies do."
+  ],
+  "notes": [
+    "Downloads its sounds from raw.githubusercontent.com (Equicord's Equibored repository) when it starts, as the original does; the network permission is for that host only. The OperaGX and osu! recordings are not bundled.",
+    "Hears every key you press while a Yapfast window is in front (the keys.read permission), as the original's listener on the whole page does, to know which sound to play; keys pressed in other apps never reach it, it is never told the characters you type, and it keeps none of it."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Equicord": {
+        "soundPack": {
+          "to": "sound"
+        }
+      }
+    }
+  }
+}

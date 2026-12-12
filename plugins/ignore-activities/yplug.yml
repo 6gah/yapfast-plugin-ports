@@ -1,0 +1,16 @@
+# Ignore Activities: the activity_pre_publish hook leaves ignored activities out of the status; the plugin's own page
+# lists what was seen and takes ignores. The sandbox fixture publishes no game, so the run drives the page, every setting
+# and the disable (no leftovers); what the hook keeps and drops is covered by the crate's unit tests and the harness.
+room: general
+steps:
+  - assert: {no_fault: true}
+  - setting: {key: list_mode, value: blacklist}
+  - setting: {key: ignore_playing, value: true}
+  - setting: {key: ignore_streaming, value: true}
+  - setting: {key: ignore_listening, value: true}
+  - setting: {key: ignore_watching, value: true}
+  - setting: {key: ignore_competing, value: true}
+  - wait: 300
+  - assert: {no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

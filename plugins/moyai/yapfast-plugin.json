@@ -1,0 +1,131 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.moyai",
+  "name": "Moyai",
+  "version": "1.2.0",
+  "description": "Plays a 🗿 sound effect whenever a moyai emoji is sent or reacted in your current channel, with its volume, its quality (Normal or HD), a pause between booms if you want one, and whether it plays while Yapfast is in the background. Heads up: it downloads the sound from GitHub (raw.githubusercontent.com, Equicord's Equibored repository) when it plays, as the original does. A port of Equicord's Moyai.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/moyai",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 256
+  },
+  "activation": {
+    "on": [
+      "event:message_create",
+      "event:reaction_add",
+      "event:room_selected",
+      "event:app_focus",
+      "command"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "messages.read",
+      "servers.read",
+      "audio.play",
+      "people.read",
+      "network"
+    ],
+    "network": [
+      "raw.githubusercontent.com"
+    ]
+  },
+  "commands": [
+    {
+      "name": "moyai",
+      "description": "Play the moyai sound"
+    }
+  ],
+  "settings": [
+    {
+      "key": "volume",
+      "type": "slider",
+      "label": "Volume",
+      "description": "Volume of the boom",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 10
+    },
+    {
+      "key": "quality",
+      "type": "select",
+      "label": "Quality",
+      "description": "Quality of the 🗿🗿🗿",
+      "default": "Normal",
+      "options": [
+        {
+          "value": "Normal",
+          "label": "Normal"
+        },
+        {
+          "value": "HD",
+          "label": "HD"
+        }
+      ]
+    },
+    {
+      "key": "unfocused",
+      "type": "bool",
+      "label": "Trigger when unfocused",
+      "description": "Boom even when the window is unfocused",
+      "default": true
+    },
+    {
+      "key": "ignore_bots",
+      "type": "bool",
+      "label": "Ignore bots",
+      "description": "Messages and reactions from bots make no boom",
+      "default": true
+    },
+    {
+      "key": "ignore_blocked",
+      "type": "bool",
+      "label": "Ignore blocked",
+      "description": "Ignore blocked users",
+      "default": true
+    },
+    {
+      "key": "messages",
+      "type": "bool",
+      "label": "Messages",
+      "description": "Boom when a message has a moyai",
+      "default": true
+    },
+    {
+      "key": "reactions",
+      "type": "bool",
+      "label": "Reactions",
+      "description": "Boom when someone reacts with a moyai",
+      "default": true
+    },
+    {
+      "key": "own",
+      "type": "bool",
+      "label": "Own messages",
+      "description": "Boom for your own messages and reactions too",
+      "default": true
+    },
+    {
+      "key": "open_only",
+      "type": "bool",
+      "label": "Current channel only",
+      "description": "Only in the conversation on screen",
+      "default": true
+    },
+    {
+      "key": "cooldown",
+      "type": "integer",
+      "label": "Cooldown",
+      "description": "Seconds between sounds. 0 plays every one, as the original does.",
+      "default": 0,
+      "min": 0,
+      "max": 3600
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+[package]
+name = "read-all-notifications-button"
+version = "1.0.0"
+description = "Mark every server (and optionally your DMs) read with one button at the foot of the server rail. A port of Vencord's ReadAllNotificationsButton, with BetterDiscord's options."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true

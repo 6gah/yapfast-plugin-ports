@@ -1,0 +1,16 @@
+[package]
+name = "ports-harness"
+version = "0.1.0"
+description = "Runs each port in Yapfast's real plugin helper, with a fake parent that answers its calls"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde_json = "1"
+tempfile = "3"
+
+[dev-dependencies]
+# Only for tests that read a plugin's pictures, such as Oneko's sheets.
+image = { version = "0.25", default-features = false, features = ["png", "gif"] }

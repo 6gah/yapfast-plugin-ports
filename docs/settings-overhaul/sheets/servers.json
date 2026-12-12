@@ -1,0 +1,178 @@
+[
+ {
+  "port": "better-mutual-servers",
+  "folder": "plugins/better-mutual-servers",
+  "original": [
+   {
+    "name": "BetterMutualServers",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/betterMutualServers",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Z1xus"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/better-mutual-servers",
+  "original_shown": "docs/settings-overhaul/refs/better-mutual-servers/notes.md"
+ },
+ {
+  "port": "better-role-context",
+  "folder": "plugins/better-role-context",
+  "original": [
+   {
+    "name": "BetterRoleContext",
+    "mod": "Vencord",
+    "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/betterRoleContext",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Ven",
+     "goodbee",
+     "Nightmare"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/better-role-context",
+  "original_shown": "docs/settings-overhaul/refs/better-role-context/menu.png"
+ },
+ {
+  "port": "in-role",
+  "folder": "plugins/in-role",
+  "original": [
+   {
+    "name": "InRole",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/inRole",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "nin0dev"
+    ]
+   },
+   {
+    "name": "ClickableRoles",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/clickableRoles",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "prism"
+    ]
+   },
+   {
+    "name": "RoleMembers",
+    "mod": "BetterDiscord",
+    "url": "https://github.com/zerebos/BetterDiscordAddons/tree/master/Plugins/RoleMembers",
+    "license": "see the original",
+    "authors": [
+     "Zerebos"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/in-role",
+  "original_shown": "docs/settings-overhaul/refs/in-role/notes.md"
+ },
+ {
+  "port": "show-roles-in-chat",
+  "folder": "plugins/show-roles-in-chat",
+  "original": [
+   {
+    "name": "ShowRolesInChat",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/showRolesInChat",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "lucabeyer"
+    ]
+   },
+   {
+    "name": "TopRoleEverywhere",
+    "mod": "BetterDiscord",
+    "url": "https://github.com/mwittrien/BetterDiscordAddons/tree/master/Plugins/TopRoleEverywhere",
+    "license": "see the original",
+    "authors": [
+     "DevilBro"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/show-roles-in-chat",
+  "original_shown": "docs/settings-overhaul/refs/show-roles-in-chat/notes.md"
+ },
+ {
+  "port": "guild-picker-dumper",
+  "folder": "plugins/guild-picker-dumper",
+  "original": [
+   {
+    "name": "GuildPickerDumper",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/guildPickerDumper",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Cortex",
+     "Samwich",
+     "Synth",
+     "thororen"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/guild-picker-dumper",
+  "original_shown": "docs/settings-overhaul/refs/guild-picker-dumper/notes.md"
+ },
+ {
+  "port": "expression-manager",
+  "folder": "plugins/expression-manager",
+  "original": [
+   {
+    "name": "ExpressionManager",
+    "mod": "Vencord",
+    "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/expressionManager",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Ven",
+     "Nuckyz",
+     "scattagain",
+     "sadan"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/expression-manager",
+  "original_shown": "docs/settings-overhaul/refs/expression-manager/shot1.png"
+ },
+ {
+  "port": "show-timeout-duration",
+  "folder": "plugins/show-timeout-duration",
+  "original": [
+   {
+    "name": "ShowTimeoutDuration",
+    "mod": "Vencord",
+    "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/showTimeoutDuration",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Ven",
+     "Sqaaakoi"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/show-timeout-duration",
+  "original_shown": "docs/settings-overhaul/refs/show-timeout-duration/inline.png"
+ },
+ {
+  "port": "new-guild-settings",
+  "folder": "plugins/new-guild-settings",
+  "original": [
+   {
+    "name": "NewGuildSettings",
+    "mod": "Vencord",
+    "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/newGuildSettings",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Glitch",
+     "Nuckyz",
+     "carince",
+     "Mopi",
+     "GabiRP"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/new-guild-settings",
+  "original_shown": "docs/settings-overhaul/refs/new-guild-settings/notes.md"
+ }
+]

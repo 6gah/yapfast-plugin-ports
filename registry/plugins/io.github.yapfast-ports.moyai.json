@@ -1,0 +1,55 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.moyai",
+  "name": "Moyai",
+  "version": "1.2.0",
+  "description": "Plays a \ud83d\uddff sound effect whenever a moyai emoji is sent or reacted in your current channel, with its volume, its quality (Normal or HD), a pause between booms if you want one, and whether it plays while Yapfast is in the background. Heads up: it downloads the sound from GitHub (raw.githubusercontent.com, Equicord's Equibored repository) when it plays, as the original does. A port of Equicord's Moyai.",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/moyai",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "078bb255b7614e529429d2f675b18790ea2f4fdceff60f6d63d6f432253dcedb",
+  "category": "Fun",
+  "tags": [
+    "sounds",
+    "fun"
+  ],
+  "ported_from": [
+    {
+      "mod": "Equicord",
+      "name": "Moyai",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/moyai"
+    }
+  ],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.moyai.webp",
+  "permissions": {
+    "capabilities": [
+      "messages.read",
+      "servers.read",
+      "audio.play",
+      "people.read",
+      "network"
+    ],
+    "network": [
+      "raw.githubusercontent.com"
+    ]
+  },
+  "import": {
+    "settings": {
+      "Equicord": {
+        "quality": {
+          "to": "quality"
+        },
+        "volume": {
+          "to": "volume",
+          "accept": "0..100 here (50 = the original's 0.5)"
+        }
+      }
+    }
+  }
+}

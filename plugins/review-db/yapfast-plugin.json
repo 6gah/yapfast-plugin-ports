@@ -1,0 +1,28 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.review-db",
+  "name": "ReviewDB",
+  "version": "1.0.0",
+  "description": "Review other users: see what people wrote about someone on ReviewDB, from a User Reviews card on their profile or View reviews in their menu, and a server's from its menu. A port of Vencord's ReviewDB (reading).",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/review-db",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 96 },
+  "activation": { "on": ["startup", "menu", "event:profile_open"] },
+  "permissions": { "capabilities": ["network", "people.read", "servers.read", "storage", "open.app"], "network": ["manti.vendicated.dev"] },
+  "menus": [
+    { "target": "user", "icon": "star", "label": "View reviews", "action": "reviews" },
+    { "target": "server", "icon": "star", "label": "View reviews", "action": "server_reviews" },
+    { "target": "server_header", "icon": "star", "label": "View reviews", "action": "server_reviews" }
+  ],
+  "settings": [
+    { "key": "notices", "type": "bool", "label": "Show Warning", "description": "Display warning to be respectful at the top of the reviews list", "default": true },
+    { "key": "hide_timestamps", "type": "bool", "label": "Hide Timestamps", "description": "Hide timestamps on reviews", "default": false },
+    { "key": "hide_blocked", "type": "bool", "label": "Hide Blocked Users", "description": "Hide reviews from blocked users", "default": true },
+    { "key": "section", "type": "bool", "label": "User Reviews on profiles", "description": "A card on each profile that opens, with its newest reviewers. Each profile that opens asks ReviewDB.", "default": true },
+    { "key": "blocked", "type": "string", "label": "Reviewers to hide (old)", "description": "Moved to the Reviewers to hide list on the plugin's page.", "default": "", "max_length": 2000,
+      "when": { "show": [{ "setting": "notices", "is": true }, { "setting": "notices", "is": false }] } }
+  ]
+}

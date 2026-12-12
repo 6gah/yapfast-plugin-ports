@@ -1,0 +1,23 @@
+# Pin Icon: a pinned message gets a pin icon beside its author; the placement setting redraws the settings preview.
+# Settings each get >= 1.2 s: a change within ~0.5 s of the last can be lost by the host (HOST-BUGS: settings race).
+room: general
+steps:
+  - wait: 900
+  - assert: {decoration_contains: "Pinned message"}
+  - setting: {key: place, value: card}
+  - wait: 600
+  - assert: {slot_contains: {settings.page: "A card under each pinned message"}}
+  - wait: 900
+  - setting: {key: place, value: author}
+  - wait: 1200
+  - setting: {key: icon, value: "📌"}
+  - wait: 1200
+  - assert: {slot_contains: {settings.page: "📌"}}
+  # tooltip/tone redraw the page too, but the report's page summary shows neither, and the pinned row is off screen in
+  # the fixture so its decoration is not asked again (state keeps the first answer): not assertable here.
+  - setting: {key: tooltip, value: "Kept on the board"}
+  - wait: 1200
+  - setting: {key: tone, value: warning}
+  - wait: 1200
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

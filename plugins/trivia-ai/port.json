@@ -1,0 +1,52 @@
+{
+  "original": [
+    {
+      "name": "TriviaAI",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/triviaAI",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "yash"
+      ]
+    }
+  ],
+  "category": "Utility",
+  "tags": [
+    "ai",
+    "menu",
+    "network"
+  ],
+  "icon": {
+    "symbol": "sparkles",
+    "colour": "#5b6b85"
+  },
+  "differs": [
+    "Yapfast lets a plugin reach only the hosts its manifest lists, so the original's free-form endpoint is a list of OpenAI-compatible services (OpenRouter, OpenAI, Groq, Google Gemini, Mistral, DeepSeek, Together). A service that isn't listed, or one on your own computer, can't be used.",
+    "The original's red-! error toast is Yapfast's plain toast.",
+    "The answer goes to your composer, a dialog or the conversation, by your choice; a plugin's message can't be a reply, so the original's auto-reply is a message sent after it. The original's Clyde mode isn't here, and Support Images and Send Images As Base64 aren't here because a plugin is not given picture addresses.",
+    "With a slow service the click that asked may be too old for Yapfast to let the answer into your composer or the conversation; it is then shown in a dialog instead.",
+    "Up to 100 earlier messages (all one read of the conversation gives) can go as context.",
+    "The API Key field shows what you type: Yapfast's settings have no hidden field for secrets.",
+    "System Prompt is a text area on the plugin's settings page, kept in the plugin's storage, since a manifest setting is one line."
+  ],
+  "notes": [
+    "PRIVACY: the text of the message, and of any earlier messages you ask to send as context, is sent to the AI service you pick, with your API key. Don't use it on messages you wouldn't share with that service."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Equicord": {
+        "supportImages": {
+          "note": "dropped: pictures aren't sent to the model; leftover (media.get + base64 to the provider)"
+        },
+        "sendImagesAsBase64": {
+          "note": "dropped: see supportImages"
+        },
+        "mode": {
+          "to": "mode",
+          "accept": "Clyde (Discord's bot persona) has no meaning here; reply, draft or a dialog"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,871 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.show-badges-in-chat",
+  "name": "Show Badges In Chat",
+  "version": "2.0.1",
+  "description": "Shows a person's badges beside their name in chat, the member list and the DM list: Discord's profile badges (Nitro, HypeSquad, Early Supporter and the rest) and the Vencord and Equicord donor and contributor badges, each kind shown or hidden and put in order. A port of Equicord's and BetterDiscord's ShowBadgesInChat.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/show-badges-in-chat",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 256
+  },
+  "activation": {
+    "on": [
+      "startup",
+      "decorate",
+      "member.decorate"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "people.read",
+      "servers.read",
+      "channels.decorate",
+      "storage",
+      "network",
+      "images.web"
+    ],
+    "network": [
+      "badges.vencord.dev",
+      "badge.equicord.org",
+      "equicord.org"
+    ]
+  },
+  "settings": [
+    {
+      "key": "places",
+      "type": "heading",
+      "label": "Show badges in",
+      "description": "Where the badges are drawn: beside the name in chat, in the member list and in the DM list."
+    },
+    {
+      "key": "in_chat",
+      "type": "bool",
+      "label": "Chat",
+      "description": "Beside the author's name on a message.",
+      "default": true
+    },
+    {
+      "key": "in_members",
+      "type": "bool",
+      "label": "Member list",
+      "description": "Beside a person's name in the server's member list.",
+      "default": true
+    },
+    {
+      "key": "in_dms",
+      "type": "bool",
+      "label": "DM list",
+      "description": "Beside the name of a one-to-one DM in the sidebar.",
+      "default": true
+    },
+    {
+      "key": "layout",
+      "type": "heading",
+      "label": "Badge layout",
+      "description": "Which kinds of badge show, and in what order: the lowest position comes first, equal ones keep the order listed here."
+    },
+    {
+      "key": "show_equicord_donor",
+      "type": "bool",
+      "label": "Show equicord donor badges",
+      "description": "Equicord donor badges (HypeSquad-style pictures from badge.equicord.org) beside the name.",
+      "default": true
+    },
+    {
+      "key": "pos_equicord_donor",
+      "type": "integer",
+      "label": "Equicord donor badges: position",
+      "description": "Where these badges stand in the row, lowest first.",
+      "default": 0,
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "when": {
+        "show": {
+          "setting": "show_equicord_donor",
+          "is": true
+        }
+      }
+    },
+    {
+      "key": "show_equicord_contributor",
+      "type": "bool",
+      "label": "Show equicord contributor badge",
+      "description": "The Equicord favicon beside people who wrote an Equicord plugin.",
+      "default": true
+    },
+    {
+      "key": "pos_equicord_contributor",
+      "type": "integer",
+      "label": "Equicord contributor badge: position",
+      "description": "Where these badges stand in the row, lowest first.",
+      "default": 1,
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "when": {
+        "show": {
+          "setting": "show_equicord_contributor",
+          "is": true
+        }
+      }
+    },
+    {
+      "key": "show_vencord_donor",
+      "type": "bool",
+      "label": "Show vencord donor badges",
+      "description": "Vencord donor badges (from badges.vencord.dev) beside the name.",
+      "default": true
+    },
+    {
+      "key": "pos_vencord_donor",
+      "type": "integer",
+      "label": "Vencord donor badges: position",
+      "description": "Where these badges stand in the row, lowest first.",
+      "default": 4,
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "when": {
+        "show": {
+          "setting": "show_vencord_donor",
+          "is": true
+        }
+      }
+    },
+    {
+      "key": "show_vencord_contributor",
+      "type": "bool",
+      "label": "Show vencord contributor badge",
+      "description": "Vencord's contributor badge beside people who wrote a Vencord plugin.",
+      "default": true
+    },
+    {
+      "key": "pos_vencord_contributor",
+      "type": "integer",
+      "label": "Vencord contributor badge: position",
+      "description": "Where these badges stand in the row, lowest first.",
+      "default": 5,
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "when": {
+        "show": {
+          "setting": "show_vencord_contributor",
+          "is": true
+        }
+      }
+    },
+    {
+      "key": "show_discord_profile",
+      "type": "bool",
+      "label": "Show discord profile badges",
+      "description": "Discord profile badges: HypeSquad, Discord Staff, Early Supporter, Bug Hunter and the rest. Which ones is under Discord badges below.",
+      "default": true
+    },
+    {
+      "key": "pos_discord_profile",
+      "type": "integer",
+      "label": "Discord profile badges: position",
+      "description": "Where these badges stand in the row, lowest first.",
+      "default": 6,
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "when": {
+        "show": {
+          "setting": "show_discord_profile",
+          "is": true
+        }
+      }
+    },
+    {
+      "key": "show_discord_nitro",
+      "type": "bool",
+      "label": "Show nitro badge",
+      "description": "The Nitro badge Discord's profile shows (with the months subscribed).",
+      "default": true
+    },
+    {
+      "key": "pos_discord_nitro",
+      "type": "integer",
+      "label": "Nitro badge: position",
+      "description": "Where these badges stand in the row, lowest first.",
+      "default": 7,
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "when": {
+        "show": {
+          "setting": "show_discord_nitro",
+          "is": true
+        }
+      }
+    },
+    {
+      "key": "discord",
+      "type": "heading",
+      "label": "Discord badges",
+      "description": "Which of Discord's profile badges show, and where: everywhere, only in chat, only in the member list, only in the DM list, a pair of them, or nowhere."
+    },
+    {
+      "key": "where_staff",
+      "type": "select",
+      "label": "Discord staff",
+      "default": "all",
+      "options": [
+        {
+          "value": "all",
+          "label": "Everywhere"
+        },
+        {
+          "value": "chat",
+          "label": "Chat only"
+        },
+        {
+          "value": "members",
+          "label": "Member list only"
+        },
+        {
+          "value": "dms",
+          "label": "DM list only"
+        },
+        {
+          "value": "chat_members",
+          "label": "Chat and member list"
+        },
+        {
+          "value": "chat_dms",
+          "label": "Chat and DM list"
+        },
+        {
+          "value": "members_dms",
+          "label": "Member list and DM list"
+        },
+        {
+          "value": "none",
+          "label": "Nowhere"
+        }
+      ]
+    },
+    {
+      "key": "where_partner",
+      "type": "select",
+      "label": "Partnered server owner",
+      "default": "all",
+      "options": [
+        {
+          "value": "all",
+          "label": "Everywhere"
+        },
+        {
+          "value": "chat",
+          "label": "Chat only"
+        },
+        {
+          "value": "members",
+          "label": "Member list only"
+        },
+        {
+          "value": "dms",
+          "label": "DM list only"
+        },
+        {
+          "value": "chat_members",
+          "label": "Chat and member list"
+        },
+        {
+          "value": "chat_dms",
+          "label": "Chat and DM list"
+        },
+        {
+          "value": "members_dms",
+          "label": "Member list and DM list"
+        },
+        {
+          "value": "none",
+          "label": "Nowhere"
+        }
+      ]
+    },
+    {
+      "key": "where_certified_moderator",
+      "type": "select",
+      "label": "Moderator programs alumni",
+      "default": "all",
+      "options": [
+        {
+          "value": "all",
+          "label": "Everywhere"
+        },
+        {
+          "value": "chat",
+          "label": "Chat only"
+        },
+        {
+          "value": "members",
+          "label": "Member list only"
+        },
+        {
+          "value": "dms",
+          "label": "DM list only"
+        },
+        {
+          "value": "chat_members",
+          "label": "Chat and member list"
+        },
+        {
+          "value": "chat_dms",
+          "label": "Chat and DM list"
+        },
+        {
+          "value": "members_dms",
+          "label": "Member list and DM list"
+        },
+        {
+          "value": "none",
+          "label": "Nowhere"
+        }
+      ]
+    },
+    {
+      "key": "where_hypesquad_events",
+      "type": "select",
+      "label": "HypeSquad events",
+      "default": "all",
+      "options": [
+        {
+          "value": "all",
+          "label": "Everywhere"
+        },
+        {
+          "value": "chat",
+          "label": "Chat only"
+        },
+        {
+          "value": "members",
+          "label": "Member list only"
+        },
+        {
+          "value": "dms",
+          "label": "DM list only"
+        },
+        {
+          "value": "chat_members",
+          "label": "Chat and member list"
+        },
+        {
+          "value": "chat_dms",
+          "label": "Chat and DM list"
+        },
+        {
+          "value": "members_dms",
+          "label": "Member list and DM list"
+        },
+        {
+          "value": "none",
+          "label": "Nowhere"
+        }
+      ]
+    },
+    {
+      "key": "where_hypesquad_bravery",
+      "type": "select",
+      "label": "HypeSquad bravery",
+      "default": "all",
+      "options": [
+        {
+          "value": "all",
+          "label": "Everywhere"
+        },
+        {
+          "value": "chat",
+          "label": "Chat only"
+        },
+        {
+          "value": "members",
+          "label": "Member list only"
+        },
+        {
+          "value": "dms",
+          "label": "DM list only"
+        },
+        {
+          "value": "chat_members",
+          "label": "Chat and member list"
+        },
+        {
+          "value": "chat_dms",
+          "label": "Chat and DM list"
+        },
+        {
+          "value": "members_dms",
+          "label": "Member list and DM list"
+        },
+        {
+          "value": "none",
+          "label": "Nowhere"
+        }
+      ]
+    },
+    {
+      "key": "where_hypesquad_brilliance",
+      "type": "select",
+      "label": "HypeSquad brilliance",
+      "default": "all",
+      "options": [
+        {
+          "value": "all",
+          "label": "Everywhere"
+        },
+        {
+          "value": "chat",
+          "label": "Chat only"
+        },
+        {
+          "value": "members",
+          "label": "Member list only"
+        },
+        {
+          "value": "dms",
+          "label": "DM list only"
+        },
+        {
+          "value": "chat_members",
+          "label": "Chat and member list"
+        },
+        {
+          "value": "chat_dms",
+          "label": "Chat and DM list"
+        },
+        {
+          "value": "members_dms",
+          "label": "Member list and DM list"
+        },
+        {
+          "value": "none",
+          "label": "Nowhere"
+        }
+      ]
+    },
+    {
+      "key": "where_hypesquad_balance",
+      "type": "select",
+      "label": "HypeSquad balance",
+      "default": "all",
+      "options": [
+        {
+          "value": "all",
+          "label": "Everywhere"
+        },
+        {
+          "value": "chat",
+          "label": "Chat only"
+        },
+        {
+          "value": "members",
+          "label": "Member list only"
+        },
+        {
+          "value": "dms",
+          "label": "DM list only"
+        },
+        {
+          "value": "chat_members",
+          "label": "Chat and member list"
+        },
+        {
+          "value": "chat_dms",
+          "label": "Chat and DM list"
+        },
+        {
+          "value": "members_dms",
+          "label": "Member list and DM list"
+        },
+        {
+          "value": "none",
+          "label": "Nowhere"
+        }
+      ]
+    },
+    {
+      "key": "where_bug_hunter",
+      "type": "select",
+      "label": "Discord bug hunter",
+      "default": "all",
+      "options": [
+        {
+          "value": "all",
+          "label": "Everywhere"
+        },
+        {
+          "value": "chat",
+          "label": "Chat only"
+        },
+        {
+          "value": "members",
+          "label": "Member list only"
+        },
+        {
+          "value": "dms",
+          "label": "DM list only"
+        },
+        {
+          "value": "chat_members",
+          "label": "Chat and member list"
+        },
+        {
+          "value": "chat_dms",
+          "label": "Chat and DM list"
+        },
+        {
+          "value": "members_dms",
+          "label": "Member list and DM list"
+        },
+        {
+          "value": "none",
+          "label": "Nowhere"
+        }
+      ]
+    },
+    {
+      "key": "where_early_bot_developer",
+      "type": "select",
+      "label": "Early verified bot developer",
+      "default": "all",
+      "options": [
+        {
+          "value": "all",
+          "label": "Everywhere"
+        },
+        {
+          "value": "chat",
+          "label": "Chat only"
+        },
+        {
+          "value": "members",
+          "label": "Member list only"
+        },
+        {
+          "value": "dms",
+          "label": "DM list only"
+        },
+        {
+          "value": "chat_members",
+          "label": "Chat and member list"
+        },
+        {
+          "value": "chat_dms",
+          "label": "Chat and DM list"
+        },
+        {
+          "value": "members_dms",
+          "label": "Member list and DM list"
+        },
+        {
+          "value": "none",
+          "label": "Nowhere"
+        }
+      ]
+    },
+    {
+      "key": "where_early_supporter",
+      "type": "select",
+      "label": "Early supporter",
+      "default": "all",
+      "options": [
+        {
+          "value": "all",
+          "label": "Everywhere"
+        },
+        {
+          "value": "chat",
+          "label": "Chat only"
+        },
+        {
+          "value": "members",
+          "label": "Member list only"
+        },
+        {
+          "value": "dms",
+          "label": "DM list only"
+        },
+        {
+          "value": "chat_members",
+          "label": "Chat and member list"
+        },
+        {
+          "value": "chat_dms",
+          "label": "Chat and DM list"
+        },
+        {
+          "value": "members_dms",
+          "label": "Member list and DM list"
+        },
+        {
+          "value": "none",
+          "label": "Nowhere"
+        }
+      ]
+    },
+    {
+      "key": "where_active_developer",
+      "type": "select",
+      "label": "Active developer",
+      "default": "all",
+      "options": [
+        {
+          "value": "all",
+          "label": "Everywhere"
+        },
+        {
+          "value": "chat",
+          "label": "Chat only"
+        },
+        {
+          "value": "members",
+          "label": "Member list only"
+        },
+        {
+          "value": "dms",
+          "label": "DM list only"
+        },
+        {
+          "value": "chat_members",
+          "label": "Chat and member list"
+        },
+        {
+          "value": "chat_dms",
+          "label": "Chat and DM list"
+        },
+        {
+          "value": "members_dms",
+          "label": "Member list and DM list"
+        },
+        {
+          "value": "none",
+          "label": "Nowhere"
+        }
+      ]
+    },
+    {
+      "key": "where_server_booster",
+      "type": "select",
+      "label": "Server booster",
+      "default": "all",
+      "options": [
+        {
+          "value": "all",
+          "label": "Everywhere"
+        },
+        {
+          "value": "chat",
+          "label": "Chat only"
+        },
+        {
+          "value": "members",
+          "label": "Member list only"
+        },
+        {
+          "value": "dms",
+          "label": "DM list only"
+        },
+        {
+          "value": "chat_members",
+          "label": "Chat and member list"
+        },
+        {
+          "value": "chat_dms",
+          "label": "Chat and DM list"
+        },
+        {
+          "value": "members_dms",
+          "label": "Member list and DM list"
+        },
+        {
+          "value": "none",
+          "label": "Nowhere"
+        }
+      ]
+    },
+    {
+      "key": "where_quest",
+      "type": "select",
+      "label": "Quest badges",
+      "default": "all",
+      "options": [
+        {
+          "value": "all",
+          "label": "Everywhere"
+        },
+        {
+          "value": "chat",
+          "label": "Chat only"
+        },
+        {
+          "value": "members",
+          "label": "Member list only"
+        },
+        {
+          "value": "dms",
+          "label": "DM list only"
+        },
+        {
+          "value": "chat_members",
+          "label": "Chat and member list"
+        },
+        {
+          "value": "chat_dms",
+          "label": "Chat and DM list"
+        },
+        {
+          "value": "members_dms",
+          "label": "Member list and DM list"
+        },
+        {
+          "value": "none",
+          "label": "Nowhere"
+        }
+      ]
+    },
+    {
+      "key": "where_legacy_username",
+      "type": "select",
+      "label": "Originally known as",
+      "default": "all",
+      "options": [
+        {
+          "value": "all",
+          "label": "Everywhere"
+        },
+        {
+          "value": "chat",
+          "label": "Chat only"
+        },
+        {
+          "value": "members",
+          "label": "Member list only"
+        },
+        {
+          "value": "dms",
+          "label": "DM list only"
+        },
+        {
+          "value": "chat_members",
+          "label": "Chat and member list"
+        },
+        {
+          "value": "chat_dms",
+          "label": "Chat and DM list"
+        },
+        {
+          "value": "members_dms",
+          "label": "Member list and DM list"
+        },
+        {
+          "value": "none",
+          "label": "Nowhere"
+        }
+      ]
+    },
+    {
+      "key": "where_app_commands",
+      "type": "select",
+      "label": "Supports commands",
+      "default": "all",
+      "options": [
+        {
+          "value": "all",
+          "label": "Everywhere"
+        },
+        {
+          "value": "chat",
+          "label": "Chat only"
+        },
+        {
+          "value": "members",
+          "label": "Member list only"
+        },
+        {
+          "value": "dms",
+          "label": "DM list only"
+        },
+        {
+          "value": "chat_members",
+          "label": "Chat and member list"
+        },
+        {
+          "value": "chat_dms",
+          "label": "Chat and DM list"
+        },
+        {
+          "value": "members_dms",
+          "label": "Member list and DM list"
+        },
+        {
+          "value": "none",
+          "label": "Nowhere"
+        }
+      ]
+    },
+    {
+      "key": "where_other",
+      "type": "select",
+      "label": "Other Discord badges",
+      "default": "all",
+      "options": [
+        {
+          "value": "all",
+          "label": "Everywhere"
+        },
+        {
+          "value": "chat",
+          "label": "Chat only"
+        },
+        {
+          "value": "members",
+          "label": "Member list only"
+        },
+        {
+          "value": "dms",
+          "label": "DM list only"
+        },
+        {
+          "value": "chat_members",
+          "label": "Chat and member list"
+        },
+        {
+          "value": "chat_dms",
+          "label": "Chat and DM list"
+        },
+        {
+          "value": "members_dms",
+          "label": "Member list and DM list"
+        },
+        {
+          "value": "none",
+          "label": "Nowhere"
+        }
+      ]
+    },
+    {
+      "key": "cache",
+      "type": "heading",
+      "label": "Badge cache",
+      "description": "Each person's Discord badges are asked of Discord once and kept for 30 days."
+    },
+    {
+      "key": "reset_cache",
+      "type": "bool",
+      "label": "Reset the cached badge data",
+      "description": "Turn on to forget every kept badge and ask again; it turns itself off.",
+      "default": false
+    }
+  ]
+}

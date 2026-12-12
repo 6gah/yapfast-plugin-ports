@@ -1,0 +1,16 @@
+# Role Color Everywhere: names coloured by role in mentions, voice list, typing strip, profile.
+# THIN: yplug reports no name colours (only text), so this proves the identity hook runs against the
+# rich fixture's mentions/typing strip without a fault under each setting, and a clean disable.
+# yplug needs: colour of a name in the screen report.
+room: "Lantern (open source)/releases"
+steps:
+  - wait: 300
+  - wait: 400
+  - setting: {key: mentions, value: false}
+  - setting: {key: typing, value: false}
+  - setting: {key: own, value: false}
+  - setting: {key: voice, value: false}
+  - setting: {key: profile, value: false}
+  - assert: {no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

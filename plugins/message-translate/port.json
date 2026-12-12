@@ -1,0 +1,82 @@
+{
+  "original": [
+    {
+      "name": "MessageTranslate",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/messageTranslate",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "creations"
+      ]
+    },
+    {
+      "name": "AutoTranslate",
+      "mod": "BetterDiscord",
+      "url": "https://betterdiscord.app/plugin/AutoTranslate",
+      "license": "see the original",
+      "authors": [
+        "Snues"
+      ]
+    },
+    {
+      "name": "DeepTranslate",
+      "mod": "BetterDiscord",
+      "url": "https://betterdiscord.app/plugin/DeepTranslate",
+      "license": "see the original",
+      "authors": [
+        "kaan"
+      ]
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "language",
+    "messages"
+  ],
+  "icon": {
+    "symbol": "message-square-text",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "needs-host-API: decoration.replace_text. Equicord swaps the message's own words for the translation. Yapfast cannot change a message's words, so the translation is drawn under the message, the original stays where it is, and its three \"show original\" choices become two: the translation, or the translation and then the original.",
+    "The translation line is Yapfast's translate icon and a muted line, with a small \"translated from French\" line under it (the Show indicator setting). It is not Discord's italic \"(translated)\" tag.",
+    "Equicord translates every message Discord draws. Here a message is translated once its row is drawn, so scrolling back through history translates what you scroll past, one request at a time.",
+    "Automatic translation is on by default, as in Equicord, with a warning on the page that every message you read is sent to the service you pick (switch it off to translate only from the menu). Direct messages and group chats are translated too, as in Equicord; a switch leaves them out (BetterDiscord's AutoTranslate does).",
+    "Added, as BetterDiscord's AutoTranslate and DeepTranslate do: a language filter that can skip or only translate its list; skipping messages not worth translating (links, emoji, slang, repeated letters); links, mentions and code kept out of the request; a pause of a minute when the service says to slow down; a gap between requests to the keyless DeepL service; a limit of requests a minute; and picking people (and, from a channel's menu, places) whose messages are or are not translated.",
+    "Equicord's three typed id lists (servers, channels, users) are pickers: servers and channels by name and icon, people by name and avatar, each as an everywhere-except or only-these list. They are also on the menus of a channel and a person.",
+    "The languages to skip are a list you add to from a searchable dropdown, not typed codes. The language to translate into is a searchable dropdown; Yapfast shows 64 languages at once, so search to narrow them.",
+    "The confidence slider is in percent (80, not 0.8), and only Google Translate reports a confidence.",
+    "Added: a Translate this message row on a message's menu, which translates that one message whatever the filters say, and a row that removes a translation (that message is not translated again by itself).",
+    "Translations are kept in memory only (the last 1000), never written to disk, so they are asked for again after Yapfast restarts.",
+    "Not carried over from BetterDiscord's DeepTranslate: translating the messages you send into a chosen language and its translate-to language menu. The Translate plugin translates a message from its menu and your draft before you send it."
+  ],
+  "notes": [
+    "Every message this translates is sent to the service you pick (Google Translate by default). Automatic translation is on by default (Equicord's default); direct messages and group chats stay off until you turn them on, which sends private ones too.",
+    "The keyless DeepL choice talks to DeepL as its phone app does, which DeepL may limit or stop at any time. A DeepL API key is the dependable way.",
+    "Cost: one request per message that is worth translating, at most the \"Most requests a minute\" setting (20 by default), one at a time. Nothing is asked while it is off.",
+    "Using it together with the Translate plugin can double-translate a message (that one adds its own line under a message you translate from its menu)."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Equicord": {
+        "excludedLanguages": {
+          "note": "page: Languages listed below (language_filter) with a list added from a searchable dropdown on the plugin's page"
+        },
+        "ignoredGuilds": {
+          "note": "page: servers picked by name and icon on the plugin's page"
+        },
+        "ignoredChannels": {
+          "note": "page: channels picked by name and icon on the plugin's page"
+        },
+        "ignoredUsers": {
+          "note": "page: people picked by name and avatar on the plugin's page"
+        },
+        "showOriginal": {
+          "to": "show_original",
+          "accept": "Equicord swaps the message's words (needs-host-API: decoration.replace_text); here the translation is a line under the message, alone or with the original"
+        }
+      }
+    }
+  }
+}

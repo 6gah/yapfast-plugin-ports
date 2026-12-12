@@ -1,0 +1,35 @@
+# More Commands: typed commands give their result as a notice (setting "send" off) or as a sent message (on).
+# Sandbox: a plugin's send is never acknowledged (yplug acks only a bare Command::Send, the plugin's comes wrapped in
+# DiscordCommand::ForPlugin), so `sending` stays set and every later composer send is held: the one send goes last.
+room: general
+net:
+  "https://api.thecatapi.com/": {status: 200, body: '[{"url":"https://cdn2.thecatapi.com/images/yplug-cat.jpg"}]'}
+  "https://api.thedogapi.com/": {status: 200, body: '[{"url":"https://cdn2.thedogapi.com/images/yplug-dog.jpg"}]'}
+steps:
+  - wait: 300
+  - command: {name: ping}
+  - assert: {ui_contains: "Pong!"}
+  - setting: {key: send, value: false}
+  - command: {name: choose, options: {choices: "red, green"}}
+  - assert: {ui_contains: "I choose: "}
+  - command: {name: rolldice, options: {sides: 20, count: 3}}
+  - assert: {ui_contains: "Rolled 3d20"}
+  - command: {name: ask, options: {question: "is it done?"}}
+  - assert: {ui_contains: "is it done?"}
+  - command: {name: wordcount, options: {text: "one two three"}}
+  - assert: {ui_contains: "3 words, 11 letters"}
+  - command: {name: morse, options: {text: "sos"}}
+  - assert: {ui_contains: "... --- ..."}
+  - command: {name: mock, options: {message: "hello world"}}
+  - assert: {ui_contains: "hElLo WoRlD"}
+  - command: {name: uwuify, options: {message: "hello world"}}
+  - assert: {ui_contains: "hewwo"}
+  - command: {name: randomanimal, options: {animal: cat}}
+  - assert: {net_contains: "thecatapi", slot_contains: {banner: "yplug-cat.jpg"}}
+  - wait: 1000
+  - setting: {key: send, value: true}
+  - wait: 1000
+  - command: {name: flipcoin}
+  - assert: {wire_contains: "POST /channels/", wire_count: 1, wire_not_contains: "discord:"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

@@ -1,0 +1,15 @@
+[package]
+name = "silence-users"
+version = "1.0.0"
+description = "Silences @mention pings and server badge counts from specific users. Regular…"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true

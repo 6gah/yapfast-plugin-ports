@@ -1,0 +1,20 @@
+# Jump To: a channel's menu row asks Discord for the conversation's first message (messages.history after "0") and its
+# last, a message's menu row searches for that person's first or last. The recorder backend shows what Discord is asked.
+room: general
+steps:
+  - wait: 300
+  - menu: {target: channel, row: "Jump to first message"}
+  - wait: 500
+  - assert: {ask_contains: "after: Some(", no_fault: true}
+  - menu: {target: channel, row: "Jump to last message"}
+  - wait: 500
+  - assert: {no_fault: true}
+  - menu: {target: message, of: last-other, row: "Jump to their last message"}
+  - wait: 500
+  - assert: {ask_contains: "from:1400000000000000002", no_fault: true}
+  - setting: {key: menu_channels, value: false}
+  - menu: {target: channel, row: "Jump to first message", absent: true}
+  - setting: {key: menu_messages, value: false}
+  - menu: {target: message, of: last-other, row: "Jump to their first message", absent: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

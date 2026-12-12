@@ -1,0 +1,51 @@
+{
+  "original": [
+    {
+      "name": "VoiceJoinMessages",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/voiceJoinMessages",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Sqaaakoi",
+        "thororen"
+      ]
+    }
+  ],
+  "category": "Voice",
+  "tags": [
+    "voice",
+    "friends",
+    "notifications"
+  ],
+  "icon": {
+    "symbol": "bell",
+    "colour": "#2fa66a"
+  },
+  "differs": [
+    "The message is a toast (a click opens the channel), a system notification or a line in the chat banner, not a client-side message in the friend's DM: a plugin can't write into a conversation, even only for you. The original's silent option is the notification switch here.",
+    "It notices with a short delay: Yapfast sends plugins no event when someone joins a channel you're not in, so the plugin looks at the voice channels the sidebar lists every few seconds (5 by default, 2 at the quickest), as Yapfast shows them.",
+    "It sees the voice channels in the first 200 rooms Yapfast lists, newest activity first, so a quiet server's voice channel far down the list can be missed.",
+    "Friends are picked from your friends list for Only these friends and Never these people, the original's typed lists of user IDs.",
+    "The count reads \"1 other member\" and \"3 other members\"; the original's plural is the wrong way round.",
+    "Added: everyone rather than only friends, leave and move messages, your own words for each with {user}, {channel}, {server} and {from}, servers and channels to leave out or to keep to, DM calls on or off, who is already in voice when Yapfast starts, a chime, a cap on messages at once, and the member count and names said in full.",
+    "The settings page keeps the original's settings first, titled as the original's, and puts what this port adds under Whose joins and where, Messages and How you're told."
+  ],
+  "notes": [
+    "The chimes are synthesised by make_sounds.py in this folder."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Equicord": {
+        "friendDirectMessages": "join",
+        "friendDirectMessagesShowMembers": "members",
+        "friendDirectMessagesShowMemberCount": "count",
+        "friendDirectMessagesSelf": "same_channel",
+        "ignoreBlockedUsers": "ignore_blocked",
+        "friendDirectMessagesSilent": {
+          "note": "mapped: notify off (the toast or banner line makes no sound; the system notification is its own switch)"
+        }
+      }
+    }
+  }
+}

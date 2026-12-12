@@ -1,0 +1,26 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.message-link-tooltip",
+  "name": "Message Link Tooltip",
+  "version": "1.0.0",
+  "description": "Rest the pointer on a link to a Discord message and a line shows what that message says: who wrote it, where, when and its files, if you like. A linked message from a conversation that isn't open is read from Discord, as Discord's own client reads it. A port of Equicord's MessageLinkTooltip. Similar: Message Link Embeds.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/message-link-tooltip",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 128 },
+  "activation": { "on": ["startup", "decorate", "event:room_selected", "event:message_create", "event:message_update"] },
+  "permissions": { "capabilities": ["messages.read", "servers.read"] },
+  "settings": [
+    { "key": "on_link", "type": "bool", "label": "On link", "description": "Show tooltip when hovering over message links", "default": true },
+    { "key": "length", "type": "integer", "label": "Characters of the message shown", "description": "A tooltip is one line of at most 280 characters, the author and the place included.", "default": 200, "min": 20, "max": 280 },
+    { "key": "author", "type": "bool", "label": "Who wrote it", "default": true },
+    { "key": "channel", "type": "bool", "label": "The channel it's in", "default": true },
+    { "key": "server", "type": "bool", "label": "The server it's in, for a link to another server", "default": true },
+    { "key": "time", "type": "bool", "label": "When it was sent", "default": false },
+    { "key": "attachments", "type": "bool", "label": "Its files", "default": true },
+    { "key": "loading", "type": "bool", "label": "Say Loading… until it arrives", "default": true },
+    { "key": "own", "type": "bool", "label": "On links in your own messages too", "default": true }
+  ]
+}

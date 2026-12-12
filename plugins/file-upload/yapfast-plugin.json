@@ -1,0 +1,619 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.file-upload",
+  "name": "File Upload",
+  "version": "1.0.1",
+  "description": "Sends files you attach to a host of your choosing instead of Discord, and puts the link in your message: Zipline, E-Z Host, Nest, Catbox, Litterbox (files that expire), 0x0.st, GoFile, tmpfiles.org, buzzheavier, temp.sh, filebin, PixelVault, PixelDrain, a ShareX custom uploader, WebDAV (Nextcloud, ownCloud) or your own server. Only files over a size you set, or every file. A port of Equicord's FileUpload.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/file-upload",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 64
+  },
+  "activation": {
+    "on": [
+      "startup"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "uploads.intercept",
+      "network",
+      "clipboard.write"
+    ],
+    "network": [
+      "catbox.moe",
+      "litterbox.catbox.moe",
+      "0x0.st",
+      "api.e-z.host",
+      "nest.rip",
+      "upload.gofile.io",
+      "tmpfiles.org",
+      "w.buzzheavier.com",
+      "temp.sh",
+      "filebin.net",
+      "pixelvault.co",
+      "pixeldrain.com"
+    ]
+  },
+  "settings": [
+    {
+      "key": "service",
+      "type": "select",
+      "label": "Upload service",
+      "description": "Choose where FileUpload sends new files.",
+      "default": "zipline",
+      "options": [
+        {
+          "value": "zipline",
+          "label": "Zipline"
+        },
+        {
+          "value": "ezhost",
+          "label": "E-Z Host"
+        },
+        {
+          "value": "nest",
+          "label": "Nest"
+        },
+        {
+          "value": "catbox",
+          "label": "Catbox.moe"
+        },
+        {
+          "value": "0x0",
+          "label": "0x0.st"
+        },
+        {
+          "value": "litterbox",
+          "label": "Litterbox"
+        },
+        {
+          "value": "gofile",
+          "label": "GoFile"
+        },
+        {
+          "value": "tmpfiles",
+          "label": "tmpfiles.org"
+        },
+        {
+          "value": "buzzheavier",
+          "label": "buzzheavier.com"
+        },
+        {
+          "value": "tempsh",
+          "label": "temp.sh"
+        },
+        {
+          "value": "filebin",
+          "label": "filebin.net"
+        },
+        {
+          "value": "pixelvault",
+          "label": "PixelVault"
+        },
+        {
+          "value": "pixeldrain",
+          "label": "PixelDrain"
+        },
+        {
+          "value": "sharex",
+          "label": "ShareX Custom Uploader"
+        },
+        {
+          "value": "webdav",
+          "label": "WebDAV (Nextcloud/Owncloud)"
+        },
+        {
+          "value": "custom",
+          "label": "My own server"
+        }
+      ]
+    },
+    {
+      "key": "zipline_url",
+      "type": "string",
+      "label": "Service URL",
+      "description": "The URL of your Zipline instance. The first time, Yapfast asks you to allow its host.",
+      "default": "",
+      "max_length": 512,
+      "placeholder": "https://your-zipline-instance.com",
+      "pattern": "https://.+",
+      "pattern_message": "An https:// address.",
+      "when": {
+        "show": {
+          "setting": "service",
+          "is": "zipline"
+        }
+      }
+    },
+    {
+      "key": "zipline_token",
+      "type": "string",
+      "label": "Zipline token",
+      "description": "Your Zipline API authorization token",
+      "default": "",
+      "max_length": 512,
+      "placeholder": "Your Zipline API token",
+      "when": {
+        "show": {
+          "setting": "service",
+          "is": "zipline"
+        }
+      }
+    },
+    {
+      "key": "zipline_folder",
+      "type": "string",
+      "label": "Folder ID",
+      "description": "Folder ID for uploads (leave empty for no folder)",
+      "default": "",
+      "max_length": 128,
+      "placeholder": "Leave empty for no folder",
+      "when": {
+        "show": {
+          "setting": "service",
+          "is": "zipline"
+        }
+      }
+    },
+    {
+      "key": "zipline_strip_extension",
+      "type": "bool",
+      "label": "Strip file extension",
+      "description": "Remove the file extension from the generated URL",
+      "default": false,
+      "when": {
+        "show": {
+          "setting": "service",
+          "is": "zipline"
+        }
+      }
+    },
+    {
+      "key": "zipline_original_name",
+      "type": "bool",
+      "label": "Save original file name",
+      "description": "Whether the file name will be saved on Zipline and restored on download, regardless of the chosen URL format",
+      "default": false,
+      "when": {
+        "show": {
+          "setting": "service",
+          "is": "zipline"
+        }
+      }
+    },
+    {
+      "key": "ezhost_key",
+      "type": "string",
+      "label": "E-Z Host API key",
+      "description": "Your E-Z Host API key",
+      "default": "",
+      "max_length": 512,
+      "placeholder": "Your E-Z Host API key",
+      "when": {
+        "show": {
+          "setting": "service",
+          "is": "ezhost"
+        }
+      }
+    },
+    {
+      "key": "nest_token",
+      "type": "string",
+      "label": "Nest token",
+      "description": "Your Nest API authorization token",
+      "default": "",
+      "max_length": 512,
+      "placeholder": "Your Nest API token",
+      "when": {
+        "show": {
+          "setting": "service",
+          "is": "nest"
+        }
+      }
+    },
+    {
+      "key": "catbox_userhash",
+      "type": "string",
+      "label": "Catbox userhash",
+      "description": "Your Catbox userhash for account binding, leave empty for anonymous uploads.",
+      "default": "",
+      "max_length": 128,
+      "placeholder": "Your Catbox userhash",
+      "when": {
+        "show": {
+          "setting": "service",
+          "is": "catbox"
+        }
+      }
+    },
+    {
+      "key": "expiry",
+      "type": "select",
+      "label": "Litterbox expiry",
+      "description": "How long uploads are retained",
+      "default": "24h",
+      "options": [
+        {
+          "value": "1h",
+          "label": "1 hour"
+        },
+        {
+          "value": "12h",
+          "label": "12 hours"
+        },
+        {
+          "value": "24h",
+          "label": "24 hours"
+        },
+        {
+          "value": "72h",
+          "label": "72 hours"
+        }
+      ],
+      "when": {
+        "show": {
+          "setting": "service",
+          "is": "litterbox"
+        }
+      }
+    },
+    {
+      "key": "gofile_token",
+      "type": "string",
+      "label": "GoFile token",
+      "description": "Optional GoFile token to upload into your account.",
+      "default": "",
+      "max_length": 512,
+      "placeholder": "Optional GoFile token",
+      "when": {
+        "show": {
+          "setting": "service",
+          "is": "gofile"
+        }
+      }
+    },
+    {
+      "key": "pixelvault_key",
+      "type": "string",
+      "label": "PixelVault upload key",
+      "description": "Your PixelVault authorization key.",
+      "default": "",
+      "max_length": 512,
+      "placeholder": "Your PixelVault upload key",
+      "when": {
+        "show": {
+          "setting": "service",
+          "is": "pixelvault"
+        }
+      }
+    },
+    {
+      "key": "pixeldrain_key",
+      "type": "string",
+      "label": "PixelDrain API key",
+      "description": "Optional PixelDrain API key for authenticated uploads. Leave empty for anonymous uploads.",
+      "default": "",
+      "max_length": 512,
+      "placeholder": "Your PixelDrain API key",
+      "when": {
+        "show": {
+          "setting": "service",
+          "is": "pixeldrain"
+        }
+      }
+    },
+    {
+      "key": "sharex_config",
+      "type": "string",
+      "label": "ShareX custom uploader config",
+      "description": "Paste your ShareX custom uploader JSON (.sxcu/.json). DestinationType must include FileUploader or ImageUploader. The first time, Yapfast asks you to allow its host.",
+      "default": "",
+      "max_length": 4096,
+      "when": {
+        "show": {
+          "setting": "service",
+          "is": "sharex"
+        }
+      }
+    },
+    {
+      "key": "webdav_url",
+      "type": "string",
+      "label": "Server URL",
+      "description": "Base WebDAV URL (e.g. https://nextcloud.example.com/remote.php/dav/files/username). The first time, Yapfast asks you to allow its host.",
+      "default": "",
+      "max_length": 512,
+      "placeholder": "https://nextcloud.example.com/remote.php/dav/files/username",
+      "pattern": "https://.+",
+      "pattern_message": "An https:// address.",
+      "when": {
+        "show": {
+          "setting": "service",
+          "is": "webdav"
+        }
+      }
+    },
+    {
+      "key": "webdav_username",
+      "type": "string",
+      "label": "Username",
+      "description": "WebDAV username",
+      "default": "",
+      "max_length": 128,
+      "placeholder": "username",
+      "when": {
+        "show": {
+          "setting": "service",
+          "is": "webdav"
+        }
+      }
+    },
+    {
+      "key": "webdav_password",
+      "type": "string",
+      "label": "Password or app token",
+      "description": "WebDAV password or app token",
+      "default": "",
+      "max_length": 512,
+      "placeholder": "password or app token",
+      "when": {
+        "show": {
+          "setting": "service",
+          "is": "webdav"
+        }
+      }
+    },
+    {
+      "key": "webdav_directory",
+      "type": "string",
+      "label": "Upload directory",
+      "description": "Optional subdirectory on the server to upload into (e.g. uploads)",
+      "default": "",
+      "max_length": 512,
+      "placeholder": "Leave empty for root directory",
+      "when": {
+        "show": {
+          "setting": "service",
+          "is": "webdav"
+        }
+      }
+    },
+    {
+      "key": "webdav_server",
+      "type": "select",
+      "label": "Server type",
+      "description": "Select your WebDAV server type. Nextcloud and ownCloud will create a public share link. Generic returns the raw file URL.",
+      "default": "nextcloud",
+      "options": [
+        {
+          "value": "nextcloud",
+          "label": "Nextcloud"
+        },
+        {
+          "value": "owncloud",
+          "label": "ownCloud"
+        },
+        {
+          "value": "generic",
+          "label": "Generic WebDAV"
+        }
+      ],
+      "when": {
+        "show": {
+          "setting": "service",
+          "is": "webdav"
+        }
+      }
+    },
+    {
+      "key": "webdav_share",
+      "type": "select",
+      "label": "Share link format",
+      "description": "How to return the public share link. Share Page links to a web page; Direct Download links straight to the file; Markdown Link wraps the share page in a clickable filename.",
+      "default": "share-page",
+      "options": [
+        {
+          "value": "share-page",
+          "label": "Share Page"
+        },
+        {
+          "value": "direct-download",
+          "label": "Direct Download"
+        },
+        {
+          "value": "markdown",
+          "label": "Markdown Link"
+        }
+      ],
+      "when": {
+        "show": [
+          {
+            "setting": "service",
+            "is": "webdav"
+          },
+          {
+            "setting": "webdav_server",
+            "not": "generic"
+          }
+        ]
+      }
+    },
+    {
+      "key": "url",
+      "type": "string",
+      "label": "Server's upload address",
+      "description": "The first time, Yapfast asks you to allow its host.",
+      "default": "",
+      "max_length": 512,
+      "pattern": "https://.+",
+      "pattern_message": "An https:// address.",
+      "when": {
+        "show": {
+          "setting": "service",
+          "is": "custom"
+        }
+      }
+    },
+    {
+      "key": "field",
+      "type": "string",
+      "label": "The file's form field",
+      "default": "file",
+      "max_length": 64,
+      "when": {
+        "show": {
+          "setting": "service",
+          "is": "custom"
+        }
+      }
+    },
+    {
+      "key": "header",
+      "type": "string",
+      "label": "Header name, for a token",
+      "description": "Such as Authorization. Empty sends none.",
+      "default": "",
+      "max_length": 64,
+      "when": {
+        "show": {
+          "setting": "service",
+          "is": "custom"
+        }
+      }
+    },
+    {
+      "key": "token",
+      "type": "string",
+      "label": "Header value",
+      "default": "",
+      "max_length": 512,
+      "when": {
+        "show": {
+          "setting": "service",
+          "is": "custom"
+        }
+      }
+    },
+    {
+      "key": "path",
+      "type": "string",
+      "label": "Where the link is in the answer",
+      "description": "Empty: the answer is the link. For JSON, a dotted path such as files.0.url (Zipline).",
+      "default": "",
+      "max_length": 128,
+      "when": {
+        "show": {
+          "setting": "service",
+          "is": "custom"
+        }
+      }
+    },
+    {
+      "key": "strip_query",
+      "type": "bool",
+      "label": "Strip query parameters",
+      "description": "Strip query parameters from the uploaded file URL.",
+      "default": false
+    },
+    {
+      "key": "embed_proxy",
+      "type": "bool",
+      "label": "Use embed proxy",
+      "description": "Wrap uploaded video links with discord.nfp.is, an embed proxy service, for better Discord previews. The proxy sees every video link it wraps.",
+      "default": false
+    },
+    {
+      "key": "original_name",
+      "type": "bool",
+      "label": "Preserve original filename",
+      "description": "Use the original filename instead of naming uploads as upload.ext.",
+      "default": true
+    },
+    {
+      "key": "auto_copy",
+      "type": "bool",
+      "label": "Auto copy URL",
+      "description": "Automatically copy the uploaded file URL to clipboard.",
+      "default": true
+    },
+    {
+      "key": "insert",
+      "type": "bool",
+      "label": "Insert URL into chat input",
+      "description": "After upload, insert the resulting URL into the current chat input. Off, the file leaves the message and only its link is copied or shown.",
+      "default": false
+    },
+    {
+      "key": "angle",
+      "type": "bool",
+      "label": "Format inserted URL",
+      "description": "Wrap inserted URLs in angle brackets to avoid Discord preview embedding.",
+      "default": false,
+      "when": {
+        "enable": {
+          "setting": "insert",
+          "is": true
+        }
+      }
+    },
+    {
+      "key": "spoiler",
+      "type": "bool",
+      "label": "Put the link in spoiler bars",
+      "default": false,
+      "when": {
+        "enable": {
+          "setting": "insert",
+          "is": true
+        }
+      }
+    },
+    {
+      "key": "when",
+      "type": "select",
+      "label": "Respect Discord file size limit",
+      "description": "Use FileUpload only for files larger than your current Discord upload limit.",
+      "default": "over",
+      "options": [
+        {
+          "value": "over",
+          "label": "Files over the size below"
+        },
+        {
+          "value": "always",
+          "label": "Every file"
+        }
+      ]
+    },
+    {
+      "key": "over_mb",
+      "type": "number",
+      "label": "Discord limit override (MB)",
+      "description": "Manual Discord file size limit in MB. 10 is Discord's limit without Nitro.",
+      "default": 10,
+      "min": 0,
+      "max": 10000,
+      "when": {
+        "show": {
+          "setting": "when",
+          "is": "over"
+        }
+      }
+    },
+    {
+      "key": "allowed_types",
+      "type": "string",
+      "label": "Allowed file types",
+      "description": "Comma-separated list of extensions (e.g. png,jpg,gif). Leave empty to allow all.",
+      "default": "",
+      "max_length": 512,
+      "placeholder": "png,jpg,gif,mp4,webp"
+    }
+  ]
+}

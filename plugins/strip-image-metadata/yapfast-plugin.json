@@ -1,0 +1,74 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.strip-image-metadata",
+  "name": "Strip Image Metadata",
+  "version": "1.0.1",
+  "description": "Takes the hidden data out of your pictures before they go up: where they were taken (GPS), the camera and the date, XMP, IPTC, comments and PNG text chunks, and anything hidden after the picture. JPEG, PNG, WebP and GIF are cleaned without being decoded or compressed again, so the picture stays exactly as it was. Remove everything, only the location, or be asked about each picture; everywhere or only in the servers, channels and DMs you pick.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/strip-image-metadata",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 128 },
+  "activation": { "on": ["startup", "event:room_selected"] },
+  "permissions": { "capabilities": ["uploads.intercept", "servers.read", "keybinds", "storage"] },
+  "keybinds": [
+    { "action": "toggle", "label": "Turn removing hidden data from pictures on or off" },
+    { "action": "next_mode", "label": "Change what is removed from pictures" }
+  ],
+  "commands": [
+    {
+      "name": "strip-image-metadata",
+      "description": "Turn removing hidden data from pictures on or off, or set what goes (default is toggle)",
+      "options": [
+        { "name": "value", "type": "bool", "description": "Whether to remove hidden data from pictures" },
+        { "name": "mode", "type": "choice", "choices": ["all", "ask", "location"], "description": "Remove everything, ask for each picture, or remove only the location" }
+      ]
+    }
+  ],
+  "menus": [
+    { "target": "composer", "icon": "shield", "label": "Turn removing hidden data from pictures on or off", "action": "toggle", "when": { "setting": { "setting": "composer_menu", "is": true } } },
+    { "target": "composer", "icon": "image", "label": "Change what is removed from pictures", "action": "next_mode", "when": { "setting": { "setting": "composer_menu", "is": true } } }
+  ],
+  "settings": [
+    { "key": "enabled", "type": "bool", "label": "Remove hidden data from pictures", "description": "The master switch. Off, pictures go up as they are.", "default": true },
+    {
+      "key": "mode", "type": "select", "label": "What to do", "default": "all", "description": "Remove all takes everything out; Only the location blanks where it was taken and leaves the rest; Ask me each time asks for each picture that has something.",
+      "options": [
+        { "value": "all", "label": "Remove all" },
+        { "value": "ask", "label": "Ask me each time" },
+        { "value": "location", "label": "Only the location" }
+      ]
+    },
+    {
+      "key": "ask_dismiss", "type": "select", "label": "If I close the question without answering", "default": "all",
+      "options": [
+        { "value": "all", "label": "Remove all" },
+        { "value": "location", "label": "Only the location" },
+        { "value": "keep", "label": "Send it as it is" },
+        { "value": "skip", "label": "Don't send it" }
+      ],
+      "when": { "show": { "setting": "mode", "is": "ask" } }
+    },
+    { "key": "keep_orientation", "type": "bool", "label": "Keep which way up a photo is", "description": "A phone photo's rotation is stored as hidden data. Keeping it (alone, nothing else) stops a photo that was taken sideways from arriving sideways.", "default": true },
+    { "key": "keep_icc", "type": "bool", "label": "Keep the colour profile", "description": "The profile says how to show the colours. It says nothing about you, and without it some pictures look different.", "default": true },
+    { "key": "trailing", "type": "bool", "label": "Remove what hides after the picture", "description": "Some files carry more after the picture's last byte: a motion photo's video, a second picture. Off, only the metadata blocks go.", "default": true },
+    { "key": "do_jpeg", "type": "bool", "label": "JPEG", "description": "Photos from phones and cameras, where location and camera details are kept.", "default": true },
+    { "key": "do_png", "type": "bool", "label": "PNG", "description": "Screenshots and drawings: text chunks (an AI picture's prompt), time stamps and EXIF.", "default": true },
+    { "key": "do_webp", "type": "bool", "label": "WebP", "description": "EXIF and XMP.", "default": true },
+    { "key": "do_gif", "type": "bool", "label": "GIF", "description": "Comments and XMP.", "default": true },
+    {
+      "key": "unreadable", "type": "select", "label": "A picture it can't clean", "default": "warn",
+      "description": "HEIC, AVIF, TIFF and camera RAW files carry hidden data this plugin can't take out, and so does a damaged file.",
+      "options": [
+        { "value": "send", "label": "Send it as it is" },
+        { "value": "warn", "label": "Send it and warn me" },
+        { "value": "block", "label": "Don't send it" }
+      ]
+    },
+    { "key": "show_button", "type": "bool", "label": "Show the button beside the composer", "description": "A shield: red where pictures keep their hidden data. One click turns removing it on or off.", "default": true },
+    { "key": "composer_menu", "type": "bool", "label": "Rows in the composer's menu", "description": "Right-click the composer to turn it on or off, or change what is removed.", "default": true },
+    { "key": "toast", "type": "bool", "label": "Say what was removed", "description": "A line after each picture: \"Removed location from photo.jpg\".", "default": true },
+    { "key": "toast_clean", "type": "bool", "label": "Also say when there was nothing to remove", "default": false }
+  ]
+}

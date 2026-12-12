@@ -1,0 +1,24 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.shiki-codeblocks",
+  "name": "Shiki Codeblocks",
+  "version": "1.0.0",
+  "description": "Syntax colouring for code blocks in messages: keywords, strings, numbers, comments, types and function names for about thirty languages, coloured by your theme. A port of Vencord's ShikiCodeblocks.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/shiki-codeblocks",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 64 },
+  "activation": { "on": ["code"] },
+  "permissions": { "capabilities": ["messages.read"] },
+  "settings": [
+    { "key": "guess", "type": "bool", "label": "Colour blocks that name no language", "description": "As a C-like language: comments, strings and numbers come out right for most code.", "default": true },
+    { "key": "functions", "type": "bool", "label": "Colour function names", "default": true },
+    { "key": "types", "type": "bool", "label": "Colour capitalised names as types", "default": true },
+    { "key": "types_as", "type": "select", "label": "Types look like", "description": "Some themes draw types close to comments; draw them in the function or keyword colour instead.", "default": "type",
+      "options": [{ "value": "type", "label": "Types (the theme's own colour)" }, { "value": "function", "label": "Function names" }, { "value": "keyword", "label": "Keywords" }] },
+    { "key": "operators", "type": "bool", "label": "Colour operators and punctuation", "default": true },
+    { "key": "skip", "type": "string", "label": "Ignored languages", "description": "Comma separated list of languages to leave to Yapfast's default code blocks", "default": "ansi, txt, text, plain", "placeholder": "ansi, diff", "max_length": 256 }
+  ]
+}

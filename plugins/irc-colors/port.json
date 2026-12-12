@@ -1,0 +1,45 @@
+{
+  "original": [
+    {
+      "name": "IrcColors",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/ircColors",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Grzesiek11",
+        "jamesbt365"
+      ]
+    }
+  ],
+  "category": "Appearance",
+  "tags": [
+    "colours",
+    "names"
+  ],
+  "icon": {
+    "symbol": "brush",
+    "colour": "#d4559a"
+  },
+  "differs": [
+    "Yapfast's identity answers colour a name wherever it shows a person (messages, mentions, the member list, the voice list), and a plugin isn't told where a name is drawn, so the original's Member list colors switch (leave the member list's role colours alone) isn't offered.",
+    "Apply color only to users without color can tell for the conversation that is open, since Yapfast reads role colours only there; elsewhere everyone gets one.",
+    "Added: a switch to leave your own name alone. The settings are grouped under Colors and Who gets one."
+  ],
+  "notes": [],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Vencord": {
+        "lightness": "lightness",
+        "saturation": "saturation",
+        "seed": "seed",
+        "applyColorOnlyToUsersWithoutColor": "only_uncoloured",
+        "applyColorOnlyInDms": "only_dms",
+        "memberListColors": {
+          "note": "mapped: the identity colour applies in the member list as everywhere else (Yapfast's identity has no per-place choice)"
+        }
+      },
+      "Equicord": "Vencord"
+    }
+  }
+}

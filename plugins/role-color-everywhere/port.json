@@ -1,0 +1,142 @@
+{
+  "original": [
+    {
+      "name": "RoleColorEverywhere",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/roleColorEverywhere",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "KingFish",
+        "lewisakura",
+        "AutumnVN",
+        "Kyuuhachi",
+        "jamesbt365"
+      ]
+    },
+    {
+      "name": "MoreRoleColors",
+      "mod": "BetterDiscord",
+      "url": "https://betterdiscord.app/plugin/MoreRoleColors",
+      "license": "see the original",
+      "authors": [
+        "Zerebos"
+      ]
+    }
+  ],
+  "category": "Appearance",
+  "tags": [
+    "roles",
+    "names"
+  ],
+  "icon": {
+    "symbol": "palette",
+    "colour": "#d4559a"
+  },
+  "differs": [
+    "Yapfast already colours the author line and the member list with the person's role colour (message/mod.rs, members.rs), so this port doesn't draw those; it adds the role colour only where Yapfast has none: a person's mention, the voice list, the typing strip and the profile card. It answers each person's colour as how they look, with each place named, so Yapfast's own colour is never covered over (an answer there would also replace a name style the person wears).",
+    "Added: a switch for each place (mentions, voice list, typing strip, profile), as Vencord's chatMentions and voiceUsers; with all four off nothing is coloured, even when lightening.",
+    "Added: lighten dark colours. It changes the colour Yapfast draws, so at anything above 0 the answer covers the author line and the member list as well.",
+    "The original's colours on role mentions, on the member list's role headers and on the message text itself have no hook in Yapfast, so they stay as they are."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Vencord": {
+        "chatMentions": "mentions",
+        "voiceUsers": "voice",
+        "memberList": {
+          "note": "impossible: no hook on the member list's role headers. needs-host-API: member list header colour"
+        },
+        "reactorsList": {
+          "note": "impossible: no hook on the reactors list. needs-host-API: reactors list names"
+        },
+        "pollResults": {
+          "note": "impossible: no hook on poll results. needs-host-API: poll results slot"
+        },
+        "colorChatMessages": {
+          "note": "impossible: no hook on the message text colour. needs-host-API: message body colour"
+        },
+        "messageSaturation": {
+          "note": "impossible: see colorChatMessages"
+        }
+      },
+      "BetterDiscord": {
+        "accountAreaColoring.accountArea": {
+          "to": "own",
+          "accept": "MoreRoleColors defaults are `?? true` in code; the reader sees false"
+        },
+        "accountAreaColoring.accountAreaGradient": {
+          "note": "impossible: a plugin names one colour, not a gradient. needs-host-API: gradient name colour"
+        },
+        "auditLogColoring.auditLog": {
+          "note": "impossible: no audit log hook. needs-host-API: audit log slot"
+        },
+        "auditLogColoring.auditLogGradient": {
+          "note": "impossible: see auditLogColoring.auditLog"
+        },
+        "mentionsColoring.mentionsGradient": {
+          "note": "impossible: see accountAreaColoring.accountAreaGradient"
+        },
+        "messagesColoring.messages": {
+          "note": "impossible: see Vencord colorChatMessages"
+        },
+        "messagesColoring.messagesGradient": {
+          "note": "impossible: see Vencord colorChatMessages"
+        },
+        "roleHeadersColoring.roleHeaders": {
+          "note": "impossible: see Vencord memberList"
+        },
+        "roleHeadersColoring.roleHeadersGradient": {
+          "note": "impossible: see Vencord memberList"
+        },
+        "serverProfileDisplayNameColoring.serverProfileDisplayName": {
+          "to": "profile",
+          "accept": "code-built default true"
+        },
+        "serverProfileDisplayNameColoring.serverProfileDisplayNameGradient": {
+          "note": "impossible: see accountAreaColoring.accountAreaGradient"
+        },
+        "tagsColoring.Tags": {
+          "note": "impossible: Yapfast's APP tag has no colour hook. needs-host-API: tag colour"
+        },
+        "tagsColoring.TagsGradient": {
+          "note": "impossible: see tagsColoring.Tags"
+        },
+        "textEditorColoring.textEditor": {
+          "note": "impossible: no hook on the composer's mention chips. needs-host-API: composer mention colour"
+        },
+        "textEditorColoring.textEditorGradient": {
+          "note": "impossible: see textEditorColoring.textEditor"
+        },
+        "typingUsersColoring.typingUsers": {
+          "to": "typing",
+          "accept": "code-built default true"
+        },
+        "typingUsersColoring.typingUsersGradient": {
+          "note": "impossible: see accountAreaColoring.accountAreaGradient"
+        },
+        "userProfileColoring.userProfile": {
+          "to": "profile",
+          "accept": "code-built default true"
+        },
+        "userProfileColoring.userProfileGradient": {
+          "note": "impossible: see accountAreaColoring.accountAreaGradient"
+        },
+        "voiceUsersColoring.voiceUsers": {
+          "to": "voice",
+          "accept": "code-built default true"
+        },
+        "voiceUsersColoring.speakingIndicator": {
+          "note": "impossible: the speaking ring is Yapfast's. needs-host-API: speaking ring colour"
+        },
+        "voiceUsersColoring.voiceUsersGradient": {
+          "note": "impossible: see accountAreaColoring.accountAreaGradient"
+        },
+        "mentionsColoring.mentions": {
+          "to": "mentions",
+          "accept": "code-built default true"
+        }
+      }
+    }
+  }
+}

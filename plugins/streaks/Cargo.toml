@@ -1,0 +1,16 @@
+[package]
+name = "streaks"
+version = "1.0.1"
+description = "Counts how many days in a row you and someone in a DM have both written, and says so under their latest message. A port of Equicord's Streaks, kept on this computer."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true
+serde = { version = "1", features = ["derive"] }

@@ -1,0 +1,215 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.friend-notifications",
+  "name": "Friend Notifications",
+  "version": "1.0.0",
+  "description": "Tells you when the people you pick come online, go idle, go do-not-disturb or go offline, as a system notification, a toast or both, with your own words. Pick people from their menu or list their IDs in settings. A port of BetterDiscord's FriendNotifications.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/friend-notifications",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 64
+  },
+  "activation": {
+    "on": [
+      "startup",
+      "event:presence",
+      "menu",
+      "command"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "people.read",
+      "notifications",
+      "storage"
+    ]
+  },
+  "menus": [
+    {
+      "target": "user",
+      "icon": "bell",
+      "label": "Notify me of their status",
+      "action": "watch"
+    }
+  ],
+  "commands": [
+    {
+      "name": "friend-notifications",
+      "description": "Open the timelog of status changes, and who you observe"
+    }
+  ],
+  "settings": [
+    {
+      "key": "friends_anywhere",
+      "type": "bool",
+      "label": "Friends wherever they are",
+      "description": "Off, only people in the conversation on screen are told about.",
+      "default": true
+    },
+    {
+      "key": "everyone",
+      "type": "bool",
+      "label": "Everyone, not only the people listed",
+      "description": "Noisy in a big server.",
+      "default": false
+    },
+    {
+      "key": "online",
+      "type": "bool",
+      "label": "Online",
+      "default": true
+    },
+    {
+      "key": "idle",
+      "type": "bool",
+      "label": "Idle",
+      "default": false
+    },
+    {
+      "key": "dnd",
+      "type": "bool",
+      "label": "Do Not Disturb",
+      "default": false
+    },
+    {
+      "key": "offline",
+      "type": "bool",
+      "label": "Offline",
+      "default": true
+    },
+    {
+      "key": "how",
+      "type": "select",
+      "label": "Tell me with",
+      "default": "both",
+      "options": [
+        {
+          "value": "notify",
+          "label": "A system notification"
+        },
+        {
+          "value": "toast",
+          "label": "A toast in Yapfast"
+        },
+        {
+          "value": "both",
+          "label": "Both"
+        }
+      ]
+    },
+    {
+      "key": "words",
+      "type": "string",
+      "label": "Message",
+      "description": "$user is their name and $status their new status ({user} and {status} work too).",
+      "default": "$user changed status to '$status'",
+      "max_length": 200
+    },
+    {
+      "key": "words_online",
+      "type": "string",
+      "label": "Online message",
+      "description": "Empty uses Message.",
+      "default": "",
+      "max_length": 200,
+      "placeholder": "$user changed status to '$status'"
+    },
+    {
+      "key": "words_idle",
+      "type": "string",
+      "label": "Idle message",
+      "description": "Empty uses Message.",
+      "default": "",
+      "max_length": 200,
+      "placeholder": "$user changed status to '$status'"
+    },
+    {
+      "key": "words_dnd",
+      "type": "string",
+      "label": "Do Not Disturb message",
+      "description": "Empty uses Message.",
+      "default": "",
+      "max_length": 200,
+      "placeholder": "$user changed status to '$status'"
+    },
+    {
+      "key": "words_offline",
+      "type": "string",
+      "label": "Offline message",
+      "description": "Empty uses Message.",
+      "default": "",
+      "max_length": 200,
+      "placeholder": "$user changed status to '$status'"
+    },
+    {
+      "key": "show_timestamp",
+      "type": "bool",
+      "label": "Adds the Timestamp",
+      "default": false,
+      "description": "The time of the change before the line."
+    },
+    {
+      "key": "quiet",
+      "type": "integer",
+      "label": "Quiet time per person",
+      "default": 60,
+      "min": 0,
+      "max": 3600,
+      "description": "Seconds before the same person is told about again."
+    },
+    {
+      "key": "toast_seconds",
+      "type": "integer",
+      "label": "Toast time",
+      "default": 5,
+      "min": 1,
+      "max": 60,
+      "description": "Seconds a toast stays on screen."
+    },
+    {
+      "key": "people",
+      "type": "list",
+      "label": "People",
+      "description": "Kept for older versions: moved once into People on the plugin's page.",
+      "max_rows": 200,
+      "fields": [
+        {
+          "key": "id",
+          "type": "string",
+          "label": "User ID",
+          "pattern": "[0-9]{15,21}",
+          "pattern_message": "A Discord user ID: 15 to 21 digits."
+        },
+        {
+          "key": "name",
+          "type": "string",
+          "label": "Name to use",
+          "max_length": 64
+        },
+        {
+          "key": "on",
+          "type": "bool",
+          "label": "On",
+          "default": true
+        }
+      ],
+      "when": {
+        "show": [
+          {
+            "setting": "online",
+            "is": true
+          },
+          {
+            "setting": "online",
+            "is": false
+          }
+        ]
+      }
+    }
+  ]
+}

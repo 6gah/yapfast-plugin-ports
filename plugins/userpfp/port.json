@@ -1,0 +1,50 @@
+{
+  "original": [
+    {
+      "name": "UserPFP",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/userpfp",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Nexpid",
+        "thororen",
+        "soap phia",
+        "sketchmyname"
+      ]
+    }
+  ],
+  "category": "Appearance",
+  "tags": [
+    "avatars",
+    "identity"
+  ],
+  "icon": {
+    "symbol": "user-circle",
+    "colour": "#d4559a"
+  },
+  "differs": [
+    "Set Avatar in a person’s menu opens the original’s Custom Avatar window with its URL field; dragging or uploading a file isn’t there, since a plugin window can’t take a file, and the Local preview shows only pictures on Discord’s CDN until saved. Your avatars are listed on the plugin's page, each person by name with their avatar: pick someone there to open the same window, Remove takes theirs away (the old typed User ID list moved into it once). Local to you, as in the original.",
+    "The original can prefer Discord’s own animated (Nitro) avatar over the database one. A plugin isn’t told whether someone has an animated avatar, so the database and your list always win.",
+    "The database is fetched by this plugin at most once every hours you choose and kept on this computer, the avatar addresses themselves are fetched by Yapfast as it draws a person.",
+    "Yapfast draws a plugin’s avatar for a person on their profile card today, and not yet on message rows or the member list; this port answers for every place a person is drawn, so more of them show it as Yapfast wires them.",
+    "The original's Override Server Avatars isn't there: a plugin isn't told whether someone has a server avatar, so your avatar and the database's are used in servers too (the original's default).",
+    "Added Database address (UserPFP's URL to load database from)."
+  ],
+  "notes": [
+    "Picture addresses come from the UserPFP database (raw.githubusercontent.com) or your own list; anyone who can change the database can change what the avatar is."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Equicord": {
+        "overrideServerAvatars": {
+          "note": "mapped: the identity avatar replaces the one shown, server avatars included (Yapfast's identity has no per-server choice)"
+        },
+        "preferNitro": {
+          "note": "dropped: a person's own animated avatar isn't told apart; leftover (people.get avatar a_ prefix)"
+        },
+        "databaseSource": "database_url"
+      }
+    }
+  }
+}

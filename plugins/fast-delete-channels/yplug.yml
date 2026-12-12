@@ -1,0 +1,15 @@
+# Fast Delete Channels: the switch marks the channel rows (ui.mark_row buttons) and takes them away again, in the real window.
+# yplug has no step that presses a channel-row button, so the press -> channels.delete path (and Ask before deleting's dialog)
+# is covered by harness/tests/fast_delete_channels.rs.
+room: general
+steps:
+  - setting: {key: show_trash, value: true}
+  - wait: 500
+  - assert: {no_fault: true}
+  - setting: {key: whole_list, value: true}
+  - wait: 400
+  - setting: {key: show_trash, value: false}
+  - wait: 300
+  - assert: {no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

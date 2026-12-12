@@ -1,0 +1,28 @@
+# Server Info: the server menu (list and header) opens a dialog of the server's facts from servers.details (asked by the BARE id);
+# the owner is a link to their profile, the settings hide rows, dates change look, and the rail tooltip option marks a server tile.
+room: general
+discord_answers:
+  "Servers": [{"id": "1500000000000000100", "name": "Hangout", "icon": "https://cdn.discordapp.com/icons/1500000000000000100/abc.webp"}]
+  "ServerDetails": {roles: [], emojis: [], stickers: [], owner: "1400000000000000001", created_ms: 1709424000000, joined_ms: 1600000000000, member_count: 12345, boosts: 14, boost_tier: 2, verified: true, community: true, invites_disabled: false, age_restricted: false, mfa: true, text_channels: 5, voice_channels: 3, categories: 2, role_count: 9}
+steps:
+  - wait: 800
+  - menu: {target: server, row: Server Info}
+  - assert: {ask_contains: "ServerDetails { server: \\\"1500000000000000100", wire_not_contains: "discord:", ui_contains: "Server boosts"}
+  - assert: {ui_contains: "Hangout"}
+  - assert: {ui_contains: "14 boosts, level 2"}
+  - assert: {ui_contains: "5 text, 3 voice, 2 categories"}
+  - assert: {ui_contains: "Two-factor for moderators"}
+  - key: escape
+  - menu: {target: server_header, row: Server Info}
+  - assert: {ui_contains: "Created"}
+  - setting: {key: channels, value: false}
+  - wait: 600
+  - assert: {ui_not_contains: "5 text, 3 voice"}
+  - setting: {key: date_format, value: iso}
+  - wait: 600
+  - assert: {ui_contains: "2024-03-0"}
+  - key: escape
+  - setting: {key: rail_tooltip, value: true}
+  - wait: 1500
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

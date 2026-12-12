@@ -1,0 +1,30 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.friend-invites",
+  "name": "Friend Invites",
+  "version": "1.0.0",
+  "description": "Make and manage your friend invite links: a list of your codes with Copy, Create and Revoke all on the plugin's page, and /create-friend-invite, /view-friend-invites and /revoke-friend-invites as the original's slash commands. A port of Vencord's FriendInvites and Equicord's FriendCodes. Anyone who opens a friend invite can send you a friend request, so share the link with care.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/friend-invites",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {"on": ["startup", "command"]},
+  "permissions": {"capabilities": ["relationships.write", "clipboard.write"]},
+  "commands": [
+    {"name": "create-friend-invite", "description": "Generates a friend invite link."},
+    {"name": "view-friend-invites", "description": "View a list of all generated friend invites."},
+    {"name": "revoke-friend-invites", "description": "Revokes all generated friend invites."}
+  ],
+  "settings": [
+    {"key": "copy_new", "type": "bool", "label": "Copy a new code", "description": "Put the link of a code you just made on the clipboard.", "default": true},
+    {"key": "link_form", "type": "select", "label": "Link form", "description": "How a code is written when it is shown and when it is copied.", "default": "https",
+      "options": [{"value": "https", "label": "https://discord.gg/code"}, {"value": "short", "label": "discord.gg/code"}, {"value": "code", "label": "Just the code"}]},
+    {"key": "show_uses", "type": "bool", "label": "Show how often a code was used", "description": "The uses so far and the most it takes, as Discord counts them.", "default": true},
+    {"key": "time_style", "type": "select", "label": "Expires", "description": "How a code's expiry is written; the other form shows when you point at it.", "default": "both",
+      "options": [{"value": "both", "label": "Time left, exact on hover"}, {"value": "exact", "label": "Exact time"}, {"value": "relative", "label": "Time left"}]},
+    {"key": "clock", "type": "select", "label": "Clock", "description": "The exact time as a 24-hour or a 12-hour clock.", "default": "24h",
+      "options": [{"value": "24h", "label": "24-hour"}, {"value": "12h", "label": "12-hour"}]},
+    {"key": "confirm_revoke", "type": "bool", "label": "Ask before revoking all", "description": "Revoke all and /revoke-friend-invites ask first, since every link stops working.", "default": true}
+  ]
+}

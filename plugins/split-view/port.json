@@ -1,0 +1,46 @@
+{
+  "original": [
+    {
+      "name": "Split view (Yapfast)",
+      "mod": "Yapfast",
+      "url": "https://github.com/yapfast/yapfast/pull/344",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "6gah"
+      ]
+    },
+    {
+      "name": "Drag rows into split view (Yapfast)",
+      "mod": "Yapfast",
+      "url": "https://github.com/yapfast/yapfast/pull/348",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "6gah"
+      ]
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "layout",
+    "navigation",
+    "sidebar"
+  ],
+  "icon": {
+    "symbol": "caption-restore",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "A plugin, not part of Yapfast: the pane is Yapfast's own room-beside panel (ui.open_beside), so it has history, replies, files, mentions and emoji, its own width (half the room beside the sidebar until dragged; a double click on its edge goes back to half), and it stays beside other channels, servers, DMs, the friends list and a call. Voice channels, forums, locked channels, message requests and Matrix rooms are refused by Yapfast (the menu row still shows for a voice channel and says so in a toast).",
+    "The Split view switch is on by default here (the pull request's is off): installing and enabling the plugin is the opt-in. Turn it off and a split goes away, the menu rows hide, a dragged row does nothing and Ctrl+click opens a room as a plain click.",
+    "Ctrl+click and middle click take the click in place of the room opening (row_clicks is fixed in the manifest); with 'Ctrl+click and middle click to open' off, the plugin opens the room plainly for them, so those clicks act as a plain click rather than as Yapfast's own Ctrl+click.",
+    "Dragging a row (row_drags is fixed in the manifest): with 'Drag rows to open' or Split view off, Yapfast still draws the drag and the drop zone while the plugin is enabled, and letting go there does nothing; in the pull request the window then doesn't follow the pointer at all.",
+    "Ctrl+Tab and Ctrl+W are keybinds of Settings > Keybinds that work only inside Yapfast's window and only while a split shows (scope window, when split): suggested at first, and changeable or removable there, rather than fixed keys.",
+    "The unread dot needs messages.read: the plugin is told each new message so it can see one land in the split while typing is on the other side.",
+    "Settings are on the plugin's page, not in Settings > Messages, and the room kept for the next start is in the plugin's own storage (split_room), not layout.json. Reopen on start uses startup.open: the kept room opens once, in the first minute after start, once a conversation is open.",
+    "The notification button is Linux only, as the original: Windows' toasts keep Open alone."
+  ],
+  "notes": [
+    "The Split view of Yapfast's own pull requests #344 and #348 is owner work, so this port follows those pull requests' wording: 'Open in split view', Swap sides, Drag rows to open, and the settings Split view, Ctrl+click and middle click to open, Notification button, Unread dot, Reopen the split on start."
+  ],
+  "status": "ported"
+}

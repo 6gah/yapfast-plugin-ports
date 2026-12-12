@@ -1,0 +1,42 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.save-favorite-gifs",
+  "name": "Save Favorite GIFs",
+  "version": "1.0.0",
+  "description": "Saves your favourite GIFs to a file you choose: every one, or only the ones that still load, as a text list, JSON, CSV, Markdown or an HTML page to look through. /savegifs and /saveworkinggifs, or the buttons on its settings page. A port of Equicord's SaveFavoriteGIFs.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/save-favorite-gifs",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 96 },
+  "activation": { "on": ["command", "menu"] },
+  "permissions": {
+    "capabilities": ["media.read", "files.save", "network"],
+    "network": ["*.tenor.com", "*.giphy.com", "*.imgur.com"]
+  },
+  "commands": [
+    { "name": "savegifs", "description": "Save all favorite GIF urls to a text file" },
+    { "name": "saveworkinggifs", "description": "Test all favorite GIFs and only save the ones that are still working" }
+  ],
+  "settings": [
+    { "key": "format", "type": "select", "label": "File format", "description": "Text has one link per line, JSON carries sizes, CSV is for a spreadsheet, Markdown is links, and the web page shows them.", "default": "txt",
+      "options": [
+        { "value": "txt", "label": "Text (.txt)" },
+        { "value": "json", "label": "JSON (.json)" },
+        { "value": "csv", "label": "CSV (.csv)" },
+        { "value": "md", "label": "Markdown (.md)" },
+        { "value": "html", "label": "Web page (.html)" }
+      ] },
+    { "key": "address", "type": "select", "label": "Which address", "description": "A favourite has the link Discord keeps it by (a Tenor page, say) and the file it plays. JSON, CSV and the page always carry both.", "default": "link",
+      "options": [
+        { "value": "link", "label": "The link" },
+        { "value": "file", "label": "The file" },
+        { "value": "both", "label": "Both" }
+      ] },
+    { "key": "dated", "type": "bool", "label": "Put the date in the file name", "default": true },
+    { "key": "check_discord", "type": "bool", "label": "Check GIFs kept on Discord too", "description": "For the working check: Discord's own files are read through Yapfast, which downloads each one (up to about 750 KB) to see that it is there.", "default": true },
+    { "key": "keep_unchecked", "type": "bool", "label": "Keep GIFs that can't be checked", "description": "For the working check: a GIF on a site this plugin doesn't reach (it reaches Tenor, Giphy and Imgur) is kept in the file unless this is off.", "default": true },
+    { "key": "toasts", "type": "bool", "label": "Show progress toasts", "default": true }
+  ]
+}

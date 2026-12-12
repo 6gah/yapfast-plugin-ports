@@ -1,0 +1,15 @@
+[package]
+name = "member-count"
+version = "1.0.0"
+description = "Shows the number of online members, total members, and users in voice channels on the server"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true

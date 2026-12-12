@@ -1,0 +1,19 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.status-while-active",
+  "name": "Status While Active",
+  "version": "1.0.0",
+  "description": "Changes your online status while you are in a voice call and puts it back when you leave. Pick the status to use in a call, such as Do Not Disturb. A port of Equicord's StatusWhileActive.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/status-while-active",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 48 },
+  "activation": { "on": ["event:voice_state"] },
+  "permissions": { "capabilities": ["voice.read", "presence.write", "storage"] },
+  "settings": [
+    { "key": "status", "type": "select", "label": "Status to set while in a voice channel", "default": "dnd",
+      "options": [{ "value": "online", "label": "Online" }, { "value": "idle", "label": "Idle" }, { "value": "dnd", "label": "Do Not Disturb" }, { "value": "invisible", "label": "Invisible" }] }
+  ]
+}

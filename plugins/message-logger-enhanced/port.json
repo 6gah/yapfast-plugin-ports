@@ -1,0 +1,109 @@
+{
+  "original": [
+    {
+      "name": "MessageLoggerEnhanced",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/messageLoggerEnhanced",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Aria",
+        "keircn"
+      ]
+    },
+    {
+      "name": "MessageLogger",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/plugins/messageLogger",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "rushii",
+        "Ven",
+        "AutumnVN",
+        "Nickyux",
+        "Kyuuhachi",
+        "sadan",
+        "justjxke",
+        "f3tch"
+      ]
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "messages",
+    "history",
+    "logging"
+  ],
+  "icon": {
+    "symbol": "restore",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "Built-in check (Yapfast round 13): Yapfast keeps a deleted row on screen and draws it, but only for a plugin that holds messages.retain (crates/yapfast-core/src/plugins/retention.rs:1-12, state in application.rs:709-712, drawn at yapfast-iced/src/message/mod.rs:207-247); it keeps no edit history, no ghost-ping record, no log window and no whitelist, so nothing is dropped from this port. Its own Hide this deleted message row (menus.rs:1122) is used as it is.",
+    "Stands alone: Enhanced needs Vencord's/Equicord's MessageLogger, so the base plugin's settings (Delete Style, Log Deletes, Collapse Deleted, Log Edits, Inline Edits, Show Edit Diffs, Separated Diffs, Ignore Self Edits) are on this page too, in their own section. Message Logger (the other port) does much of the same: running both logs every message twice, so use one of them (warned on the page, in the description and here).",
+    "Settings follow Enhanced's list in its words and order: Save Messages, Save Images, Sort Newest, Cache Messages From Servers, Ignore Bots, Ignore Webhooks, Ignore Self, Ignore Muted Guilds and Channels, Always Log Direct Messages, Always Log Current Channel, Permanently Remove Log By Default, Hide Message From Message Loggers and its replacement text, Show Where Message Is From, Messages To Display At Once In Logs, Message Limit, Attachment File Extensions, Cache Limit, Time Based Cleanup Minutes, Preserve Current Channel, Clear Logs On Restart, and the Open Logs, Export Logs, Import Logs and Clear Logs buttons, in sections of Yapfast's own settings form.",
+    "Whitelisted and Blacklisted IDs are two lists you pick from, not typed ids: servers, channels and DMs by name with the server's icon, and people by name with their avatar. The order is Enhanced's: a user outranks a channel, a channel a server, a whitelist keeps and a blacklist ignores at its own level, Always Log Direct Messages comes before the blacklist, a ghost ping is kept past everything but a blacklisted bot or webhook. Vencord's Ignore Users, Channels and Guilds are the blacklist.",
+    "The menus are Enhanced's rows as flat rows (Yapfast has no sub menu): Open Logs For Channel, User and Server, Blacklist and Whitelist Channel, User and Server (the row puts it on the list, moves it from the other, or takes it off, and a toast says which), Remove Message (Temporary) and (Permanent), Delete Message (Hide From Message Loggers), Clear Message Log on a channel, and Message Edit History. Open Logs is the header button, a /messagelog command and the Open Logs button.",
+    "The log window has Enhanced's Deleted, Edited and Ghost Pinged tabs (a segmented control: Yapfast's tabs would put all three tabs' messages in one 256-row window), Filter Messages with Enhanced's user:, from:, channel:, in:, server:, guild:, message:, has:, before:, after:, around: filters and ! to negate, Sort, Clear Visible Logs, Clear All Logs behind an Are you sure alert, Empty eh with Import Logs, and No results with the other tabs to try. A message is a row with its avatar, name and time, its words, and Show Where Message Is From in red for deleted ones.",
+    "The per-message right-click menu of the window (Jump To Message, Open user profile, Copy Content, Copy User ID, Message ID, Channel ID, Server ID, Delete Log) opens under a message when you press it, as buttons and a Copy list: a plugin window has no right click. Messages are not grouped by author under one header, and Load More shows the next page instead of adding to the list (the window holds 256 rows and cells), with Previous to go back.",
+    "Export Logs and Import Logs use Equicord's own file ({ messages: [ { message_id, channel_id, status, message } ] }), so a log moves between the two. A save holds 768 KiB, so a bigger log is saved in parts you pick one by one; an import reads up to 24 MB, a record at a time, adds what is not there yet (Enhanced's wipes the log first, its tooltip says it does not) and skips what it cannot read. A plain text export is added.",
+    "Edits show as Inline Edits says: the earlier versions dimmed above the message with (edited) and the time on hover, a line, a card, or only in the menu. Show Edit Diffs draws the words that went struck in red and the new ones in green; Separated Diffs shows the earlier text with what went marked. The colours are Yapfast's danger and success tones, which follow the theme.",
+    "Deleted messages are drawn by Yapfast (messages.retain_style): Delete Style Red text or Red overlay as in Vencord, with strikethrough, faded and a deleted tag added. Collapse Deleted hides the deleted rows of a conversation and a strip over it says how many and opens them, as blocked messages do.",
+    "Deleted pictures are kept in the plugin's store (Save Images, at most 700 KB each and 6 MB all together, the oldest going first) and saved from the log with Save, not to a folder, so there is no image folder, logs folder or Open Image Cache Folder. Attachment Size Limit is in kilobytes, not megabytes.",
+    "The log is stored in pieces of 250 KB, because a stored value is one answer of at most 1 MiB, and holds at most 5000 messages whatever Message Limit says (0 means that many); a burst of deletions is written once, 0.8 s later. Cache Limit and the message cache count at most 5000 too.",
+    "Remembering messages: Yapfast hands over every message, so the plugin keeps what it needs itself. Enhanced's cache of DMs, whitelisted ids and (with Cache Messages From Servers) everything is kept, and so are the messages of the 12 conversations you opened last, seeded from what Yapfast has loaded when you open one, as Discord's message store is. An edit to a message in any other server channel is not seen; a deletion is, when Yapfast had it loaded.",
+    "Ignore Muted Guilds and Ignore Muted Channels follow servers.list, asked at start and at most every 5 minutes when one is on. Ignore Muted Categories is not here: needs-host-API: rooms.get / rooms.list category (a channel does not say which category it is in).",
+    "Rows of messages the rules leave out are still kept by Yapfast (messages.retain keeps every deleted row); the plugin hides them again with its own decoration. needs-host-API: per-message messages.retain opt-out.",
+    "Not here: Show Logs Button (the header's Open Logs button is always there; needs-host-API: a header button that follows a setting), Blacklist and Whitelist for a server folder (needs-host-API: a folder menu target), the clickable (edited) marker and Equicord's Toggle Deleted Highlight and Clear history hover button (a hover-bar button cannot know a message has a history), and ghost pings from @everyone are only noticed when Yapfast says the message mentions you.",
+    "Hide Message From Message Loggers edits the message to the replacement text and then deletes it (Enhanced deletes and sends a new message with the same nonce): another logger keeps the replacement. Both need a click (messages.send) and share the five sends in ten seconds. The edit and deletion that come back are not logged, and its kept row is hidden.",
+    "Added: Notify On Ghost Pings (off), Edits Shown, a plain text export, Delete Log from the window, the Collapse Deleted strip, searching earlier versions of an edited message in Filter Messages, and the Clear Message Log of a channel from Equicord's MessageLogger.",
+    "Clear Logs On Restart clears when Yapfast signs in to Discord (account_ready), the nearest Yapfast has to a restart."
+  ],
+  "notes": [
+    "Yapfast hands over a deleted message as it was when it had it loaded, so deletions in conversations you were watching are logged.",
+    "It costs: one messages.history call each time you open a conversation, servers.list at start and at most every 5 minutes with a muted rule on, and a write of the log when something is logged (one per burst). It runs no timer while idle."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Equicord": {
+        "ignoreMutedCategories": {
+          "note": "impossible: a channel does not say which category it is in. needs-host-API: rooms.list category of a channel"
+        },
+        "ShowLogsButton": {
+          "note": "impossible: the header's Open Logs button is always there. needs-host-API: a header button that follows a setting"
+        },
+        "whitelistedIds": {
+          "note": "page: the Whitelist picked by name (servers, channels, DMs, people) on the plugin's page"
+        },
+        "blacklistedIds": {
+          "note": "page: the Blacklist picked by name on the plugin's page"
+        },
+        "attachmentSizeLimitInMegabytes": {
+          "to": "attachment_size_limit_kb",
+          "accept": "kilobytes, at most 700 per file: files live in the plugin's storage, not on disk"
+        },
+        "logDeletedAttachments": {
+          "to": "save_images",
+          "accept": "Enhanced's Save Images default (off) wins over MessageLogger's; this port stands in for Enhanced"
+        },
+        "ignoreUsers": {
+          "note": "page: the Blacklist (people) on the plugin's page"
+        },
+        "ignoreChannels": {
+          "note": "page: the Blacklist (channels) on the plugin's page"
+        },
+        "ignoreGuilds": {
+          "note": "page: the Blacklist (servers) on the plugin's page"
+        },
+        "ignoreBots": {
+          "to": "ignore_bots",
+          "accept": "Enhanced's default (off) wins over MessageLogger's (on): this port stands in for Enhanced"
+        },
+        "inlineEdits": {
+          "to": "inline_edits",
+          "accept": "Vencord's on/off became four ways to show earlier versions (inline, a line, a card, menu only); inline is the default"
+        }
+      }
+    }
+  }
+}

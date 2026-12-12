@@ -1,0 +1,77 @@
+{
+  "original": [
+    {
+      "name": "VcNarrator",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/vcNarrator",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Ven"
+      ]
+    }
+  ],
+  "category": "Voice",
+  "tags": [
+    "voice",
+    "accessibility"
+  ],
+  "icon": {
+    "symbol": "megaphone",
+    "colour": "#2fa66a"
+  },
+  "differs": [
+    "The voice is your system's (spd-say, say, SAPI), chosen by name, with its speed and volume.",
+    "Added: lines for streaming and cameras, a name for someone Yapfast can't name, and a count when many change at once.",
+    "Voice is typed by name, not picked from Language and Voice lists: Yapfast doesn't tell plugins which voices the system has.",
+    "Rate goes from 50 to 200 percent of the voice's speed, as far as Yapfast's speech goes, where the original's goes from a tenth to ten times.",
+    "{{NICKNAME}} reads the same name as {{DISPLAY_NAME}}: Yapfast does not tell plugins your server nickname.",
+    "Move Message is said when you switch channels; someone else leaving your call for another channel reads as leaving, since Yapfast tells plugins only about the call you're in.",
+    "As in the original, your own lines say your name only with Say Own Name on."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Vencord": {
+        "volume": {
+          "to": "volume",
+          "how": "scale",
+          "factor": 100
+        },
+        "rate": {
+          "to": "rate",
+          "accept": "50 to 200 percent of the voice's speed, as far as Yapfast's speech goes (the original: a tenth to ten times)"
+        },
+        "sayOwnName": "say_own_name",
+        "latinOnly": "latin",
+        "muteMessage": {
+          "to": "mute",
+          "accept": "{{USER}}, {{CHANNEL}}, {{DISPLAY_NAME}} and {{NICKNAME}} as in the original"
+        },
+        "unmuteMessage": {
+          "to": "unmute",
+          "accept": "see muteMessage"
+        },
+        "deafenMessage": {
+          "to": "deafen",
+          "accept": "see muteMessage"
+        },
+        "undeafenMessage": {
+          "to": "undeafen",
+          "accept": "see muteMessage"
+        },
+        "joinMessage": {
+          "to": "join",
+          "accept": "{{USER}}, {{CHANNEL}}, {{DISPLAY_NAME}} and {{NICKNAME}} as in the original"
+        },
+        "leaveMessage": {
+          "to": "leave",
+          "accept": "see joinMessage"
+        },
+        "moveMessage": {
+          "to": "move",
+          "accept": "see joinMessage"
+        }
+      }
+    }
+  }
+}

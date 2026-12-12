@@ -1,0 +1,19 @@
+# USRBG (thin: a banner is a picture, yplug has no banner assert): identity asks HEAD usrbg/v2/<bare id> for the
+# people on screen (bare snowflake, no "discord:"); Marcus has a banner (200), others none (404); his profile opens
+# without a fault; own / hours settings are accepted and the answers are remembered (no second HEAD for him).
+room: general
+net:
+  "https://usrbg.is-hardly.online/usrbg/v2/1400000000000000011": {status: 200, body: ''}
+  "https://usrbg.is-hardly.online/": {status: 404, body: ''}
+steps:
+  - wait: 600
+  - assert: {net_contains: "usrbg/v2/1400000000000000011", no_fault: true}
+  - menu: {target: user, of: Marcus, row: "Profile"}
+  - wait: 600
+  - assert: {ui_contains: "Marcus", no_fault: true}
+  - key: escape
+  - setting: {key: own, value: false}
+  - setting: {key: hours, value: 1}
+  - wait: 300
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

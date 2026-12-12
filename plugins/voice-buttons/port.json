@@ -1,0 +1,63 @@
+{
+  "original": [
+    {
+      "name": "VoiceButtons",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/voiceButtons",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "nicola02nb",
+        "omaw"
+      ]
+    }
+  ],
+  "category": "Voice",
+  "tags": [
+    "voice",
+    "dm"
+  ],
+  "icon": {
+    "symbol": "send-horizontal",
+    "colour": "#2fa66a"
+  },
+  "differs": [
+    "No mute or deafen buttons: Yapfast's plugin API has no call that mutes or deafens another person for you (local mute, their soundboard, their video), none that mutes or deafens yourself (voice.set changes devices, volumes and noise suppression only), and no server mute or server deafen. Yapfast's own menu on a person in the call has all of those.",
+    "The buttons aren't on the voice list's rows, where Yapfast has no slot for plugins: the call's people are listed over your account (and in a dialog the People button opens), each with Message.",
+    "Message opens a DM your DM list already has, found by the person's name (a plugin is told a DM's name, not who it is with), so a DM you renamed or never started isn't found: a plugin can't start a new DM, and you're told to use their menu's Message instead.",
+    "Your own row has no Message button (the original's opens your DM list, which a plugin can't), so Show Buttons Self's Display and Disable are the same.",
+    "The list over your account is on by default, because Yapfast's sidebar voice rows take no plugin drawing on this host, so the original's buttons on every voice row can't sit on them (needs-host-API: a slot on the sidebar's voice rows). Yapfast's sidebar already lists the people in the call and their menu has Message; turn the list off if that is enough.",
+    "Only the call you're in is listed, not the people of other voice channels in the sidebar.",
+    "The settings about mute and deafen (Show Mute Button, Show Deafen Button, Mute Soundboard, Disable Video, Use Server, Server Self) have nothing to act on, so they aren't offered.",
+    "Yapfast already shows who is muted, deafened, sharing or on camera, on the call's tiles and beside each person in the sidebar's list of the call, so this port's rows carry only the name and Message and don't repeat it. What it adds is the Message button on each person of your call, the list over your account and the People dialog.",
+    "A row's actions sit at its end, so the original's Button Position (the buttons before or after the name) isn't offered.",
+    "The settings page groups the original's settings under Buttons and the port's own under Over your account and People dialog."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Equicord": {
+        "showMuteButton": {
+          "note": "impossible: no host call mutes another person for you. needs-host-API: voice.set_person_mute"
+        },
+        "showDeafenButton": {
+          "note": "impossible: needs-host-API: voice.set_person_deafen"
+        },
+        "muteSoundboard": {
+          "note": "impossible: needs-host-API: voice.set_person_soundboard"
+        },
+        "disableVideo": {
+          "note": "impossible: needs-host-API: voice.set_person_video"
+        },
+        "useServer": {
+          "note": "impossible: needs-host-API: discord.moderate server mute/deafen from a voice row"
+        },
+        "serverSelf": {
+          "note": "impossible: see useServer"
+        },
+        "buttonPosition": {
+          "note": "impossible: a row's actions sit at its end in Yapfast's list rows"
+        }
+      }
+    }
+  }
+}

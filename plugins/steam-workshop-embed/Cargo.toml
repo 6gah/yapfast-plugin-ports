@@ -1,0 +1,15 @@
+[package]
+name = "steam-workshop-embed"
+version = "1.0.1"
+description = "A card under a message for each Steam Workshop item it links to"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true

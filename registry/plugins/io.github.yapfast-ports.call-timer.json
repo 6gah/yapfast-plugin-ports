@@ -1,0 +1,109 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.call-timer",
+  "name": "Call Timer",
+  "version": "1.1.0",
+  "description": "Shows how long each person has been in a voice channel as a badge on their own row under the channel in the sidebar, in every voice channel of your servers. Yapfast's own voice panel already shows how long you have been in the call. A port of BetterDiscord's AllCallTimeCounter and CallTimeCounter and of Vencord's and Equicord's CallTimer.",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/call-timer",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "51f4ad8752c3a98c2a55db4fae6f33d508fa18e5d623b9beb2218f3fb8a2e650",
+  "category": "Voice",
+  "tags": [
+    "calls",
+    "timer"
+  ],
+  "ported_from": [
+    {
+      "mod": "Vencord",
+      "name": "CallTimer",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/callTimer"
+    },
+    {
+      "mod": "Equicord",
+      "name": "CallTimer",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/plugins/callTimer"
+    },
+    {
+      "mod": "BetterDiscord",
+      "name": "CallTimeCounter",
+      "url": "https://betterdiscord.app/plugin/CallTimeCounter"
+    },
+    {
+      "mod": "BetterDiscord",
+      "name": "AllCallTimeCounter",
+      "url": "https://github.com/Max-Herbold/AllCallTimersDiscordPlugin"
+    }
+  ],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.call-timer.webp",
+  "permissions": {
+    "capabilities": [
+      "voice.read",
+      "servers.read",
+      "channels.decorate"
+    ],
+    "network": []
+  },
+  "import": {
+    "settings": {
+      "Vencord": {
+        "format": "format"
+      },
+      "Equicord": {
+        "format": {
+          "to": "format",
+          "map": {
+            "stopwatch": "stopwatch",
+            "human": "human"
+          }
+        },
+        "allCallTimers": {
+          "note": "built in: everyone in the sidebar's voice channels is timed (a badge on their row)"
+        },
+        "showWithoutHover": "show_without_hover",
+        "trackSelf": {
+          "note": "built in: Yapfast's voice dock shows your own time in the call (crates/yapfast-iced/src/call/dock.rs)"
+        },
+        "showSeconds": "show_seconds",
+        "watchLargeGuilds": {
+          "note": "not needed: Yapfast tells the plugin of every voice channel the sidebar lists"
+        },
+        "showRoleColor": {
+          "note": "impossible: ui.list_row has no name colour and voice_state carries no role colour; needs-host-API: ui text colour + role colour on voice_state people"
+        }
+      },
+      "BetterDiscord": {
+        "format": {
+          "to": "format",
+          "map": {
+            "True": "stopwatch",
+            "human": "human"
+          }
+        },
+        "showWithoutHover": {
+          "to": "show_without_hover",
+          "accept": "Equicord's default (off) wins over AllCallTimeCounter's"
+        },
+        "trackSelf": {
+          "note": "built in: Yapfast's voice dock shows your own time in the call (crates/yapfast-iced/src/call/dock.rs)"
+        },
+        "showSeconds": {
+          "to": "show_seconds",
+          "accept": "Equicord's default (off) wins over AllCallTimeCounter's"
+        },
+        "watchLargeGuilds": {
+          "note": "not needed: Yapfast tells the plugin of every voice channel the sidebar lists"
+        },
+        "showRoleColor": {
+          "note": "impossible: ui.list_row has no name colour and voice_state carries no role colour; needs-host-API: ui text colour + role colour on voice_state people"
+        }
+      }
+    }
+  }
+}

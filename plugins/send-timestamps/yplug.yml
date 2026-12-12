@@ -1,0 +1,26 @@
+# Send Timestamps: `18:30` in backticks and plain "tomorrow at 9pm" style times become <t:unix:style>;
+# every other wire form in the text survives.
+room: general
+steps:
+  - wait: 800
+  - send: "meet at `18:30` ok"
+  # the unix time is today's 18:30 by the real clock, so only its shape is fixed
+  - assert: {wire_contains: "meet at <t:", wire_not_contains: "discord:"}
+  - assert: {wire_contains: ":t> ok", wire_not_contains: "`18:30`"}
+  - send: "ping <@1400000000000000001> in <#3102> <@&1500000000000000201> <:wave:1500000000000000777> <t:1796004000:R> https://discord.com/channels/1/2/3 at `6:30 pm`"
+  - assert: {wire_contains: "<@1400000000000000001> in <#3102> <@&1500000000000000201> <:wave:1500000000000000777> <t:1796004000:R> https://discord.com/channels/1/2/3 at <t:", wire_not_contains: "discord:"}
+  - send: "`25:00` is not a time"
+  - assert: {wire_contains: "`25:00` is not a time"}
+  - setting: {key: replace_message_contents, value: false}
+  - send: "meet at `18:30` ok"
+  - assert: {wire_contains: "`18:30`"}
+  # the picker: Copy gives <t:unix:f>, a relative format and Insert puts <t:unix:R> in the draft
+  - menu: {target: composer, row: "Insert timestamp"}
+  - assert: {slot_contains: {dialog: "Timestamp Picker"}}
+  - press: {slot: dialog, button: copy}
+  - assert: {clipboard_contains: "<t:"}
+  - press: {slot: dialog, button: fmt.R}
+  - press: {slot: dialog, button: insert}
+  - assert: {draft_contains: ":R> ", no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

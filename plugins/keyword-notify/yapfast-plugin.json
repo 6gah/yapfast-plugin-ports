@@ -1,0 +1,133 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.keyword-notify",
+  "name": "Keyword Notify",
+  "version": "1.0.0",
+  "description": "Sends a notification if a given message matches certain keywords or regexes. Matches show as a toast you click to open the message, and /keyword-log lists them. A port of Equicord's KeywordNotify. Similar: Hop On, Message Notifier.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/keyword-notify",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 64
+  },
+  "activation": {
+    "on": [
+      "startup",
+      "event:message_create",
+      "event:room_selected",
+      "command"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "messages.read",
+      "servers.read",
+      "notifications",
+      "storage",
+      "people.read"
+    ]
+  },
+  "commands": [
+    {
+      "name": "keyword-log",
+      "description": "List the last messages that matched your keywords"
+    }
+  ],
+  "settings": [
+    {
+      "key": "log_size",
+      "type": "integer",
+      "label": "Amount To Keep",
+      "default": 50,
+      "min": 0,
+      "max": 100000,
+      "description": "Amount of messages to keep in the log"
+    },
+    {
+      "key": "skip_open",
+      "type": "bool",
+      "label": "Not for the conversation on screen",
+      "default": false
+    },
+    {
+      "key": "also_system",
+      "type": "bool",
+      "label": "Also send a system notification",
+      "default": false
+    },
+    {
+      "key": "keywords",
+      "type": "list",
+      "label": "Keywords",
+      "description": "Kept for older versions: moved once into the Keywords editor on the plugin's page.",
+      "max_rows": 100,
+      "fields": [
+        {
+          "key": "find",
+          "type": "string",
+          "label": "Keyword",
+          "placeholder": "example|regex",
+          "max_length": 300
+        },
+        {
+          "key": "ignore_case",
+          "type": "bool",
+          "label": "Ignore Case",
+          "default": false
+        },
+        {
+          "key": "bots",
+          "type": "bool",
+          "label": "Ignore Bots",
+          "default": true
+        },
+        {
+          "key": "only_in",
+          "type": "string",
+          "label": "Whitelist",
+          "placeholder": "Channel, user or server IDs, separated by commas",
+          "max_length": 400
+        },
+        {
+          "key": "never_in",
+          "type": "string",
+          "label": "Blacklist",
+          "placeholder": "Channel, user or server IDs, separated by commas",
+          "max_length": 400
+        },
+        {
+          "key": "priority",
+          "type": "select",
+          "label": "List priority (Advanced)",
+          "default": "blacklist",
+          "options": [
+            {
+              "value": "whitelist",
+              "label": "Whitelist"
+            },
+            {
+              "value": "blacklist",
+              "label": "Blacklist"
+            }
+          ]
+        }
+      ],
+      "when": {
+        "show": [
+          {
+            "setting": "skip_open",
+            "is": true
+          },
+          {
+            "setting": "skip_open",
+            "is": false
+          }
+        ]
+      }
+    }
+  ]
+}

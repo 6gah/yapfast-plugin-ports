@@ -1,0 +1,14 @@
+# Implicit Relationships: /implicit asks Discord for the account's affinities and lists the people (bare ids);
+# a row copies the id; settings re-sort / hide friends.
+room: general
+discord_answers:
+  "Affinit": [{id: "1400000000000000011", name: "Marcus", affinity: 0.9}, {id: "1400000000000000002", name: "Bob", affinity: 0.4}]
+steps:
+  - command: {name: implicit}
+  - wait: 600
+  - assert: {ask_contains: "ffinit"}
+  - setting: {key: sort_by_affinity, value: false}
+  - setting: {key: friends, value: true}
+  - wait: 300
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

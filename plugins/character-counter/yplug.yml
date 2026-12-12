@@ -1,0 +1,16 @@
+# Character Counter: the composer shows "typed/limit" for the open room's draft; plan, format and spaces change it.
+room: general
+steps:
+  - type: "hello world"
+  - wait: 700
+  - assert: {slot_contains: {composer: "11/2000"}}
+  - setting: {key: count_spaces, value: false}
+  - assert: {slot_contains: {composer: "10/2000"}}
+  - setting: {key: plan, value: nitro}
+  - assert: {slot_contains: {composer: "10/4000"}}
+  - setting: {key: format, value: left}
+  - assert: {slot_contains: {composer: "3990"}}
+  - setting: {key: format, value: percent}
+  - assert: {slot_contains: {composer: "0%"}, no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

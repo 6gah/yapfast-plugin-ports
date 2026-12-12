@@ -1,0 +1,50 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.better-volume",
+  "name": "Better Volume",
+  "version": "1.0.0",
+  "description": "Type an exact volume for someone in your call, or for their stream, from their menu. Yapfast's own sliders (up to 400 percent) stay as they are; this adds the number field and keeps your values for the next call. A port of BetterDiscord's BetterVolume.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/better-volume",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {
+    "on": [
+      "startup",
+      "event:voice_state"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "storage",
+      "voice.read",
+      "voice.control"
+    ]
+  },
+  "settings": [
+    {
+      "key": "reapply",
+      "type": "bool",
+      "label": "Set saved volumes again",
+      "description": "Yapfast doesn't keep volumes a plugin sets. On sets the numbers you typed again when they are in your call, unless you moved that person's slider in Yapfast since (then the slider wins and the number is forgotten).",
+      "default": true
+    }
+  ],
+  "menus": [
+    {
+      "target": "user",
+      "icon": "volume",
+      "label": "Set user volume",
+      "action": "user"
+    },
+    {
+      "target": "user",
+      "icon": "headphones",
+      "label": "Set stream volume",
+      "action": "stream"
+    }
+  ]
+}

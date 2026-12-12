@@ -1,0 +1,54 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.custom-folder-icons",
+  "name": "Custom Folder Icons",
+  "version": "1.0.0",
+  "description": "Give a server folder its own picture on your rail, for your eyes only. Right-click a folder, Change folder icon, or pick one on the plugin's page. The picture shows on the closed folder; you can also give a folder its own colour. Yapfast shows a folder's name and colour as Discord has them and can't change either; this changes only this computer. A port of Equicord's CustomFolderIcons.",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/custom-folder-icons",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "ef719c56e337a912d8790797e69e439369d136191316007439bbefe0e5de197e",
+  "category": "Servers",
+  "tags": [
+    "servers",
+    "folders",
+    "local",
+    "menus"
+  ],
+  "ported_from": [
+    {
+      "mod": "Equicord",
+      "name": "CustomFolderIcons",
+      "url": "https://github.com/Equicord/Equicord/tree/8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c/src/equicordplugins/customFolderIcons"
+    }
+  ],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.custom-folder-icons.webp",
+  "permissions": {
+    "capabilities": [
+      "servers.read",
+      "storage",
+      "ui.modify"
+    ],
+    "network": []
+  },
+  "import": {
+    "names": {
+      "Equicord": [
+        "CustomFolderIcons"
+      ]
+    },
+    "settings": {
+      "Equicord": {
+        "solidIcon": {
+          "note": "dropped: the folder's colour is its background while closed (Yapfast's folder mark); a solid-ground switch is a leftover"
+        }
+      }
+    }
+  }
+}

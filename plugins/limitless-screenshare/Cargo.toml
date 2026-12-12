@@ -1,0 +1,15 @@
+[package]
+name = "limitless-screenshare"
+version = "1.0.3"
+description = "Adds a slider for screenshare resolution and fps."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true

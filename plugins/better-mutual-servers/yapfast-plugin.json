@@ -1,0 +1,26 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.better-mutual-servers",
+  "name": "Better Mutual Servers",
+  "version": "1.0.0",
+  "description": "Yapfast already lists the mutual servers on a profile, with each server's icon and their nickname there. This adds what that list lacks: when they joined each server, their roles in it (with a round dot in each role's colour) and an order, in a dialog from their menu. Each server is one profile lookup to Discord, made one at a time. A port of Equicord's BetterMutualServers.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/better-mutual-servers",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 96 },
+  "activation": { "on": ["startup", "menu"] },
+  "permissions": { "capabilities": ["people.read", "servers.read"] },
+  "menus": [
+    { "target": "user", "icon": "users", "label": "Mutual servers and roles", "action": "mutual" }
+  ],
+  "settings": [
+    { "key": "icons", "type": "bool", "label": "Each server's icon", "default": true },
+    { "key": "joined", "type": "bool", "label": "When they joined each server", "default": true },
+    { "key": "max_roles", "type": "integer", "label": "Roles shown before +N", "description": "The rest are named when the pointer rests on +N.", "default": 2, "min": 0, "max": 250 },
+    { "key": "dots", "type": "bool", "label": "A coloured dot for each role", "default": true },
+    { "key": "sort", "type": "select", "label": "Order", "default": "discord",
+      "options": [{ "value": "discord", "label": "As Discord lists them" }, { "value": "name", "label": "By name" }, { "value": "joined", "label": "Joined earliest first" }, { "value": "roles", "label": "Most roles first" }] }
+  ]
+}

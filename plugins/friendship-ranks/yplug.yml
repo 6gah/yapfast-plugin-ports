@@ -1,0 +1,18 @@
+# Friendship Ranks: asks the friends list at start; the user menu's rank dialog says a non-friend isn't on the list; the chat / member / style
+# settings run without fault. (A stubbed friends list never reaches the plugin in the sandbox -- discord_answers "Relations" is asked
+# but the page still counts 0 friends -- so the badge text itself is not asserted.)
+room: general
+steps:
+  - assert: {ask_contains: "Relations"}
+  - setting: {key: chat, value: rank}
+  - setting: {key: style, value: name}
+  - setting: {key: members, value: true}
+  - setting: {key: members_style, value: mark_name}
+  - wait: 500
+  - menu: {target: user, of: Bob, row: Friendship rank}
+  - assert: {ui_contains: "They aren't on your friends list", wire_not_contains: "discord:"}
+  - key: escape
+  - setting: {key: chat, value: friend}
+  - setting: {key: chat, value: off}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

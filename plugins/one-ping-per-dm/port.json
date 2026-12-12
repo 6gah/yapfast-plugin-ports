@@ -1,0 +1,72 @@
+{
+  "original": [
+    {
+      "name": "OnePingPerDM",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/ff5810de5ac334c912321d7528d6d923d28c2db5/src/plugins/onePingPerDM",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "ProffDea"
+      ],
+      "commit": "ff5810de5ac334c912321d7528d6d923d28c2db5"
+    },
+    {
+      "name": "OnePingPerDM",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c/src/plugins/onePingPerDM",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "ProffDea"
+      ],
+      "commit": "8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c"
+    }
+  ],
+  "category": "Notifications",
+  "tags": [
+    "notifications",
+    "dms",
+    "sounds"
+  ],
+  "differs": [
+    "Checked against Yapfast's own settings (Settings > Notifications: desktop notifications on or off, show what messages say; per-server and per-channel mute): none of them limits a DM conversation to one ping, so the whole plugin is ported.",
+    "Yapfast can't read Discord's read state, so the plugin keeps its own record: the first notification of a DM conversation pings, the rest are kept back (no pop-up and no message sound: Yapfast plays the sound only for a notification that is shown), and the record of a conversation is dropped when you open it. A conversation you have on screen is treated as read as its messages come only while the Yapfast window has focus (a DM left open in a background window still pings once, as Discord's read state does not mark it read); coming back to the window drops that conversation's record. Reading it on another device doesn't reset it here; the added setting 'Ping again after (minutes)' (0 = only when opened here) covers that.",
+    "A user DM and a group DM are told apart by Yapfast's notification title ('Ann' against 'Ann in <group name>'), and a group @everyone or @here by those words in the message text of a message that mentions you, since the notification doesn't carry the message's mention flags. A mention in a user DM is a message that mentions or replies to you.",
+    "Equicord's list of user ids that are never limited is a list picked by name with avatars (or added from a person's menu, 'Always ping for this person'), not typed ids, and needs no restart. Equicord's 'always play the sound' option is not ported: Yapfast's message sound is part of the notification and follows it, and there is no host call to play it alone (a notification's volume now exists (notification_pre_show volume, host-r19) but a kept-back notification is not shown at all, so it has no sound to turn down; needs-host-API: a sound for a kept-back notification, e.g. a notification_pre_show answer with a sound setting).",
+    "A user DM and a group DM are told apart from the notification title, so a room the core does not know is read as a one-to-one DM (needs-host-API: notification_pre_show group (or room kind) and mention_everyone flags).",
+    "Added: Ping again after (minutes), and the people list's menu row. The settings page has sections."
+  ],
+  "notes": [],
+  "status": "ported",
+  "import": {
+    "names": {
+      "Vencord": [
+        "OnePingPerDM"
+      ],
+      "Equicord": [
+        "OnePingPerDM"
+      ]
+    },
+    "settings": {
+      "Vencord": {
+        "channelToAffect": "channel_to_affect",
+        "allowMentions": "allow_mentions",
+        "allowEveryone": "allow_everyone"
+      },
+      "Equicord": {
+        "channelToAffect": "channel_to_affect",
+        "allowMentions": "allow_mentions",
+        "allowEveryone": "allow_everyone",
+        "ignoreUsers": {
+          "note": "page: people whose pings always go through, picked by name on the plugin's page"
+        },
+        "alwaysPlaySound": {
+          "note": "impossible: a kept-back notification can't keep its sound. needs-host-API: notification_pre_show sound-only outcome"
+        }
+      }
+    }
+  },
+  "icon": {
+    "symbol": "bell-off",
+    "colour": "#e0553f"
+  }
+}

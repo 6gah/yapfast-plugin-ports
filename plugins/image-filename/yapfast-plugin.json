@@ -1,0 +1,21 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.image-filename",
+  "name": "Image Filename",
+  "version": "1.0.0",
+  "description": "Shows the file name (and optionally the size) of the pictures and GIFs attached to a message, as a line under it. A port of Vencord's ImageFilename.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/image-filename",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 64 },
+  "activation": { "on": ["event:message_create", "event:message_update", "event:room_selected", "decorate"] },
+  "permissions": { "capabilities": ["messages.read", "servers.read"] },
+  "settings": [
+    { "key": "show_full_url", "type": "bool", "label": "Show full URL", "description": "Show the full URL of the image instead of just the file name. Always enabled for GIFs because they usually have no meaningful file name", "default": false },
+    { "key": "all_files", "type": "bool", "label": "Name other files too", "description": "Off: only pictures, GIFs and videos.", "default": false },
+    { "key": "sizes", "type": "bool", "label": "Show sizes", "default": false },
+    { "key": "min", "type": "integer", "label": "Only when a message has at least this many", "default": 1, "min": 1, "max": 10 }
+  ]
+}

@@ -1,0 +1,15 @@
+[package]
+name = "custom-sounds"
+version = "1.2.0"
+description = "A sound pack in place of Yapfast's sounds"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true

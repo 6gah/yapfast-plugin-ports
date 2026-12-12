@@ -1,0 +1,21 @@
+# Ping Notifications: a message that mentions you shows a card; one in the room you are reading doesn't (unless
+# "show in active" is on); mentions can be switched off.
+room: general
+steps:
+  - wait: 300
+  - open: general
+  - event: {kind: message_create, envelope: {at: $now, author: "$person:Marcus", kind: message_create, network: discord, own: false, room: "$room", payload: {id: "d:$snowflake", room: "$room", at: $now, body: "hey look at this", body_raw: "hey look at this", edited: false, deleted: false, attachments: [], embeds: [], stickers: [], flags: 0, mentions_me: true, pinned: false, webhook: false, author: {id: "$person:Marcus", name: Marcus, display_name: Marcus, own: false, bot: false}}}}
+  - wait: 400
+  - assert: {ui_not_contains: "look at this"}
+  - setting: {key: show_in_active, value: true}
+  - wait: 800
+  - event: {kind: message_create, envelope: {at: $now, author: "$person:Marcus", kind: message_create, network: discord, own: false, room: "$room", payload: {id: "d:$snowflake", room: "$room", at: $now, body: "hey look at this", body_raw: "hey look at this", edited: false, deleted: false, attachments: [], embeds: [], stickers: [], flags: 0, mentions_me: true, pinned: false, webhook: false, author: {id: "$person:Marcus", name: Marcus, display_name: Marcus, own: false, bot: false}}}}
+  - wait: 600
+  - assert: {ui_contains: "look at this"}
+  - setting: {key: mentions, value: false}
+  - wait: 1200
+  - event: {kind: message_create, envelope: {at: $now, author: "$person:Marcus", kind: message_create, network: discord, own: false, room: "$room", payload: {id: "d:$snowflake", room: "$room", at: $now, body: "second ping words", body_raw: "second ping words", edited: false, deleted: false, attachments: [], embeds: [], stickers: [], flags: 0, mentions_me: true, pinned: false, webhook: false, author: {id: "$person:Marcus", name: Marcus, display_name: Marcus, own: false, bot: false}}}}
+  - wait: 600
+  - assert: {ui_not_contains: "second ping words"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

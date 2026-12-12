@@ -1,0 +1,8 @@
+# Normalize Message Links: nothing to do (Yapfast's Copy Message Link is already discord.com); a link you send is left as typed.
+room: general
+steps:
+  - wait: 500
+  - send: "see https://canary.discord.com/channels/1500000000000000100/3102/1500000000000000999"
+  - assert: {wire_contains: "https://canary.discord.com/channels/1500000000000000100/3102/1500000000000000999", no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

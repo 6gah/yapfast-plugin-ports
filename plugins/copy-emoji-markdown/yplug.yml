@@ -1,0 +1,37 @@
+# Copy Emoji Markdown: a reaction chip's / message's custom emoji copies as <:name:id> (or <a:name:id>),
+# a picture link, an id or :name:; a standard emoji copies as the character.
+# clipboard_contains looks at EVERY copy so far, so each format step uses its own emoji id, and the toast
+# ("Copied <what>" vs markdown's "Success! Copied emoji markdown.") proves the format really changed.
+room: general
+steps:
+  - wait: 800
+  - menu: {target: emoji, of: "wave:1500000000000000777", row: Copy Emoji Markdown}
+  - assert: {clipboard_contains: "<:wave:1500000000000000777>"}
+  # a plain emoji named "a" (chip key a:id) is not an animated one
+  - menu: {target: emoji, of: "a:1500000000000000444", row: Copy Emoji Markdown}
+  - assert: {clipboard_contains: "<:a:1500000000000000444>"}
+  # the host hands an animated emoji on as name:id too (host bug: the a: is lost), so the markup is <:party:id> here
+  - menu: {target: emoji, of: "a:party:1500000000000000888", row: Copy Emoji Markdown}
+  - assert: {clipboard_contains: "party:1500000000000000888>"}
+  - menu: {target: emoji, of: "👍", row: Copy Emoji Markdown}
+  - assert: {clipboard_contains: "👍"}
+  - setting: {key: format, value: url}
+  - menu: {target: emoji, of: "url:1500000000000000701", row: Copy Emoji Markdown}
+  - assert: {clipboard_contains: "https://cdn.discordapp.com/emojis/1500000000000000701", ui_added_contains: "Copied https://cdn.discordapp.com/emojis/1500000000000000701"}
+  - setting: {key: format, value: id}
+  - menu: {target: emoji, of: "idonly:1500000000000000702", row: Copy Emoji Markdown}
+  - assert: {clipboard_contains: "1500000000000000702", ui_added_contains: "Copied 1500000000000000702"}
+  - setting: {key: format, value: name}
+  - menu: {target: emoji, of: "nameonly:1500000000000000703", row: Copy Emoji Markdown}
+  - assert: {clipboard_contains: ":nameonly:", ui_added_contains: "Copied :nameonly:"}
+  - setting: {key: format, value: markdown}
+  - setting: {key: copy_unicode, value: false}
+  - menu: {target: emoji, of: "🔥", row: Copy Emoji Markdown}
+  - assert: {clipboard_contains: ":fire:"}
+  # a message's menu lists the emoji in its text (the fixture's general rows hold standard emoji only; a live
+  # event row is not in the timeline, so a custom/animated emoji from a message is the harness test's)
+  - menu: {target: message, of: "text:the CRUNCH", row: Copy Emoji Markdown}
+  - assert: {clipboard_contains: ":skull:", no_fault: true}
+  - setting: {key: toast, value: false}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

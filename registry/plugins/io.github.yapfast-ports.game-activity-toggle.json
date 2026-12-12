@@ -1,0 +1,94 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.game-activity-toggle",
+  "name": "Game Activity Toggle",
+  "version": "1.2.0",
+  "description": "A button to show or hide the game you're playing, over your account, in the voice panel or in a call's controls, as well as a row in your own menu and a key binding. It remembers its own state because Yapfast can't tell a plugin whether your game is shown. The original's Spotify switch isn't here. Heads up: the enable and disable sounds are Discord's own sound files, which Yapfast can't play for a plugin yet, so they stay silent until it can. A port of Vencord and Equicord's GameActivityToggle and BetterDiscord's GameActivityToggle.",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/game-activity-toggle",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "6c3df12288ec2b9519a19217fff1cd48a798b3acbc0d985f3683f2bef5b9fa3b",
+  "category": "Voice",
+  "tags": [
+    "activity",
+    "shortcuts",
+    "games"
+  ],
+  "ported_from": [
+    {
+      "mod": "Vencord",
+      "name": "GameActivityToggle",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/gameActivityToggle"
+    },
+    {
+      "mod": "Equicord",
+      "name": "GameActivityToggle",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/plugins/gameActivityToggle"
+    },
+    {
+      "mod": "BetterDiscord",
+      "name": "GameActivityToggle",
+      "url": "https://github.com/mwittrien/BetterDiscordAddons/tree/master/Plugins/GameActivityToggle"
+    }
+  ],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.game-activity-toggle.webp",
+  "permissions": {
+    "capabilities": [
+      "presence.write",
+      "audio.play",
+      "keybinds",
+      "storage"
+    ],
+    "network": []
+  },
+  "import": {
+    "settings": {
+      "Vencord": {
+        "location": {
+          "to": "place",
+          "accept": "Vencord's Toolbox has no match (needs-host-API: a toolbox); over the account, the voice panel or the call controls instead"
+        },
+        "oldIcon": {
+          "note": "mapped: icon (Yapfast's gamepad or eye); Discord's old glyph isn't in Yapfast's icon set"
+        }
+      },
+      "Equicord": {
+        "location": {
+          "to": "place",
+          "accept": "see Vencord location"
+        },
+        "oldIcon": {
+          "note": "mapped: icon (see Vencord)"
+        }
+      },
+      "BetterDiscord": {
+        "general.showButton": "show_button",
+        "general.showItem": "show_item",
+        "general.playEnable": "play_enable",
+        "general.playDisable": "play_disable",
+        "enableSound": {
+          "to": "enable_sound",
+          "accept": "the same sound names as Discord's; they play once Yapfast can play Discord's sounds"
+        },
+        "disableSound": {
+          "to": "disable_sound",
+          "accept": "the same sound names as Discord's; they play once Yapfast can play Discord's sounds"
+        },
+        "selections.enableSound": {
+          "to": "enable_sound",
+          "accept": "the same sound names as Discord's; they play once Yapfast can play Discord's sounds"
+        },
+        "selections.disableSound": {
+          "to": "disable_sound",
+          "accept": "the same sound names as Discord's; they play once Yapfast can play Discord's sounds"
+        }
+      }
+    }
+  }
+}

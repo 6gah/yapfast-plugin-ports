@@ -1,0 +1,15 @@
+[package]
+name = "game-activity-toggle"
+version = "1.2.0"
+description = "Quick toggle for sharing your game activity"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true

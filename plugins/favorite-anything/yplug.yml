@@ -1,0 +1,16 @@
+# Favorite Anything: the message menu row keeps a message (its text, here) in the Favourites picker tab; choosing one puts it in the composer;
+# /fav adds typed text; a repeat is refused while duplicates are prevented.
+room: general
+steps:
+  - setting: {key: whole, value: text}
+  - setting: {key: files, value: false}
+  - menu: {target: message, of: "text:marshmallows", row: Add to favourites}
+  - assert: {slot_contains: {picker.tab: "marshmallows"}, ui_contains: "Added 1 to Favourites"}
+  - menu: {target: message, of: "text:marshmallows", row: Add to favourites}
+  - assert: {ui_contains: "Already in your favourites"}
+  - press: {slot: picker.tab, button: use.0}
+  - assert: {draft_contains: "marshmallows", wire_not_contains: "discord:"}
+  - command: {name: fav, options: {what: "https://example.test/cat.gif", folder: Cats}}
+  - assert: {slot_contains: {picker.tab: "example.test/cat.gif"}, ui_contains: "Added to Cats"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

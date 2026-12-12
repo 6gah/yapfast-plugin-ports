@@ -1,0 +1,43 @@
+{
+  "original": [
+    {
+      "name": "Timezones",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/timezones",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Aria",
+        "creations"
+      ]
+    }
+  ],
+  "category": "Utility",
+  "tags": [
+    "time",
+    "timezones",
+    "profiles"
+  ],
+  "icon": {
+    "symbol": "clock",
+    "colour": "#5b6b85"
+  },
+  "differs": [
+    "The time on a message is a small badge after the author's name (Yapfast's author line takes plugin badges, not text beside the timestamp), with the long time on hover, as the original's tooltip.",
+    "A profile gets its person's time as it opens, as a line in a section drawn for that person alone (ticking each minute for an hour), rather than a pill over the banner's corner.",
+    "Set Local Timezone's dialog searches with a field over a drop-down of at most 64 zones (the search's matches, or the chosen zone's region), rather than one searchable select of every zone.",
+    "Zones are worked out from each IANA zone's current rule (the plugin carries its own table, as WebAssembly has no Intl), so a message from before a country changed its rules can be an hour off.",
+    "The zone's short name is tzdata's (CET, EST, JST, or UTC+3 where tzdata has none) rather than the browser's, and the long time is written as Yapfast's own (Thursday 1 January 2026, 13:00).",
+    "The database is read from timezone.creations.works only: a plugin's manifest names its hosts exactly, so the original's Database URL setting isn't offered. Set Timezone on Database and Reset Database Timezone need the site's Discord sign-in, which keeps a session cookie; plugins can't hold cookies, so they are left out and the page says so, and the start-up notice asking to set yours isn't shown.",
+    "In DMs, the recipient's time on your messages needs one of their messages on screen first, because Yapfast doesn't name a DM's other person to a decoration.",
+    "Added: a list of everyone's local timezones on the plugin's page with Change and Delete, a friend picker, Their local time in a person's menu, seconds, and how often the database is read again.",
+    "Added Database URL (Equicord's database URL for timezone storage)."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Equicord": {
+        "databaseUrl": "database_url"
+      }
+    }
+  }
+}

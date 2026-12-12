@@ -1,0 +1,64 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.voice-messages",
+  "name": "Voice Messages",
+  "version": "1.0.0",
+  "description": "A Record button beside the composer, and a keybind, that record your microphone and send it as a real Discord voice message with its waveform and length, straight away or after you confirm. A port of Vencord's and BetterDiscord's VoiceMessages.",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/voice-messages",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "16ee1f8e30b07aec64aa6a8414e4775eac41d1a3bfd41d3296bdbc357e8c3dd4",
+  "category": "Chat",
+  "tags": [
+    "voice",
+    "microphone"
+  ],
+  "ported_from": [
+    {
+      "mod": "Vencord",
+      "name": "VoiceMessages",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/voiceMessages"
+    },
+    {
+      "mod": "BetterDiscord",
+      "name": "VoiceMessages",
+      "url": "https://betterdiscord.app/plugin/VoiceMessages"
+    }
+  ],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.voice-messages.webp",
+  "permissions": {
+    "capabilities": [
+      "microphone",
+      "messages.send",
+      "keybinds",
+      "servers.read"
+    ],
+    "network": []
+  },
+  "import": {
+    "settings": {
+      "Vencord": {
+        "noiseSuppression": {
+          "note": "impossible: microphone.start takes no processing options. needs-host-API: microphone.start noise_suppression"
+        },
+        "echoCancellation": {
+          "note": "impossible: needs-host-API: microphone.start echo_cancellation"
+        }
+      },
+      "BetterDiscord": {
+        "skipMetadata": {
+          "note": "not needed: the waveform and length are worked out by the plugin in no time"
+        },
+        "screenSharing": {
+          "note": "built in: a voice message's file is saved from Yapfast's own attachment menu"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "original": [
+    {
+      "name": "StartUpPage",
+      "mod": "BetterDiscord",
+      "url": "https://github.com/DevEvil99/StartUpPage-BetterDiscord-Plugin/blob/36b79bce055fd3d60f81af1346a18b63a4809c10/StartUpPage.plugin.js",
+      "license": "none stated (the repository has no licence file; ported from what the plugin does and its settings)",
+      "authors": [
+        "DevEvil"
+      ],
+      "commit": "36b79bce055fd3d60f81af1346a18b63a4809c10"
+    }
+  ],
+  "category": "Utility",
+  "tags": [
+    "startup",
+    "navigation",
+    "channels"
+  ],
+  "icon": {
+    "symbol": "arrow-right",
+    "colour": "#5b6b85"
+  },
+  "differs": [
+    "Checked against Yapfast's own features: Settings > Advanced only lists Open at startup and Start minimized; nothing picks the conversation Yapfast opens to, so the plugin is ported.",
+    "The original goes to a path of Discord's web app. A Yapfast plugin opens a conversation (a direct message or group, a server, a channel) with discord.open_room, or one of Yapfast's own pages with ui.open_page (host-r20): Friends, Requests, Direct messages, Favorites and Settings with its page (My account, Voice, Messages, Accessibility, Notifications, Discord, Sounds, Advanced, Appearance, Themes, Games, Keybinds, Plugins, About; the original's Profiles, Family Center, Devices and Subscriptions are Discord pages Yapfast has none of). Both go through startup.open: one opening without a click in the first minute after Yapfast starts. Yapfast has no Quests, Discover (and its Servers/Applications page), Nitro, Shop or Family Center page, so those startup pages aren't here. 'Where Yapfast starts' opens nothing.",
+    "The original takes a typed channel ID for a direct message and for a channel. Here a direct message or group is picked by name from the sidebar's list, a server from a drop-down with its icon, and a channel from the channel picker (the original also lists a server first and then asks for the channel's ID).",
+    "The room is asked for again every 2 seconds until the account has signed in and the sidebar has it, for up to 50 seconds; startup.open allows only one opening without a click, so a second try after it worked would need a click and isn't made.",
+    "The original's help dialog and its changelog dialog on each new version are not ported: the settings' descriptions say what each page does."
+  ],
+  "notes": [],
+  "status": "ported",
+  "import": {
+    "names": {
+      "BetterDiscord": [
+        "StartUpPage"
+      ]
+    },
+    "settings": {
+      "BetterDiscord": {
+        "startupPage": "startup_page",
+        "settingsPage": "settings_page"
+      }
+    }
+  }
+}

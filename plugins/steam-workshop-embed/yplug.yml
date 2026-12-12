@@ -1,0 +1,18 @@
+# Steam Workshop Embed: the settings page loads, each card switch can be changed live, and the plugin leaves
+# nothing behind once disabled. The fixture has no timeline row with a Workshop link and an event adds no row,
+# so the card itself (request, parsing, every setting's effect on it, the buttons) is covered by the harness
+# tests in harness/tests/steam_workshop_embed.rs; a sent link does not become a decorated row either, so this scenario proves load, the settings page, live setting changes and a clean disable.
+room: general
+# The net mock and the send step below only check that a sent link causes no fault; no card is asserted.
+net: {"https://steamcommunity.com/": {status: 200, body: '<div class="workshopItemTitle">ace</div><div class="apphub_AppName">Arma 3</div>'}}
+steps:
+  - assert: {no_fault: true, slot_contains: {settings.page: "What a card shows"}}
+  - send: "look https://steamcommunity.com/sharedfiles/filedetails/?id=463939057"
+  - wait: 800
+  - setting: {key: hide_discord, value: true}
+  - setting: {key: show_game, value: false}
+  - setting: {key: description, value: false}
+  - setting: {key: button_steam, value: true}
+  - assert: {no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

@@ -1,0 +1,7 @@
+# Custom Sounds: with nothing chosen it changes nothing; turning it off leaves nothing on screen.
+room: general
+steps:
+  - wait: 300
+  - assert: {ui_not_contains: "is playing a sound", no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

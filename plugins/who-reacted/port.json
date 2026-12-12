@@ -1,0 +1,50 @@
+{
+  "original": [
+    {
+      "name": "WhoReacted",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/ff5810de5ac334c912321d7528d6d923d28c2db5/src/plugins/whoReacted",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Ven",
+        "KannaDev",
+        "newwares",
+        "paige"
+      ],
+      "commit": "ff5810de5ac334c912321d7528d6d923d28c2db5"
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "reactions",
+    "chat",
+    "avatars"
+  ],
+  "icon": {
+    "symbol": "users",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "Partly built in: hovering a reaction names its first three people, and View Reactions on a message's menu lists everyone (crates/yapfast-core/src/application/reactions.rs, crates/yapfast-iced/src/reactions.rs). What was missing, and is added here, is the row of avatars.",
+    "The original draws up to five small avatars inside each reaction's pill, after the count. Here they go on the pill the same way (16 px round avatars after the count, then +N, the names on hover with the plugin's name, host-r20), or with the Draw the avatars setting in a card under the message, one line per reaction with its emoji (a custom emoji as its picture), the avatars and +N. The avatars are not clickable (the original's Clickable avatars switch opens the profile; a pill's avatars and a card's pictures take no click), so that switch is not here.",
+    "The original's avatars are the people Discord's reaction list has already sent for the reaction; here each reaction's people are asked of Discord with discord.reaction_users, one request every quarter second (as the original's queue sleeps 250 ms), once per message until a reaction on it changes. Messages with more than 10 different reactions get nothing (a setting here, up to 25); every reaction costs one request.",
+    "The original leaves out people No Blocked Messages ignores; this leaves out the people you blocked (a switch).",
+    "Added: how many avatars (1 to 10), skipping your own avatar, the +N count, and the limit on reactions per message.",
+    "Cost: one discord.reactors per message seen (local), then one discord.reaction_users per reaction on it; answers are kept for 400 messages."
+  ],
+  "notes": [],
+  "status": "ported",
+  "import": {
+    "names": {
+      "Vencord": [
+        "WhoReacted"
+      ]
+    },
+    "settings": {
+      "Vencord": {
+        "clickableAvatars": "clickable_avatars"
+      },
+      "Equicord": "Vencord"
+    }
+  }
+}

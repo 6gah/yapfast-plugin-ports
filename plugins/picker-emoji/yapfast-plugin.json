@@ -1,0 +1,71 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.picker-emoji",
+  "name": "Picker: Emoji",
+  "version": "1.0.0",
+  "description": "Keeps the emoji picker and the : suggestions to what you can use: hides emoji your account can't use where you are, can leave other servers' emoji out of the : suggestions, and puts your favourite emoji first there. Each of the three has its own switch. Another plugin that also sets one of these wins that one. A port of BetterDiscord's HideDisabledEmojis and Vencord's NoServerEmojis and FavoriteEmojiFirst (and Equicord's copies). Similar: Whitelisted Emojis.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/picker-emoji",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {
+    "on": [
+      "startup"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "ui.modify"
+    ]
+  },
+  "settings": [
+    {
+      "key": "heading_picker",
+      "type": "heading",
+      "label": "Emoji picker"
+    },
+    {
+      "key": "hide_unavailable",
+      "type": "bool",
+      "label": "Hide emoji you can't use",
+      "description": "HideDisabledEmojis. Emoji your account can't send where you are (Nitro-only, or from a server you aren't in) leave the picker, and so do servers left with none. (Yapfast's : suggestions already offer only emoji you can use.)",
+      "default": true
+    },
+    {
+      "key": "heading_suggest",
+      "type": "heading",
+      "label": "The : suggestions"
+    },
+    {
+      "key": "shown_emojis",
+      "type": "select",
+      "label": "Emoji the : suggestions show",
+      "description": "NoServerEmojis. Yapfast shows every server's emoji; this keeps Unicode's alone, or Unicode's and the open server's. The picker is not changed.",
+      "default": "onlyUnicode",
+      "options": [
+        {
+          "value": "all",
+          "label": "Unicode and all servers"
+        },
+        {
+          "value": "currentServer",
+          "label": "Unicode and open server"
+        },
+        {
+          "value": "onlyUnicode",
+          "label": "Only Unicode emoji"
+        }
+      ]
+    },
+    {
+      "key": "favourites_first",
+      "type": "bool",
+      "label": "Favourite emoji first",
+      "description": "FavoriteEmojiFirst. Your favourite emoji come first among the : suggestions Yapfast picked; a favourite outside those is not brought in.",
+      "default": true
+    }
+  ]
+}

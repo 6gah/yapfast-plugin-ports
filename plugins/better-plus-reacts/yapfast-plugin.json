@@ -1,0 +1,56 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.better-plus-reacts",
+  "name": "Better Plus Reacts",
+  "version": "1.0.0",
+  "description": "Type +:emoji: to react to the last message, ++:emoji: to the one before it, and so on, instead of sending a message. A port of Equicord's BetterPlusReacts.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/better-plus-reacts",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 64
+  },
+  "on_failure": "block",
+  "activation": {
+    "on": [
+      "startup",
+      "event:message_create",
+      "event:room_selected"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "messages.intercept",
+      "messages.read",
+      "messages.send",
+      "messages.send.background",
+      "servers.read"
+    ]
+  },
+  "settings": [
+    {
+      "key": "most",
+      "type": "integer",
+      "label": "Most pluses counted",
+      "default": 10,
+      "min": 1,
+      "max": 60
+    },
+    {
+      "key": "own",
+      "type": "bool",
+      "label": "Count your own messages too",
+      "default": true
+    },
+    {
+      "key": "say",
+      "type": "bool",
+      "label": "Say what was reacted to",
+      "default": true
+    }
+  ]
+}

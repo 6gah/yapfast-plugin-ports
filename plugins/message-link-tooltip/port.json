@@ -1,0 +1,45 @@
+{
+  "original": [
+    {
+      "name": "MessageLinkTooltip",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/messageLinkTooltip",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Kyuuhachi"
+      ]
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "links",
+    "messages",
+    "preview"
+  ],
+  "icon": {
+    "symbol": "message-circle",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "The preview is one line of text, at most 280 characters, rather than the whole message drawn as a message: a tooltip is a line. So the original's Compact / Cozy display choice has nothing to choose between.",
+    "No tooltip on a reply's line or a forwarded message's: nothing a plugin answers reaches the reply line or the forwarded header, and a plugin isn't told a message was forwarded. So the original's On reply and On forward switches aren't offered; On link is.",
+    "Pictures and embeds aren't shown: the line names the linked message's files instead.",
+    "Added: how many characters, the author, channel, server, time and files in the line, a Loading line, and your own messages. The settings are grouped under Tooltips and What a tooltip shows."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Equicord": {
+        "onReply": {
+          "note": "impossible: the reply preview is Yapfast's and takes no tooltip. needs-host-API: reply preview tooltip"
+        },
+        "onForward": {
+          "note": "impossible: needs-host-API: forwarded message tooltip"
+        },
+        "display": {
+          "note": "impossible: a link's tooltip is the one shape a plugin gets. needs-host-API: link hover card"
+        }
+      }
+    }
+  }
+}

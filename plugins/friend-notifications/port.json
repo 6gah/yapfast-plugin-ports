@@ -1,0 +1,92 @@
+{
+  "original": [
+    {
+      "name": "FriendNotifications",
+      "mod": "BetterDiscord",
+      "url": "https://betterdiscord.app/plugin/FriendNotifications",
+      "license": "see the original",
+      "authors": [
+        "DevilBro"
+      ]
+    }
+  ],
+  "category": "Notifications",
+  "tags": [
+    "presence",
+    "friends"
+  ],
+  "icon": {
+    "symbol": "users",
+    "colour": "#e0553f"
+  },
+  "differs": [
+    "Friends are heard about wherever they are; anyone else only while they're in the conversation on screen.",
+    "One set of statuses, one message and one way of telling (toast, desktop or both) for everyone, rather than a toast or desktop choice per person and status, and no message or sound per status; playing, listening, streaming, screensharing, mobile and custom status changes aren't told (Yapfast's presence event says only the status). Not here either: Does not notify you when you are in DnD Status (no read of your own status), the toast's position and time (Yapfast places a plugin's toast), Opens the DM when you click a Notification and Checks Users every X Seconds (Yapfast tells of changes as they come).",
+    "The timelog is the /friend-notifications command, with the time of day; there is no online friends counter in the server list.",
+    "Added: notify about everyone, and a quiet time per person; a person's menu adds or removes them.",
+    "People are picked by name with their avatars (from your friends, the open conversation's members and the people seen), or added from a person's menu, not typed as ids; older versions' rows and menu picks are moved into the list once. The message takes BetterDiscord's $user and $status ({user} and {status} work too), and Adds the Timestamp puts the time before it.",
+    "The toast's line is plain text: the name and the status aren't bold as in the original's (a quote round $user or $status goes, as the original's). The timelog shows the time of day under each line rather than the date and time in a column before it.",
+    "Added Toast time (FriendNotifications' seconds a toast stays), 5 by default; the toast is one of Yapfast's corner toasts with the person's avatar and, with the timestamp on, the time small under the line."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "BetterDiscord": {
+        "general.showTimestamp": "show_timestamp",
+        "notificationStrings.online": {
+          "to": "words_online",
+          "accept": "empty means the one Message template; the original fills each with the same words"
+        },
+        "notificationStrings.idle": {
+          "to": "words_idle",
+          "accept": "see notificationStrings.online"
+        },
+        "notificationStrings.dnd": {
+          "to": "words_dnd",
+          "accept": "see notificationStrings.online"
+        },
+        "notificationStrings.offline": {
+          "to": "words_offline",
+          "accept": "see notificationStrings.online"
+        },
+        "general.addOnlineCount": {
+          "note": "impossible: no slot on the server rail for a counter. needs-host-API: rail slot"
+        },
+        "general.muteOnDND": {
+          "note": "impossible: a plugin can't read your own status. needs-host-API: account.me status"
+        },
+        "general.openOnClick": {
+          "note": "impossible: a toast click can open a room, but rooms.list gives no DM recipient, so a person's DM can't be found. needs-host-API: discord.open_dm or recipient on DM rooms"
+        },
+        "choices.toastPosition": {
+          "note": "built in: toasts are placed by Yapfast's own toast setting"
+        },
+        "notificationStrings.playing": {
+          "note": "impossible: presence events carry statuses only, not activities. needs-host-API: activities on presence"
+        },
+        "notificationStrings.listening": {
+          "note": "impossible: see notificationStrings.playing"
+        },
+        "notificationStrings.streaming": {
+          "note": "impossible: see notificationStrings.playing"
+        },
+        "notificationStrings.screensharing": {
+          "note": "impossible: see notificationStrings.playing"
+        },
+        "notificationStrings.login": {
+          "note": "mapped: words_online (the original's Login is the online message)"
+        },
+        "notificationStrings.custom": {
+          "note": "impossible: custom statuses aren't given on presence. needs-host-API: custom status on presence"
+        },
+        "dates.logDate": {
+          "note": "dropped: the timelog (/friend-notifications) shows the time of day in Yapfast's format"
+        },
+        "amounts.toastTime": "toast_seconds",
+        "amounts.checkInterval": {
+          "note": "not needed: Yapfast sends presence events, nothing polls"
+        }
+      }
+    }
+  }
+}

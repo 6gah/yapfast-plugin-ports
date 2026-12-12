@@ -1,0 +1,14 @@
+# Client Side Block: a menu row hides a person on this screen only (toast + list), /hidden-people names them,
+# the row toggles back, and a disable leaves nothing behind.
+room: general
+steps:
+  - menu: {target: user, of: Marcus, row: "Hide or show this person"}
+  - assert: {ui_contains: "is hidden now", ui_not_contains: "THE 1V4????", decoration_contains: "hide", slot_contains: {settings.page: "Users To Block · 1"}}
+  - command: {name: hidden-people}
+  - assert: {ui_contains: "Hidden:"}
+  - setting: {key: dms, value: false}
+  - menu: {target: user, of: Marcus, row: "Hide or show this person"}
+  - assert: {ui_contains: "shows again"}
+  - command: {name: hidden-people}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

@@ -1,0 +1,15 @@
+[package]
+name = "status-while-active"
+version = "1.0.0"
+description = "Change your status while you are in a call"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true

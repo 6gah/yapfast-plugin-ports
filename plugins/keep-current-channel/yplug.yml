@@ -1,0 +1,25 @@
+# Keep Current Channel: the channel you open is remembered; when the plugin starts again (Yapfast restarted) it opens that
+# channel once, with no click; Open the last channel on start off remembers but opens nothing.
+room: general
+steps:
+  - open: memes
+  - wait: 300
+  - open: general
+  - wait: 300
+  - disable
+  - open: food-pics
+  - wait: 200
+  - assert: {ui_contains: "i see it"}
+  - enable
+  - wait: 1000
+  - assert: {ui_not_contains: "i see it", no_fault: true}
+  - open: memes
+  - wait: 300
+  - disable
+  - open: food-pics
+  - setting: {key: restore, value: false}
+  - enable
+  - wait: 500
+  - assert: {ui_contains: "i see it"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

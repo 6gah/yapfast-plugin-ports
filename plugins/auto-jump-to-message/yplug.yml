@@ -1,0 +1,62 @@
+# Auto Jump To Message: a message you'd be told about in ANOTHER conversation puts up a toast in plain words
+# (Discord's <@id> / <:e:id> / <#id> / <t:..> tags read as words); mentions only by default, every message on request.
+room: general
+steps:
+  - event:
+      envelope:
+        kind: message_create
+        network: discord
+        at: $now
+        room: "discord:1500000000000000100:3103"
+        author: "1400000000000000011"
+        own: false
+        payload:
+          id: "d:1500000000000000901"
+          room: "discord:1500000000000000100:3103"
+          author: {id: "1400000000000000011", name: mvrcus, display_name: Marcus, own: false, bot: false}
+          body: "hey <@1400000000000000001> look <:wave:1500000000000000555> in <#3103> <t:1767225600:R>"
+          body_raw: "hey <@1400000000000000001> look <:wave:1500000000000000555> in <#3103> <t:1767225600:R>"
+          mentions_me: true
+          at: 1796004123369
+          attachments: []
+  - assert: {slot_contains: {toast: "Marcus in #"}, ui_contains: "hey @wren.exe look :wave: in #memes", ui_not_contains: "<@", wire_not_contains: "discord:", no_fault: true}
+  - setting: {key: quiet, value: "0"}
+  - event:
+      envelope:
+        kind: message_create
+        network: discord
+        at: $now
+        room: "discord:1500000000000000100:3103"
+        author: "1400000000000000011"
+        own: false
+        payload:
+          id: "d:1500000000000000902"
+          room: "discord:1500000000000000100:3103"
+          author: {id: "1400000000000000011", name: mvrcus, display_name: Marcus, own: false, bot: false}
+          body: "just chatting"
+          body_raw: "just chatting"
+          mentions_me: false
+          at: 1796004133369
+          attachments: []
+  - assert: {ui_not_contains: "just chatting"}
+  - setting: {key: which, value: all}
+  - event:
+      envelope:
+        kind: message_create
+        network: discord
+        at: $now
+        room: "discord:1500000000000000100:3103"
+        author: "1400000000000000011"
+        own: false
+        payload:
+          id: "d:1500000000000000903"
+          room: "discord:1500000000000000100:3103"
+          author: {id: "1400000000000000011", name: mvrcus, display_name: Marcus, own: false, bot: false}
+          body: "now every message counts"
+          body_raw: "now every message counts"
+          mentions_me: false
+          at: 1796004143369
+          attachments: []
+  - assert: {ui_contains: "now every message counts"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

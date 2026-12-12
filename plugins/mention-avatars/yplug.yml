@@ -1,0 +1,18 @@
+# Mention Avatars: a picture beside each <@id> mention of a row. The picture is tied to the bare snowflake
+# (mention: "1400..."), never a discord:-prefixed id. NOTE: yplug's people.get answers never reach the plugin, so
+# only Discord's default avatar (fallback setting) shows here.
+room: general
+steps:
+  - wait: 800
+  - setting: {key: fallback, value: default}
+  - assert: {decoration_contains: "mention: \\\"1400000000000000001", no_fault: true}
+  - assert: {decoration_contains: "embed/avatars/"}
+  - assert: {decoration_contains: "tooltip: \\\"wren.exe\\\""}
+  - setting: {key: position, value: after}
+  - assert: {decoration_contains: "after: true"}
+  - setting: {key: tooltip, value: false}
+  - assert: {decoration_contains: "mention: \\\"1400000000000000001"}
+  - assert: {decoration_contains: "tooltip: \\\"\\\""}
+  - setting: {key: fallback, value: none}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

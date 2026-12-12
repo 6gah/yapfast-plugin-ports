@@ -1,0 +1,44 @@
+{
+  "original": [
+    {
+      "name": "MessagePeek",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c/src/equicordplugins/messagePeek",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "prism",
+        "justjxke"
+      ],
+      "commit": "8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c"
+    }
+  ],
+  "category": "Appearance",
+  "tags": [
+    "appearance",
+    "dms",
+    "chat"
+  ],
+  "icon": {
+    "symbol": "message-circle",
+    "colour": "#d4559a"
+  },
+  "differs": [
+    "The preview is the plugin's own words under the DM's name (ui.mark_row line), which replace what the person is up to there. The original shows an activity instead of the preview when the last message is over an hour old and the person has one; a plugin can't see a DM's activity, so the preview stays, and the Only for messages from the last choice (any time, hour, day, week, month) leaves older ones to Yapfast's own line. The original's activity icons (BetterActivities) are not drawn.",
+    "The age (5m, 3h, 2d, 4mo, 1y) is a plain badge after the name, refreshed every minute; the original places it at the row's right edge. Group chats get both too. Yapfast has no icon for a GIF, a picture, a file or a sticker beside the preview, so each reads as words: sent a GIF, 2 images, voice message, the sticker's name.",
+    "At start the last message of the first 25 DMs is asked, five at a time three seconds apart as the original does (one message each, from Discord when Yapfast hasn't loaded it), and kept in memory only: a message sent while Yapfast was closed shows after the next one or at the next start. A mention is read as the name the timeline shows. Added: your own messages as You (switch), the lookup switch, the age limit."
+  ],
+  "notes": [],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Equicord": {
+        "hideMuted": "hide_muted"
+      }
+    },
+    "names": {
+      "Equicord": [
+        "MessagePeek"
+      ]
+    }
+  }
+}

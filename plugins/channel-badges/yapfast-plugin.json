@@ -1,0 +1,403 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.channel-badges",
+  "name": "Channel Badges",
+  "version": "1.1.1",
+  "description": "Adds badges to channels in the channel list based on their type: Text, Voice, Category, News, Stage, Forum, Media, threads, plus Locked, NSFW and Rules. Choose which show, what they say and their colours. A port of Equicord's ChannelBadges.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/channel-badges",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {
+    "on": [
+      "startup",
+      "event:room_selected"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "servers.read",
+      "channels.decorate"
+    ]
+  },
+  "settings": [
+    {
+      "key": "one_badge",
+      "type": "bool",
+      "label": "Show only one badge per channel",
+      "description": "Locked, NSFW or Rules first, else the channel's type. Off: all of them (Yapfast draws three badges at most on a row).",
+      "default": false
+    },
+    {
+      "key": "follow_theme",
+      "type": "bool",
+      "label": "Follow the theme's colours",
+      "description": "Badges take the theme's colour for their kind and ignore the colours below. Off uses the colours below, the original's to start with.",
+      "default": false
+    },
+    {
+      "key": "badge_look",
+      "type": "select",
+      "label": "Badges look like",
+      "description": "The original draws solid pills.",
+      "default": "solid",
+      "options": [
+        {
+          "value": "solid",
+          "label": "Solid pill"
+        },
+        {
+          "value": "tint",
+          "label": "Tinted"
+        },
+        {
+          "value": "plain",
+          "label": "Plain words"
+        }
+      ]
+    },
+    {
+      "key": "show_tooltip",
+      "type": "bool",
+      "label": "Name each badge in the row's tooltip",
+      "description": "\"This channel is locked.\", \"This channel is marked as NSFW.\", \"This channel is the server rules channel.\"",
+      "default": true
+    },
+    {
+      "key": "show_text",
+      "type": "bool",
+      "label": "Show Text badge",
+      "default": true
+    },
+    {
+      "key": "show_voice",
+      "type": "bool",
+      "label": "Show Voice badge",
+      "default": true
+    },
+    {
+      "key": "show_category",
+      "type": "bool",
+      "label": "Show Category badge",
+      "default": true
+    },
+    {
+      "key": "show_announcement",
+      "type": "bool",
+      "label": "Show Announcement badge",
+      "default": true
+    },
+    {
+      "key": "show_announcement_thread",
+      "type": "bool",
+      "label": "Show Announcement Thread badge",
+      "default": true
+    },
+    {
+      "key": "show_public_thread",
+      "type": "bool",
+      "label": "Show Public Thread badge",
+      "default": true
+    },
+    {
+      "key": "show_private_thread",
+      "type": "bool",
+      "label": "Show Private Thread badge",
+      "default": true
+    },
+    {
+      "key": "show_stage",
+      "type": "bool",
+      "label": "Show Stage badge",
+      "default": true
+    },
+    {
+      "key": "show_directory",
+      "type": "bool",
+      "label": "Show Directory badge",
+      "default": true
+    },
+    {
+      "key": "show_forum",
+      "type": "bool",
+      "label": "Show Forum badge",
+      "default": true
+    },
+    {
+      "key": "show_media",
+      "type": "bool",
+      "label": "Show Media badge",
+      "default": true
+    },
+    {
+      "key": "show_nsfw",
+      "type": "bool",
+      "label": "Show NSFW badge",
+      "default": true
+    },
+    {
+      "key": "show_locked",
+      "type": "bool",
+      "label": "Show Locked badge",
+      "default": true
+    },
+    {
+      "key": "show_rules",
+      "type": "bool",
+      "label": "Show Rules badge",
+      "default": true
+    },
+    {
+      "key": "show_unknown",
+      "type": "bool",
+      "label": "Show Unknown badge",
+      "default": true
+    },
+    {
+      "key": "label_text",
+      "type": "string",
+      "label": "Text badge label",
+      "default": "Text",
+      "max_length": 16
+    },
+    {
+      "key": "label_voice",
+      "type": "string",
+      "label": "Voice badge label",
+      "default": "Voice",
+      "max_length": 16
+    },
+    {
+      "key": "label_category",
+      "type": "string",
+      "label": "Category badge label",
+      "default": "Category",
+      "max_length": 16
+    },
+    {
+      "key": "label_announcement",
+      "type": "string",
+      "label": "Announcement badge label",
+      "default": "News",
+      "max_length": 16
+    },
+    {
+      "key": "label_announcement_thread",
+      "type": "string",
+      "label": "Announcement Thread badge label",
+      "default": "News Thread",
+      "max_length": 16
+    },
+    {
+      "key": "label_public_thread",
+      "type": "string",
+      "label": "Public Thread badge label",
+      "default": "Thread",
+      "max_length": 16
+    },
+    {
+      "key": "label_private_thread",
+      "type": "string",
+      "label": "Private Thread badge label",
+      "default": "Private Thread",
+      "max_length": 16
+    },
+    {
+      "key": "label_stage",
+      "type": "string",
+      "label": "Stage badge label",
+      "default": "Stage",
+      "max_length": 16
+    },
+    {
+      "key": "label_directory",
+      "type": "string",
+      "label": "Directory badge label",
+      "default": "Directory",
+      "max_length": 16
+    },
+    {
+      "key": "label_forum",
+      "type": "string",
+      "label": "Forum badge label",
+      "default": "Forum",
+      "max_length": 16
+    },
+    {
+      "key": "label_media",
+      "type": "string",
+      "label": "Media badge label",
+      "default": "Media",
+      "max_length": 16
+    },
+    {
+      "key": "label_nsfw",
+      "type": "string",
+      "label": "NSFW badge label",
+      "default": "NSFW",
+      "max_length": 16
+    },
+    {
+      "key": "label_locked",
+      "type": "string",
+      "label": "Locked badge label",
+      "default": "Locked",
+      "max_length": 16
+    },
+    {
+      "key": "label_rules",
+      "type": "string",
+      "label": "Rules badge label",
+      "default": "Rules",
+      "max_length": 16
+    },
+    {
+      "key": "label_unknown",
+      "type": "string",
+      "label": "Unknown badge label",
+      "default": "Unknown",
+      "max_length": 16
+    },
+    {
+      "key": "colour_text",
+      "type": "string",
+      "label": "Text badge colour",
+      "description": "A hex colour such as #5865f2: the original's colour for it to start with. Empty takes the theme's colour for it.",
+      "placeholder": "#5865f2",
+      "max_length": 7,
+      "default": "#5865f2"
+    },
+    {
+      "key": "colour_voice",
+      "type": "string",
+      "label": "Voice badge colour",
+      "placeholder": "#5865f2",
+      "max_length": 7,
+      "default": "#3ba55d",
+      "description": "A hex colour such as #5865f2: the original's colour for it to start with. Empty takes the theme's colour for it."
+    },
+    {
+      "key": "colour_category",
+      "type": "string",
+      "label": "Category badge colour",
+      "placeholder": "#5865f2",
+      "max_length": 7,
+      "default": "#4f545c",
+      "description": "A hex colour such as #5865f2: the original's colour for it to start with. Empty takes the theme's colour for it."
+    },
+    {
+      "key": "colour_announcement",
+      "type": "string",
+      "label": "Announcement badge colour",
+      "placeholder": "#5865f2",
+      "max_length": 7,
+      "default": "#faa61a",
+      "description": "A hex colour such as #5865f2: the original's colour for it to start with. Empty takes the theme's colour for it."
+    },
+    {
+      "key": "colour_announcement_thread",
+      "type": "string",
+      "label": "Announcement Thread badge colour",
+      "placeholder": "#5865f2",
+      "max_length": 7,
+      "default": "#7289da",
+      "description": "A hex colour such as #5865f2: the original's colour for it to start with. Empty takes the theme's colour for it."
+    },
+    {
+      "key": "colour_public_thread",
+      "type": "string",
+      "label": "Public Thread badge colour",
+      "placeholder": "#5865f2",
+      "max_length": 7,
+      "default": "#7289da",
+      "description": "A hex colour such as #5865f2: the original's colour for it to start with. Empty takes the theme's colour for it."
+    },
+    {
+      "key": "colour_private_thread",
+      "type": "string",
+      "label": "Private Thread badge colour",
+      "placeholder": "#5865f2",
+      "max_length": 7,
+      "default": "#7289da",
+      "description": "A hex colour such as #5865f2: the original's colour for it to start with. Empty takes the theme's colour for it."
+    },
+    {
+      "key": "colour_stage",
+      "type": "string",
+      "label": "Stage badge colour",
+      "placeholder": "#5865f2",
+      "max_length": 7,
+      "default": "#5865f2",
+      "description": "A hex colour such as #5865f2: the original's colour for it to start with. Empty takes the theme's colour for it."
+    },
+    {
+      "key": "colour_directory",
+      "type": "string",
+      "label": "Directory badge colour",
+      "placeholder": "#5865f2",
+      "max_length": 7,
+      "default": "#faa61a",
+      "description": "A hex colour such as #5865f2: the original's colour for it to start with. Empty takes the theme's colour for it."
+    },
+    {
+      "key": "colour_forum",
+      "type": "string",
+      "label": "Forum badge colour",
+      "placeholder": "#5865f2",
+      "max_length": 7,
+      "default": "#5865f2",
+      "description": "A hex colour such as #5865f2: the original's colour for it to start with. Empty takes the theme's colour for it."
+    },
+    {
+      "key": "colour_media",
+      "type": "string",
+      "label": "Media badge colour",
+      "placeholder": "#5865f2",
+      "max_length": 7,
+      "default": "#5865f2",
+      "description": "A hex colour such as #5865f2: the original's colour for it to start with. Empty takes the theme's colour for it."
+    },
+    {
+      "key": "colour_nsfw",
+      "type": "string",
+      "label": "NSFW badge colour",
+      "placeholder": "#5865f2",
+      "max_length": 7,
+      "default": "#e91e63",
+      "description": "A hex colour such as #5865f2: the original's colour for it to start with. Empty takes the theme's colour for it."
+    },
+    {
+      "key": "colour_locked",
+      "type": "string",
+      "label": "Locked badge colour",
+      "placeholder": "#5865f2",
+      "max_length": 7,
+      "default": "#b9bbbe",
+      "description": "A hex colour such as #5865f2: the original's colour for it to start with. Empty takes the theme's colour for it."
+    },
+    {
+      "key": "colour_rules",
+      "type": "string",
+      "label": "Rules badge colour",
+      "placeholder": "#5865f2",
+      "max_length": 7,
+      "default": "#5865f2",
+      "description": "A hex colour such as #5865f2: the original's colour for it to start with. Empty takes the theme's colour for it."
+    },
+    {
+      "key": "colour_unknown",
+      "type": "string",
+      "label": "Unknown badge colour",
+      "placeholder": "#5865f2",
+      "max_length": 7,
+      "default": "#747f8d",
+      "description": "A hex colour such as #5865f2: the original's colour for it to start with. Empty takes the theme's colour for it."
+    }
+  ],
+  "limits": {
+    "memory_pages": 96
+  }
+}

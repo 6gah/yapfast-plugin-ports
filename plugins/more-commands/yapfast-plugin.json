@@ -1,0 +1,332 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.more-commands",
+  "name": "More Commands",
+  "version": "1.0.0",
+  "description": "Slash commands for dice, coins, choices, a magic 8-ball, random numbers, cat and dog pictures, text transforms, mock, uwu, Morse code, script letters, kaomoji faces, word counts and the time. A port of Equicord's MoreCommands.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/more-commands",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 48
+  },
+  "activation": {
+    "on": [
+      "command"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "messages.intercept",
+      "messages.send",
+      "network"
+    ],
+    "network": [
+      "api.thecatapi.com",
+      "api.thedogapi.com"
+    ]
+  },
+  "commands": [
+    {
+      "name": "choose",
+      "description": "Pick one of several options at random",
+      "options": [
+        {
+          "name": "choices",
+          "type": "string",
+          "required": true,
+          "description": "Options separated by commas"
+        }
+      ]
+    },
+    {
+      "name": "rolldice",
+      "description": "Roll one or more dice",
+      "options": [
+        {
+          "name": "sides",
+          "type": "integer",
+          "description": "Sides on each die, 6 if left out"
+        },
+        {
+          "name": "count",
+          "type": "integer",
+          "description": "How many dice, 1 if left out"
+        }
+      ]
+    },
+    {
+      "name": "flipcoin",
+      "description": "Flip a coin"
+    },
+    {
+      "name": "ask",
+      "description": "Ask a yes or no question and get an answer",
+      "options": [
+        {
+          "name": "question",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "randomanimal",
+      "description": "Send a random animal picture",
+      "options": [
+        {
+          "name": "animal",
+          "type": "choice",
+          "required": true,
+          "choices": [
+            "cat",
+            "dog"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "randomnumber",
+      "description": "A random whole number between two values",
+      "options": [
+        {
+          "name": "min",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "max",
+          "type": "integer",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "transform",
+      "description": "Change the case of some text, repeat it or reverse it",
+      "options": [
+        {
+          "name": "text",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "how",
+          "type": "choice",
+          "description": "What to do to it",
+          "choices": [
+            "lowercase",
+            "uppercase",
+            "reverse",
+            "spongebob",
+            "same"
+          ]
+        },
+        {
+          "name": "repeat",
+          "type": "integer",
+          "description": "How many times to say it"
+        }
+      ]
+    },
+    {
+      "name": "wordcount",
+      "description": "Count the words and letters in some text",
+      "options": [
+        {
+          "name": "text",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "gettime",
+      "description": "What time it is in UTC",
+      "options": [
+        {
+          "name": "hours",
+          "type": "integer",
+          "description": "Hours from UTC to show it in"
+        }
+      ]
+    },
+    {
+      "name": "ping",
+      "description": "Answers Pong!, only to you"
+    },
+    {
+      "name": "echo",
+      "description": "Shows a line only to you",
+      "options": [
+        {
+          "name": "message",
+          "type": "string",
+          "required": false,
+          "description": "What to show"
+        }
+      ]
+    },
+    {
+      "name": "lenny",
+      "description": "Sends a message with a lenny face",
+      "options": [
+        {
+          "name": "message",
+          "type": "string",
+          "required": false,
+          "description": "Said before the face"
+        }
+      ]
+    },
+    {
+      "name": "mock",
+      "description": "Sends text in mOcKiNg case",
+      "options": [
+        {
+          "name": "message",
+          "type": "string",
+          "required": true,
+          "description": "The text to mock"
+        }
+      ]
+    },
+    {
+      "name": "slap",
+      "description": "Slaps someone or something with a large trout",
+      "options": [
+        {
+          "name": "victim",
+          "type": "string",
+          "required": true,
+          "description": "Who or what to slap"
+        }
+      ]
+    },
+    {
+      "name": "freaky",
+      "description": "Sends text in flowing script letters",
+      "options": [
+        {
+          "name": "message",
+          "type": "string",
+          "required": false,
+          "description": "The text, freaky when empty"
+        }
+      ]
+    },
+    {
+      "name": "morse",
+      "description": "Turns text into Morse code, or Morse code back into text",
+      "options": [
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "description": "Text, or dots and dashes with / between words"
+        }
+      ]
+    },
+    {
+      "name": "uwuify",
+      "description": "Sends text the uwu way",
+      "options": [
+        {
+          "name": "message",
+          "type": "string",
+          "required": true,
+          "description": "The text to uwuify"
+        }
+      ]
+    },
+    {
+      "name": "face",
+      "description": "Sends a kaomoji face",
+      "options": [
+        {
+          "name": "face",
+          "type": "string",
+          "required": true,
+          "description": "Which face",
+          "choices": [
+            "dissatisfaction",
+            "smug",
+            "happy",
+            "crying",
+            "angry",
+            "anger",
+            "joy",
+            "blush",
+            "confused",
+            "sleeping",
+            "laughing",
+            "giving",
+            "peace",
+            "ending",
+            "uwu",
+            "comfy",
+            "lovehappy",
+            "loveee",
+            "give",
+            "lovegive",
+            "music",
+            "stars",
+            "lovegiving",
+            "lenny"
+          ]
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "required": false,
+          "description": "Said before the face"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "key": "freaky_ending",
+      "type": "bool",
+      "label": "Add Freaky Ending",
+      "description": "Add 👅 or ❤️ at the end",
+      "default": false
+    },
+    {
+      "key": "uwu_every",
+      "type": "bool",
+      "label": "Uwu Every Message",
+      "description": "Make every single message uwuified (messages with code blocks are left alone)",
+      "default": false
+    },
+    {
+      "key": "send",
+      "type": "bool",
+      "label": "Send Answers",
+      "description": "Send the answer to the conversation. Off shows it only to you.",
+      "default": true
+    },
+    {
+      "key": "ball",
+      "type": "list",
+      "label": "Ask answers",
+      "description": "Answers for /ask: one is picked at random.",
+      "max_rows": 256,
+      "fields": [{ "key": "answer", "type": "string", "label": "Answer", "max_length": 256, "placeholder": "Ask again later." }],
+      "default": [
+        { "answer": "Yes." },
+        { "answer": "No." },
+        { "answer": "Maybe." },
+        { "answer": "Definitely." },
+        { "answer": "Not a chance." },
+        { "answer": "Ask again later." },
+        { "answer": "It looks that way." },
+        { "answer": "Doubtful." }
+      ]
+    }
+  ]
+}

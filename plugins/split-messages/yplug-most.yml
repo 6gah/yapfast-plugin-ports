@@ -1,0 +1,13 @@
+# Split Messages: "most parts" 2 with "drop": only the first two parts are sent.
+room: general
+steps:
+  - setting: {key: limit, value: 100}
+  - setting: {key: delay, value: 0.5}
+  - setting: {key: split_at, value: words}
+  - setting: {key: most, value: 2}
+  - setting: {key: over_most, value: drop}
+  - send: "alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima mike november oscar papa quebec romeo sierra tango uniform victor whiskey xray yankee zulu alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima mike november oscar papa quebec romeo sierra tango uniform victor whiskey xray yankee zulu"
+  - wait: 3000
+  - assert: {wire_count: 2, no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

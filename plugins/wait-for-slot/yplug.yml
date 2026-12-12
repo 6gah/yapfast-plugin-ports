@@ -1,0 +1,27 @@
+# Wait For Slot: Join queue on a voice channel that isn't full says so; with Queue for any channel it queues you; when someone leaves that channel a notice offers the spot, Join
+# asks Yapfast to join it; someone leaving another channel says nothing; choosing the row again leaves the queue.
+room: general
+net: {"https://raw.githubusercontent.com/Equicord/Equibored/main/sounds/waitForSlot/": {status: 200, body: "RIFF\x28\x00\x00\x00WAVEfmt \x10\x00\x00\x00\x01\x00\x01\x00\x00\x10\x00\x00\x00\x20\x00\x00\x02\x00\x10\x00data\x04\x00\x00\x00\x01\x00\x02\x00"}}
+steps:
+  - menu: {target: channel, of: Lounge, row: "Join queue"}
+  - wait: 300
+  - assert: {ui_contains: "Lounge isn't full (5 in, no limit)"}
+  - setting: {key: queue_any, value: true}
+  - menu: {target: channel, of: Lounge, row: "Join queue"}
+  - wait: 300
+  - assert: {ui_contains: "Waiting for a spot in Lounge"}
+  - event: {kind: voice_leave, payload: {person: "$person:Marcus", room: "$room:Gaming"}}
+  - wait: 400
+  - assert: {ui_not_contains: "A spot may have opened"}
+  - event: {kind: voice_leave, payload: {person: "$person:Marcus", room: "$room:Lounge"}}
+  - wait: 400
+  - assert: {ui_contains: "A spot may have opened in Lounge"}
+  - click: "Join"
+  - wait: 500
+  - assert: {ui_not_contains: "Couldn't join", no_fault: true}
+  - menu: {target: channel, of: Lounge, row: "Join queue"}
+  - menu: {target: channel, of: Lounge, row: "Join queue"}
+  - wait: 300
+  - assert: {ui_contains: "Left the queue"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

@@ -1,0 +1,19 @@
+# Text Replace (THIN): the rules are a list setting and yplug can't fill a list (no list-row edit; a list set
+# from the step is ignored), so no rule applies here: yplug needs a list-row `setting`. What is driven: a send with
+# no rule goes out as typed (a typed "@Name" untouched, host wiring intact), the switches, and /replace-test
+# reporting that no rule changes the text. The rule logic (rules chain, code/links kept, a rule on "@everyone"
+# still applying while raw <@id>, :emoji: and @Name stay) is in the crate's unit tests.
+room: general
+steps:
+  - wait: 300
+  - send: "teh plain text stays"
+  - assert: {wire_contains: "teh plain text stays", wire_not_contains: "discord:"}
+  - setting: {key: skip_code, value: false}
+  - setting: {key: skip_links, value: false}
+  - setting: {key: skip_dms, value: true}
+  - setting: {key: edits, value: false}
+  - command: {name: replace-test, options: {text: "no rule for this text"}}
+  - wait: 400
+  - assert: {no_fault: true, ui_added_contains: "No rule changes that"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

@@ -1,0 +1,22 @@
+# Follow Voice User: the menu row follows a friend (and says so), a second choice stops; when the followed friend
+# comes into a call a toast offers Join (the click that voice.join needs), leaving needs nothing; settings run.
+room: general
+discord_answers: {"Relations": [{id: "1400000000000000011", name: "Marcus"}]}
+steps:
+  - wait: 500
+  - menu: {target: user, of: Marcus, row: "Follow User"}
+  - assert: {ui_contains: "Following", no_fault: true}
+  - setting: {key: only_when_in_voice, value: false}
+  - wait: 6500
+  - event: {kind: voice_join, payload: {person: "$person:Marcus", name: "Marcus", room: "$room:Lounge"}}
+  - wait: 400
+  - assert: {ui_contains: "moved to Lounge"}
+  - click: "Join"
+  - wait: 400
+  - assert: {ui_not_contains: "Couldn't join", no_fault: true}
+  - setting: {key: leave_when_user_leaves, value: true}
+  - event: {kind: voice_leave, payload: {person: "$person:Marcus", room: "$room"}}
+  - menu: {target: user, of: Marcus, row: "Follow User"}
+  - assert: {ui_contains: "Stopped following"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

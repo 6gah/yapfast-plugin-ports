@@ -1,0 +1,19 @@
+# Quick Reply: keybinds step a reply / an edit through the open room. THIN: yplug can't bind or
+# press a plugin keybind (no step for it; `key:` only reaches the window), so the stepping itself
+# (blocked skip, room open before start) is covered only by harness/tests/quick_reply_function.rs.
+# This keeps the plugin fed live messages and every setting flipped, and checks it stays healthy.
+# yplug needs: a `keybind: {action: reply_up}` step.
+room: general
+steps:
+  - wait: 300
+  - event: {kind: message_create, author: Marcus, body: "first live message"}
+  - event: {kind: message_create, author: Bob, body: "second live message"}
+  - event: {kind: message_update, of: last-other, body: "second, edited"}
+  - setting: {key: ignore_blocked, value: false}
+  - setting: {key: ignore_bots, value: true}
+  - setting: {key: reply_own, value: false}
+  - setting: {key: at_end, value: wrap}
+  - event: {kind: message_delete, of: last-other}
+  - assert: {no_fault: true, wire_count: 0}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

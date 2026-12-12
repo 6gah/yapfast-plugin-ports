@@ -1,0 +1,18 @@
+# Status While Active: joining a voice channel sets the chosen status (DND), leaving puts back the one you had
+# (kept in storage); the chosen status is a setting. The sandbox account stays "online" (the recorder changes
+# nothing), so putting "online" back is a no-op the host drops and not on the wire: the proof that the leave
+# cleared the kept status is that the NEXT call sets the new status again (a kept one would block it).
+room: general
+steps:
+  - wait: 300
+  - event: {kind: voice_state, payload: {room: "$room"}}
+  - wait: 500
+  - assert: {wire_contains: "dnd", no_fault: true}
+  - event: {kind: voice_state, payload: {}}
+  - wait: 500
+  - setting: {key: status, value: idle}
+  - event: {kind: voice_state, payload: {room: "$room"}}
+  - wait: 500
+  - assert: {wire_contains: "idle"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

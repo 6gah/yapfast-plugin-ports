@@ -1,0 +1,26 @@
+# Friends Page Sort: starts and reads the friends and servers lists, the user menu rows (Favorite friend, Hide from friends
+# list) answer without a fault (yplug's stubbed lists never reach the plugin, so the toast says the person isn't a friend; the
+# marks, sorts and badges are covered by the harness tests), every setting is changed and the plugin runs on.
+room: general
+steps:
+  - assert: {ask_contains: "Relations"}
+  - menu: {target: user, of: Marcus, row: Favorite friend}
+  - wait: 300
+  - assert: {ui_added_contains: "aren't on your friends list", no_fault: true}
+  - menu: {target: user, of: Marcus, row: Hide from friends list}
+  - wait: 300
+  - assert: {ui_added_contains: "aren't on your friends list", no_fault: true}
+  - setting: {key: sort_by, value: status}
+  - setting: {key: sort_by, value: since}
+  - setting: {key: sort_by, value: mutual_servers}
+  - setting: {key: sort_reverse, value: true}
+  - setting: {key: add_relationship_date, value: false}
+  - setting: {key: date_style, value: length}
+  - setting: {key: add_mutual_guild, value: true}
+  - setting: {key: lookup_seconds, value: 5}
+  - wait: 300
+  - assert: {no_fault: true}
+  - setting: {key: add_hidden_category, value: false}
+  - setting: {key: add_favorized_category, value: false}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

@@ -1,0 +1,116 @@
+{
+  "original": [
+    {
+      "name": "UserVoiceShow",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/userVoiceShow",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Nuckyz",
+        "LordElias"
+      ]
+    },
+    {
+      "name": "UserVoiceShow",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/plugins/userVoiceShow",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Nuckyz",
+        "LordElias",
+        "omaw"
+      ]
+    },
+    {
+      "name": "VoiceActivity",
+      "mod": "BetterDiscord",
+      "url": "https://betterdiscord.app/plugin/VoiceActivity",
+      "license": "see the original",
+      "authors": [
+        "Neodymium"
+      ]
+    },
+    {
+      "name": "Time in voice (Yapfast)",
+      "mod": "Yapfast",
+      "url": "https://github.com/yapfast/yapfast/pull/324",
+      "license": "see the pull request",
+      "authors": [
+        "6gah"
+      ]
+    }
+  ],
+  "category": "Voice",
+  "tags": [
+    "voice",
+    "member list",
+    "profile",
+    "time"
+  ],
+  "icon": {
+    "symbol": "headphones",
+    "colour": "#2fa66a"
+  },
+  "differs": [
+    "LIVE after a name in chat is accent, not the red it has in the member list: author badges can't take Yapfast's red (needs-host-API: danger tone on author badges).",
+    "Yapfast already shows where someone is in voice on a DM's row and on the friends list (the channel they're in, a click goes to it), on Active Now (In a Voice Channel) and on the server list (a speaker on the server and its tooltip), so this port draws nothing on the DM list, the friends list or the server list. It adds only what Yapfast lacks: the icon beside names in the member list and after authors' names in chat, with the mute, deafen, camera and LIVE state, and a profile section with the channel, the server and who else is there. Yapfast's own DM and friends marks cover people in servers' voice channels only, so DM and group calls are still shown by this port in the member list, chat and profile of the conversation.",
+    "The original's speaker sits beside a name in the member list, after the author's name in chat and in the profile popout. Yapfast draws a plugin's icon there as one of its own marks (an icon, optionally with the channel's name), saying which plugin put it there on hover; the member list's mark has no tooltip, so Words beside the icon can add the channel's name there, and a message's mark carries the tooltip (server and channel, what they are doing, who else is there).",
+    "The profile popout's icon beside the name and BetterDiscord's profile section are one section on the profile: In a Voice Channel, the channel with the status icon, the server, what they are doing, who else is there (Others named on the profile), and View Channel / View Call. Vencord's double click to join and BetterDiscord's Join Channel / Join With Video need needs-host-API: voice.join (a plugin can't join a voice channel); the section and the user menu's Go to their voice channel open the channel's conversation instead.",
+    "Vencord's tooltip with the other members' avatars is text on the profile section and the message tooltip: Yapfast gives a plugin only names for the people in a channel, never their pictures.",
+    "BetterDiscord's DM Icons, Friends List Icons and Server Icons are not here: Yapfast draws its own marks on those lists (see above), and a plugin has no slot there anyway. A DM or group call shows on the profile, in chat and in the member list of the conversation (DM and group calls).",
+    "Yapfast has no event for someone else joining or leaving a voice channel, so the sidebar's voice lists are read again every 20 seconds (How often to look: 10 seconds to 2 minutes), when you join or leave a call and when you open another conversation; an icon can be that late.",
+    "Locked channels (Vencord shows a lock for a channel you can't connect to and hides ones you can't see unless ShowHiddenChannels is on) are not told apart: the sidebar lists only channels you can see and gives no connect permission, so every listed channel shows the speaker. BetterDiscord's Stage channel header and the group call's name are the conversation's name.",
+    "BetterDiscord's LIVE text, status icons (muted, deafened, camera, server muted or deafened), current channel colour and Ignore menus are here: LIVE, Show status icons (a camera is the eye icon, a server's mute or deafen is yellow), Current channel colour (green by default, the colour is yours to choose), and Ignore in User Voice Show on a voice channel's and a server's menu. Ignore is a list of servers and channels picked by name that can also be an Only in these list.",
+    "Yapfast's rooms.list answers at most 200 rooms, in the sidebar's order, so in an account with more rooms the voice channels of later servers are never seen and their people get no icon (needs-host-API: rooms.list { server } filter or offset, or a voice.channels call).",
+    "Ignore in User Voice Show shows on voice channels' menus only, as BetterDiscord's does (the menu's voice test, host-r19).",
+    "Added: Words beside the icon, Icon colour, Icon style (plain, faint ground or solid), Your own icon, DM and group calls, Others named on the profile, and How often to look.",
+    "Time in voice is not in Vencord, Equicord or BetterDiscord: it follows Yapfast's own time in voice (\"In voice for 12m\", worded like Yapfast's own call lengths: <1m, 42m, 1h 05m, 2d 3h). The PR makes the time inside Yapfast, from the gateway's voice-state events: a person who arrives in a channel gets a join time, one who only changes state keeps it, and those already there when the session started have none; it shows as a tooltip on the people under a voice channel in the sidebar. A plugin can show it on the profile section (In voice for 12m), in the tooltip of the icon after an author's name and, if asked, after the icon in the member list; it cannot draw on the sidebar's voice rows (needs-host-API: a sidebar voice-row slot or tooltip).",
+    "'Since the plugin first saw them' differs from the PR: Discord sends no join time and rooms.list's voice entries (id, name, own, muted, deafened, server_muted, speaking, streaming, video, avatar) carry none, so the plugin compares each read of the sidebar with the one before. Someone new in a channel (or in a different one) has arrived as of that read, which is up to How often to look (default 20 s) later than they really did; anyone already there at the plugin's first look has no time, as in the PR, unless Count people who were already there says 'at least' from that first look. Plugin restarts, a failed read showing nobody, and joins and leaves between two reads lose or blur the time (the PR sees every event). needs-host-API: a join/leave event for other people's voice channels, or a joined_ms on rooms.list's voice entries (what would make the time exact and need no polling).",
+    "Time in voice adds no calls: it uses the sidebar reads the plugin already makes, plus the app's clock once a read, and draws the surfaces again once a minute while a time is shown (one redecorate a minute at most). Settings added: Time in voice, Time on the profile, Time in the message tooltip, Time in the member list (off), Time format (12m / 12 minutes / 0:12) and Count people who were already there.",
+    "Ignore options on menus starts off like VoiceActivity's Ignore setting."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Vencord": {
+        "showInUserProfileModal": "profile",
+        "showInMemberList": "members",
+        "showInMessages": "messages"
+      },
+      "Equicord": "Vencord",
+      "BetterDiscord": {
+        "settings.showMemberListIcons": "members",
+        "settings.currentChannelColor": "current_channel_colour",
+        "settings.showStatusIcons": "status_icons",
+        "settings.currentUserIcon": "own",
+        "showDMListIcons": {
+          "note": "built in: Yapfast marks a DM's row with the voice channel its person is in"
+        },
+        "showPeopleListIcons": {
+          "note": "built in: Yapfast marks the friends list the same way"
+        },
+        "ignoreEnabled": "ignore_menus",
+        "showMemberListIcons": {
+          "to": "members",
+          "accept": "VoiceActivity's defaults live in code; on, as Vencord's"
+        },
+        "currentChannelColor": {
+          "to": "current_channel_colour",
+          "accept": "code-built default (true at VoiceActivity.plugin.js:490)"
+        },
+        "showStatusIcons": {
+          "to": "status_icons",
+          "accept": "code-built default"
+        },
+        "showSelf": {
+          "to": "own",
+          "accept": "code-built default"
+        },
+        "currentUserIcon": {
+          "to": "own",
+          "accept": "on here as Vencord shows your own voice state too"
+        }
+      }
+    }
+  }
+}

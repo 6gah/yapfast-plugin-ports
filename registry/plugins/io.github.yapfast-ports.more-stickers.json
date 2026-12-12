@@ -1,0 +1,55 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.more-stickers",
+  "name": "More Stickers",
+  "version": "1.0.0",
+  "description": "A tab of its own in the emoji and sticker picker with sticker and emoji packs from LINE, added by their store link, and packs from MoreStickers files: search, recently used and favourites, and a pick sends the sticker as a picture, or its link. Heads up: the packs and pictures come from LINE's servers, which see your address. A port of Equicord's MoreStickers.",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/more-stickers",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "ee752ae3bbe710ab333aa98d7fd07742288500befbd0758227cd4faf6b27038b",
+  "category": "Chat",
+  "tags": [
+    "stickers",
+    "picker",
+    "line"
+  ],
+  "ported_from": [
+    {
+      "mod": "Equicord",
+      "name": "MoreStickers",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/moreStickers.desktop"
+    }
+  ],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.more-stickers.webp",
+  "permissions": {
+    "capabilities": [
+      "network",
+      "images.web",
+      "messages.send",
+      "messages.attach",
+      "storage",
+      "files.save",
+      "files.open"
+    ],
+    "network": [
+      "store.line.me",
+      "stickershop.line-scdn.net"
+    ]
+  },
+  "import": {
+    "settings": {
+      "Equicord": {
+        "promptToUpload": {
+          "note": "dropped: when_picked (send, link or insert) decides without a prompt"
+        }
+      }
+    }
+  }
+}

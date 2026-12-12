@@ -1,0 +1,38 @@
+# Message Click Actions (room #general): a REAL click on a message (the timeline's own click, a gesture) does what the
+# settings map it to. The first steps are what a person does on a fresh install, nothing set: a real double click
+# (two presses and releases on the message's own text, which takes the press for a selection) replies to another's
+# message. (Editing your own is the same click on your message, which the fixture keeps above the fold, so the
+# harness tests cover which rule picks it.) Held keys are not in the sandbox, so the single clicks below are mapped to plain
+# clicks; the harness tests cover the keys. A plain click with a double-click rule on the same keys waits, then acts.
+room: general
+steps:
+  - doubleclick: "THE 1V4????"
+  - assert: {no_fault: true, ui_contains: "Replying to Marcus"}
+  - send: "this goes as the reply the double click started"
+  - assert: {no_fault: true, ui_not_contains: "Replying to"}
+  # nothing is mapped to a plain click by default
+  - click: "THE 1V4????"
+  - wait: 700
+  - assert: {no_fault: true, ui_not_contains: "Replying to"}
+  - setting: {key: single_click_others_modifier, value: none}
+  - setting: {key: single_click_others_action, value: copy_link}
+  # the double-click reply shares the keys, so the click waits for a second one, then goes
+  - click: "THE 1V4????"
+  - assert: {no_fault: true}
+  - wait: 700
+  - assert: {clipboard_contains: "https://discord.com/channels/"}
+  - setting: {key: double_click_others_action, value: none}
+  - setting: {key: single_click_others_action, value: reply}
+  - click: "THE 1V4????"
+  - assert: {no_fault: true, ui_contains: "Replying to"}
+  - setting: {key: single_click_others_action, value: quote}
+  - click: "THE 1V4????"
+  - assert: {no_fault: true, draft_contains: "> THE 1V4????"}
+  - setting: {key: single_click_others_action, value: copy_text}
+  - click: "THE 1V4????"
+  - assert: {no_fault: true, clipboard_contains: "THE 1V4????"}
+  - setting: {key: single_click_others_action, value: delete}
+  - assert: {no_fault: true, slot_contains: {settings.page: "no question and no undo"}}
+  - setting: {key: single_click_others_action, value: none}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

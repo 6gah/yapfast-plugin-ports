@@ -1,0 +1,31 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.in-role",
+  "name": "In Role",
+  "version": "1.0.0",
+  "description": "See who has a role: right-click a role on a profile, a server's icon or a message that mentions roles, or type /inrole. Pick any of the server's roles from a list, search the people, and copy their names, mentions or IDs or mention them in your message. It lists who the open member list holds, which in a large server is the part Discord has sent. A port of Equicord's InRole and ClickableRoles and BetterDiscord's RoleMembers.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/in-role",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 64 },
+  "activation": { "on": ["menu", "command"] },
+  "permissions": { "capabilities": ["servers.read", "people.read", "messages.read", "clipboard.write"] },
+  "menus": [
+    { "target": "role", "icon": "users", "label": "View members in role", "action": "members" },
+    { "target": "server", "icon": "users", "label": "Role members", "action": "server" },
+    { "target": "message", "icon": "users", "label": "View members in role", "action": "message" }
+  ],
+  "commands": [
+    { "name": "inrole", "description": "Know who is in a role",
+      "options": [{ "name": "role", "type": "string", "description": "The role: its name, @mention or ID, or leave it out to pick from a list" }] }
+  ],
+  "settings": [
+    { "key": "counts", "type": "bool", "label": "Show Member Counts", "description": "Shows how many members have each role in the role list. Counted from the open member list.", "default": false },
+    { "key": "sort", "type": "select", "label": "List members", "default": "list",
+      "options": [{ "value": "list", "label": "As the member list orders them" }, { "value": "name", "label": "By name" }] },
+    { "key": "bots", "type": "bool", "label": "Include bots", "default": true },
+    { "key": "offline", "type": "bool", "label": "Include people who are offline", "default": true }
+  ]
+}

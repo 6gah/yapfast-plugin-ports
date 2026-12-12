@@ -1,0 +1,16 @@
+[package]
+name = "ignore-activities"
+version = "1.0.0"
+description = "Ignore activities from showing up on your status ONLY. You can configure which…"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true
+serde = { version = "1", features = ["derive"] }

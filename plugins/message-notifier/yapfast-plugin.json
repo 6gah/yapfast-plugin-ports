@@ -1,0 +1,70 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.message-notifier",
+  "name": "Message Notifier",
+  "version": "1.0.0",
+  "description": "Get toasts for when chosen users send a message, anywhere Yapfast sees it except the channel on screen; click one to jump there. Choose people by ID or from their menu. A port of Equicord's MessageNotifier. Similar: Keyword Notify, Hop On, Toast Notifications. This one goes by who wrote; Keyword Notify goes by words and Hop On by a pattern that opens a link.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/message-notifier",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 64
+  },
+  "activation": {
+    "on": [
+      "startup",
+      "event:message_create",
+      "event:room_selected",
+      "menu"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "messages.read",
+      "servers.read",
+      "notifications",
+      "storage",
+      "people.read"
+    ]
+  },
+  "menus": [
+    {
+      "target": "user",
+      "icon": "bell",
+      "label": "Toast me when they message",
+      "action": "watch"
+    }
+  ],
+  "settings": [
+    {
+      "key": "also_system",
+      "type": "bool",
+      "label": "Also send a system notification",
+      "default": false
+    },
+    {
+      "key": "users",
+      "type": "string",
+      "label": "Users",
+      "description": "Kept for older versions: moved once into the Users list on the plugin's page.",
+      "default": "",
+      "max_length": 2000,
+      "when": {
+        "show": [
+          {
+            "setting": "also_system",
+            "is": true
+          },
+          {
+            "setting": "also_system",
+            "is": false
+          }
+        ]
+      }
+    }
+  ]
+}

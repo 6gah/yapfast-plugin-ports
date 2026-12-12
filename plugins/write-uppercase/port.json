@@ -1,0 +1,54 @@
+{
+  "original": [
+    {
+      "name": "WriteUpperCase",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/writeUpperCase",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Samwich",
+        "KrystalSkull"
+      ]
+    },
+    {
+      "name": "WriteUppercase",
+      "mod": "BetterDiscord",
+      "url": "https://betterdiscord.app/plugin/WriteUppercase",
+      "license": "see the original",
+      "authors": [
+        "DevilBro"
+      ]
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "composer",
+    "text"
+  ],
+  "icon": {
+    "symbol": "arrow-up",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "Added: leave code alone (on) and also capitalise after a line break.",
+    "Words to leave alone are matched at the start of a sentence without regard to case, as in the original.",
+    "From BetterDiscord's WriteUppercase: the quick toggle (off or on per conversation; an Aa icon, selected while on), and Normal messages and Edited messages as switches. Its upload prompt and profile-popout quick message places aren't separate: Yapfast's send hook doesn't say which box a message came from, so Normal messages covers them."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Equicord": {
+        "blockedWords": "blocked"
+      },
+      "BetterDiscord": {
+        "places.edit": "edits",
+        "places.form": {
+          "note": "mapped: normal (a message sent with a file is the same draft)"
+        },
+        "places.user_profile": {
+          "note": "impossible: Yapfast has no quick message box on a profile card"
+        }
+      }
+    }
+  }
+}

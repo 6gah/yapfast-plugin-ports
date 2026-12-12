@@ -1,0 +1,73 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.hide-servers",
+  "name": "Hide Servers",
+  "version": "1.0.0",
+  "description": "Hide servers and folders from the server rail with a right click (Hide server, Hide folder). A Hidden servers button at the foot of the rail shows how many are hidden and brings them back one by one or all at once. A port of Equicord's HideServers and BetterDiscord's ServerHider.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/hide-servers",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {
+    "on": [
+      "startup",
+      "menu"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "servers.read",
+      "storage",
+      "ui.modify"
+    ]
+  },
+  "menus": [
+    {
+      "target": "server",
+      "icon": "eye-off",
+      "label": "Hide server",
+      "action": "hide_server"
+    },
+    {
+      "target": "server_header",
+      "icon": "eye-off",
+      "label": "Hide server",
+      "action": "hide_server"
+    },
+    {
+      "target": "folder",
+      "icon": "eye-off",
+      "label": "Hide folder",
+      "action": "hide_folder"
+    }
+  ],
+  "settings": [
+    {
+      "key": "show_indicator",
+      "type": "bool",
+      "label": "Show how many are hidden on the button",
+      "description": "The Hidden servers button at the foot of the rail carries the count and says it on hover. Off takes the button away too; hidden servers can still be shown again from this plugin's settings page.",
+      "default": true
+    },
+    {
+      "key": "tell_me",
+      "type": "bool",
+      "label": "Say so when you hide something",
+      "description": "A short note saying what was hidden and where to find it again.",
+      "default": true
+    }
+  ],
+  "limits": {
+    "memory_pages": 48
+  },
+  "rail_items": [
+    {
+      "label": "Hidden servers",
+      "action": "hidden",
+      "icon": "eye-off"
+    }
+  ]
+}

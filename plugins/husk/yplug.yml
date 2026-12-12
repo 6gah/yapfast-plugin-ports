@@ -1,0 +1,16 @@
+# Husk: the message menu row and the hover button react with the husk emoji (name:id), in the open room, on the chosen message;
+# the settings change the emoji and hide the button.
+room: general
+steps:
+  - menu: {target: message, of: last-other, row: React with husk}
+  - assert: {wire_contains: "reactions/husk:1026532993923293184", wire_not_contains: "discord:"}
+  - setting: {key: find_in_server, value: false}
+  - setting: {key: emoji_name, value: "💀"}
+  - setting: {key: emoji_id, value: ""}
+  - hover: {of: "text:marshmallows", button: react}
+  - assert: {wire_contains: "1576487585054720054/reactions/💀/@me", wire_not_contains: "discord:"}
+  - setting: {key: label, value: "Skull it"}
+  - assert: {slot_contains: {message.actions: "Skull it"}}
+  - setting: {key: button, value: false}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

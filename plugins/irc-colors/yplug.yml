@@ -1,0 +1,16 @@
+# IRC Colors: every setting flips without a fault or a refused call; nothing is left behind.
+# NOTE: yplug's report has no field for an identity's name colour, so the colours themselves are not asserted
+# (the old harness test covers bare/prefixed ids giving the same colour).
+room: general
+steps:
+  - setting: {key: lightness, value: 40}
+  - setting: {key: saturation, value: 50}
+  - setting: {key: seed, value: "abc"}
+  - setting: {key: only_uncoloured, value: true}
+  - setting: {key: only_dms, value: true}
+  - setting: {key: own, value: false}
+  - setting: {key: only_dms, value: false}
+  - wait: 300
+  - assert: {no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

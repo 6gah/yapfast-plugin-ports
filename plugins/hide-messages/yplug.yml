@@ -1,0 +1,17 @@
+# Hide Messages: the message menu row hides one message, the hover button another, the channel row a whole room;
+# the popover setting removes the button; /hidden counts what is hidden.
+room: general
+steps:
+  - menu: {target: message, of: "text:marshmallows", row: Hide}
+  - assert: {ui_not_contains: "marshmallows", ui_contains: "check out this clip from last night"}
+  - hover: {of: "text:check out this clip", button: hide}
+  - wait: 400
+  - assert: {decoration_contains: "hide"}
+  - menu: {target: channel, row: Hide channel}
+  - wait: 400
+  - assert: {ui_not_contains: "THE 1V4????"}
+  - setting: {key: hide_popover_button, value: true}
+  - command: {name: hidden}
+  - assert: {ui_contains: "2 messages and 1 conversations", wire_not_contains: "discord:"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

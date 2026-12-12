@@ -1,0 +1,40 @@
+{
+  "original": [
+    {
+      "name": "ExportMessages",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/exportMessages",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "veygax",
+        "dat_insanity"
+      ]
+    }
+  ],
+  "category": "Utility",
+  "tags": [
+    "export",
+    "menu"
+  ],
+  "icon": {
+    "symbol": "download",
+    "colour": "#5b6b85"
+  },
+  "differs": [
+    "The file goes where you choose in the save dialog; the original saves without asking and can open it afterwards.",
+    "Added: /export-messages for the last messages of the conversation on screen, and Markdown and JSON as well as plain text.",
+    "\"Message exported successfully as …\" and \"Failed to export message\" are toasts, not desktop notifications.",
+    "Export Contacts saves the list (friends and blocked people by username, in the original's shape) as a file from a button on the plugin's page, not to the clipboard from a button in the friends tab; incoming and outgoing friend requests stay empty, as Yapfast doesn't list them for plugins.",
+    "Not here: Open File After Export, as a plugin can't open the file it saved."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Equicord": {
+        "openFileAfterExport": {
+          "note": "impossible: files.save gives no path back to open. needs-host-API: open.file after files.save"
+        }
+      }
+    }
+  }
+}

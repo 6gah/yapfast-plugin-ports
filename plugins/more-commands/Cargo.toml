@@ -1,0 +1,16 @@
+[package]
+name = "more-commands"
+version = "1.0.0"
+description = "Slash commands for dice, coins, choices, a magic 8-ball, random numbers, random cat and dog pictures, text transforms, word counts and the time. A port of Equicord's MoreCommands."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true
+serde = { version = "1", features = ["derive"] }

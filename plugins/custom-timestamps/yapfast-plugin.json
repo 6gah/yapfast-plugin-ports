@@ -1,0 +1,30 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.custom-timestamps",
+  "name": "Custom Timestamps",
+  "version": "1.0.0",
+  "description": "Show each message's time in a pattern of your own, different for today, yesterday, this week and older days. A port of Equicord's CustomTimestamps and BetterDiscord's CompleteTimestamps; the 12/24-hour clock, seconds and date order are already in Settings > Messages.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/custom-timestamps",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {"on": ["startup"]},
+  "permissions": {"capabilities": ["ui.modify"]},
+  "settings": [
+    {"key": "preset", "type": "select", "label": "Start from", "description": "A ready-made set of patterns. The patterns below, when filled in, win over it.", "default": "yapfast",
+      "options": [
+        {"value": "yapfast", "label": "Yapfast's own times"},
+        {"value": "equicord", "label": "Equicord's default"},
+        {"value": "calendar12", "label": "Today at 2:30 PM"},
+        {"value": "calendar24", "label": "Today at 14:30"},
+        {"value": "iso", "label": "2026-11-29 14:30 on every day"},
+        {"value": "weekday", "label": "Short, by age"}
+      ]},
+    {"key": "every_day", "type": "string", "label": "One pattern for every day", "description": "Used for any day below that is left empty. Words go in [brackets]. Tokens: YYYY YY MMMM MMM MM M Do DD D dddd ddd HH H hh h mm m ss s A a (moment.js).", "default": "", "max_length": 64},
+    {"key": "same_day", "type": "string", "label": "Today", "description": "Messages sent today, for example [Today at] h:mm A", "default": "", "max_length": 64},
+    {"key": "last_day", "type": "string", "label": "Yesterday", "description": "For example [Yesterday at] h:mm A", "default": "", "max_length": 64},
+    {"key": "last_week", "type": "string", "label": "The six days before", "description": "For example dddd [at] HH:mm", "default": "", "max_length": 64},
+    {"key": "other", "type": "string", "label": "Older days", "description": "For example YYYY-MM-DD HH:mm:ss", "default": "", "max_length": 64}
+  ]
+}

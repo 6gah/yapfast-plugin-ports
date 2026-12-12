@@ -1,0 +1,51 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.keep-current-channel",
+  "name": "Keep Current Channel",
+  "version": "1.0.0",
+  "description": "Opens the channel you were in when you last closed Yapfast. A port of Vencord's KeepCurrentChannel (also in Equicord).",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/keep-current-channel",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {
+    "on": [
+      "startup",
+      "event:account_ready",
+      "event:room_selected"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "servers.read",
+      "storage",
+      "startup.open"
+    ]
+  },
+  "settings": [
+    {
+      "key": "restore",
+      "type": "bool",
+      "label": "Open the last channel on start",
+      "description": "When Yapfast has signed in, opens the channel you last had open, once. Off keeps remembering but opens nothing.",
+      "default": true
+    },
+    {
+      "key": "include_dms",
+      "type": "bool",
+      "label": "Remember direct messages",
+      "description": "A DM or group DM you left Yapfast on is opened again, not only a server's channel.",
+      "default": true
+    },
+    {
+      "key": "include_threads",
+      "type": "bool",
+      "label": "Remember threads",
+      "description": "A thread you left Yapfast on is opened again.",
+      "default": true
+    }
+  ]
+}

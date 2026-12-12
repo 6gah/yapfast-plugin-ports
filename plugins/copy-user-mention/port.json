@@ -1,0 +1,29 @@
+{
+  "original": [
+    {
+      "name": "CopyUserMention",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/copyUserMention",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Cortex",
+        "castdrian"
+      ]
+    }
+  ],
+  "category": "Utility",
+  "tags": [
+    "menu",
+    "clipboard"
+  ],
+  "icon": {
+    "symbol": "at-sign",
+    "colour": "#5b6b85"
+  },
+  "differs": [
+    "Yapfast already has 'Mention' in a person's menu (puts @them in your composer), so this port doesn't do that; it adds only what Yapfast lacks: copying the mention, <@id>, to your clipboard. Yapfast's own Copy ID copies the bare id (Developer Mode), not a mention.",
+    "Added: a toast saying it was copied (off by default; the original copies silently).",
+    "Yapfast shows the row in a person's menu; there is no separate menu for a mention in a message to add it to."
+  ],
+  "status": "ported"
+}

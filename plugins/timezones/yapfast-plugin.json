@@ -1,0 +1,37 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.timezones",
+  "name": "Timezones",
+  "version": "1.0.1",
+  "description": "Shows the local time of users in profiles and message headers. Set someone's timezone from their menu, and read the timezones people shared on timezone.creations.works. A port of Equicord's Timezones.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/timezones",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 256, "storage_bytes": 2097152 },
+  "activation": { "on": ["startup", "decorate", "menu", "event:profile_open"] },
+  "permissions": {
+    "capabilities": ["storage", "network", "people.read"],
+    "network": ["timezone.creations.works"]
+  },
+  "menus": [
+    { "target": "user", "icon": "globe", "label": "Set local timezone", "action": "set" },
+    { "target": "user_profile", "icon": "globe", "label": "Set local timezone", "action": "set" },
+    { "target": "user", "icon": "clock", "label": "Their local time", "action": "time" }
+  ],
+  "settings": [
+    { "key": "show_own", "type": "bool", "label": "Show Own Timezone", "description": "Show your own timezone in profiles and message headers", "default": true },
+    { "key": "twenty_four", "type": "bool", "label": "24h Time", "description": "Show time in 24h format", "default": false },
+    { "key": "show_info", "type": "bool", "label": "Show Timezone Info", "description": "Show timezone info next to time", "default": true },
+    { "key": "message_time", "type": "bool", "label": "Show Message Header Time", "description": "Show time in message headers", "default": true },
+    { "key": "recipient_in_dms", "type": "bool", "label": "Recipient Timezone In Dms", "description": "In DMs, show the recipient's timezone on your messages", "default": false },
+    { "key": "profile_time", "type": "bool", "label": "Show Profile Time", "description": "Show time in profiles", "default": true },
+    { "key": "use_database", "type": "bool", "label": "Use Database", "description": "Enable database for getting user timezones", "default": true },
+    { "key": "database_url", "type": "string", "label": "Database URL", "description": "Database URL for timezone storage (its list is read at /list).", "default": "https://timezone.creations.works", "max_length": 512, "pattern": "https://.+", "pattern_message": "An https:// address." },
+    { "key": "prefer_database", "type": "bool", "label": "Prefer Database Over Local", "description": "Prefer database over local storage for timezones", "default": true },
+    { "key": "show_local_name", "type": "bool", "label": "Show Local Timezone", "description": "Show Local Timezone instead of just local", "default": false },
+    { "key": "seconds", "type": "bool", "label": "Show seconds", "default": false },
+    { "key": "database_hours", "type": "integer", "label": "Read the database again after this many hours", "default": 12, "min": 1, "max": 168 }
+  ]
+}

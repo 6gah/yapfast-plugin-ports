@@ -1,0 +1,32 @@
+{
+  "original": [
+    {
+      "name": "HopOn",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/hopOn",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "ImLvna"
+      ]
+    }
+  ],
+  "category": "Utility",
+  "tags": [
+    "notifications",
+    "links"
+  ],
+  "icon": {
+    "symbol": "reply",
+    "colour": "#5b6b85"
+  },
+  "differs": [
+    "The original opens the address on its own. Yapfast hands an address to the system only after a click, so a toast (who said it, what the button opens) offers an Open button instead.",
+    "Blocked people are skipped as in the original (people.blocked, read when the plugin starts and again when a message matches).",
+    "The address must use a scheme the manifest lists (https, http and a few game launchers), since an app can only be opened through listed schemes.",
+    "Added: an option to trigger on your own messages too."
+  ],
+  "notes": [
+    "The original skips blocked people; this port doesn't know who you blocked, so it matches every message that arrives in the open conversation."
+  ],
+  "status": "ported"
+}

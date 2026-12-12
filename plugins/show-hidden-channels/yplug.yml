@@ -1,0 +1,29 @@
+# Show Hidden Channels: the server's menu row opens the list of channels you can't see; Details opens one channel's facts
+# (what it is, who is connected, who can see it); the eye mark and info button go on the hidden rows and come off with the plugin.
+room: general
+discord_answers:
+  Servers: [{id: "discord:1500000000000000100", name: "Hangout"}]
+  HiddenRooms: [{room: "discord:1500000000000000100:3901", name: "No Access", kind: 2, parent: null, position: 0, voice: true}, {room: "discord:1500000000000000100:3902", name: "No Access", kind: 0, parent: null, position: 1, voice: false}, {room: "discord:1500000000000000100:3108", name: "mod-chat", kind: 0, parent: null, position: 2, voice: false}, {room: "discord:1500000000000000100:3104", name: "music", kind: 0, parent: null, position: 3, voice: false}]
+  ServerDetails: {roles: [{id: "1500000000000000150", name: "Staff", position: 3}]}
+  Overwrites: {overwrites: [{id: "1500000000000000100", kind: role, allow: "0", deny: "1024"}, {id: "1500000000000000150", kind: role, allow: "1024", deny: "0"}], permissions: "0", hidden: true}
+steps:
+  - setting: {key: show_mode, value: eye_right}
+  - setting: {key: channel_style, value: muted}
+  - wait: 300
+  - shot: marks
+  - menu: {target: server_header, row: "Hidden channels"}
+  - wait: 400
+  - assert: {ui_contains: "4 channels of Hangout are hidden from you", no_fault: true}
+  - press: {slot: dialog, button: "toggle:discord:1500000000000000100:3902"}
+  - wait: 400
+  - assert: {ui_contains: "You can not see the name or messages of this channel", slot_contains: {dialog: "Can be seen by Staff"}}
+  - press: {slot: dialog, button: "toggle:discord:1500000000000000100:3901"}
+  - wait: 300
+  - assert: {ui_contains: "This is a hidden voice channel"}
+  - setting: {key: show_access, value: false}
+  - press: {slot: dialog, button: "toggle:discord:1500000000000000100:3902"}
+  - press: {slot: dialog, button: "toggle:discord:1500000000000000100:3902"}
+  - wait: 300
+  - assert: {ui_contains: "This is a hidden text channel", ui_not_contains: "Can be seen by", no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

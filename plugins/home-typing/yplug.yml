@@ -1,0 +1,46 @@
+# Home Typing: a person typing in a DM marks the home button (icon, tooltip) until their message arrives.
+# The sandbox shows no home-mark slot (ui.mark_place on the home button is not a slot) and its fixture room is a server
+# channel, so the events here are full envelopes in a DM room (discord:@me:...), which is the only room kind the plugin
+# acts on: the run drives the real code path (typing marks, message clears, settings re-draw, 1 s sweep timer, disable
+# cleans up) and asserts no fault and no leftovers. What the mark LOOKS like (dots/icon/badge on the home button and its
+# tooltip text) is covered only by harness/tests/home_typing.rs.
+room: general
+steps:
+  - event:
+      envelope:
+        kind: typing
+        network: discord
+        at: $now
+        room: "discord:@me:1600000000000000121"
+        author: $person:Marcus
+        own: false
+        payload: {person: $person:Marcus, name: Marcus}
+  - wait: 300
+  - assert: {no_fault: true}
+  - event:
+      envelope:
+        kind: message_create
+        network: discord
+        at: $now
+        room: "discord:@me:1600000000000000121"
+        author: $person:Marcus
+        own: false
+        payload: {id: "d:1500000000000000777", room: "discord:@me:1600000000000000121", author: {id: $person:Marcus, name: Marcus, display_name: Marcus, own: false, bot: false}, body: "hi", body_raw: "hi", at: $now, edited: false, deleted: false, attachments: [], mentions_me: false, pinned: false, webhook: false, stickers: [], flags: 0, embeds: []}
+  - wait: 300
+  - assert: {no_fault: true}
+  - setting: {key: icon, value: pencil}
+  - setting: {key: badge, value: true}
+  - setting: {key: hold_seconds, value: 5}
+  - event:
+      envelope:
+        kind: typing
+        network: discord
+        at: $now
+        room: "discord:@me:1600000000000000121"
+        author: $person:Marcus
+        own: false
+        payload: {person: $person:Marcus, name: Marcus}
+  - wait: 1500
+  - assert: {no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

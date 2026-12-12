@@ -1,0 +1,11 @@
+# Better Sessions: /sessions opens the device list, read from account.sessions (a bare ask, no ids from us).
+# (The sandbox never hands a stubbed Discord answer back to a plugin, so the list stays on "Looking at your devices".)
+room: general
+steps:
+  - command: {name: sessions}
+  - assert: {slot_contains: {dialog: "Devices"}, ask_contains: "Sessions", no_fault: true}
+  - setting: {key: notify_new, value: false}
+  - setting: {key: time_style, value: relative}
+  - key: escape
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

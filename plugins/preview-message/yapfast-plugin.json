@@ -1,0 +1,25 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.preview-message",
+  "name": "Preview Message",
+  "version": "1.0.0",
+  "description": "A Preview button beside the composer that shows your draft rendered as it will look, with its length and how many messages it would take, in a dialog or a banner. A port of Vencord's PreviewMessage.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/preview-message",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 48 },
+  "activation": { "on": ["startup", "command", "event:room_selected"] },
+  "permissions": { "capabilities": ["keybinds", "servers.read"] },
+  "keybinds": [{ "action": "preview", "label": "Preview the draft" }],
+  "commands": [{ "name": "preview", "description": "Preview the message you're writing" }],
+  "settings": [
+    { "key": "where", "type": "select", "label": "Show the preview", "default": "dialog",
+      "options": [{ "value": "dialog", "label": "In a dialog" }, { "value": "banner", "label": "In a banner over the chat" }] },
+    { "key": "counts", "type": "bool", "label": "Show the length and message count", "default": true },
+    { "key": "limit", "type": "integer", "label": "Characters per message", "description": "2000 for most accounts, 4000 with Nitro.", "default": 2000, "min": 1, "max": 4000 },
+    { "key": "raw", "type": "bool", "label": "Also show the text as typed", "default": false },
+    { "key": "empty", "type": "bool", "label": "Open even when the draft is empty", "default": false }
+  ]
+}

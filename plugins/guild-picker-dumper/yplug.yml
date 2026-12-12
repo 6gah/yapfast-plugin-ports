@@ -1,0 +1,22 @@
+# Guild Picker Dumper: the server menu (list and header) starts a download dialog and asks Discord for the server's emoji/stickers by its BARE id;
+# a second start is refused while one runs, Cancel stops it. The sandbox answers the asks from discord_answers (one emoji, its picture);
+# the zip's names and sizes are covered by the harness test.
+room: general
+discord_answers:
+  "ServerDetails": {roles: [], emojis: [{id: "1500000000000000301", name: kekw, animated: false, url: "", available: true}], stickers: [{id: "1500000000000000401", name: wave, format: 1, url: ""}]}
+  "emojis/1500000000000000301": {bytes: 64, bytes_base64: "iVBORw0KGgoHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBw=="}
+  "stickers/1500000000000000401": {bytes: 64, bytes_base64: "iVBORw0KGgoHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBw=="}
+steps:
+  - wait: 800   # an Idle command/menu-only plugin can miss its first trigger under load (HOST-BUGS g01)
+  - menu: {target: server, row: Download emojis}
+  - assert: {ask_contains: "ServerDetails { server: \\\"1500000000000000100", wire_not_contains: "discord:", ui_contains: "1 of 1 read"}
+  - assert: {ui_contains: "Save server-1500000000000000100-emojis.zip"}
+  - key: escape
+  - menu: {target: server_header, row: Download stickers}
+  - assert: {ui_contains: "Save server-1500000000000000100-stickers.zip"}
+  - click: "Skip it"
+  - assert: {ui_not_contains: "Save server-1500000000000000100"}
+  - setting: {key: packing, value: files}
+  - setting: {key: naming, value: id}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

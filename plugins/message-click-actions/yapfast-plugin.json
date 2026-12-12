@@ -1,0 +1,613 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.message-click-actions",
+  "name": "Message Click Actions",
+  "version": "1.0.0",
+  "description": "Click and double-click a message, with the keys you choose held, to reply, edit, react, pin, delete, quote or copy its text, raw text, link or IDs. Double-click edits your message and replies to others' by default; every other click needs keys held. Yapfast's own message keys (R, E, Delete, C, F, P, Up to edit your last) already cover the keyboard half of MessageUtilities, so this adds only the clicks. A port of Vencord's and Equicord's MessageClickActions and BetterDiscord's MessageUtilities.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/message-click-actions",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {
+    "on": [
+      "startup",
+      "event:message_click",
+      "event:room_selected"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "clipboard.write",
+      "keybinds",
+      "messages.read",
+      "messages.send",
+      "servers.read"
+    ]
+  },
+  "settings": [
+    {
+      "key": "double_click_action",
+      "type": "select",
+      "label": "On double-click (your messages)",
+      "description": "Vencord and Equicord: double-click edits your own message. Reveal All Spoilers' 'double' switch uses the same double-click. Copy raw text keeps <@id> mentions.",
+      "default": "edit",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "reply",
+          "label": "Reply"
+        },
+        {
+          "value": "edit",
+          "label": "Edit (your own messages)"
+        },
+        {
+          "value": "edit_reply",
+          "label": "Edit yours, reply to others'"
+        },
+        {
+          "value": "react",
+          "label": "React with your emoji"
+        },
+        {
+          "value": "pin",
+          "label": "Pin or unpin"
+        },
+        {
+          "value": "delete",
+          "label": "Delete (no question asked)"
+        },
+        {
+          "value": "copy_text",
+          "label": "Copy text"
+        },
+        {
+          "value": "copy_raw",
+          "label": "Copy raw text"
+        },
+        {
+          "value": "copy_link",
+          "label": "Copy link"
+        },
+        {
+          "value": "copy_id",
+          "label": "Copy message ID"
+        },
+        {
+          "value": "copy_user_id",
+          "label": "Copy author's user ID"
+        },
+        {
+          "value": "quote",
+          "label": "Quote into the message box"
+        }
+      ]
+    },
+    {
+      "key": "double_click_others_action",
+      "type": "select",
+      "label": "On double-click (others' messages)",
+      "description": "Vencord and Equicord: double-click replies to theirs. Delete removes the message at once, with no question and no undo, so pick its key with care. Copy raw text keeps <@id> mentions.",
+      "default": "reply",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "reply",
+          "label": "Reply"
+        },
+        {
+          "value": "edit",
+          "label": "Edit (your own messages)"
+        },
+        {
+          "value": "edit_reply",
+          "label": "Edit yours, reply to others'"
+        },
+        {
+          "value": "react",
+          "label": "React with your emoji"
+        },
+        {
+          "value": "pin",
+          "label": "Pin or unpin"
+        },
+        {
+          "value": "delete",
+          "label": "Delete (no question asked)"
+        },
+        {
+          "value": "copy_text",
+          "label": "Copy text"
+        },
+        {
+          "value": "copy_raw",
+          "label": "Copy raw text"
+        },
+        {
+          "value": "copy_link",
+          "label": "Copy link"
+        },
+        {
+          "value": "copy_id",
+          "label": "Copy message ID"
+        },
+        {
+          "value": "copy_user_id",
+          "label": "Copy author's user ID"
+        },
+        {
+          "value": "quote",
+          "label": "Quote into the message box"
+        }
+      ]
+    },
+    {
+      "key": "double_click_modifier",
+      "type": "select",
+      "label": "Keys held for a double-click",
+      "description": "Exactly these keys, no others. Reveal All Spoilers uses Ctrl-click, and a double-click selects a word as it does anywhere, so a key here keeps that apart.",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "No key held"
+        },
+        {
+          "value": "shift",
+          "label": "Shift"
+        },
+        {
+          "value": "ctrl",
+          "label": "Ctrl"
+        },
+        {
+          "value": "alt",
+          "label": "Alt"
+        },
+        {
+          "value": "meta",
+          "label": "Super / Cmd"
+        },
+        {
+          "value": "ctrl+shift",
+          "label": "Ctrl + Shift"
+        },
+        {
+          "value": "alt+shift",
+          "label": "Alt + Shift"
+        },
+        {
+          "value": "ctrl+alt",
+          "label": "Ctrl + Alt"
+        }
+      ]
+    },
+    {
+      "key": "single_click_action",
+      "type": "select",
+      "label": "On a click with keys held (your messages)",
+      "description": "Off by default. The originals delete on Backspace-click; Yapfast can't see a held Backspace or Delete, so a modifier key stands in for it. Delete removes the message at once, with no question and no undo, so pick its key with care. Raw text keeps <@id>.",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "reply",
+          "label": "Reply"
+        },
+        {
+          "value": "edit",
+          "label": "Edit (your own messages)"
+        },
+        {
+          "value": "edit_reply",
+          "label": "Edit yours, reply to others'"
+        },
+        {
+          "value": "react",
+          "label": "React with your emoji"
+        },
+        {
+          "value": "pin",
+          "label": "Pin or unpin"
+        },
+        {
+          "value": "delete",
+          "label": "Delete (no question asked)"
+        },
+        {
+          "value": "copy_text",
+          "label": "Copy text"
+        },
+        {
+          "value": "copy_raw",
+          "label": "Copy raw text"
+        },
+        {
+          "value": "copy_link",
+          "label": "Copy link"
+        },
+        {
+          "value": "copy_id",
+          "label": "Copy message ID"
+        },
+        {
+          "value": "copy_user_id",
+          "label": "Copy author's user ID"
+        },
+        {
+          "value": "quote",
+          "label": "Quote into the message box"
+        }
+      ]
+    },
+    {
+      "key": "single_click_modifier",
+      "type": "select",
+      "label": "Keys held for that click (your messages)",
+      "description": "With 'No key held' every plain click on a message does the action: only pick that knowing it.",
+      "default": "alt",
+      "options": [
+        {
+          "value": "none",
+          "label": "No key held"
+        },
+        {
+          "value": "shift",
+          "label": "Shift"
+        },
+        {
+          "value": "ctrl",
+          "label": "Ctrl"
+        },
+        {
+          "value": "alt",
+          "label": "Alt"
+        },
+        {
+          "value": "meta",
+          "label": "Super / Cmd"
+        },
+        {
+          "value": "ctrl+shift",
+          "label": "Ctrl + Shift"
+        },
+        {
+          "value": "alt+shift",
+          "label": "Alt + Shift"
+        },
+        {
+          "value": "ctrl+alt",
+          "label": "Ctrl + Alt"
+        }
+      ]
+    },
+    {
+      "key": "single_click_others_action",
+      "type": "select",
+      "label": "On a click with keys held (others' messages)",
+      "description": "Delete removes the message at once, with no question and no undo, so pick its key with care. Copy raw text keeps <@id> mentions.",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "reply",
+          "label": "Reply"
+        },
+        {
+          "value": "edit",
+          "label": "Edit (your own messages)"
+        },
+        {
+          "value": "edit_reply",
+          "label": "Edit yours, reply to others'"
+        },
+        {
+          "value": "react",
+          "label": "React with your emoji"
+        },
+        {
+          "value": "pin",
+          "label": "Pin or unpin"
+        },
+        {
+          "value": "delete",
+          "label": "Delete (no question asked)"
+        },
+        {
+          "value": "copy_text",
+          "label": "Copy text"
+        },
+        {
+          "value": "copy_raw",
+          "label": "Copy raw text"
+        },
+        {
+          "value": "copy_link",
+          "label": "Copy link"
+        },
+        {
+          "value": "copy_id",
+          "label": "Copy message ID"
+        },
+        {
+          "value": "copy_user_id",
+          "label": "Copy author's user ID"
+        },
+        {
+          "value": "quote",
+          "label": "Quote into the message box"
+        }
+      ]
+    },
+    {
+      "key": "single_click_others_modifier",
+      "type": "select",
+      "label": "Keys held for that click (others' messages)",
+      "description": "With 'No key held' every plain click on a message does the action.",
+      "default": "alt",
+      "options": [
+        {
+          "value": "none",
+          "label": "No key held"
+        },
+        {
+          "value": "shift",
+          "label": "Shift"
+        },
+        {
+          "value": "ctrl",
+          "label": "Ctrl"
+        },
+        {
+          "value": "alt",
+          "label": "Alt"
+        },
+        {
+          "value": "meta",
+          "label": "Super / Cmd"
+        },
+        {
+          "value": "ctrl+shift",
+          "label": "Ctrl + Shift"
+        },
+        {
+          "value": "alt+shift",
+          "label": "Alt + Shift"
+        },
+        {
+          "value": "ctrl+alt",
+          "label": "Ctrl + Alt"
+        }
+      ]
+    },
+    {
+      "key": "click_timeout",
+      "type": "integer",
+      "label": "Wait to tell a click from a double-click (ms)",
+      "description": "Only used when a click action and a double-click action use the same keys: the click waits this long for a second one.",
+      "default": 300,
+      "min": 100,
+      "max": 1000
+    },
+    {
+      "key": "extra",
+      "type": "list",
+      "label": "More click actions",
+      "description": "Each row maps one click and keys to an action on messages of yours, of others, or both. The first row that fits wins, before the settings above. Copy raw text keeps <@id> mentions.",
+      "max_rows": 32,
+      "fields": [
+        {
+          "key": "clicks",
+          "type": "select",
+          "label": "Click",
+          "default": "double",
+          "options": [
+            {
+              "value": "single",
+              "label": "Click"
+            },
+            {
+              "value": "double",
+              "label": "Double-click"
+            }
+          ]
+        },
+        {
+          "key": "keys",
+          "type": "select",
+          "label": "Keys held",
+          "default": "ctrl+alt",
+          "options": [
+            {
+              "value": "none",
+              "label": "No key held"
+            },
+            {
+              "value": "shift",
+              "label": "Shift"
+            },
+            {
+              "value": "ctrl",
+              "label": "Ctrl"
+            },
+            {
+              "value": "alt",
+              "label": "Alt"
+            },
+            {
+              "value": "meta",
+              "label": "Super / Cmd"
+            },
+            {
+              "value": "ctrl+shift",
+              "label": "Ctrl + Shift"
+            },
+            {
+              "value": "alt+shift",
+              "label": "Alt + Shift"
+            },
+            {
+              "value": "ctrl+alt",
+              "label": "Ctrl + Alt"
+            }
+          ]
+        },
+        {
+          "key": "whose",
+          "type": "select",
+          "label": "On messages",
+          "default": "any",
+          "options": [
+            {
+              "value": "any",
+              "label": "Anyone's"
+            },
+            {
+              "value": "own",
+              "label": "Yours"
+            },
+            {
+              "value": "others",
+              "label": "Others'"
+            }
+          ]
+        },
+        {
+          "key": "action",
+          "type": "select",
+          "label": "Action",
+          "default": "copy_text",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "reply",
+              "label": "Reply"
+            },
+            {
+              "value": "edit",
+              "label": "Edit (your own messages)"
+            },
+            {
+              "value": "edit_reply",
+              "label": "Edit yours, reply to others'"
+            },
+            {
+              "value": "react",
+              "label": "React with your emoji"
+            },
+            {
+              "value": "pin",
+              "label": "Pin or unpin"
+            },
+            {
+              "value": "delete",
+              "label": "Delete (no question asked)"
+            },
+            {
+              "value": "copy_text",
+              "label": "Copy text"
+            },
+            {
+              "value": "copy_raw",
+              "label": "Copy raw text"
+            },
+            {
+              "value": "copy_link",
+              "label": "Copy link"
+            },
+            {
+              "value": "copy_id",
+              "label": "Copy message ID"
+            },
+            {
+              "value": "copy_user_id",
+              "label": "Copy author's user ID"
+            },
+            {
+              "value": "quote",
+              "label": "Quote into the message box"
+            }
+          ]
+        },
+        {
+          "key": "on",
+          "type": "bool",
+          "label": "On",
+          "default": true
+        }
+      ]
+    },
+    {
+      "key": "react_emoji",
+      "type": "string",
+      "label": "Emoji for React",
+      "description": "A character, or a custom emoji as name:id. Reacting again takes yours back, as Discord's own click does.",
+      "default": "💀",
+      "max_length": 64
+    },
+    {
+      "key": "add_additional_reacts",
+      "type": "bool",
+      "label": "Also add more emoji",
+      "default": false
+    },
+    {
+      "key": "additional_react_emojis",
+      "type": "string",
+      "label": "More emoji",
+      "description": "Separated by spaces or commas. At most 4 land: Yapfast lets a plugin react five times in ten seconds, so the rest are left out. They are only added, never taken back.",
+      "default": "",
+      "max_length": 400,
+      "when": {
+        "show": {
+          "setting": "add_additional_reacts",
+          "is": true
+        }
+      }
+    },
+    {
+      "key": "quote_with_reply",
+      "type": "bool",
+      "label": "Quote also replies",
+      "description": "Quote writes the message into the message box with > before each line and starts a reply to it, without a ping.",
+      "default": true
+    },
+    {
+      "key": "disable_in_dms",
+      "type": "bool",
+      "label": "Not in direct messages",
+      "default": false
+    },
+    {
+      "key": "toasts",
+      "type": "bool",
+      "label": "Say what was done",
+      "description": "A short toast after a copy, a pin or unpin and a delete. Reply, edit, react and quote show for themselves.",
+      "default": true
+    }
+  ],
+  "keybinds": [
+    {
+      "action": "clear_draft",
+      "label": "Clear the message box"
+    }
+  ]
+}

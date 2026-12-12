@@ -1,0 +1,30 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.google-that",
+  "name": "Google That",
+  "version": "1.0.0",
+  "description": "A /googlethat command that sends a search link for what you type, to the search engine you pick or one of your own, as a bare link, one that shows no preview, or a named link. A port of Equicord's GoogleThat.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/google-that",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 48 },
+  "activation": { "on": ["command"] },
+  "permissions": { "capabilities": ["messages.send"] },
+  "commands": [
+    { "name": "googlethat", "description": "Send a search engine link",
+      "options": [{ "name": "input", "type": "string", "required": true, "description": "The search query" }] }
+  ],
+  "settings": [
+    { "key": "hyperlink", "type": "bool", "label": "Hyperlink", "description": "If the sent link should hyperlink with the query as the label", "default": false },
+    { "key": "embed", "type": "bool", "label": "Embed", "description": "If the sent link should render an embed", "default": true },
+    { "key": "engine", "type": "select", "label": "Default engine", "description": "The search engine to use", "default": "Google",
+      "options": [
+        { "value": "Google", "label": "Google" }, { "value": "Bing", "label": "Bing" }, { "value": "Yahoo", "label": "Yahoo" },
+        { "value": "DuckDuckGo", "label": "DuckDuckGo" }, { "value": "Baidu", "label": "Baidu" }, { "value": "Yandex", "label": "Yandex" },
+        { "value": "Ecosia", "label": "Ecosia" }, { "value": "Ask", "label": "Ask" }, { "value": "AOL", "label": "AOL" },
+        { "value": "LetMeGoogleThatForYou", "label": "LetMeGoogleThatForYou" }] },
+    { "key": "custom", "type": "string", "label": "Custom engine URL", "description": "The URL of the engine you wish to use. The query goes on the end, so give it up to and including q= or its like.", "default": "", "max_length": 300 }
+  ]
+}

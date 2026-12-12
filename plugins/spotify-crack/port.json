@@ -1,0 +1,45 @@
+{
+  "original": [
+    {
+      "name": "SpotifyCrack",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/ff5810de5ac334c912321d7528d6d923d28c2db5/src/plugins/spotifyCrack",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Cyn",
+        "Nuckyz"
+      ],
+      "commit": "ff5810de5ac334c912321d7528d6d923d28c2db5"
+    }
+  ],
+  "category": "Media",
+  "tags": [
+    "media",
+    "spotify",
+    "activity",
+    "utility"
+  ],
+  "icon": {
+    "symbol": "headphones",
+    "colour": "#2fa66a"
+  },
+  "differs": [
+    "Free listen along is always on, as in the original, whose Premium patch has no switch: Discord's Premium check before a Listen Along (the profile's product from Spotify) passes. The play then goes to Spotify's Web API as Discord sends it, and Spotify decides; a free account's refused play shows nothing more, as in Discord.",
+    "Applies at once; the original needs a restart for both switches."
+  ],
+  "status": "ported",
+  "import": {
+    "names": {
+      "Vencord": [
+        "SpotifyCrack"
+      ]
+    },
+    "settings": {
+      "Vencord": {
+        "noSpotifyAutoPause": "no_spotify_auto_pause",
+        "keepSpotifyActivityOnIdle": "keep_spotify_activity_on_idle"
+      },
+      "Equicord": "Vencord"
+    }
+  }
+}

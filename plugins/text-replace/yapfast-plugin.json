@@ -1,0 +1,25 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.text-replace",
+  "name": "Text Replace",
+  "version": "1.0.0",
+  "description": "Find-and-replace rules on what you send: plain words or regular expressions, case and whole-word switches, rules that apply only when a message says something, and code and links left alone. A port of Vencord's TextReplace.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/text-replace",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 64 },
+  "activation": { "on": ["startup", "command"] },
+  "permissions": { "capabilities": ["messages.intercept", "files.save"] },
+  "commands": [
+    { "name": "replace-test", "description": "Show what your rules would make of some text, without sending it", "options": [{ "name": "text", "type": "string", "required": true }] }
+  ],
+  "settings": [
+    { "key": "rules", "type": "list", "label": "Rules", "description": "Applied top to bottom; each rule sees what the one above it made. For example, find brb and replace it with be right back.", "max_rows": 256, "fields": [{ "key": "name", "type": "string", "label": "Name", "max_length": 64, "placeholder": "Name" }, { "key": "find", "type": "string", "label": "Find", "max_length": 1024, "placeholder": "Find" }, { "key": "replace", "type": "string", "label": "Replace with", "max_length": 2048, "placeholder": "Replace" }, { "key": "regex", "type": "bool", "label": "Regular expression" }, { "key": "case", "type": "bool", "label": "Match case" }, { "key": "word", "type": "bool", "label": "Whole words only" }, { "key": "only_if", "type": "string", "label": "Only if the message includes", "max_length": 256, "placeholder": "Only if includes" }, { "key": "on", "type": "bool", "label": "On", "default": true }] },
+    { "key": "edits", "type": "bool", "label": "Apply to edits too", "default": true },
+    { "key": "skip_code", "type": "bool", "label": "Leave code alone", "description": "Inline code and code blocks are sent as you wrote them.", "default": true },
+    { "key": "skip_links", "type": "bool", "label": "Leave links alone", "default": true },
+    { "key": "skip_dms", "type": "bool", "label": "Don't replace in DMs", "default": false }
+  ]
+}

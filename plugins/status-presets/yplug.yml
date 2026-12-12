@@ -1,0 +1,20 @@
+# Status Presets: /status-save keeps a preset (the settings list can't be filled in the sandbox: yplug has no
+# list-row edit, and one typed command per scenario), which then shows on the plugin's page; pressing its row
+# sets the custom status. The emoji goes with it (a pasted custom `<:name:id>` is sent as `:name:`: the sandbox account has no usable
+# custom emoji, so the host refuses that one; unit-tested, and and the call's fields are asserted on the wire text) and "minutes" becomes clear_after. Then the page's Clear button clears it.
+room: general
+steps:
+  - wait: 300
+  - command: {name: status-save, options: {name: lunch, text: "out for lunch", emoji: "🍜", minutes: 30}}
+  - wait: 600
+  - assert: {slot_contains: {settings.page: "out for lunch"}, no_fault: true}
+  - press: {slot: settings.page, button: p0}
+  - wait: 400
+  - assert: {wire_contains: "text: \"out for lunch\", emoji: Some(\"🍜\"), emoji_id: None, expires_at_ms: Some(", no_fault: true}
+  - assert: {wire_not_contains: "\nNone"}
+  - press: {slot: settings.page, button: clear}
+  - wait: 300
+  # the clear is a set_custom_status whose whole status is None (a field of its own line in the wire text)
+  - assert: {wire_contains: "\nNone", no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

@@ -1,0 +1,27 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.silent-toggle",
+  "name": "Silent Message Toggle",
+  "version": "1.0.0",
+  "description": "A switch beside the composer that sends your messages as @silent, so nobody gets a notification. It can turn itself off after one message, stay on, or start on. A port of Vencord's SilentMessageToggle.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/silent-toggle",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 48 },
+  "activation": { "on": ["startup", "event:room_selected"] },
+  "permissions": { "capabilities": ["messages.intercept", "keybinds", "servers.read", "storage"] },
+  "keybinds": [
+    { "action": "toggle", "label": "Turn silent sending on or off" }
+  ],
+  "settings": [
+    { "key": "per_channel", "type": "bool", "label": "Remember the switch per conversation", "default": false, "description": "Each conversation has its own switch, kept over restarts." },
+    { "key": "persist", "type": "select", "label": "Keep the switch", "description": "How to persist the silent message toggle state: not at all (reset on channel change), across channels, or across channels and restarts.", "default": "none", "options": [{ "value": "none", "label": "Don't persist" }, { "value": "channels", "label": "Across channels" }, { "value": "restarts", "label": "Across restarts" }], "when": { "enable": { "setting": "per_channel", "is": false } } },
+    { "key": "auto_disable", "type": "bool", "label": "Automatically disable after sending", "description": "Automatically disable the silent message toggle again after sending one.", "default": true },
+    { "key": "start_on", "type": "bool", "label": "Start with the switch on", "default": false },
+    { "key": "show_button", "type": "bool", "label": "Show the composer switch", "default": true },
+    { "key": "toast", "type": "bool", "label": "Say when it turns on or off", "default": false },
+    { "key": "after_send", "type": "select", "label": "After a silent message", "default": "off", "options": [{ "value": "off", "label": "Turn the switch off" }, { "value": "stay", "label": "Keep it on" }], "when": { "show": [{ "setting": "persist", "is": "none" }, { "setting": "persist", "not": "none" }] }, "description": "Replaced by Automatically disable after sending; kept so a saved choice moves over once." }
+  ]
+}

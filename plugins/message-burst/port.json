@@ -1,0 +1,47 @@
+{
+  "original": [
+    {
+      "name": "MessageBurst",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/messageBurst",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "port22exposed"
+      ]
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "composer",
+    "automation"
+  ],
+  "icon": {
+    "symbol": "message-circle-plus",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "Yapfast shows the person a short line (\"Added to your last message\") when it blocks the send, because a hook can block a send but not hide that it did.",
+    "Added: how to join, merging replies, DMs and servers separately. The time window (3 seconds by default, as in the original) and merging into a message with a file are settings, as there.",
+    "If the edit is refused, the message is sent on its own instead of being lost.",
+    "Join with takes the place of Equicord's Use space (a space instead of a new line), and also offers a blank line."
+  ],
+  "notes": [
+    "The edit is made for you, not on a click of yours, so Yapfast counts it as the plugin sending on its own (messages.send.background). Editing a message you sent a moment ago is ordinary Discord use, but Discord's rate limits for edits apply, and anyone watching sees the message grow."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Equicord": {
+        "shouldMergeWithAttachment": "attachments",
+        "useSpace": {
+          "to": "separator",
+          "map": {
+            "True": "space",
+            "False": "newline"
+          },
+          "accept": "the on/off became newline, space or a blank line"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+# Game Activity Toggle: the button over the account hides / shows your game; the "Toggle Game Activity" row is in YOUR OWN
+# person menu only (when: own + setting show_item), and flips the same state. The icon, place, notice and sound settings
+# change what is drawn and said. discord.set_activity goes out as one backend command (the sandbox records it as
+# "discord (other)", with no content to assert on).
+room: general
+steps:
+  - assert: {slot_contains: {account.panel: "Disable Game Activity"}}
+  # The row is off by default.
+  - menu: {target: user, of: Wren, row: ""}
+  - assert: {ui_not_contains: "Toggle Game Activity"}
+  - key: escape
+  # show_item = true. A setting change alone leaves the old rows: the host rebuilds them at once from the settings file,
+  # which is written 500 ms later (HOST-BUGS "settings edits read a stale file"); a disable/enable rebuilds them.
+  - setting: {key: show_item, value: true}
+  - disable
+  - enable
+  - wait: 600
+  # someone else's menu has no such row, your own has it
+  - menu: {target: user, of: Marcus, row: ""}
+  - assert: {ui_not_contains: "Toggle Game Activity"}
+  - key: escape
+  # sounds off (after the cycle: edits made less than 500 ms apart overwrite each other in the settings file, so a
+  # restart can read older values: same HOST-BUGS entry) so the
+  # "playing a sound" line, which stays once shown, only comes with the sound case at the end
+  - setting: {key: play_enable, value: false}
+  - setting: {key: play_disable, value: false}
+  - menu: {target: user, of: Wren, row: "Toggle Game Activity"}
+  - wait: 300
+  - assert: {slot_contains: {account.panel: "Enable Game Activity"}}
+  - menu: {target: user, of: Wren, row: "Toggle Game Activity"}
+  - wait: 300
+  - assert: {slot_contains: {account.panel: "Disable Game Activity"}}
+  # the button does the same, with the eye icon and a notice
+  - setting: {key: notice, value: true}
+  - setting: {key: icon, value: eye}
+  - press: {slot: account.panel, button: toggle}
+  - assert: {slot_contains: {account.panel: "Enable Game Activity"}, ui_contains: "Game activity hidden"}
+  - assert: {slot_contains: {account.panel: "eye-off"}}
+  - press: {slot: account.panel, button: toggle}
+  - assert: {slot_contains: {account.panel: "Disable Game Activity"}, ui_contains: "Game activity shown"}
+  # place: the button moves to the voice panel
+  - setting: {key: place, value: voice}
+  - assert: {slot_contains: {voice.panel: "Disable Game Activity"}}
+  - setting: {key: place, value: account}
+  - setting: {key: show_button, value: false}
+  - setting: {key: show_button, value: true}
+  # sounds on: Discord's sound by name (audio.play_builtin) plays as Yapfast's own, and the line says whose it is
+  - setting: {key: play_disable, value: true}
+  - menu: {target: user, of: Wren, row: "Toggle Game Activity"}
+  - wait: 300
+  - assert: {ui_contains: "Game Activity Toggle plugin is playing a sound", no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

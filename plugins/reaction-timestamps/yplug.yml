@@ -1,0 +1,23 @@
+# Reaction Timestamps: a reaction seen while the plugin runs is timed; the message's menu row "Reaction times" lists who
+# and when; Close ends it; a removed reaction loses its time; settings re-draw; disable leaves nothing behind.
+room: general
+steps:
+  - event: {kind: reaction_add, of: last-other, key: "👍", person: Marcus}
+  - wait: 400
+  - menu: {target: message, of: last-other, row: "Reaction times"}
+  - wait: 800
+  - assert: {no_fault: true, ui_contains: "Reaction times"}
+  - assert: {ui_contains: "👍"}
+  - click: "Close"
+  - wait: 300
+  - event: {kind: reaction_remove, of: last-other, key: "👍", person: Marcus}
+  - menu: {target: message, of: last-other, row: "Reaction times"}
+  - wait: 600
+  - assert: {no_fault: true, ui_contains: "No times for this message"}
+  - click: "Close"
+  - setting: {key: show_date, value: false}
+  - setting: {key: clock, value: "12"}
+  - setting: {key: show_seconds, value: false}
+  - setting: {key: remember_across_restarts, value: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

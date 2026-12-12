@@ -1,0 +1,39 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.copy-emoji-markdown",
+  "name": "Copy Emoji Markdown",
+  "version": "1.0.0",
+  "description": "Copies an emoji as the text Discord writes for it, such as <:blobcatcozy:1026533070955872337>, from a reaction's right-click or a message's menu (which lists every emoji in the message). It can copy the emoji's picture link, ID or :name: instead, and a standard emoji as the character or as its :name:. A port of Vencord's CopyEmojiMarkdown.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/copy-emoji-markdown",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 64 },
+  "activation": { "on": ["menu", "event:room_selected"] },
+  "permissions": { "capabilities": ["clipboard.write", "servers.read", "messages.read"] },
+  "menus": [
+    { "target": "emoji", "icon": "copy", "label": "Copy Emoji Markdown", "action": "reaction" },
+    { "target": "message", "icon": "copy", "label": "Copy Emoji Markdown", "action": "message" }
+  ],
+  "settings": [
+    { "key": "copy_unicode", "type": "bool", "label": "Copy Unicode", "description": "Copy the raw unicode character instead of :name: for default emojis", "default": true },
+    { "key": "format", "type": "select", "label": "What to copy for a custom emoji", "default": "markdown",
+      "options": [
+        { "value": "markdown", "label": "Markdown, <:name:id>" },
+        { "value": "url", "label": "Its picture's link" },
+        { "value": "id", "label": "Its ID" },
+        { "value": "name", "label": "Its name, :name:" }
+      ] },
+    { "key": "size", "type": "select", "label": "Picture size in the link", "default": "48",
+      "options": ["16", "32", "48", "64", "96", "128", "256", "512", "1024", "2048", "4096"],
+      "when": { "show": { "setting": "format", "is": "url" } } },
+    { "key": "message_standard", "type": "bool", "label": "List standard emoji from a message too", "description": "Off, a message's menu row lists only its custom emoji.", "default": true },
+    { "key": "several", "type": "select", "label": "When a message has several emoji", "description": "Copy all, one by one copies every emoji after another.", "default": "pick",
+      "options": [
+        { "value": "pick", "label": "Show them to pick from" },
+        { "value": "all", "label": "Copy all, one by one" }
+      ] },
+    { "key": "toast", "type": "bool", "label": "Say what was copied", "default": true }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.quick-mention",
+  "name": "Quick Mention",
+  "version": "1.0.0",
+  "description": "A Mention button on every message's hover bar that puts the author's mention in your composer, and optionally starts a reply to the message as well. A port of Vencord's QuickMention.",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/quick-mention",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "143ed6f065fc7147f42dddcc023b2a7a5e46562ada85d7ac5377f7a43f12268b",
+  "category": "Chat",
+  "tags": [
+    "hover bar",
+    "composer"
+  ],
+  "ported_from": [
+    {
+      "mod": "Vencord",
+      "name": "QuickMention",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/quickMention"
+    },
+    {
+      "mod": "BetterDiscord",
+      "name": "QuickMention",
+      "url": "https://betterdiscord.app/plugin/QuickMention"
+    }
+  ],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.quick-mention.webp",
+  "permissions": {
+    "capabilities": [
+      "messages.read",
+      "servers.read"
+    ],
+    "network": []
+  }
+}

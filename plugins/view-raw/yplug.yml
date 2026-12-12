@@ -1,0 +1,51 @@
+# View raw: a View raw dialog (and Copy buttons) for a message, a person, a conversation, a server and a role; the hover
+# button views or copies a message's raw content. Server and role raw data need Discord's answer (servers.list /
+# servers.details), which yplug never delivers, so those two are covered up to the ask. The profile row ("View raw profile",
+# target user_profile) is only in a profile card's "..." menu, which yplug's `menu` step cannot open (yplug needs: menu
+# target user_profile). "Copy Message Data" copies Discord's shape: bare ids, `channel_id` and `guild_id`, never `discord:` ids.
+room: general
+steps:
+  - wait: 300
+  # a message by "Juno": the dialog shows its raw text then its data (author, id, body_raw), the logger fields are stripped
+  - menu: {target: message, of: "text:lunch break", row: "View raw"}
+  - assert: {ui_contains: "Raw Message Data", slot_contains: {dialog: "anyway here's what i drew on my lunch break"}}
+  - assert: {ui_contains: "\"name\": \"Juno\"", ui_not_contains: "firstEditTimestamp"}
+  - press: {slot: dialog, button: copy_content}
+  - assert: {clipboard_contains: "anyway here's what i drew on my lunch break", ui_added_contains: "Content copied to clipboard!"}
+  - assert: {ui_contains: "\"channel_id\": \"3102\"", ui_not_contains: "\"room\": \"discord:"}
+  - press: {slot: dialog, button: copy_data}
+  - assert: {clipboard_contains: "\"guild_id\": \"1500000000000000100\"", ui_added_contains: "Message data copied to clipboard!"}
+  - key: escape
+  # the message menu's own Copy raw content row copies a different message's text
+  - menu: {target: message, of: "text:the CRUNCH", row: "Copy raw content"}
+  - assert: {clipboard_contains: "the CRUNCH"}
+  # the hover button: view by default, copy when the setting says so
+  - hover: {of: "text:biscuit says hi", button: raw}
+  - assert: {slot_contains: {dialog: "biscuit says hi"}}
+  - key: escape
+  - setting: {key: click_method, value: copy}
+  - hover: {of: "text:sleep is a social construct", button: raw}
+  - assert: {clipboard_contains: "sleep is a social construct"}
+  # (hover_button=false is not asserted: yplug cannot check that a hover button is absent)
+  # a person: View raw on Marcus has his id and name, and nothing private (the own account's email/phone are stripped)
+  - menu: {target: user, of: Marcus, row: "View raw"}
+  - assert: {ui_contains: "\"name\": \"Marcus\""}
+  - press: {slot: dialog, button: copy_data}
+  - assert: {clipboard_contains: "\"name\": \"Marcus\"", ui_added_contains: "User data copied to clipboard!"}
+  - key: escape
+  - menu: {target: user, of: Wren, row: "View raw"}
+  - assert: {ui_contains: "\"own\": true"}
+  - key: escape
+  # a conversation
+  - menu: {target: channel, row: "View raw"}
+  - assert: {ui_contains: "Raw Channel Data"}
+  - key: escape
+  # a server: the plugin asks Discord for the list and the details
+  - menu: {target: server, row: "View raw"}
+  - wait: 300
+  - assert: {ask_contains: "ServerDetails"}
+  # a role without its server says where to open it from
+  - menu: {target: role, of: "2101", row: "View raw"}
+  - assert: {ui_added_contains: "Open the role from a server"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

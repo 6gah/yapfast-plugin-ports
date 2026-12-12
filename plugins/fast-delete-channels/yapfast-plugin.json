@@ -1,0 +1,65 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.fast-delete-channels",
+  "name": "Fast Delete Channels",
+  "version": "1.0.0",
+  "description": "A key shows a trash button on the channel list's rows; pressing one deletes that channel at once. A port of Equicord's FastDeleteChannels.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/fast-delete-channels",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {
+    "on": [
+      "startup",
+      "event:room_selected"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "keybinds",
+      "servers.read",
+      "servers.manage",
+      "channels.decorate"
+    ]
+  },
+  "settings": [
+    {
+      "key": "show_trash",
+      "type": "bool",
+      "label": "Show the trash buttons",
+      "description": "A trash button on each channel row of the list. The key in Settings > Keybinds (Ctrl+Shift+Z) flips this switch, as the original's key shows its icon.",
+      "default": false
+    },
+    {
+      "key": "confirm",
+      "type": "bool",
+      "label": "Ask before deleting",
+      "description": "The original deletes at once with no question. On shows Yapfast's confirmation first. Deleting a channel can't be undone.",
+      "default": false
+    },
+    {
+      "key": "whole_list",
+      "type": "bool",
+      "label": "Mark every server's channels",
+      "description": "Off marks only the open server's channels, which keeps the list light.",
+      "default": false
+    },
+    {
+      "key": "report",
+      "type": "bool",
+      "label": "Say what happened",
+      "description": "A note when a channel is deleted or Discord refuses.",
+      "default": true
+    }
+  ],
+  "keybinds": [
+    {
+      "action": "toggle_trash",
+      "label": "Show or hide the trash buttons",
+      "default": "Ctrl+Shift+Z"
+    }
+  ]
+}

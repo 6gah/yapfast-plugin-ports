@@ -1,0 +1,211 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.fake-nitro",
+  "name": "Fake Nitro",
+  "version": "1.0.0",
+  "description": "Shows fake emoji and sticker links as real emoji and stickers (the receiving side; sending them waits on the host). A port of Vencord's FakeNitro.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/fake-nitro",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {
+    "on": [
+      "startup",
+      "decorate",
+      "hook:message_pre_send",
+      "hook:message_pre_edit"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "messages.read",
+      "messages.filter",
+      "messages.intercept"
+    ]
+  },
+  "settings": [
+    {
+      "key": "receiving",
+      "type": "heading",
+      "label": "Fake emojis and stickers you receive"
+    },
+    {
+      "key": "transform_emojis",
+      "type": "bool",
+      "label": "Transform fake emojis",
+      "description": "Whether to transform fake emojis into real ones",
+      "default": true
+    },
+    {
+      "key": "transform_stickers",
+      "type": "bool",
+      "label": "Transform fake stickers",
+      "description": "Whether to transform fake stickers into real ones",
+      "default": true
+    },
+    {
+      "key": "transform_compound_sentence",
+      "type": "bool",
+      "label": "Transform compound sentences",
+      "description": "Whether to transform fake stickers and emojis in compound sentences (sentences with more content than just the fake emoji or sticker link)",
+      "default": false
+    },
+    {
+      "key": "sending",
+      "type": "heading",
+      "label": "Sending (waits for a newer Yapfast)"
+    },
+    {
+      "key": "enable_emoji_bypass",
+      "type": "bool",
+      "label": "Enable emoji bypass",
+      "description": "Allows sending fake emojis (also bypasses missing permission to use custom emojis)",
+      "default": true
+    },
+    {
+      "key": "emoji_size",
+      "type": "select",
+      "label": "Emoji size",
+      "description": "Size of the emojis when sending",
+      "default": "48",
+      "options": [
+        {
+          "value": "16",
+          "label": "16px"
+        },
+        {
+          "value": "32",
+          "label": "32px"
+        },
+        {
+          "value": "48",
+          "label": "48px"
+        },
+        {
+          "value": "56",
+          "label": "56px"
+        },
+        {
+          "value": "64",
+          "label": "64px"
+        },
+        {
+          "value": "96",
+          "label": "96px"
+        },
+        {
+          "value": "128",
+          "label": "128px"
+        },
+        {
+          "value": "160",
+          "label": "160px"
+        },
+        {
+          "value": "256",
+          "label": "256px"
+        },
+        {
+          "value": "512",
+          "label": "512px"
+        },
+        {
+          "value": "1024",
+          "label": "1024px"
+        }
+      ]
+    },
+    {
+      "key": "enable_sticker_bypass",
+      "type": "bool",
+      "label": "Enable sticker bypass",
+      "description": "Allows sending fake stickers (also bypasses missing permission to use stickers)",
+      "default": true
+    },
+    {
+      "key": "sticker_size",
+      "type": "select",
+      "label": "Sticker size",
+      "description": "Size of the stickers when sending",
+      "default": "160",
+      "options": [
+        {
+          "value": "16",
+          "label": "16px"
+        },
+        {
+          "value": "32",
+          "label": "32px"
+        },
+        {
+          "value": "48",
+          "label": "48px"
+        },
+        {
+          "value": "56",
+          "label": "56px"
+        },
+        {
+          "value": "64",
+          "label": "64px"
+        },
+        {
+          "value": "96",
+          "label": "96px"
+        },
+        {
+          "value": "128",
+          "label": "128px"
+        },
+        {
+          "value": "160",
+          "label": "160px"
+        },
+        {
+          "value": "256",
+          "label": "256px"
+        },
+        {
+          "value": "512",
+          "label": "512px"
+        },
+        {
+          "value": "1024",
+          "label": "1024px"
+        }
+      ]
+    },
+    {
+      "key": "use_emoji_hyper_links",
+      "type": "bool",
+      "label": "Use hyperlinks for emojis",
+      "description": "Whether to use hyperlinks when sending fake emojis",
+      "default": true
+    },
+    {
+      "key": "use_sticker_hyper_links",
+      "type": "bool",
+      "label": "Use hyperlinks for stickers",
+      "description": "Whether to use hyperlinks when sending fake stickers",
+      "default": true
+    },
+    {
+      "key": "hyper_link_text",
+      "type": "string",
+      "label": "Hyperlink text",
+      "description": "What text the hyperlink should use. {{NAME}} will be replaced with the emoji/sticker name.",
+      "default": "{{NAME}}",
+      "max_length": 256
+    },
+    {
+      "key": "disable_embed_permission_check",
+      "type": "bool",
+      "label": "Disable embed permission check",
+      "description": "Whether to disable the embed permission check when sending fake emojis and stickers",
+      "default": false
+    }
+  ]
+}

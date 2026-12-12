@@ -1,0 +1,60 @@
+{
+  "original": [
+    {
+      "name": "SilentTyping",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/silentTyping",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Ven",
+        "Rini",
+        "ImBanana"
+      ]
+    },
+    {
+      "name": "SilentTyping",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/plugins/silentTyping",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Ven",
+        "Rini",
+        "ImBanana",
+        "Etorix"
+      ]
+    },
+    {
+      "name": "InvisibleTyping",
+      "mod": "BetterDiscord",
+      "url": "https://github.com/Strencher/BetterDiscordStuff/blob/master/InvisibleTyping/InvisibleTyping.plugin.js",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Strencher"
+      ]
+    }
+  ],
+  "category": "Privacy",
+  "tags": [
+    "privacy",
+    "typing",
+    "composer"
+  ],
+  "icon": {
+    "symbol": "pencil-off",
+    "colour": "#c9962a"
+  },
+  "differs": [
+    "Yapfast already has one global switch for this, Settings > Messages > Let others see when you're typing. This port adds what that switch lacks and the originals have: a list of servers, channels and DMs where it hides or shows, a button beside the composer, menu rows, commands and keybinds to flip it on the go, the show-after-sending and in-call exceptions, and a toast saying what changed. Both work together: if either holds your typing back, it stays back.",
+    "Where it hides is one list of servers, channels and DMs picked by name, with a switch for \"everywhere except these\" or \"only in these\" (Equicord's Default Hidden with its Enabled and Disabled Locations, Vencord's Show Typing In, InvisibleTyping's excluded channels). Equicord keeps a separate list for each mode; here one list is read both ways, so switching the mode flips what the list means. A DM is picked by the person's name.",
+    "Added: a Clear the list button (InvisibleTyping's Reset Config), keybinds, the toggle on a channel's, thread's, DM's and server's own menus, and a toast saying what changed.",
+    "The button beside the composer is Yapfast's pencil icon (Yapfast has no keyboard or message-with-dots icon), struck and red while your typing is hidden here and plain while it shows. Its tooltip says why, as Equicord's does. One click does the action chosen in settings (this channel, this server or everywhere); Equicord's separate middle and right click actions are the composer's menu rows and the keybinds here, since Yapfast's icon buttons only report a click.",
+    "Equicord's Always show in the connected voice channel's chat follows the call's room. Its temporary show after sending counts from your own sends, which the plugin sees as the message goes out (it never reads other messages).",
+    "/silenttype is Vencord's command and /silent-typing is Equicord's (toggle: global, channel or server, and the button and menu switches). The answer is a private line only you see.",
+    "needs-host-API: a manifest part hide that follows a setting. Equicord's Hide other users' typing above the chat bar, in the members list and in the DM list are not ported: Yapfast can hide its typing strip only for good (ui.parts.hide has no when), and the member list and DM list have no part to hide."
+  ],
+  "notes": [
+    "Yapfast stops the typing line before it is sent, so nobody sees it. Your messages go as they were.",
+    "It needs the messages.intercept permission only to notice when you send (for the show-after-sending window); it never changes a message."
+  ],
+  "status": "ported"
+}

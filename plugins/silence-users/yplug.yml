@@ -1,0 +1,16 @@
+# Silence Users: a person's menu row silences them (toast, listed on the page) and the same row takes them off,
+# every setting can be changed live, and the plugin leaves nothing behind once disabled.
+room: general
+steps:
+  - assert: {no_fault: true, slot_contains: {settings.page: "Silenced people"}}
+  - menu: {target: user, of: Marcus, row: "Silence or unsilence this person"}
+  - assert: {ui_contains: "is silenced now", slot_contains: {settings.page: "Silenced people"}}
+  - setting: {key: what, value: mentions}
+  - setting: {key: in_dms, value: false}
+  - event: {kind: message_create, author: Marcus, body: "hello"}
+  - wait: 300
+  - menu: {target: user, of: Marcus, row: "Silence or unsilence this person"}
+  - assert: {ui_contains: "can notify you again"}
+  - assert: {no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

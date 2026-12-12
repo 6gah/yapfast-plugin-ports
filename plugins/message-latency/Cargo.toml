@@ -1,0 +1,15 @@
+[package]
+name = "message-latency"
+version = "1.0.0"
+description = "Marks messages that took a long time to reach you"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true

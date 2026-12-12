@@ -1,0 +1,31 @@
+{
+  "original": [
+    {
+      "name": "AtSomeone",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/atSomeone",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Joona"
+      ]
+    }
+  ],
+  "category": "Fun",
+  "tags": [
+    "composer",
+    "fun",
+    "mentions"
+  ],
+  "icon": {
+    "symbol": "at-sign",
+    "colour": "#e08a3c"
+  },
+  "differs": [
+    "Yapfast gives plugins no list of a channel's members, so the pick is from the people who spoke in the conversation's last 100 messages and since you opened it; the original picks from everyone who can see the channel.",
+    "Added: the trigger word, whether bots and you can be picked, and whether every @someone gets its own pick."
+  ],
+  "notes": [
+    "The person you mention gets a real ping."
+  ],
+  "status": "ported"
+}

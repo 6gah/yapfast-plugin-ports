@@ -1,0 +1,25 @@
+# Sed Enhanced: "s/find/replace/" typed in the composer edits your NEWEST own message instead of sending it (it edited
+# the oldest of the last 50: the history page is oldest first and the port reversed it; fixed); as a reply it edits the
+# replied-to own message; /sed does the same; nothing matching says so; a result that empties the text deletes the
+# message; regex_by_default turns the r flag round. The room is already open at start (history is read then: the
+# ca43239 "no recent message" case). The raw-text half of ca43239 (mentions kept as <@id>) is not reachable here:
+# no own message in the open room has a mention or custom emoji.
+room: general
+steps:
+  - wait: 300
+  - send: "s/hissed/growled/"
+  - assert: {wire_contains: "yes but i don't trust it. it growled at me last time", wire_not_contains: "did i miss the", ui_added_contains: "Edited your message"}
+  - assert: {wire_count: 0}
+  - reply: {of: "text:did i miss the lake plan"}
+  - send: "s/lake plan/boat plan/"
+  - assert: {wire_contains: "ok i'm finally awake. did i miss the boat plan or is it still happening", wire_not_contains: "discord:"}
+  - command: {name: sed, options: {expression: "s/zebra/horse/"}}
+  - assert: {ui_added_contains: "Nothing to change"}
+  - setting: {key: regex_by_default, value: true}
+  - wait: 300
+  - command: {name: sed, options: {expression: "s/gr.wled/purred/"}}
+  - assert: {wire_contains: "it purred at me last time"}
+  - command: {name: sed, options: {expression: "s/^.*$//"}}
+  - assert: {ui_added_contains: "Deleted your message", wire_count: 0, no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

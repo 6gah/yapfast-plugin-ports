@@ -1,0 +1,24 @@
+# Server List Indicators: two rail buttons (online friends, servers) carry the counts in their pills; the mode hides the
+# other; pressing a button reads the count again; every setting re-draws; disable leaves nothing behind.
+room: general
+discord_answers:
+  "Servers": [{id: "discord:1", name: One}, {id: "discord:2", name: Two}, {id: "discord:3", name: Three}]
+  "PeoplePlatforms": [{id: "1400000000000000012", platforms: {desktop: online}}, {id: "1400000000000000013", platforms: {mobile: idle}}]
+  "Relations": [{id: "1400000000000000012", name: Ada}, {id: "1400000000000000013", name: Bo}]
+steps:
+  - wait: 1500
+  - shot: both
+  - assert: {no_fault: true}
+  - setting: {key: mode, value: both}
+  - wait: 1500
+  - shot: modeboth
+  - setting: {key: mode, value: server}
+  - wait: 500
+  - setting: {key: count_idle, value: false}
+  - setting: {key: count_dnd, value: false}
+  - setting: {key: refresh_seconds, value: 15}
+  - setting: {key: mode, value: friend}
+  - wait: 1500
+  - assert: {no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

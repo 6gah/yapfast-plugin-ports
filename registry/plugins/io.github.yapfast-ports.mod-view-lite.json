@@ -1,0 +1,42 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.mod-view-lite",
+  "name": "Mod View",
+  "version": "2.0.0",
+  "description": "Mod View: Discord's moderator panel on a member, beside the channel (Open in Mod View on a member's menu in a server you moderate). Message (their profile), Kick, Ban, Time out, one-click timeouts, Remove timeout, roles you may give or take, timeout time left, new-account flag, message, link and media counts, moderation permissions (with Server Owner), every permission with the roles that give it and what this channel's overwrites change. WARNING: Kick, Ban, Time out, quick timeouts and role changes ACT on the server as you, at once or after the same confirmation Yapfast's own member menu asks; a one-click timeout asks nothing. Discord's own permissions decide what works. A port of Yapfast's Mod View.",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/mod-view-lite",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "406fa9e847dd9a3bab2a4563aef58bc6e199b4268773fc75031151810301c04f",
+  "category": "Servers",
+  "tags": [
+    "moderation",
+    "members",
+    "permissions"
+  ],
+  "ported_from": [
+    {
+      "mod": "Yapfast (after Discord's Mod View)",
+      "name": "Mod View (open mod view on a server member)",
+      "url": "https://github.com/yapfast/yapfast/pull/345"
+    }
+  ],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.mod-view-lite.webp",
+  "permissions": {
+    "capabilities": [
+      "people.read",
+      "servers.read",
+      "servers.manage",
+      "messages.search",
+      "clipboard.write",
+      "storage"
+    ],
+    "network": []
+  }
+}

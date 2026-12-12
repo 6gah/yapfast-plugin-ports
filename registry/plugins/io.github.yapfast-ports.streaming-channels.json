@@ -1,0 +1,53 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.streaming-channels",
+  "name": "Streaming Channels",
+  "version": "1.0.0",
+  "description": "Hides the channels and categories you mark while you are streaming: their rows leave the channel list and their messages are folded away (with Show Message to load one anyway), so nothing private shows on your stream. Mark a channel or category from its right-click menu. Choose what starts it (streaming, camera, any call, always) and what is hidden. A port of BetterDiscord's StreamingChannels.",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/streaming-channels",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "eafcb95be88d0c78d8eb6287c133386e3704088b18c7aafa4bdf0a6da8dba2b0",
+  "category": "Voice",
+  "tags": [
+    "streaming",
+    "privacy",
+    "channels"
+  ],
+  "ported_from": [
+    {
+      "mod": "BetterDiscord",
+      "name": "StreamingChannels",
+      "url": "https://github.com/zrodevkaan/BDPlugins/blob/eb4f7b00585efa0928fab1e26dffbba2cafd160e/Plugins/StreamingChannels/StreamingChannels.plugin.js"
+    }
+  ],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.streaming-channels.webp",
+  "permissions": {
+    "capabilities": [
+      "voice.read",
+      "servers.read",
+      "messages.filter",
+      "channels.decorate",
+      "storage"
+    ],
+    "network": []
+  },
+  "import": {
+    "names": {
+      "BetterDiscord": [
+        "StreamingChannels"
+      ]
+    },
+    "settings": {
+      "BetterDiscord": {
+        "settings.streaming-channels-toggle": "streaming_channels_toggle"
+      }
+    }
+  }
+}

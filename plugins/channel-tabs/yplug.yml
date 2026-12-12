@@ -1,0 +1,48 @@
+# Channel Tabs: the strip shows the open room as its first tab; the plus button adds a tab; a channel's menu
+# opens it in a new tab and switches to it; a click on a tab opens its room; Ctrl+W (the keybind) closes;
+# the tab menu bookmarks a tab, and the bookmark shows under the tabs; disabled, the strip goes.
+room: general
+steps:
+  - wait: 500
+  - assert: {slot_contains: {tabs: "general"}, no_fault: true}
+  - tab: {do: add}
+  - wait: 300
+  - assert: {slot_contains: {tabs: "\"active\": true"}, no_fault: true}
+  - open: "memes"
+  - wait: 400
+  - assert: {slot_contains: {tabs: "memes"}}
+  - menu: {target: channel, row: "Open in new tab"}
+  - wait: 400
+  - assert: {no_fault: true}
+  - tab: {id: t1, do: select}
+  - wait: 400
+  - assert: {slot_contains: {tabs: "general"}, no_fault: true}
+  - menu: {target: tab, of: t1, row: "Bookmark"}
+  - wait: 300
+  - assert: {slot_contains: {tabs: "bookmarks"}, ui_added_contains: "Bookmarked", no_fault: true}
+  - tab: {id: t1, do: menu}
+  - wait: 200
+  - key: escape
+  - tab: {id: t2, do: close}
+  - wait: 300
+  - assert: {no_fault: true}
+  # Two more distinct tabs: the plus button adds a tab, and the channel opened next
+  # is what that tab follows, so no two tabs show the same channel.
+  - tab: {do: add}
+  - wait: 300
+  - open: "food-pics"
+  - wait: 300
+  - tab: {do: add}
+  - wait: 300
+  - open: "music"
+  - wait: 400
+  - setting: {key: show_tab_numbers, value: true}
+  - wait: 1300
+  - assert: {slot_contains: {tabs: "\"numbers\": \"left\""}, no_fault: true}
+  - shot: strip-top
+  - setting: {key: tab_bar_position, value: bottom}
+  - wait: 1300
+  - assert: {slot_contains: {tabs: "\"shown_bottom\": true"}}
+  - shot: strip-bottom
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

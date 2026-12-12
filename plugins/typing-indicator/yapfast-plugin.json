@@ -1,0 +1,167 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.typing-indicator",
+  "name": "Typing Indicator",
+  "version": "1.0.0",
+  "description": "Adds an indicator on a channel's row in the channel list while someone is typing there: an icon badge with how many, and a tooltip naming them. Choose what shows, which channels and people count, and how long a typist is kept. A port of Vencord's TypingIndicator.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/typing-indicator",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {
+    "on": [
+      "startup",
+      "event:typing",
+      "event:message_create",
+      "event:room_selected"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "messages.read",
+      "servers.read",
+      "people.read",
+      "channels.decorate"
+    ]
+  },
+  "settings": [
+    {
+      "key": "include_current_channel",
+      "type": "bool",
+      "label": "Include the open channel",
+      "description": "Show the indicator on the channel that is open now.",
+      "default": true
+    },
+    {
+      "key": "include_muted_channels",
+      "type": "bool",
+      "label": "Include muted channels",
+      "description": "Show the indicator on channels you have muted.",
+      "default": false
+    },
+    {
+      "key": "include_blocked_users",
+      "type": "bool",
+      "label": "Include blocked people",
+      "description": "Count people you blocked as typing.",
+      "default": false
+    },
+    {
+      "key": "indicator_mode",
+      "type": "select",
+      "label": "What the indicator shows",
+      "description": "The original shows the typists' avatars and animated dots; a channel row here takes an icon badge and words.",
+      "default": "both",
+      "options": [
+        {
+          "value": "both",
+          "label": "Icon and count"
+        },
+        {
+          "value": "dots",
+          "label": "Icon only"
+        },
+        {
+          "value": "avatars",
+          "label": "Count only"
+        }
+      ]
+    },
+    {
+      "key": "icon",
+      "type": "select",
+      "label": "Icon",
+      "description": "The badge's icon while someone types.",
+      "default": "message",
+      "options": [
+        {
+          "value": "message",
+          "label": "Speech bubble"
+        },
+        {
+          "value": "pencil",
+          "label": "Pencil"
+        },
+        {
+          "value": "smile",
+          "label": "Smile"
+        },
+        {
+          "value": "sparkles",
+          "label": "Sparkles"
+        },
+        {
+          "value": "at",
+          "label": "At sign"
+        },
+        {
+          "value": "bell",
+          "label": "Bell"
+        }
+      ]
+    },
+    {
+      "key": "tone",
+      "type": "select",
+      "label": "Colour",
+      "description": "The badge's colour, from the theme.",
+      "default": "accent",
+      "options": [
+        {
+          "value": "accent",
+          "label": "Accent"
+        },
+        {
+          "value": "success",
+          "label": "Success"
+        },
+        {
+          "value": "warning",
+          "label": "Warning"
+        },
+        {
+          "value": "link",
+          "label": "Link"
+        },
+        {
+          "value": "muted",
+          "label": "Muted"
+        }
+      ]
+    },
+    {
+      "key": "tooltip",
+      "type": "bool",
+      "label": "Say who is typing",
+      "description": "The row's tooltip names the typists, as Discord's own line does (up to three, then \"Several people are typing...\").",
+      "default": true
+    },
+    {
+      "key": "server_tiles",
+      "type": "bool",
+      "label": "Mark the server's tile too",
+      "description": "A badge on the server in the rail while anyone is typing in it. Not in the original.",
+      "default": false
+    },
+    {
+      "key": "hold_seconds",
+      "type": "slider",
+      "label": "Keep a typist for (seconds)",
+      "description": "Discord never says someone stopped, so a person counts this long after their last keystroke, or until their message arrives. Discord's own is about 10.",
+      "default": 10,
+      "min": 3,
+      "max": 30,
+      "step": 1
+    },
+    {
+      "key": "ignored_people",
+      "type": "person",
+      "multiple": true,
+      "label": "Ignore these people",
+      "description": "Their typing never marks a channel. Not in the original."
+    }
+  ]
+}

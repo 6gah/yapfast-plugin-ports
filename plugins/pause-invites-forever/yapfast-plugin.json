@@ -1,0 +1,53 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.pause-invites-forever",
+  "name": "Pause Invites Forever",
+  "version": "1.0.0",
+  "description": "Adds the option to pause a server's invites with no end, and to let them in again. Yapfast's Security Actions pauses for 1 to 24 hours only. Warning: while invites are paused no one can join the server by an invite link, and nothing lifts the pause until you do. Only Resume Invites lifts it; Yapfast's own Enable Invites (Server Settings > Invites > Security Actions) lifts only the 1 to 24 hour pause. A port of Vencord's PauseInvitesForever.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/pause-invites-forever",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {"on": ["menu"]},
+  "permissions": {"capabilities": ["servers.manage", "ui.modify"]},
+  "menus": [
+    {
+      "target": "server",
+      "icon": "pause",
+      "label": "Pause invites indefinitely",
+      "action": "pause",
+      "when": {"permission": "manage_guild"}
+    },
+    {
+      "target": "server_header",
+      "icon": "pause",
+      "label": "Pause invites indefinitely",
+      "action": "pause",
+      "when": {"permission": "manage_guild"}
+    },
+    {
+      "target": "server",
+      "icon": "play",
+      "label": "Resume Invites",
+      "action": "resume",
+      "when": {"permission": "manage_guild"}
+    },
+    {
+      "target": "server_header",
+      "icon": "play",
+      "label": "Resume Invites",
+      "action": "resume",
+      "when": {"permission": "manage_guild"}
+    }
+  ],
+  "settings": [
+    {
+      "key": "say_done",
+      "type": "bool",
+      "label": "Say so when invites are paused or resumed",
+      "description": "A short note naming the server. A refusal from Discord is always said.",
+      "default": true
+    }
+  ]
+}

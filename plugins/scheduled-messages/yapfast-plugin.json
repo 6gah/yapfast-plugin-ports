@@ -1,0 +1,26 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.scheduled-messages",
+  "name": "Scheduled Messages",
+  "version": "1.0.1",
+  "description": "Schedule a message with /schedule: after a delay (10m, 1h30m) or at a time, in the conversation you typed it in. Yapfast must be running when it is due. It sends as you without you being at the keyboard, which Discord can treat as automation: read the README before using it. A port of Equicord's ScheduledMessages.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/scheduled-messages",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 48 },
+  "activation": { "on": ["startup", "command"] },
+  "permissions": { "capabilities": ["messages.send", "messages.send.background", "storage"] },
+  "commands": [
+    { "name": "schedule", "description": "Send a message later", "options": [{ "name": "when", "type": "string", "required": true, "description": "10m, 1h30m, 2d, 18:30 (the next one) or 2026-12-24 09:00 " }, { "name": "text", "type": "string", "required": true, "description": "What to send" }] },
+    { "name": "scheduled", "description": "List the messages waiting to be sent" },
+    { "name": "unschedule", "description": "Cancel a scheduled message", "options": [{ "name": "number", "type": "integer", "required": true, "description": "Its number in /scheduled" }] }
+  ],
+  "settings": [
+    { "key": "button", "type": "bool", "label": "Show the calendar button beside the message box", "description": "Opens a small form to schedule the message with.", "default": true },
+    { "key": "per_minute", "type": "slider", "label": "Most per conversation in the same minute", "description": "Max scheduled messages per channel that can fire in the same minute. The rest wait for the next minute.", "default": 3, "min": 1, "max": 5, "step": 1 },
+    { "key": "toast", "type": "bool", "label": "Show toast notifications when messages are sent", "default": true },
+    { "key": "grace", "type": "integer", "label": "Send late messages up to, in minutes", "description": "If Yapfast was closed when a message was due, it is still sent up to this many minutes late. Later than that, it is dropped, and you are told.", "default": 10, "min": 0, "max": 1440 }
+  ]
+}

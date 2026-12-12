@@ -1,0 +1,45 @@
+# Message Burst: a quick follow-up is merged into your last message with an edit (no second message);
+# a draft with a typed @Name / :emoji: is NOT merged (messages.edit sends raw, 63f7fb6); separator setting.
+room: general
+steps:
+  - event:
+      envelope:
+        kind: message_create
+        network: discord
+        at: $now
+        room: $room
+        author: "1400000000000000001"
+        own: true
+        payload: {id: "d:1500000000000000001", room: $room, author: {id: "1400000000000000001", name: Me, display_name: Me, own: true, bot: false}, body: "one", body_raw: "one", at: $now, edited: false, deleted: false, attachments: [], mentions_me: false, pinned: false, webhook: false, stickers: [], flags: 0, embeds: []}
+  - send: "two"
+  - assert: {wire_contains: "one\ntwo", wire_not_contains: "discord:"}
+  - assert: {wire_count: 0}
+  - send: "hi @Marcus and :cat:"
+  - assert: {wire_contains: "hi <@14", no_fault: true, wire_count: 1}
+  - event:
+      envelope:
+        kind: message_create
+        network: discord
+        at: $now
+        room: $room
+        author: "1400000000000000001"
+        own: true
+        payload: {id: "d:1500000000000000002", room: $room, author: {id: "1400000000000000001", name: Me, display_name: Me, own: true, bot: false}, body: "alpha", body_raw: "alpha", at: $now, edited: false, deleted: false, attachments: [], mentions_me: false, pinned: false, webhook: false, stickers: [], flags: 0, embeds: []}
+  - setting: {key: separator, value: space}
+  - send: "beta"
+  - assert: {wire_contains: "alpha beta"}
+  - assert: {wire_count: 1}
+  - setting: {key: servers, value: false}
+  - event:
+      envelope:
+        kind: message_create
+        network: discord
+        at: $now
+        room: $room
+        author: "1400000000000000001"
+        own: true
+        payload: {id: "d:1500000000000000003", room: $room, author: {id: "1400000000000000001", name: Me, display_name: Me, own: true, bot: false}, body: "solo", body_raw: "solo", at: $now, edited: false, deleted: false, attachments: [], mentions_me: false, pinned: false, webhook: false, stickers: [], flags: 0, embeds: []}
+  - send: "after off"
+  - assert: {wire_count: 2, wire_contains: "after off"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

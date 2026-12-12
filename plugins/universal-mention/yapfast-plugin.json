@@ -1,0 +1,24 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.universal-mention",
+  "name": "Universal Mention",
+  "version": "1.0.0",
+  "description": "Mention anyone you have seen on Yapfast, whether or not they can read the channel: a /mention command that finds people by name or id, and @id turned into a real mention. A port of Equicord's UniversalMention.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/universal-mention",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 64 },
+  "activation": { "on": ["event:message_create", "command"] },
+  "permissions": { "capabilities": ["messages.intercept", "messages.read", "storage"] },
+  "commands": [
+    { "name": "mention", "description": "Put a mention of anyone you have seen into the message box", "options": [{ "name": "who", "type": "string", "required": true, "description": "A name or an id" }] }
+  ],
+  "settings": [
+    { "key": "raw_ids", "type": "bool", "label": "Turn @123456789012345678 into a mention when you send", "default": true },
+    { "key": "remember", "type": "bool", "label": "Remember people from messages you see", "description": "Equicord's Mention users from any server: /mention searches everyone this plugin has seen write, not just this server. Names and ids only, kept on this computer. Off like Equicord's.", "default": false },
+    { "key": "dm_only", "type": "bool", "label": "Only remember people who wrote to you in DMs", "default": false, "description": "Equicord's Only show users you've had DMs with." },
+    { "key": "most", "type": "integer", "label": "People remembered", "description": "Past this many, the earliest by id are forgotten to make room.", "default": 2000, "min": 100, "max": 10000 }
+  ]
+}

@@ -1,0 +1,528 @@
+{
+ "groups": [
+  {
+   "group": "unix",
+   "title": "Unix oneko",
+   "asset": "atlas-unix",
+   "variants": [
+    {
+     "key": "unix.bsd",
+     "name": "BSD daemon",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "unix.sakura",
+     "name": "Sakura",
+     "at": [
+      256,
+      0
+     ]
+    },
+    {
+     "key": "unix.tomoyo",
+     "name": "Tomoyo",
+     "at": [
+      512,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "spicetify",
+   "title": "spicetify-oneko",
+   "asset": "atlas-spicetify",
+   "variants": [
+    {
+     "key": "spicetify.maia",
+     "name": "Maia",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "spicetify.vaporwave",
+     "name": "Vaporwave",
+     "at": [
+      256,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "nekots",
+   "title": "neko-ts",
+   "asset": "atlas-nekots",
+   "variants": [
+    {
+     "key": "nekots.ace",
+     "name": "Ace",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "nekots.air",
+     "name": "Air",
+     "at": [
+      256,
+      0
+     ]
+    },
+    {
+     "key": "nekots.black",
+     "name": "Black",
+     "at": [
+      512,
+      0
+     ]
+    },
+    {
+     "key": "nekots.blue",
+     "name": "Blue",
+     "at": [
+      768,
+      0
+     ]
+    },
+    {
+     "key": "nekots.calico",
+     "name": "Calico",
+     "at": [
+      1024,
+      0
+     ]
+    },
+    {
+     "key": "nekots.colourful",
+     "name": "Colourful",
+     "at": [
+      1280,
+      0
+     ]
+    },
+    {
+     "key": "nekots.dave",
+     "name": "Dave",
+     "at": [
+      1536,
+      0
+     ]
+    },
+    {
+     "key": "nekots.dog",
+     "name": "Dog",
+     "at": [
+      1792,
+      0
+     ]
+    },
+    {
+     "key": "nekots.earth",
+     "name": "Earth",
+     "at": [
+      0,
+      128
+     ]
+    },
+    {
+     "key": "nekots.fancy",
+     "name": "Fancy",
+     "at": [
+      256,
+      128
+     ]
+    },
+    {
+     "key": "nekots.fire",
+     "name": "Fire",
+     "at": [
+      512,
+      128
+     ]
+    },
+    {
+     "key": "nekots.ghetto",
+     "name": "Ghetto",
+     "at": [
+      768,
+      128
+     ]
+    },
+    {
+     "key": "nekots.ghost",
+     "name": "Ghost",
+     "at": [
+      1024,
+      128
+     ]
+    },
+    {
+     "key": "nekots.jess",
+     "name": "Jess",
+     "at": [
+      1280,
+      128
+     ]
+    },
+    {
+     "key": "nekots.lucky",
+     "name": "Lucky",
+     "at": [
+      1536,
+      128
+     ]
+    },
+    {
+     "key": "nekots.lucy",
+     "name": "Lucy",
+     "at": [
+      1792,
+      128
+     ]
+    },
+    {
+     "key": "nekots.marmalade",
+     "name": "Marmalade",
+     "at": [
+      0,
+      256
+     ]
+    },
+    {
+     "key": "nekots.mermaid",
+     "name": "Mermaid",
+     "at": [
+      256,
+      256
+     ]
+    },
+    {
+     "key": "nekots.mike",
+     "name": "Mike",
+     "at": [
+      512,
+      256
+     ]
+    },
+    {
+     "key": "nekots.moka",
+     "name": "Moka",
+     "at": [
+      768,
+      256
+     ]
+    },
+    {
+     "key": "nekots.neko",
+     "name": "Neko",
+     "at": [
+      1024,
+      256
+     ]
+    },
+    {
+     "key": "nekots.neon",
+     "name": "Neon",
+     "at": [
+      1280,
+      256
+     ]
+    },
+    {
+     "key": "nekots.orange",
+     "name": "Orange",
+     "at": [
+      1536,
+      256
+     ]
+    },
+    {
+     "key": "nekots.peach",
+     "name": "Peach",
+     "at": [
+      1792,
+      256
+     ]
+    },
+    {
+     "key": "nekots.pink",
+     "name": "Pink",
+     "at": [
+      0,
+      384
+     ]
+    },
+    {
+     "key": "nekots.rainbow",
+     "name": "Rainbow",
+     "at": [
+      256,
+      384
+     ]
+    },
+    {
+     "key": "nekots.robot",
+     "name": "Robot",
+     "at": [
+      512,
+      384
+     ]
+    },
+    {
+     "key": "nekots.royal",
+     "name": "Royal",
+     "at": [
+      768,
+      384
+     ]
+    },
+    {
+     "key": "nekots.silversky",
+     "name": "Silversky",
+     "at": [
+      1024,
+      384
+     ]
+    },
+    {
+     "key": "nekots.socks",
+     "name": "Socks",
+     "at": [
+      1280,
+      384
+     ]
+    },
+    {
+     "key": "nekots.spirit",
+     "name": "Spirit",
+     "at": [
+      1536,
+      384
+     ]
+    },
+    {
+     "key": "nekots.tabby",
+     "name": "Tabby",
+     "at": [
+      1792,
+      384
+     ]
+    },
+    {
+     "key": "nekots.usa",
+     "name": "Usa",
+     "at": [
+      0,
+      512
+     ]
+    },
+    {
+     "key": "nekots.valentine",
+     "name": "Valentine",
+     "at": [
+      256,
+      512
+     ]
+    },
+    {
+     "key": "nekots.water",
+     "name": "Water",
+     "at": [
+      512,
+      512
+     ]
+    }
+   ]
+  },
+  {
+   "group": "onekodb",
+   "title": "oneko_db",
+   "asset": "atlas-onekodb",
+   "variants": [
+    {
+     "key": "onekodb.ace",
+     "name": "Ace",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "key": "onekodb.black",
+     "name": "Black",
+     "at": [
+      256,
+      0
+     ]
+    },
+    {
+     "key": "onekodb.bunny",
+     "name": "Bunny",
+     "at": [
+      512,
+      0
+     ]
+    },
+    {
+     "key": "onekodb.calico",
+     "name": "Calico",
+     "at": [
+      768,
+      0
+     ]
+    },
+    {
+     "key": "onekodb.default",
+     "name": "Default",
+     "at": [
+      1024,
+      0
+     ]
+    },
+    {
+     "key": "onekodb.eevee",
+     "name": "Eevee",
+     "at": [
+      1280,
+      0
+     ]
+    },
+    {
+     "key": "onekodb.esmeralda",
+     "name": "Esmeralda",
+     "at": [
+      1536,
+      0
+     ]
+    },
+    {
+     "key": "onekodb.fox",
+     "name": "Fox",
+     "at": [
+      1792,
+      0
+     ]
+    },
+    {
+     "key": "onekodb.ghost",
+     "name": "Ghost",
+     "at": [
+      0,
+      128
+     ]
+    },
+    {
+     "key": "onekodb.gray",
+     "name": "Gray",
+     "at": [
+      256,
+      128
+     ]
+    },
+    {
+     "key": "onekodb.jess",
+     "name": "Jess",
+     "at": [
+      512,
+      128
+     ]
+    },
+    {
+     "key": "onekodb.kina",
+     "name": "Kina",
+     "at": [
+      768,
+      128
+     ]
+    },
+    {
+     "key": "onekodb.lucy",
+     "name": "Lucy",
+     "at": [
+      1024,
+      128
+     ]
+    },
+    {
+     "key": "onekodb.maia",
+     "name": "Maia",
+     "at": [
+      1280,
+      128
+     ]
+    },
+    {
+     "key": "onekodb.maria",
+     "name": "Maria",
+     "at": [
+      1536,
+      128
+     ]
+    },
+    {
+     "key": "onekodb.mike",
+     "name": "Mike",
+     "at": [
+      1792,
+      128
+     ]
+    },
+    {
+     "key": "onekodb.silver",
+     "name": "Silver",
+     "at": [
+      0,
+      256
+     ]
+    },
+    {
+     "key": "onekodb.silversky",
+     "name": "Silversky",
+     "at": [
+      256,
+      256
+     ]
+    },
+    {
+     "key": "onekodb.snuupy",
+     "name": "Snuupy",
+     "at": [
+      512,
+      256
+     ]
+    },
+    {
+     "key": "onekodb.spirit",
+     "name": "Spirit",
+     "at": [
+      768,
+      256
+     ]
+    },
+    {
+     "key": "onekodb.tora",
+     "name": "Tora",
+     "at": [
+      1024,
+      256
+     ]
+    },
+    {
+     "key": "onekodb.valentine",
+     "name": "Valentine",
+     "at": [
+      1280,
+      256
+     ]
+    }
+   ]
+  }
+ ]
+}

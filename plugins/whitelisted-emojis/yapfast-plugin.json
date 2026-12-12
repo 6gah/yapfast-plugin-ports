@@ -1,0 +1,95 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.whitelisted-emojis",
+  "name": "Whitelisted Emojis",
+  "version": "1.0.1",
+  "description": "Adds the ability to disable all emojis in the :emoji suggestions except for a whitelisted set: custom emoji picked from your servers' (one by one or a whole server at once) and Unicode emoji picked from a set or typed in. Right-click a reaction or a server to add or remove its emoji; export and import the list. A port of Equicord's WhitelistedEmojis. Similar: Picker: Emoji.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/whitelisted-emojis",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 64
+  },
+  "activation": {
+    "on": [
+      "startup",
+      "menu"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "messages.read",
+      "storage",
+      "servers.read",
+      "files.save",
+      "files.open",
+      "ui.modify"
+    ]
+  },
+  "menus": [
+    {
+      "target": "emoji",
+      "label": "Add to or remove from whitelist",
+      "icon": "smile",
+      "action": "emoji"
+    },
+    {
+      "target": "server",
+      "label": "Add all guild emojis",
+      "icon": "plus",
+      "action": "allow-server"
+    },
+    {
+      "target": "server",
+      "label": "Remove all guild emojis",
+      "icon": "trash",
+      "action": "remove-server"
+    }
+  ],
+  "settings": [
+    {
+      "key": "unicode",
+      "type": "bool",
+      "label": "Default Emojis",
+      "description": "Hide default Unicode emojis from the emoji suggestions unless whitelisted. Yapfast cannot filter these yet: it suggests all of them.",
+      "default": true
+    },
+    {
+      "key": "custom",
+      "type": "bool",
+      "label": "Server Emojis",
+      "description": "Hide custom server emojis from the emoji suggestions unless whitelisted. The whitelisted ones are offered as the plugin's own suggestions.",
+      "default": true
+    },
+    {
+      "key": "disable_toasts",
+      "type": "bool",
+      "label": "Disable Toasts",
+      "description": "Don't show toasts when adding or removing emojis.",
+      "default": false
+    },
+    {
+      "key": "toasts",
+      "type": "bool",
+      "label": "Show Toasts",
+      "description": "Kept for older versions: moved once into Disable Toasts.",
+      "default": true,
+      "when": {
+        "show": [
+          {
+            "setting": "unicode",
+            "is": true
+          },
+          {
+            "setting": "unicode",
+            "is": false
+          }
+        ]
+      }
+    }
+  ]
+}

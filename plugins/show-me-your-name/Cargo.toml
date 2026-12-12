@@ -1,0 +1,15 @@
+[package]
+name = "show-me-your-name"
+version = "1.0.0"
+description = "Display any mix of custom, friend, server and display names and the username on the author line."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true

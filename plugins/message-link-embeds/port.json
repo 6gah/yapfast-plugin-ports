@@ -1,0 +1,48 @@
+{
+  "original": [
+    {
+      "name": "MessageLinkEmbeds",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/messageLinkEmbeds",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "TheSun",
+        "Ven",
+        "RyanCaoDev"
+      ]
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "messages",
+    "links"
+  ],
+  "icon": {
+    "symbol": "link",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "No attachments or embeds in the preview: a plugin gets a message's text. So Prefer automod embeds is the same as Always here: everything the preview shows fits the automod look (the channel line, then the author's name and the words, without the avatar row).",
+    "A link to another channel's message is fetched from Discord, then drawn as soon as it arrives.",
+    "The preview is a card: \"Server - #channel\" with the server's icon, then the author's avatar and name over the text, as Vencord's embed lays them out, without the message's time.",
+    "The original's Message background color (the linked message on its own darker ground inside the embed) isn't offered: a plugin's card can't hold a second ground.",
+    "The ID list is three pickers instead of typed IDs: servers and channels of the linked message (by name, with icons, from the sidebar) and users who post the link (by name, with avatars); List mode makes them a blacklist or a whitelist, as the original's. The Clear the linked message cache button is on the page.",
+    "Added: how many previews and characters, the author or not, a Jump to message button (off by default), and links in your own messages. The settings are grouped under Previews, Lists and Cache."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Vencord": {
+        "automodEmbeds": "automod_embeds",
+        "listMode": "list_mode",
+        "messageBackgroundColor": {
+          "note": "built in: the preview is a Yapfast card in the theme's colours"
+        },
+        "idList": {
+          "note": "page: servers, channels and people picked by name on the plugin's page (list_mode says block or allow)"
+        }
+      },
+      "Equicord": "Vencord"
+    }
+  }
+}

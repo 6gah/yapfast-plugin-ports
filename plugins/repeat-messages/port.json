@@ -1,0 +1,32 @@
+{
+  "original": [
+    {
+      "name": "RepeatMessages",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/repeatMessages",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Tolgchu",
+        "thororen"
+      ]
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "messages",
+    "menu"
+  ],
+  "icon": {
+    "symbol": "repeat",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "The original repeats as a reply when Shift is held. A menu row can’t read modifier keys, so there are two rows, Repeat and Repeat as reply.",
+    "The original lists the attachments’ links. A plugin is never given a file’s link (only a reference), so this lists their names.",
+    "Repeat as reply puts the text in the message box with the reply already set, to send or change: a plugin's own send can't be a reply, so there is no sending it at once."
+  ],
+  "notes": [
+    "Repeating a message sends it as you, and goes through the five-messages-in-ten-seconds rate limit all plugin sends share."
+  ],
+  "status": "ported"
+}

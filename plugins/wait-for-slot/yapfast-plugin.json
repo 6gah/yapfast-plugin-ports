@@ -1,0 +1,74 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.wait-for-slot",
+  "name": "Wait For Slot",
+  "version": "1.2.0",
+  "description": "Queue for a full voice channel: when someone leaves it and a spot is free, a notice offers you the spot, with a sound. Heads up: it downloads its notification sound from GitHub (raw.githubusercontent.com, Equicord's Equibored repository) when it starts, as the original does. A port of Equicord's WaitForSlot.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/wait-for-slot",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {
+    "on": [
+      "startup",
+      "menu",
+      "event:voice_leave"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "servers.read",
+      "voice.read",
+      "voice.control",
+      "audio.play",
+      "network"
+    ],
+    "network": [
+      "raw.githubusercontent.com"
+    ]
+  },
+  "menus": [
+    {
+      "target": "channel",
+      "label": "Join queue",
+      "action": "vc-wait-for-slot",
+      "icon": "headphones",
+      "when": {
+        "voice": true
+      }
+    }
+  ],
+  "settings": [
+    {
+      "key": "notification_sound",
+      "type": "bool",
+      "label": "Notification Sound",
+      "description": "Play a sound when a slot becomes available.",
+      "default": true
+    },
+    {
+      "key": "queue_any",
+      "type": "bool",
+      "label": "Queue for any channel",
+      "description": "The original queues for a full channel only (Join queue on one with a spot says so). On, any voice channel can be queued, and the notice comes when someone leaves it.",
+      "default": false
+    },
+    {
+      "key": "notification_notice",
+      "type": "bool",
+      "label": "Show a notice when a slot opens",
+      "description": "A toast under the banners with a Join button. Off keeps the queue but says nothing (the channel row still shows who is in it).",
+      "default": true
+    },
+    {
+      "key": "keep_waiting",
+      "type": "bool",
+      "label": "Keep waiting after a notice",
+      "description": "The original forgets the queue once a slot opened. On keeps you queued until you join or choose the row again.",
+      "default": false
+    }
+  ]
+}

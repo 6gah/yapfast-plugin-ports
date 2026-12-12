@@ -1,0 +1,18 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.file-pills",
+  "name": "File Pills",
+  "version": "1.0.1",
+  "description": "A bare link to a file sent on Discord (a cdn.discordapp.com or media.discordapp.net attachment address) shows as the file's name, a link of its own, instead of the long address. A port of Yapfast's file link pills.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/file-pills",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 48 },
+  "activation": { "on": ["decorate"] },
+  "permissions": { "capabilities": ["messages.read", "messages.filter"] },
+  "settings": [
+    { "key": "decode", "type": "bool", "label": "Show spaces and accents as typed", "description": "Discord's address spells a name's spaces and accents as %20 and the like; the pill shows the name as the address spells it unless this is on.", "default": false }
+  ]
+}

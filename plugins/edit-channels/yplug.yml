@@ -1,0 +1,36 @@
+# Edit Channels: a channel's menu opens Local channel settings (name, colour); typing a name and Save closes it, toasts and
+# renames the row (ui.mark_row name, covered by harness/tests/edit_channels.rs); Reset takes it back, and a second Reset says
+# there was nothing. The page's switches are accepted and disable leaves nothing.
+room: general
+steps:
+  - wait: 400
+  - menu: {target: channel, row: "Local channel settings"}
+  - wait: 300
+  - assert: {slot_contains: {dialog: "Local channel settings"}, no_fault: true}
+  - assert: {ui_contains: "CHANNEL NAME"}
+  - press: {slot: dialog, button: name, value: "the den"}
+  - press: {slot: dialog, button: colour, value: "#f0b232"}
+  - click: "Save"
+  - wait: 500
+  - assert: {no_fault: true, ui_contains: "the den"}
+  - shot: renamed
+  - menu: {target: channel, row: "Local channel settings"}
+  - wait: 300
+  - click: "Reset"
+  - wait: 300
+  - assert: {ui_added_contains: "Reset", no_fault: true}
+  - menu: {target: channel, row: "Reset local channel settings"}
+  - wait: 300
+  - assert: {ui_added_contains: "Nothing to reset"}
+  - menu: {target: dm, row: "Local channel settings"}
+  - wait: 300
+  - key: escape
+  - setting: {key: channel_list, value: false}
+  - setting: {key: mentions, value: false}
+  - setting: {key: change_channel_icon, value: false}
+  - setting: {key: change_channel_name, value: false}
+  - setting: {key: add_original_tooltip, value: false}
+  - wait: 200
+  - assert: {no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

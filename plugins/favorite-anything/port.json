@@ -1,0 +1,143 @@
+{
+  "original": [
+    {
+      "name": "FavoriteAnything",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/favoriteAnything",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Davri",
+        "nin0dev"
+      ]
+    },
+    {
+      "name": "FavoriteMedia",
+      "mod": "BetterDiscord",
+      "url": "https://betterdiscord.app/plugin/FavoriteMedia",
+      "license": "see the original"
+    },
+    {
+      "name": "GifCollections",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/gifCollections",
+      "license": "GPL-3.0-or-later"
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "picker",
+    "favourites"
+  ],
+  "icon": {
+    "symbol": "star-filled",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "Yapfast already lets you star a GIF in a message or in the GIF picker and keeps it in your Discord favourite GIFs, and it keeps favourite emoji and stickers in the picker, so this port draws no GIF star and no GIF, emoji or sticker favouriting of its own. It adds only what Yapfast lacks: favouriting any message's links, files and text (or the whole message), and sorting favourites into folders. A GIF's link favourited here goes in a folder of this plugin's own, not into your Discord favourite GIFs.",
+    "Folders come from the folder setting or /fav's folder option; Remove mode deletes.",
+    "A favourited file is sent again as a file, from what Yapfast's picture store holds of it; one it no longer holds needs its message opened first. The tab shows buttons, not thumbnails: a plugin's picture cell takes its own assets or web addresses.",
+    "From GifCollections: Remove asks first (Skip deletion confirmation dialogs turns that off), Prevent adding the same favourite twice (on by default, as Favorite Anything never keeps one twice), a Copy link button, folder sorting by name, creation or change, and Import / Export / Reset collections on the settings page. Its item and collection prefixes and the image for an empty collection don't apply: folders are the plugin's own and the tab draws no pictures.",
+    "Not carried over from FavoriteMedia: its per-type tabs (GIFs, images, videos, audio, files) with their buttons, stars, previews, preview volume and caching; Yapfast's picker gives a plugin one tab and no media previews. Favorite Anything's local thumbnails don't apply either.",
+    "No \"Hide favourites already in a folder\" (FavoriteMedia's Hide medias already in a category): every favourite here is in exactly one folder, and the tab shows them by folder, so there is no folder-less view to hide them from."
+  ],
+  "status": "ported",
+  "import": {
+    "names": {
+      "Equicord": [
+        "FavouriteAnything"
+      ]
+    },
+    "settings": {
+      "Equicord": {
+        "preventDuplicates": {
+          "to": "prevent_duplicates",
+          "accept": "on here: Favorite Anything never keeps one twice either"
+        },
+        "stopWarnings": "skip_confirm",
+        "collectionsSortType": {
+          "to": "folder_sort",
+          "how": "map",
+          "map": {
+            "1": "name",
+            "2": "created",
+            "3": "modified"
+          }
+        },
+        "collectionsSortOrder": "folder_order",
+        "localThumbnails": {
+          "note": "impossible: the tab shows buttons, not thumbnails; a plugin's picker tab has no picture cells. needs-host-API: picker tab pictures"
+        },
+        "itemPrefix": {
+          "note": "not needed: the tab lists favourites under their folder's name; no prefixes"
+        },
+        "collectionPrefix": {
+          "note": "not needed: see itemPrefix"
+        },
+        "onlyShowCollections": {
+          "note": "impossible: Yapfast's GIF picker tabs are its own; the plugin has one tab. needs-host-API: hide native picker tabs"
+        },
+        "showCopyImageLink": "copy_button",
+        "defaultEmptyCollectionImage": {
+          "note": "impossible: no thumbnails in a plugin's picker tab. needs-host-API: picker tab pictures"
+        }
+      },
+      "BetterDiscord": {
+        "hideUnsortedMedias": {
+          "note": "not needed: every favourite is in exactly one folder, the tab shows them by folder"
+        },
+        "hideThumbnail": {
+          "note": "impossible: no thumbnails (see Equicord localThumbnails)"
+        },
+        "allowCaching": {
+          "note": "impossible: no previews to cache"
+        },
+        "mediaVolume": {
+          "note": "impossible: no media preview in the tab. needs-host-API: picker tab media preview"
+        },
+        "maxMediasPerPage": {
+          "note": "mapped: Most favourites kept (most); the tab lists them by folder without pages"
+        },
+        "gif.enabled": {
+          "note": "built in: Yapfast keeps favourite GIFs itself (the star in the GIF picker)"
+        },
+        "gif.alwaysSendInstantly": {
+          "to": "click",
+          "accept": "one Choosing a favourite setting for every kind (insert or send), not one per type"
+        },
+        "gif.alwaysUploadFile": {
+          "note": "mapped: files (a favourited file is sent again as a file)"
+        },
+        "image.enabled": {
+          "note": "mapped: files (pictures are favourites of the one list)"
+        },
+        "image.alwaysSendInstantly": {
+          "note": "mapped: click (one setting for every kind)"
+        },
+        "image.alwaysUploadFile": {
+          "note": "mapped: files"
+        },
+        "video.enabled": {
+          "note": "mapped: files"
+        },
+        "video.alwaysSendInstantly": {
+          "note": "mapped: click"
+        },
+        "video.alwaysUploadFile": {
+          "note": "mapped: files"
+        },
+        "audio.enabled": {
+          "note": "mapped: files"
+        },
+        "file.enabled": {
+          "note": "mapped: files"
+        },
+        "file.alwaysSendInstantly": {
+          "note": "mapped: click"
+        },
+        "file.alwaysUploadFile": {
+          "note": "mapped: files"
+        }
+      }
+    }
+  }
+}

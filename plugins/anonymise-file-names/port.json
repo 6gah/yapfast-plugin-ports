@@ -1,0 +1,110 @@
+{
+  "original": [
+    {
+      "name": "AnonymiseFileNames",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/anonymiseFileNames",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "fawn"
+      ]
+    },
+    {
+      "name": "AnonymiseFileNames",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/plugins/anonymiseFileNames",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "fawn"
+      ]
+    },
+    {
+      "name": "FileNameRandomization",
+      "mod": "BetterDiscord",
+      "url": "https://github.com/zrodevkaan/BDPlugins/blob/586d86b9df7d56a7cb11a80490f8f8db7f39bafa/Plugins/FileNameRandomization/FileNameRandomization.plugin.js",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "kaan"
+      ]
+    }
+  ],
+  "category": "Privacy",
+  "tags": [
+    "privacy",
+    "uploads",
+    "files"
+  ],
+  "icon": {
+    "symbol": "file",
+    "colour": "#c9962a"
+  },
+  "differs": [
+    "Yapfast's composer already has an eye on each attached file that names that one file SPOILER_; the Send files as spoilers switch and /spoiler are different, since they start every new name with SPOILER_.",
+    "The settings are the union of the three originals: Vencord's anonymise by default, method (random characters, consistent, timestamp), random length and consistent name; Equicord's Date method with its format, and Spoiler messages with /spoiler; BetterDiscord's custom pattern with {prefix}, {suffix}, {random}, {timestamp} and {original}, prefix, suffix, case option and the on/off button beside the composer. Added: {date} in a pattern, a choice of random characters (Vencord's digits and consonants, BetterDiscord's letters and digits, letters, digits, hex), a lowercase option for the extension, only or except a list of extensions, and a preview with Try again.",
+    "Where it works is a list of servers, channels and DMs picked by name and icon, with a switch for \"everywhere except these\" or \"only in these\". None of the originals has this.",
+    "BetterDiscord's Use Unix Timestamp and Preserve Original Filename switches are the Timestamp method and the {original} placeholder of the pattern. Keep the original name in it adds the original after the new name for the other methods. In BetterDiscord's pattern {timestamp} always gives the time; it was empty unless the switch was on.",
+    "A new name never holds a character a path can't (/ \\ : * ? \" < > |): each becomes _. An empty name becomes the timestamp, as Equicord's Date method does.",
+    "The date is written in your computer's time zone (Yapfast's app.locale), to the millisecond. A timestamp is made when Yapfast asks, and two files in one millisecond differ by one.",
+    "The button beside the composer is Yapfast's shield, in the danger tone (drawn selected, as the composer only shows a tone then) while file names are not anonymised here; its tooltip says why. One click turns anonymising on or off everywhere, as BetterDiscord's does; the menu rows, keybinds and commands do the same, and the same for spoilers.",
+    "Equicord's Spoiler messages (SPOILER_ before the name) also applies to files in places the list leaves out and while anonymising is off, as it does in Equicord. A file already called SPOILER_... is not prefixed twice.",
+    "Equicord's use of FixFileExtensions' extension map is not here: Yapfast has its own port of FixFileExtensions, which renames in the same chain.",
+    "needs-host-API: a toggle on each pending attachment's own tile (Vencord's and Equicord's per-upload anonymise button in the attachment action bar). Here the button beside the composer turns it on or off for every upload, and the list and extensions decide per place and kind of file.",
+    "Yapfast asks for the name when the file is picked, 50 ms for the plugin: only the name changes, never the bytes."
+  ],
+  "notes": [
+    "Only the file's name changes. What you type with it, and the file, go as they were.",
+    "The names are not secret random numbers: they only have to be unlike each other. A timestamp or date name tells people when you sent it."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Vencord": {
+        "method": {
+          "to": "method",
+          "map": {
+            "Methods.Random": "random",
+            "Methods.Consistent": "consistent",
+            "Methods.Timestamp": "timestamp",
+            "0": "random",
+            "1": "consistent",
+            "2": "timestamp"
+          }
+        }
+      },
+      "Equicord": {
+        "method": {
+          "to": "method",
+          "map": {
+            "Methods.Random": "random",
+            "Methods.Consistent": "consistent",
+            "Methods.Timestamp": "timestamp",
+            "Methods.Date": "date",
+            "0": "random",
+            "1": "consistent",
+            "2": "timestamp",
+            "3": "date"
+          }
+        }
+      },
+      "BetterDiscord": {
+        "useTimestamp": {
+          "note": "mapped: method = timestamp"
+        },
+        "customFormat": "pattern",
+        "preserveOriginalName": "keep_original",
+        "caseOption": {
+          "to": "case",
+          "accept": "a select (keep, lower, upper)"
+        },
+        "shouldIncognito": {
+          "to": "anonymise",
+          "accept": "Vencord's anonymise-by-default (on) wins over FileNameRandomization's off"
+        },
+        "randomLength": {
+          "to": "random_length",
+          "accept": "Vencord's 7 wins over FileNameRandomization's 10"
+        }
+      }
+    }
+  }
+}

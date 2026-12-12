@@ -1,0 +1,27 @@
+{
+  "original": [
+    {
+      "name": "FixFileExtensions",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/fixFileExtensions",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "thororen"
+      ]
+    }
+  ],
+  "category": "Media",
+  "tags": [
+    "files",
+    "uploads"
+  ],
+  "icon": {
+    "symbol": "file",
+    "colour": "#2a9da8"
+  },
+  "differs": [
+    "Added: your own rename rules, and a switch for the built-in list.",
+    "Only the name changes, as in the original; the file itself is not converted."
+  ],
+  "status": "ported"
+}

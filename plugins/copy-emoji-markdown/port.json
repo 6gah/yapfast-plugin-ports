@@ -1,0 +1,32 @@
+{
+  "original": [
+    {
+      "name": "CopyEmojiMarkdown",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/copyEmojiMarkdown",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "HappyEnderman",
+        "Vishnya"
+      ]
+    }
+  ],
+  "category": "Utility",
+  "tags": [
+    "emoji",
+    "clipboard",
+    "menus"
+  ],
+  "icon": {
+    "symbol": "smile",
+    "colour": "#5b6b85"
+  },
+  "differs": [
+    "Vencord's row is on the emoji picker's menu, which Yapfast doesn't give plugins; this one is on a reaction's right-click and on a message's menu, which lists the emoji in the message's text.",
+    "Added: copy a custom emoji's picture link (with a size), its ID or its :name: instead of the markdown; copy every emoji of a message at once; a toast saying what was copied."
+  ],
+  "notes": [
+    "Standard emoji names are Discord's, from Yapfast's own table (emojibase-data, MIT) over the emojis crate's GitHub shortcodes (MIT or Apache-2.0; Unicode-3.0)."
+  ],
+  "status": "ported"
+}

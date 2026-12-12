@@ -1,0 +1,27 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.hide-messages",
+  "name": "Hide Messages",
+  "version": "1.0.0",
+  "description": "Hide a message, or everything in a conversation, from the menu or the hover bar, until Yapfast restarts. /unhide brings everything back. Nothing is deleted: the messages are only kept out of your view. A port of Equicord's HideMessages.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/hide-messages",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 48 },
+  "activation": { "on": ["decorate", "startup", "command", "menu"] },
+  "permissions": { "capabilities": ["messages.filter", "storage"] },
+  "menus": [
+    { "target": "message", "label": "Hide", "icon": "eye-off", "action": "hide" },
+    { "target": "channel", "label": "Hide channel", "icon": "eye-off", "action": "hide_room" },
+    { "target": "group_dm", "label": "Hide DM", "icon": "eye-off", "action": "hide_room" }
+  ],
+  "commands": [
+    { "name": "unhide", "description": "Show everything this plugin hid" },
+    { "name": "hidden", "description": "Say how much is hidden" }
+  ],
+  "settings": [
+    { "key": "hide_popover_button", "type": "bool", "label": "Hide Popover Button", "description": "Hide the hide button in the message popover.", "default": false }
+  ]
+}

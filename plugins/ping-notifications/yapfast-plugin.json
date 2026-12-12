@@ -1,0 +1,84 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.ping-notifications",
+  "name": "Ping Notifications",
+  "version": "1.0.0",
+  "description": "The original's card in Yapfast for DMs and mentions while you're in the app (the author's avatar, who wrote where, and the message), with mentions, channels, roles and emoji as readable words. Yapfast already sends a desktop notification for DMs and mentions while you're away, so this draws no system notification. A port of Equicord's PingNotifications. Similar: Toast Notifications.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/ping-notifications",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 64
+  },
+  "activation": {
+    "on": [
+      "startup",
+      "event:message_create",
+      "event:room_selected",
+      "event:app_focus"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "messages.read",
+      "servers.read",
+      "people.read"
+    ]
+  },
+  "settings": [
+    {
+      "key": "friends",
+      "type": "bool",
+      "label": "Friends",
+      "default": false,
+      "description": "Notify when friends send messages in servers"
+    },
+    {
+      "key": "mentions",
+      "type": "bool",
+      "label": "Mentions",
+      "default": true,
+      "description": "Notify when someone @mentions you directly"
+    },
+    {
+      "key": "dms",
+      "type": "bool",
+      "label": "Dms",
+      "default": true,
+      "description": "Notify for direct messages (DMs)"
+    },
+    {
+      "key": "when_away",
+      "type": "bool",
+      "label": "Also while Yapfast isn't in front",
+      "default": false,
+      "description": "Yapfast's own desktop notification already covers DMs and mentions then; on, the card shows as well"
+    },
+    {
+      "key": "show_in_active",
+      "type": "bool",
+      "label": "Show In Active",
+      "default": false,
+      "description": "Show notifications even for currently active channel"
+    },
+    {
+      "key": "ignore_muted",
+      "type": "bool",
+      "label": "Ignore Muted",
+      "default": true,
+      "description": "Skip notifications from muted servers, channels, or users"
+    },
+    {
+      "key": "length",
+      "type": "integer",
+      "label": "Characters of the message shown",
+      "default": 200,
+      "min": 40,
+      "max": 2000
+    }
+  ]
+}

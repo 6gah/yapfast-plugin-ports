@@ -1,0 +1,51 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.scheduled-messages",
+  "name": "Scheduled Messages",
+  "version": "1.0.1",
+  "description": "Schedule a message with /schedule: after a delay (10m, 1h30m) or at a time, in the conversation you typed it in. Yapfast must be running when it is due. It sends as you without you being at the keyboard, which Discord can treat as automation: read the README before using it. A port of Equicord's ScheduledMessages.",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/scheduled-messages",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "7a7691352d9e69a11fd0a1eb6e445421d782fc09787ba39b41249b2a7181a25f",
+  "category": "Chat",
+  "tags": [
+    "composer",
+    "automation",
+    "risky"
+  ],
+  "ported_from": [
+    {
+      "mod": "Equicord",
+      "name": "ScheduledMessages",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/scheduledMessages"
+    }
+  ],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.scheduled-messages.webp",
+  "permissions": {
+    "capabilities": [
+      "messages.send",
+      "messages.send.background",
+      "storage"
+    ],
+    "network": []
+  },
+  "import": {
+    "settings": {
+      "Equicord": {
+        "checkIntervalSeconds": {
+          "note": "not needed: a timer fires at each message's time"
+        },
+        "showPhantomMessages": {
+          "note": "impossible: a plugin can't put a row in the timeline. needs-host-API: inject a message row"
+        }
+      }
+    }
+  }
+}

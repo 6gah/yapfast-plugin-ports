@@ -1,0 +1,175 @@
+{
+  "original": [
+    {
+      "name": "MessageClickActions",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/ff5810de5ac334c912321d7528d6d923d28c2db5/src/plugins/messageClickActions",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Ven"
+      ],
+      "commit": "ff5810de5ac334c912321d7528d6d923d28c2db5"
+    },
+    {
+      "name": "MessageClickActions",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c/src/plugins/messageClickActions",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Ven",
+        "keircn",
+        "ZcraftElite",
+        "omaw"
+      ],
+      "commit": "8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c"
+    },
+    {
+      "name": "MessageUtilities",
+      "mod": "BetterDiscord",
+      "url": "https://github.com/mwittrien/BetterDiscordAddons/blob/3793cd86b60db12f4e2916f4f21dc7d9a88a1483/Plugins/MessageUtilities/MessageUtilities.plugin.js",
+      "license": "see the original",
+      "authors": [
+        "DevilBro"
+      ],
+      "commit": "3793cd86b60db12f4e2916f4f21dc7d9a88a1483"
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "messages",
+    "shortcuts",
+    "clicks"
+  ],
+  "icon": {
+    "symbol": "hand",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "Already in Yapfast, so not ported: keys on a message (Alt+Up steps onto one, then R replies, E edits, Delete deletes, C copies, F forwards, P pins; Alt+Enter marks unread; Up in an empty message box edits your last), which is MessageUtilities' hotkey half (docs/chat-ui.md:160-170, iced/shortcuts.rs), and the hover bar's reply, edit, react and pin (message/hover_bar.rs). Yapfast has no click or double-click action on a message, so this adds only those. Reveal All Spoilers owns Ctrl-click, so no default here uses Ctrl alone.",
+    "Backspace-click and Delete-click (Vencord's and Equicord's delete, MessageUtilities' delete) need the plugin to know a letter key is held; message_click carries only Ctrl, Shift, Alt and Super. Those four stand in, as one or two together (exact match), for every click rule. needs-host-API: message_click held keys (Backspace, Delete, any key)",
+    "Triple-click (Equicord) and the middle or right button are not sent: message_click is clicks 1 or 2, left button. So no triple-click action, no 'delay double-click for triple-click' switch. needs-host-API: message_click clicks 3 and a button field",
+    "The originals' timing settings for text selection (hold threshold, selection hold timeout) have no equivalent: Yapfast sends the click as the button comes up and cannot say how long it was held, so a double-click that selects a word also acts. The only wait kept is Equicord's click timeout, used when a click and a double-click share keys, since Yapfast sends a double-click as 1, 2, 1. Builds before the double-click fix never send the 2 for a double-click on a message's text (the text takes the press), only two clicks, so two plain clicks on one message within that wait count as a double-click when a double-click rule fits the keys. Not checked on a live window. needs-host-API: message_click hold time",
+    "Equicord's 'use the selected text for a quote' is not ported: a plugin cannot read the text selected in the timeline. needs-host-API: timeline selection text",
+    "Quote replies without a mention ping is not possible: Yapfast starts a reply with its own default ping setting (Equicord quotes with the ping off). needs-host-API: discord.start_reply ping option",
+    "Mark unread, Open thread and Open in browser are not offered: no host call marks a message unread or opens a thread of a message, and opening the link needs the open.app capability, which a click action does not deserve. Copy link covers the last. needs-host-API: messages.mark_unread, messages.open_thread",
+    "System DMs are not told apart from other DMs, so Equicord's 'disable in system DMs' is not ported; 'Not in direct messages' covers every DM. needs-host-API: rooms.get system flag",
+    "Pin, copy text, copy raw text, copy user ID and quote read the message first (messages.get), one call per click; a double click's single releases are ignored for a moment afterwards. BetterDiscord's copy raw is the message's body_raw (mentions as <@id>), copy text is the body as the timeline shows it.",
+    "React toggles your first emoji as a click on its chip does (Equicord adds it, or takes it back if it is yours) and adds the extra emoji 300 ms apart, at most 4 (Equicord allows 8): Yapfast lets a plugin send, edit, delete or react five times in ten seconds, and a refused reaction is dropped without a word, so the list is capped to what fits. needs-host-API: a reaction burst outside the five-in-ten-seconds send limit. The emoji settings are text fields (a character or name:id), not a picker, because a setting cannot open the emoji picker. needs-host-API: emoji picker field in settings",
+    "MessageUtilities' hotkey hints in the message menu, its Escape clears the message box, and its Quote, Note and Translate bindings that need other BetterDiscord plugins are not copied; Escape is a keybind you bind in Settings > Keybinds ('Clear the message box'), and Yapfast's menu cannot take a hint on its own rows.",
+    "Added: one setting per click kind with a keys list, 'More click actions' (a table of click, keys, whose messages and action, first match wins), a toast switch, Delete warnings (a note on the settings page while any click deletes, and in the option text), and 'Not in direct messages'. Delete asks nothing, as in the originals.",
+    "Defaults: double-click edits yours and replies to others' (Vencord's), reacting uses 💀 (Equicord's). The held-key click actions are off, because the originals' default (Backspace delete) cannot be made; Alt is the key preset for them.",
+    "Equicord's click settings read as plain text to a settings reader because its page builds them in code; here they are selects with the same values (Equicord's own defaults: double-click edits yours and replies to others', single clicks off)."
+  ],
+  "notes": [],
+  "status": "ported",
+  "import": {
+    "names": {
+      "Vencord": [
+        "MessageClickActions"
+      ],
+      "Equicord": [
+        "MessageClickActions"
+      ],
+      "BetterDiscord": [
+        "MessageUtilities"
+      ]
+    },
+    "settings": {
+      "Equicord": {
+        "addAdditionalReacts": "add_additional_reacts",
+        "disableInDms": "disable_in_dms",
+        "clickTimeout": "click_timeout",
+        "quoteWithReply": "quote_with_reply",
+        "singleClickAction": {
+          "to": "single_click_action",
+          "accept": "Equicord's defaults are set in code (reader sees ''); the port's are Equicord's own"
+        },
+        "singleClickModifier": {
+          "to": "single_click_modifier",
+          "accept": "code-built default"
+        },
+        "singleClickOthersAction": {
+          "to": "single_click_others_action",
+          "accept": "code-built default"
+        },
+        "singleClickOthersModifier": {
+          "to": "single_click_others_modifier",
+          "accept": "code-built default"
+        },
+        "doubleClickAction": {
+          "to": "double_click_action",
+          "accept": "code-built default"
+        },
+        "doubleClickOthersAction": {
+          "to": "double_click_others_action",
+          "accept": "code-built default"
+        },
+        "doubleClickModifier": {
+          "to": "double_click_modifier",
+          "accept": "code-built default"
+        },
+        "tripleClickAction": {
+          "note": "impossible: message_click is clicks 1 or 2 only; needs-host-API: message_click clicks 3"
+        },
+        "tripleClickModifier": {
+          "note": "impossible: no triple-click (see tripleClickAction)"
+        },
+        "deferDoubleClickForTriple": {
+          "note": "impossible: no triple-click (see tripleClickAction)"
+        },
+        "disableInSystemDms": {
+          "note": "impossible: system DMs are not told apart; disable_in_dms covers every DM. needs-host-API: rooms.get system flag"
+        },
+        "doubleClickHoldThreshold": {
+          "note": "impossible: the click comes as the button comes up, hold time unknown; click_timeout is the only wait. needs-host-API: message_click press duration"
+        },
+        "selectionHoldTimeout": {
+          "note": "impossible: see doubleClickHoldThreshold"
+        },
+        "useSelectionForQuote": {
+          "note": "impossible: a plugin cannot read the timeline's selected text. needs-host-API: timeline selection text"
+        }
+      },
+      "Vencord": {
+        "enableDeleteOnClick": {
+          "note": "impossible: Backspace-click needs the plugin to know a letter key is held; message_click carries only Ctrl, Shift, Alt and Super (needs-host-API: message_click held keys). The held-key click actions (single_click_*) stand in with Alt"
+        },
+        "enableDoubleClickToEdit": {
+          "note": "mapped: double_click_action = edit (the default)"
+        },
+        "enableDoubleClickToReply": {
+          "note": "mapped: double_click_others_action = reply (the default)"
+        },
+        "requireModifier": {
+          "note": "mapped: double_click_modifier (none, or the keys that must be held)"
+        }
+      },
+      "BetterDiscord": {
+        "general.addHints": {
+          "note": "dropped: hotkey hints in the message menu; the hotkeys are Yapfast's own (Alt+Up, R, E, Delete ...), a plugin cannot add text to native menu rows"
+        },
+        "general.clearOnEscape": {
+          "note": "built in: Settings > Keybinds 'Clear the message box'"
+        },
+        "bindings.Edit_Message": {
+          "note": "built in: Yapfast's message keys (E edits a stepped-onto message)"
+        },
+        "bindings.Pin/Unpin_Message": {
+          "note": "built in: Yapfast's message keys (P pins)"
+        },
+        "bindings.React_to_Message": {
+          "note": "mapped: the react click action (react_emoji); no hotkey, plugin keybinds have no default keys"
+        },
+        "bindings.Copy_Link": {
+          "note": "built in: Yapfast's message keys (C copies); copy_link is also a click action"
+        },
+        "bindings.__Note_Message": {
+          "note": "dropped: needs the BetterDiscord PersonalPins plugin"
+        },
+        "bindings.__Translate_Message": {
+          "note": "dropped: needs the BetterDiscord Translator plugin"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.better-role-context",
+  "name": "Better Role Context",
+  "version": "1.0.0",
+  "description": "Right-click a role on someone's profile to copy its colour, its ID or its mention, view its icon, or see its details: colour, position, permissions and who in the open member list has it, or edit it in the server's settings. A port of Vencord's BetterRoleContext.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/better-role-context",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 48 },
+  "activation": { "on": ["menu"] },
+  "permissions": { "capabilities": ["servers.read", "people.read", "clipboard.write", "open.app"] },
+  "menus": [
+    { "target": "role", "icon": "pencil", "label": "Edit Role", "action": "edit" },
+    { "target": "role", "icon": "palette", "label": "Copy role color", "action": "copy-colour" },
+    { "target": "role", "icon": "copy", "label": "Copy Role ID", "action": "copy-id" },
+    { "target": "role", "icon": "image", "label": "View role icon", "action": "view-icon" },
+    { "target": "role", "icon": "users", "label": "View role members", "action": "members" },
+    { "target": "role", "icon": "at", "label": "Copy role mention", "action": "copy-mention" },
+    { "target": "role", "icon": "shield", "label": "Role details", "action": "details" }
+  ],
+  "settings": [
+    { "key": "icon_format", "type": "select", "label": "Role Icon File Format", "description": "File format to use when viewing role icons", "default": "png",
+      "options": [{ "value": "png", "label": "png" }, { "value": "webp", "label": "webp" }, { "value": "jpg", "label": "jpg" }] },
+    { "key": "colour_format", "type": "select", "label": "Copy a colour as", "default": "hex",
+      "options": [
+        { "value": "hex", "label": "#5865f2" },
+        { "value": "bare", "label": "5865f2" },
+        { "value": "rgb", "label": "rgb(88, 101, 242)" },
+        { "value": "number", "label": "5793266 (a number)" }
+      ] },
+    { "key": "icon_size", "type": "select", "label": "Size of a role icon opened in the browser", "default": "full",
+      "options": [
+        { "value": "full", "label": "As uploaded" },
+        { "value": "64", "label": "64 px" },
+        { "value": "128", "label": "128 px" },
+        { "value": "256", "label": "256 px" },
+        { "value": "512", "label": "512 px" }
+      ] },
+    { "key": "toast", "type": "bool", "label": "Say when something is copied", "default": true }
+  ]
+}

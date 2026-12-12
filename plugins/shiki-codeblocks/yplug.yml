@@ -1,0 +1,15 @@
+# Shiki Codeblocks: colours code blocks (the Lantern #dev rust block). THIN: yplug reports no
+# code-block colours (decorations list message decor only, and the screen text has no colour), so this
+# only proves the block's room opens with the plugin on, every setting can flip, and disable leaves nothing.
+# yplug needs: a report of code-block spans/colours.
+room: "Lantern (open source)/dev"
+steps:
+  - wait: 300
+  - wait: 500
+  - setting: {key: guess, value: false}
+  - setting: {key: functions, value: false}
+  - setting: {key: types, value: false}
+  - setting: {key: types_as, value: function}
+  - assert: {no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

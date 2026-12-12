@@ -1,0 +1,56 @@
+The sprite sheets in this plugin, and where each comes from.
+
+oneko.gif (Neko, classic)
+  From oneko.js, https://github.com/adryd325/oneko.js, commit 14bab15, the
+  sheet Vencord's oneko loads. MIT, © 2022 adryd: see ../LICENSE-oneko.js.txt.
+  Every one of its 32 cells is pixel for pixel a bitmap of the Unix oneko
+  below (checked by make_variants.py), the classic Neko drawn by Masayuki Koba
+  for xneko.
+
+sheets/tora.png (Tora) and sheets/dog.png (Dog)
+  Built by make_variants.py from the X11 bitmaps and masks of oneko
+  1.2.sakura.5 (http://www.daidouji.com/oneko/distfiles/oneko-1.2.sakura.5.tar.gz),
+  © 1990 Tatsuya Kato, after Masayuki Koba's xneko. Public domain: the
+  program's README and LSM file say so, as Debian's copyright file for the
+  oneko package records ("License: public-domain").
+  The cells are laid out where oneko.gif has the classic neko's same bitmaps.
+
+sheets/kuroneko.png (Kuroneko)
+  oneko.gif with black and white swapped, made for this plugin; under
+  oneko.gif's terms.
+
+sheets/atlas-unix.png: BSD daemon, Sakura, Tomoyo
+  Built by make_sheets.py from oneko 1.2.sakura.5's bitmaps (as Tora and Dog).
+  The BSD daemon: "BSD Daemon Copyright 1988 by Marshall Kirk McKusick. All
+  Rights Reserved." (bitmaps/bsd/COPYRIGHT). Sakura Kinomoto and Tomoyo
+  Daidouji: characters of CARDCAPTOR SAKURA (CLAMP, Kodansha); bitmaps © 1990s
+  Kiichiroh Mukose and the oneko sakura patch authors (Akihiro Kayama,
+  daidouji.com), added "with the sanction indicated in CLAMP SCHOOL WEB CAMPUS".
+  Licence unclear: shipped at the owner's request; will be removed if the author asks.
+
+sheets/atlas-spicetify.png: Maia, Vaporwave
+  From kyrie25/spicetify-oneko, assets/oneko/oneko-maia.gif and
+  oneko-vaporwave.gif (https://github.com/kyrie25/spicetify-oneko), which
+  credits Maia to maia.crimew.gay and Vaporwave to nya.rest. The repository is
+  MIT (© 2022 adryd, © 2026 kyrie25); the two pictures' own makers are those
+  sites' owners. Licence unclear: shipped at the owner's request; will be removed if the author asks.
+
+sheets/atlas-nekots.png: 35 breeds: Ace, Air, Black, Blue, Calico, Colourful, Dave, Dog, Earth, Fancy, Fire, Ghetto, Ghost, Jess, Lucky, Lucy, Marmalade, Mermaid, Mike, Moka, Neko, Neon, Orange, Peach, Pink, Rainbow, Robot, Royal, Silversky, Socks, Spirit, Tabby, Usa, Valentine, Water
+  From ABSanthosh/neko-ts, src/breeds/*.png (https://github.com/ABSanthosh/neko-ts,
+  MIT repository), in Neko98's sheet order with a 1 px gap, re-laid into
+  oneko.gif's cells by make_sheets.py. The breeds are the community Neko
+  skins (Neko98 / webneko.net breeds); their artists aren't named there.
+  Licence unclear: shipped at the owner's request; will be removed if the author asks.
+
+sheets/atlas-onekodb.png: 22 sheets: Ace, Black, Bunny, Calico, Default, Eevee, Esmeralda, Fox, Ghost, Gray, Jess, Kina, Lucy, Maia, Maria, Mike, Silver, Silversky, Snuupy, Spirit, Tora, Valentine
+  From raynepaws/oneko_db (https://github.com/raynepaws/oneko_db), the
+  source images of raynepaws/lots-o-nekos (MIT repository); its README says
+  "lots of those are from coolesding/onekocord". Eevee is a Pokémon (The
+  Pokémon Company) and Snuupy a Snoopy-like dog (Peanuts, Peanuts Worldwide).
+  Licence unclear: shipped at the owner's request; will be removed if the author asks.
+
+sheets/variants.json says where each sheet sits in its atlas.
+
+sheets/custom.png
+  A copy of oneko.gif for you to replace with your own 256 x 128 PNG or GIF in
+  the same layout; choose "My own sheet" in the settings.

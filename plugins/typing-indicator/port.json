@@ -1,0 +1,55 @@
+{
+  "original": [
+    {
+      "name": "TypingIndicator",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/ff5810de5ac334c912321d7528d6d923d28c2db5/src/plugins/typingIndicator",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Nuckyz",
+        "fawn",
+        "Sqaaakoi"
+      ],
+      "commit": "ff5810de5ac334c912321d7528d6d923d28c2db5"
+    }
+  ],
+  "category": "Notifications",
+  "tags": [
+    "notifications",
+    "channels",
+    "typing"
+  ],
+  "icon": {
+    "symbol": "pencil",
+    "colour": "#e0553f"
+  },
+  "differs": [
+    "Partly built in: Yapfast already shows Discord's typing dots on a direct message's own row in the DM list (crates/yapfast-iced/src/sidebar/dms.rs) and a typing strip above the composer. This port adds only what is missing: server channels' rows (and, optionally, the server's tile).",
+    "The original draws the typists' avatars (up to three) and Discord's animated three dots after the channel's name. A channel row in Yapfast takes badges (an icon, words, a tone) and a tooltip, not avatars or an animation, so the row gets an icon badge with how many are typing and a tooltip naming them; the avatars and the moving dots can't be drawn there. Indicator mode picks icon and count, icon only, or count only.",
+    "The original's tooltip is Discord's own line (one, two or three names, else \"Several people are typing...\"); it is the same here, with Typing Tweaks' extra wording left out since that plugin is not part of Yapfast.",
+    "The original also shows the indicator on a thread's spine in the list; Yapfast lists threads as rooms, so a thread's row is marked by the same typing event if it appears in the list.",
+    "The original reads Discord's typing store, which expires a typist after about 10 seconds; the typing event is the same, so a person counts for a hold time (10 seconds by default, 3 to 30) after their last keystroke, or until their message arrives.",
+    "needs-host-API: a separate Ignored list (Discord's ignored relationship) for the original's Include ignored users switch: Yapfast gives plugins only blocked people (people.blocked), so only Include blocked people is here.",
+    "Added: an icon and colour choice (theme tones), a switch for the tooltip, an option to mark the server's tile as well, how long a typist is kept, and people whose typing is never shown.",
+    "Cost: one wake per typing event (they come for every channel the account can read), one rooms.get per marked room every 30 seconds for the muted flag, one people.blocked at start, and a one-second timer only while someone is typing."
+  ],
+  "notes": [],
+  "status": "ported",
+  "import": {
+    "names": {
+      "Vencord": [
+        "TypingIndicator"
+      ]
+    },
+    "settings": {
+      "Vencord": {
+        "includeCurrentChannel": "include_current_channel",
+        "includeMutedChannels": "include_muted_channels",
+        "includeIgnoredUsers": "include_ignored_users",
+        "includeBlockedUsers": "include_blocked_users",
+        "indicatorMode": "indicator_mode"
+      },
+      "Equicord": "Vencord"
+    }
+  }
+}

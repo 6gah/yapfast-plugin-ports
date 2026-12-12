@@ -1,0 +1,14 @@
+# Blur NSFW: media gets a cover (decorate "blur_media") where it is wanted; "Cover pictures in: all" covers every
+# picture; the channel menu row flips this channel with a bare channel id and no fault. (Its toast
+# "Media here shows without a cover now" lives only a moment, too short to assert on a loaded machine.)
+room: general
+steps:
+  - setting: {key: where, value: all}
+  - wait: 500
+  - assert: {decoration_contains: "blur_media", ui_contains: "SPOILER", no_fault: true}
+  - menu: {target: channel, row: "Blur or unblur media here"}
+  - menu: {target: channel, row: "Blur or unblur media here"}
+  - setting: {key: own, value: true}
+  - assert: {ui_not_contains: "discord:", no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

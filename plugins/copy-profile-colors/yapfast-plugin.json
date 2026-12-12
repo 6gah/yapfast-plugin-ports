@@ -1,0 +1,36 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.copy-profile-colors",
+  "name": "Copy Profile Colors",
+  "version": "1.0.0",
+  "description": "A row in a person's menu that copies their profile's two theme colours, the gradient Nitro gives a profile, and in a server one more for their server profile's. Copy them as the original's line, hex, RGB, HSL, a CSS gradient, Discord's numbers or JSON, or pick one from a window that shows every form. A profile without a theme can give its banner colour instead. A port of Equicord's CopyProfileColors.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/copy-profile-colors",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 32 },
+  "activation": { "on": ["menu", "event:room_selected"] },
+  "permissions": { "capabilities": ["clipboard.write", "people.read", "servers.read"] },
+  "menus": [
+    { "target": "user", "icon": "palette", "label": "Copy Profile Colors", "action": "main" },
+    { "target": "user", "icon": "palette", "label": "Copy server profile colors", "action": "server", "when": { "dm": false } }
+  ],
+  "settings": [
+    { "key": "format", "type": "select", "label": "Copy them as", "description": "Equicord's form is Primary-color #…, Secondary-Color #…, as the original copies them.", "default": "equicord",
+      "options": [
+        { "value": "equicord", "label": "Equicord's form" },
+        { "value": "hex", "label": "Hex: #101111, #653066" },
+        { "value": "hex_lines", "label": "Hex, one per line" },
+        { "value": "rgb", "label": "RGB: rgb(16, 17, 17), …" },
+        { "value": "hsl", "label": "HSL: hsl(180, 3%, 6%), …" },
+        { "value": "css", "label": "A CSS gradient" },
+        { "value": "decimal", "label": "Discord's numbers: 1052945, …" },
+        { "value": "json", "label": "JSON: [\"#101111\", \"#653066\"]" },
+        { "value": "pick", "label": "Show every form to pick from" }
+      ] },
+    { "key": "upper", "type": "bool", "label": "Write hex in capitals", "default": false },
+    { "key": "accent", "type": "bool", "label": "Copy the banner colour when there's no theme", "description": "A profile without Nitro's theme colours often has one banner colour. Off, it says there are none, as the original does.", "default": true },
+    { "key": "toast", "type": "bool", "label": "Say what was copied", "default": true }
+  ]
+}

@@ -1,0 +1,16 @@
+[package]
+name = "better-formatting-redux"
+version = "1.0.0"
+description = "Formatting for the message you are writing: bold, italic, underline, strikethrough, code, spoiler, quote and code block, from three buttons beside the composer you choose and from key bindings for all of them. A port of BetterDiscord's BetterFormattingRedux."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true
+serde = { version = "1", features = ["derive"] }

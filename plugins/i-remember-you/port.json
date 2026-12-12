@@ -1,0 +1,34 @@
+{
+  "original": [
+    {
+      "name": "IRememberYou",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/iRememberYou",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "zoodogood",
+        "keircn",
+        "tt"
+      ]
+    }
+  ],
+  "category": "Social",
+  "tags": [
+    "people",
+    "backup"
+  ],
+  "icon": {
+    "symbol": "history",
+    "colour": "#e08a3c"
+  },
+  "differs": [
+    "Yapfast can't read your servers' member lists or your server list, so the original's \"every member of every server you are in\" isn't possible: this remembers the people who write in what you open or receive, and the conversations.",
+    "Saved a few seconds after something changes, and when the plugin goes to sleep.",
+    "Export writes a JSON file where you choose.",
+    "Each person is listed once, under the server (or dm) they were last seen in, and has no (owner) mark: the original lists someone under every server it found them in.",
+    "Plugin pages have no right-click menu, so the original's Copy User ID, View Profile and Copy Server ID menus aren't there, and a row is one button: a click anywhere on it copies the ID, and View Profile (the original's avatar click) is the profile button at the row's end.",
+    "The page is the plugin's own settings page, not a Settings tab of its own, and also carries the port's Export, Forget everything and settings."
+  ],
+  "notes": [],
+  "status": "ported"
+}

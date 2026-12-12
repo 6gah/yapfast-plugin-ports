@@ -1,0 +1,103 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.notification-volume",
+  "name": "Notification Volume",
+  "version": "1.0.0",
+  "description": "Set a separate volume for message notification sounds, as a share of the Notifications loudness set in Settings > Sounds, so they stop startling you. One slider for all of them, or a different one for direct messages, mentions and server messages, and only in the servers, channels and DMs you pick. A port of Vencord's and Equicord's NotificationVolume. Yapfast has part of this built in (Settings > Sounds: Event volume, and Adjust each sound with A message and A mention); this port adds a separate volume for direct messages, mentions and server messages, and limits it to the servers, channels and DMs you pick.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/notification-volume",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {
+    "on": [
+      "startup"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "notifications.intercept",
+      "servers.read",
+      "storage"
+    ]
+  },
+  "settings": [
+    {
+      "key": "h_volume",
+      "type": "heading",
+      "label": "Volume"
+    },
+    {
+      "key": "notification_volume",
+      "type": "slider",
+      "label": "Notification volume",
+      "description": "How loud a message notification's sound plays, in percent of what Settings > Sounds says (it multiplies with that page's Event volume and each sound's own volume). 100 leaves it as it is, 0 mutes the sound and keeps the pop-up.",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "h_kinds",
+      "type": "heading",
+      "label": "Different volumes"
+    },
+    {
+      "key": "per_kind",
+      "type": "bool",
+      "label": "A volume for each kind of message",
+      "description": "Direct messages, mentions and server messages get their own sliders. A message that mentions you uses the mentions slider, in a server or a DM.",
+      "default": false
+    },
+    {
+      "key": "dm_volume",
+      "type": "slider",
+      "label": "Direct messages",
+      "description": "Percent for a message in a DM or group chat that doesn't mention you.",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "when": {
+        "show": {
+          "setting": "per_kind",
+          "is": true
+        }
+      }
+    },
+    {
+      "key": "mention_volume",
+      "type": "slider",
+      "label": "Mentions and replies",
+      "description": "Percent for a message that mentions you (@you, @everyone, a reply to you), anywhere.",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "when": {
+        "show": {
+          "setting": "per_kind",
+          "is": true
+        }
+      }
+    },
+    {
+      "key": "server_volume",
+      "type": "slider",
+      "label": "Server messages",
+      "description": "Percent for a message in a server that doesn't mention you.",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "when": {
+        "show": {
+          "setting": "per_kind",
+          "is": true
+        }
+      }
+    }
+  ]
+}

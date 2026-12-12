@@ -1,0 +1,15 @@
+# Message Colors: settings flip without faults and the plugin leaves nothing behind.
+# NOTE: the rich fixture has no message with a colour code and yplug cannot put one in the timeline (a sent
+# message gets no row, edits and plugin events do not change a row's text), so the drawn swatches are not asserted.
+room: general
+steps:
+  - send: "paint #FF0042 and rgb(0, 128, 255)"
+  - wait: 400
+  - setting: {key: short_hex, value: false}
+  - setting: {key: render, value: block}
+  - setting: {key: forms, value: hex}
+  - setting: {key: mine, value: false}
+  - wait: 400
+  - assert: {no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

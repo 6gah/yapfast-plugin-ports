@@ -1,0 +1,88 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.anonymise-file-names",
+  "name": "Anonymise File Names",
+  "version": "1.0.0",
+  "description": "Renames the files you upload so their names say nothing about you: random characters, one name for every file, the time, the date in a format you write, or your own pattern with the original name, a prefix and a suffix. Everywhere, or only in the servers, channels and DMs you pick (or everywhere except them), with a button beside the composer, and optional SPOILER_ files. A port of Vencord's and Equicord's AnonymiseFileNames and BetterDiscord's FileNameRandomization.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/anonymise-file-names",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 48 },
+  "activation": { "on": ["startup", "event:room_selected"] },
+  "permissions": { "capabilities": ["uploads.intercept", "servers.read", "keybinds", "storage"] },
+  "keybinds": [
+    { "action": "toggle", "label": "Turn anonymising file names on or off" },
+    { "action": "toggle_spoiler", "label": "Turn sending files as spoilers on or off" }
+  ],
+  "commands": [
+    { "name": "anonymise-file-names", "description": "Turn anonymising uploaded file names on or off (default is toggle)", "options": [{ "name": "value", "type": "bool", "description": "Whether to anonymise file names" }] },
+    { "name": "spoiler", "description": "Send your files as spoilers or not (default is toggle)", "options": [{ "name": "value", "type": "bool", "description": "Whether to send your files as spoilers" }] }
+  ],
+  "menus": [
+    { "target": "composer", "icon": "shield", "label": "Turn anonymising file names on or off", "action": "toggle", "when": { "setting": { "setting": "composer_menu", "is": true } } },
+    { "target": "composer", "icon": "eye-off", "label": "Turn sending files as spoilers on or off", "action": "toggle_spoiler", "when": { "setting": { "setting": "composer_menu", "is": true } } }
+  ],
+  "settings": [
+    { "key": "anonymise", "type": "bool", "label": "Anonymise file names", "description": "The master switch (Anonymise by default). Off, your files go up under their own names whatever else is set here.", "default": true },
+    {
+      "key": "method", "type": "select", "label": "How a name is made", "description": "Random characters makes a new name each time. One name for all files reuses a single name. Unix time (ms) uses the time in milliseconds. Date and time format uses a format you write. Custom pattern fills in placeholders.", "default": "random",
+      "options": [
+        { "value": "random", "label": "Random characters" },
+        { "value": "consistent", "label": "One name for all files" },
+        { "value": "timestamp", "label": "Unix time (ms)" },
+        { "value": "date", "label": "Date and time format" },
+        { "value": "pattern", "label": "Custom pattern" }
+      ]
+    },
+    { "key": "random_length", "type": "integer", "label": "Random characters length", "description": "How many random characters a name has.", "default": 7, "min": 1, "max": 64, "step": 1, "when": { "show": { "setting": "method", "in": ["random", "pattern"] } } },
+    {
+      "key": "random_chars", "type": "select", "label": "Random characters from", "default": "readable",
+      "description": "Vencord's set is digits and consonants, which never spell a word. BetterDiscord's is every letter and digit.",
+      "options": [
+        { "value": "readable", "label": "Digits, consonants" },
+        { "value": "mixed", "label": "Letters and digits" },
+        { "value": "letters", "label": "Letters only" },
+        { "value": "digits", "label": "Digits only" },
+        { "value": "hex", "label": "Hexadecimal" }
+      ],
+      "when": { "show": { "setting": "method", "in": ["random", "pattern"] } }
+    },
+    { "key": "consistent_name", "type": "string", "label": "Consistent file name", "description": "Every file is called this, then its own extension.", "default": "image", "max_length": 100, "when": { "show": { "setting": "method", "is": "consistent" } } },
+    { "key": "date_format", "type": "string", "label": "Date format", "description": "YYYY, MM, DD, HH, mm, ss and SSS are replaced, in your own time zone. Anything else stays as written.", "default": "YYYY-MM-DD_HH-mm-ss-SSS", "max_length": 100, "when": { "show": { "setting": "method", "is": "date" } } },
+    { "key": "pattern", "type": "string", "label": "Pattern", "description": "Placeholders: {prefix} {suffix} {random} {timestamp} {date} {original}. {date} uses the date format above.", "default": "{prefix}{random}{suffix}", "max_length": 200, "when": { "show": { "setting": "method", "is": "pattern" } } },
+    { "key": "date_format_pattern", "type": "string", "label": "Date format for {date}", "description": "The same letters as above.", "default": "YYYY-MM-DD_HH-mm-ss", "max_length": 100, "when": { "show": { "setting": "method", "is": "pattern" } } },
+    { "key": "prefix", "type": "string", "label": "Prefix", "description": "Put before the name. In a pattern it is the {prefix} placeholder, where you place it.", "default": "", "max_length": 100 },
+    { "key": "suffix", "type": "string", "label": "Suffix", "description": "Put after the name, before the extension. In a pattern it is the {suffix} placeholder.", "default": "", "max_length": 100 },
+    {
+      "key": "case", "type": "select", "label": "Letter case", "description": "Applied to the whole new name.", "default": "keep",
+      "options": [
+        { "value": "keep", "label": "Leave as generated" },
+        { "value": "lower", "label": "Lowercase" },
+        { "value": "upper", "label": "Uppercase" }
+      ]
+    },
+    { "key": "keep_original", "type": "bool", "label": "Keep the original name in it", "description": "Adds the file's own name (without its extension) after the new one. Anonymising then hides nothing: it is for a tidy, unique name. A pattern places the original itself with {original}.", "default": false, "when": { "show": { "setting": "method", "in": ["random", "consistent", "timestamp", "date"] } } },
+    {
+      "key": "extension_case", "type": "select", "label": "File extension", "default": "keep",
+      "options": [
+        { "value": "keep", "label": "Keep as it is" },
+        { "value": "lower", "label": "Make lowercase" }
+      ]
+    },
+    {
+      "key": "extension_mode", "type": "select", "label": "Which kinds of files", "description": "All except listed anonymises every file except the extensions in the list.", "default": "all",
+      "options": [
+        { "value": "all", "label": "Every file" },
+        { "value": "only", "label": "Only the extensions listed" },
+        { "value": "except", "label": "All except listed" }
+      ]
+    },
+    { "key": "extensions", "type": "string", "label": "Extensions", "description": "Separated by commas or spaces, with or without the dot: png, jpg, mp4. A .tar.gz counts as gz.", "default": "png, jpg, jpeg, gif, webp", "max_length": 500, "when": { "show": { "setting": "extension_mode", "in": ["only", "except"] } } },
+    { "key": "spoiler", "type": "bool", "label": "Send files as spoilers", "description": "Starts every new name with SPOILER_, so Discord hides the picture until it is clicked (Equicord's Spoiler messages). Also /spoiler. For one file, use the eye on that file in the composer.", "default": false },
+    { "key": "show_button", "type": "bool", "label": "Show the button beside the composer", "description": "The shield, which turns red while file names are not anonymised in this conversation. Its tooltip says why. A click turns anonymising on or off everywhere.", "default": true },
+    { "key": "composer_menu", "type": "bool", "label": "Rows in the composer's menu", "description": "Right-click the composer: turn anonymising or spoilers on or off.", "default": true },
+    { "key": "toast", "type": "bool", "label": "Say what changed", "description": "A line at the top when a click, menu row, command or keybind turns something on or off.", "default": true }
+  ]
+}

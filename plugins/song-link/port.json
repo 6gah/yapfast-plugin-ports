@@ -1,0 +1,43 @@
+{
+  "original": [
+    {
+      "name": "SongLink",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/songLink.desktop",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "nin0dev",
+        "NassCT"
+      ]
+    }
+  ],
+  "category": "Music",
+  "tags": [
+    "music",
+    "links"
+  ],
+  "icon": {
+    "symbol": "link",
+    "colour": "#2a9da8"
+  },
+  "differs": [
+    "The card's headphones icon is Yapfast's own headphones icon before the title, in the heading's ink.",
+    "Buttons carry the service's name, not its logo, and the settings list has no logo beside each service: Yapfast's switch rows hold no picture.",
+    "A decoration is answered at once, so the lookup runs in the background and the row is decorated again when it arrives; results are remembered between sessions.",
+    "Decorations cover the same four kinds of link the original does (Spotify tracks, Apple Music albums, YouTube Music, Tidal); /songlink takes any music link.",
+    "All 21 of Equicord's services have their \"Show if available\" switch, on by default as in Equicord; Spotify, iTunes and Apple Music have their \"Open in desktop app\" switch, and one more switch opens every service in its app.",
+    "Equicord's Google Music is song.link's googleStore links."
+  ],
+  "notes": [
+    "song.link allows about ten lookups a minute; after a refusal the plugin waits a minute."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Equicord": {
+        "userCountry": "country",
+        "includeMetadata": "metadata"
+      }
+    }
+  }
+}

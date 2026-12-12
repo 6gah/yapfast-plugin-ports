@@ -1,0 +1,15 @@
+[package]
+name = "custom-commands"
+version = "1.0.0"
+description = "Your own text tags, inserted or sent with a command"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true

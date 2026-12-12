@@ -1,0 +1,24 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.blur-nsfw",
+  "name": "Blur NSFW",
+  "version": "1.0.0",
+  "description": "Covers the pictures and videos in age-restricted channels until you click them, as a spoiler is covered. Also any channel you list, every channel, or DMs, as you choose. A port of Vencord's and BetterDiscord's BlurNSFW.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/blur-nsfw",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 48 },
+  "activation": { "on": ["decorate", "menu"] },
+  "menus": [{ "target": "channel", "label": "Blur or unblur media here", "icon": "eye-off", "action": "channel" }],
+  "permissions": { "capabilities": ["messages.filter", "servers.read"] },
+  "settings": [
+    { "key": "ignored", "type": "string", "label": "Ignored Channels", "description": "List of channel IDs to not blur attachments in, separated by a space or comma", "default": "", "max_length": 4000 },
+    { "key": "where", "type": "select", "label": "Cover pictures in", "description": "Age-restricted + listed covers age-restricted channels and the channels listed below.", "default": "nsfw",
+      "options": [{ "value": "nsfw", "label": "Age-restricted channels" }, { "value": "listed", "label": "Age-restricted + listed" }, { "value": "all", "label": "Every channel" }] },
+    { "key": "channels", "type": "string", "label": "Also these channels", "description": "Channel IDs, separated by commas.", "default": "", "max_length": 4000 },
+    { "key": "dms", "type": "bool", "label": "In DMs too", "default": false },
+    { "key": "own", "type": "bool", "label": "Your own pictures too", "default": false }
+  ]
+}

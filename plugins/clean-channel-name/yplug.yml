@@ -1,0 +1,17 @@
+# Clean Channel Name: the channel menu offers Keep original name; choosing it toasts and takes the channel out of the
+# rename. The rich fixture's channel names are plain, so what a rename looks like is covered by
+# harness/tests/clean_channel_name.rs and the unit tests of the cleaning; here the real window runs the menu row.
+room: general
+steps:
+  - wait: 500
+  - menu: {target: channel, row: "Keep original name"}
+  - wait: 400
+  - assert: {ui_added_contains: "Keeping this channel's name", no_fault: true}
+  - menu: {target: channel, row: "Keep original name"}
+  - wait: 400
+  - assert: {ui_added_contains: "Cleaning this channel's name again", no_fault: true}
+  - setting: {key: emoji, value: false}
+  - setting: {key: bars, value: false}
+  - setting: {key: categories, value: false}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

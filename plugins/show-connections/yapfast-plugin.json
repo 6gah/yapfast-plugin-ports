@@ -1,0 +1,423 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.show-connections",
+  "name": "Show Connections",
+  "version": "1.0.0",
+  "description": "Shows the accounts someone has linked to their Discord (Steam, Spotify, GitHub and the rest) as their service's logo on their profile card and beside a DM, which Yapfast doesn't draw as logos (its own Connections list is a chain icon, on the full profile and, if you turn it on, on cards). Each logo names the account on hover and opens it, or copies its name. Choose which services show, the size and the layout, and see a GitHub account's organisations. Cards and the DM panel read the accounts with the profile Yapfast already fetched. A port of Vencord's ShowConnections, with Equicord's GitHub organisations and BetterDiscord's per-service choices.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/show-connections",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "assets": {
+    "battlenet-dark": "assets/services/battlenet-dark.png",
+    "battlenet-light": "assets/services/battlenet-light.png",
+    "bluesky-dark": "assets/services/bluesky-dark.png",
+    "bluesky-light": "assets/services/bluesky-light.png",
+    "bungie-dark": "assets/services/bungie-dark.png",
+    "bungie-light": "assets/services/bungie-light.png",
+    "crunchyroll-dark": "assets/services/crunchyroll-dark.png",
+    "crunchyroll-light": "assets/services/crunchyroll-light.png",
+    "ebay-dark": "assets/services/ebay-dark.png",
+    "ebay-light": "assets/services/ebay-light.png",
+    "epicgames-dark": "assets/services/epicgames-dark.png",
+    "epicgames-light": "assets/services/epicgames-light.png",
+    "facebook-dark": "assets/services/facebook-dark.png",
+    "facebook-light": "assets/services/facebook-light.png",
+    "github-dark": "assets/services/github-dark.png",
+    "github-light": "assets/services/github-light.png",
+    "instagram-dark": "assets/services/instagram-dark.png",
+    "instagram-light": "assets/services/instagram-light.png",
+    "leagueoflegends-dark": "assets/services/leagueoflegends-dark.png",
+    "leagueoflegends-light": "assets/services/leagueoflegends-light.png",
+    "paypal-dark": "assets/services/paypal-dark.png",
+    "paypal-light": "assets/services/paypal-light.png",
+    "playstation-dark": "assets/services/playstation-dark.png",
+    "playstation-light": "assets/services/playstation-light.png",
+    "reddit-dark": "assets/services/reddit-dark.png",
+    "reddit-light": "assets/services/reddit-light.png",
+    "riotgames-dark": "assets/services/riotgames-dark.png",
+    "riotgames-light": "assets/services/riotgames-light.png",
+    "roblox-dark": "assets/services/roblox-dark.png",
+    "roblox-light": "assets/services/roblox-light.png",
+    "spotify-dark": "assets/services/spotify-dark.png",
+    "spotify-light": "assets/services/spotify-light.png",
+    "steam-dark": "assets/services/steam-dark.png",
+    "steam-light": "assets/services/steam-light.png",
+    "tiktok-dark": "assets/services/tiktok-dark.png",
+    "tiktok-light": "assets/services/tiktok-light.png",
+    "twitch-dark": "assets/services/twitch-dark.png",
+    "twitch-light": "assets/services/twitch-light.png",
+    "twitter-dark": "assets/services/twitter-dark.png",
+    "twitter-light": "assets/services/twitter-light.png",
+    "xbox-dark": "assets/services/xbox-dark.png",
+    "xbox-light": "assets/services/xbox-light.png",
+    "youtube-dark": "assets/services/youtube-dark.png",
+    "youtube-light": "assets/services/youtube-light.png"
+  },
+  "limits": {
+    "memory_pages": 96
+  },
+  "activation": {
+    "on": [
+      "startup",
+      "event:profile_open"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "people.read",
+      "network",
+      "storage",
+      "open.app",
+      "clipboard.write"
+    ],
+    "network": [
+      "api.github.com"
+    ]
+  },
+  "settings": [
+    {
+      "key": "section",
+      "type": "bool",
+      "label": "Connections on profiles",
+      "description": "Their linked accounts as service logos, on profile cards and beside a DM, for that person. Yapfast already lists accounts on the full profile (name, tick, link), so nothing is drawn there. The logos follow the light or dark theme.",
+      "default": true
+    },
+    {
+      "key": "show_popout",
+      "type": "bool",
+      "label": "On profile cards",
+      "default": true,
+      "when": {
+        "show": {
+          "setting": "section",
+          "is": true
+        }
+      },
+      "description": "Yapfast can list accounts on a card itself (Appearance > Show connections on profile cards, off by default, a chain icon for every service). Leave that off, or a card shows both lists."
+    },
+    {
+      "key": "show_sidebar",
+      "type": "bool",
+      "label": "Beside a DM",
+      "description": "The profile panel next to a direct message.",
+      "default": true,
+      "when": {
+        "show": {
+          "setting": "section",
+          "is": true
+        }
+      }
+    },
+    {
+      "key": "load",
+      "type": "select",
+      "label": "Read their accounts",
+      "description": "Cards and the DM panel read with the profile Yapfast already fetched, so this costs no extra request; Only on the button waits for a press. Answers are kept for the time below.",
+      "default": "always",
+      "options": [
+        {
+          "value": "always",
+          "label": "On any profile"
+        },
+        {
+          "value": "button",
+          "label": "Only on the button"
+        }
+      ],
+      "when": {
+        "show": {
+          "setting": "section",
+          "is": true
+        }
+      }
+    },
+    {
+      "key": "cache_minutes",
+      "type": "integer",
+      "label": "Keep a profile's accounts for (minutes)",
+      "description": "A kept answer costs no request.",
+      "default": 10,
+      "min": 0,
+      "max": 1440
+    },
+    {
+      "key": "layout",
+      "type": "select",
+      "label": "Layout",
+      "description": "Logos in a row, as the original draws them, or one row for each account with its name and service.",
+      "default": "icons",
+      "options": [
+        {
+          "value": "icons",
+          "label": "Logos in a row"
+        },
+        {
+          "value": "list",
+          "label": "A list"
+        }
+      ]
+    },
+    {
+      "key": "icon_size",
+      "type": "integer",
+      "label": "Logo size (pixels)",
+      "default": 32,
+      "min": 8,
+      "max": 128,
+      "when": {
+        "show": {
+          "setting": "layout",
+          "is": "icons"
+        }
+      }
+    },
+    {
+      "key": "icon_spacing",
+      "type": "select",
+      "label": "Space between logos",
+      "default": "compact",
+      "options": [
+        {
+          "value": "compact",
+          "label": "Compact"
+        },
+        {
+          "value": "cozy",
+          "label": "Cozy"
+        },
+        {
+          "value": "roomy",
+          "label": "Roomy"
+        }
+      ],
+      "when": {
+        "show": {
+          "setting": "layout",
+          "is": "icons"
+        }
+      }
+    },
+    {
+      "key": "max_shown",
+      "type": "integer",
+      "label": "Most accounts shown",
+      "description": "0 shows them all; the rest are named on a +N mark.",
+      "default": 0,
+      "min": 0,
+      "max": 50
+    },
+    {
+      "key": "order",
+      "type": "select",
+      "label": "Order",
+      "default": "profile",
+      "options": [
+        {
+          "value": "profile",
+          "label": "As their profile lists them"
+        },
+        {
+          "value": "service",
+          "label": "By service"
+        },
+        {
+          "value": "name",
+          "label": "By account name"
+        }
+      ]
+    },
+    {
+      "key": "tooltip_service",
+      "type": "bool",
+      "label": "Name the service on hover",
+      "description": "Steam: ada instead of ada.",
+      "default": true
+    },
+    {
+      "key": "show_verified",
+      "type": "bool",
+      "label": "Mark verified accounts",
+      "description": "A ring round the logo, or a check in the list, and \"verified\" on hover.",
+      "default": true
+    },
+    {
+      "key": "click",
+      "type": "select",
+      "label": "Pressing a logo",
+      "description": "An account with no web address is always copied.",
+      "default": "open",
+      "options": [
+        {
+          "value": "open",
+          "label": "Opens the account"
+        },
+        {
+          "value": "copy",
+          "label": "Copies its name"
+        }
+      ]
+    },
+    {
+      "key": "show_github_orgs",
+      "type": "bool",
+      "label": "A GitHub account's organisations",
+      "description": "Each organisation as a GitHub logo that opens it. One request to GitHub (60 an hour, unsigned) per GitHub account, kept for the time above.",
+      "default": true
+    },
+    {
+      "key": "service_mode",
+      "type": "select",
+      "label": "Services",
+      "description": "Show every service, only the ones listed below, or all but them.",
+      "default": "all",
+      "options": [
+        {
+          "value": "all",
+          "label": "All of them"
+        },
+        {
+          "value": "only",
+          "label": "Only the listed"
+        },
+        {
+          "value": "hide",
+          "label": "All but the listed"
+        }
+      ]
+    },
+    {
+      "key": "services",
+      "type": "list",
+      "label": "Listed services",
+      "max_rows": 32,
+      "fields": [
+        {
+          "key": "service",
+          "type": "select",
+          "label": "Service",
+          "default": "steam",
+          "options": [
+            {
+              "value": "amazon-music",
+              "label": "Amazon Music"
+            },
+            {
+              "value": "other",
+              "label": "Any other service"
+            },
+            {
+              "value": "battlenet",
+              "label": "Battle.net"
+            },
+            {
+              "value": "bluesky",
+              "label": "Bluesky"
+            },
+            {
+              "value": "bungie",
+              "label": "Bungie.net"
+            },
+            {
+              "value": "crunchyroll",
+              "label": "Crunchyroll"
+            },
+            {
+              "value": "ebay",
+              "label": "eBay"
+            },
+            {
+              "value": "epicgames",
+              "label": "Epic Games"
+            },
+            {
+              "value": "facebook",
+              "label": "Facebook"
+            },
+            {
+              "value": "github",
+              "label": "GitHub"
+            },
+            {
+              "value": "instagram",
+              "label": "Instagram"
+            },
+            {
+              "value": "leagueoflegends",
+              "label": "League of Legends"
+            },
+            {
+              "value": "mastodon",
+              "label": "Mastodon"
+            },
+            {
+              "value": "paypal",
+              "label": "PayPal"
+            },
+            {
+              "value": "playstation",
+              "label": "PlayStation Network"
+            },
+            {
+              "value": "reddit",
+              "label": "Reddit"
+            },
+            {
+              "value": "riotgames",
+              "label": "Riot Games"
+            },
+            {
+              "value": "roblox",
+              "label": "Roblox"
+            },
+            {
+              "value": "skype",
+              "label": "Skype"
+            },
+            {
+              "value": "spotify",
+              "label": "Spotify"
+            },
+            {
+              "value": "steam",
+              "label": "Steam"
+            },
+            {
+              "value": "tiktok",
+              "label": "TikTok"
+            },
+            {
+              "value": "twitch",
+              "label": "Twitch"
+            },
+            {
+              "value": "domain",
+              "label": "Website"
+            },
+            {
+              "value": "twitter",
+              "label": "X (Twitter)"
+            },
+            {
+              "value": "xbox",
+              "label": "Xbox"
+            },
+            {
+              "value": "youtube",
+              "label": "YouTube"
+            }
+          ]
+        }
+      ],
+      "when": {
+        "show": {
+          "setting": "service_mode",
+          "not": "all"
+        }
+      }
+    }
+  ]
+}

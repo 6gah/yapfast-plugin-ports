@@ -1,0 +1,15 @@
+# Pause Invites Forever: the rows show only to someone holding Manage Server (when.permission manage_guild). The sandbox
+# account does not hold it in any fixture server, so the menu steps are optional (skipped, not failed) and the rows
+# themselves, their wire payloads and the toasts are covered by harness/tests/pause_invites_forever.rs. Here: the plugin
+# loads, settings changes and the disable run without a fault and leave nothing behind.
+room: general
+steps:
+  - wait: 500
+  - menu: {target: server, row: "Pause invites indefinitely", optional: true}
+  - menu: {target: server_header, row: "Resume Invites", optional: true}
+  - assert: {no_fault: true}
+  - setting: {key: say_done, value: false}
+  - wait: 200
+  - assert: {no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

@@ -1,0 +1,328 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.more-user-tags",
+  "name": "More User Tags",
+  "version": "1.0.1",
+  "description": "Small tags beside names in chat and the member list: Owner (in chat; the member list already has Yapfast's crown), Admin, Staff, Mod, VC Mod and Chat Mod from the server's own permissions, a tag of your choosing for any role, and tags for people you pick. Yapfast already tags bots (APP), so there's no bot tag. Words and colours are yours. A port of Equicord's MoreUserTags and BetterDiscord's StaffTag.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/more-user-tags",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 48
+  },
+  "activation": {
+    "on": [
+      "member.decorate",
+      "decorate",
+      "menu"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "storage",
+      "servers.read",
+      "people.read"
+    ]
+  },
+  "menus": [
+    {
+      "target": "user",
+      "icon": "star",
+      "label": "Tag them in the member list",
+      "action": "tag"
+    }
+  ],
+  "settings": [
+    {
+      "key": "dont_show_for_bots",
+      "type": "bool",
+      "label": "Don't show for bots",
+      "description": "Don't show the Admin, Staff and Mod tags on bots (Yapfast marks them APP itself)",
+      "default": false
+    },
+    {
+      "key": "ignore_myself",
+      "type": "bool",
+      "label": "Ignore Myself",
+      "description": "Doesn't add the Owner/Admin/Management Tag for yourself",
+      "default": false
+    },
+    {
+      "key": "owner",
+      "type": "string",
+      "label": "Owner Tag",
+      "description": "Owns the server. Text on the tag in chat, empty shows none. The member list already marks the owner with Yapfast's crown, so the tag isn't drawn there.",
+      "default": "OWNER",
+      "max_length": 16
+    },
+    {
+      "key": "owner_messages",
+      "type": "bool",
+      "label": "Show in messages",
+      "default": true
+    },
+    {
+      "key": "admin",
+      "type": "string",
+      "label": "Admin Tag",
+      "description": "Has the administrator permission. Text on the tag, empty shows none.",
+      "default": "ADMIN",
+      "max_length": 16
+    },
+    {
+      "key": "admin_messages",
+      "type": "bool",
+      "label": "Show in messages",
+      "default": true
+    },
+    {
+      "key": "admin_members",
+      "type": "bool",
+      "label": "Show in member list and profiles",
+      "description": "Yapfast has no plugin tags on profiles yet, so this is the member list.",
+      "default": true
+    },
+    {
+      "key": "staff",
+      "type": "string",
+      "label": "Staff Tag",
+      "description": "Can manage the server, channels or roles. Text on the tag, empty shows none.",
+      "default": "STAFF",
+      "max_length": 16
+    },
+    {
+      "key": "staff_messages",
+      "type": "bool",
+      "label": "Show in messages",
+      "default": true
+    },
+    {
+      "key": "staff_members",
+      "type": "bool",
+      "label": "Show in member list and profiles",
+      "description": "Yapfast has no plugin tags on profiles yet, so this is the member list.",
+      "default": true
+    },
+    {
+      "key": "moderator",
+      "type": "string",
+      "label": "Mod Tag",
+      "description": "Can manage messages or kick/ban people. Text on the tag, empty shows none.",
+      "default": "MOD",
+      "max_length": 16
+    },
+    {
+      "key": "moderator_messages",
+      "type": "bool",
+      "label": "Show in messages",
+      "default": true
+    },
+    {
+      "key": "moderator_members",
+      "type": "bool",
+      "label": "Show in member list and profiles",
+      "description": "Yapfast has no plugin tags on profiles yet, so this is the member list.",
+      "default": true
+    },
+    {
+      "key": "vc_moderator",
+      "type": "string",
+      "label": "VC Mod Tag",
+      "description": "Can manage voice chats. Text on the tag, empty shows none.",
+      "default": "VC MOD",
+      "max_length": 16
+    },
+    {
+      "key": "vc_moderator_messages",
+      "type": "bool",
+      "label": "Show in messages",
+      "default": true
+    },
+    {
+      "key": "vc_moderator_members",
+      "type": "bool",
+      "label": "Show in member list and profiles",
+      "description": "Yapfast has no plugin tags on profiles yet, so this is the member list.",
+      "default": true
+    },
+    {
+      "key": "chat_moderator",
+      "type": "string",
+      "label": "Chat Mod Tag",
+      "description": "Can timeout people. Text on the tag, empty shows none.",
+      "default": "CHAT MOD",
+      "max_length": 16
+    },
+    {
+      "key": "chat_moderator_messages",
+      "type": "bool",
+      "label": "Show in messages",
+      "default": true
+    },
+    {
+      "key": "chat_moderator_members",
+      "type": "bool",
+      "label": "Show in member list and profiles",
+      "description": "Yapfast has no plugin tags on profiles yet, so this is the member list.",
+      "default": true
+    },
+    {
+      "key": "you",
+      "type": "string",
+      "label": "Your Tag",
+      "description": "Shown on you. Empty shows none.",
+      "default": "",
+      "max_length": 16
+    },
+    {
+      "key": "picked",
+      "type": "string",
+      "label": "Tag for people you tagged from their menu",
+      "default": "TAGGED",
+      "max_length": 16
+    },
+    {
+      "key": "custom_messages",
+      "type": "bool",
+      "label": "Role and people tags in messages too",
+      "description": "Off, the tags you give roles and people show in the member list only.",
+      "default": true
+    },
+    {
+      "key": "roles",
+      "type": "list",
+      "label": "Role Tags (old)",
+      "description": "Moved to the plugin's page.",
+      "max_rows": 64,
+      "fields": [
+        {
+          "key": "role",
+          "type": "string",
+          "label": "Role ID",
+          "pattern": "[0-9]{15,21}",
+          "pattern_message": "A role ID: 15 to 21 digits."
+        },
+        {
+          "key": "tag",
+          "type": "string",
+          "label": "Tag",
+          "max_length": 16
+        },
+        {
+          "key": "tone",
+          "type": "select",
+          "label": "Color",
+          "default": "warning",
+          "options": [
+            {
+              "value": "normal",
+              "label": "Plain"
+            },
+            {
+              "value": "muted",
+              "label": "Grey"
+            },
+            {
+              "value": "accent",
+              "label": "Accent"
+            },
+            {
+              "value": "success",
+              "label": "Green"
+            },
+            {
+              "value": "warning",
+              "label": "Yellow"
+            },
+            {
+              "value": "danger",
+              "label": "Red"
+            }
+          ]
+        }
+      ],
+      "when": {
+        "show": [
+          {
+            "setting": "owner",
+            "empty": true
+          },
+          {
+            "setting": "owner",
+            "empty": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "people",
+      "type": "list",
+      "label": "Tags for People (old)",
+      "max_rows": 256,
+      "fields": [
+        {
+          "key": "id",
+          "type": "string",
+          "label": "User ID",
+          "pattern": "[0-9]{15,21}",
+          "pattern_message": "A user ID: 15 to 21 digits."
+        },
+        {
+          "key": "tag",
+          "type": "string",
+          "label": "Tag",
+          "max_length": 16
+        },
+        {
+          "key": "tone",
+          "type": "select",
+          "label": "Color",
+          "default": "success",
+          "options": [
+            {
+              "value": "normal",
+              "label": "Plain"
+            },
+            {
+              "value": "muted",
+              "label": "Grey"
+            },
+            {
+              "value": "accent",
+              "label": "Accent"
+            },
+            {
+              "value": "success",
+              "label": "Green"
+            },
+            {
+              "value": "warning",
+              "label": "Yellow"
+            },
+            {
+              "value": "danger",
+              "label": "Red"
+            }
+          ]
+        }
+      ],
+      "description": "Moved to the plugin's page.",
+      "when": {
+        "show": [
+          {
+            "setting": "owner",
+            "empty": true
+          },
+          {
+            "setting": "owner",
+            "empty": false
+          }
+        ]
+      }
+    }
+  ]
+}

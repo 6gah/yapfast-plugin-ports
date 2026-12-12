@@ -1,0 +1,29 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.copy-file-contents",
+  "name": "Copy File Contents",
+  "version": "1.0.0",
+  "description": "A Copy File Contents row on the menu of a message with a file, which copies a text file's contents to your clipboard without downloading it: source code, logs, JSON, subtitles and the rest. A message with several text files asks which. It can show the file first, turn Windows line endings into plain ones, and copy other files too, as text or as base64. A port of Vencord's CopyFileContents.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/copy-file-contents",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 160 },
+  "activation": { "on": ["menu", "event:room_selected"] },
+  "permissions": { "capabilities": ["clipboard.write", "messages.read", "media.read", "servers.read"] },
+  "menus": [{ "target": "message", "icon": "copy", "label": "Copy File Contents", "action": "copy", "when": { "has_attachment": true } }],
+  "settings": [
+    { "key": "preview", "type": "bool", "label": "Show the file before copying", "description": "A window with the start of the file and a Copy button, as Discord's preview has.", "default": false },
+    { "key": "unix_lines", "type": "bool", "label": "Turn Windows line endings into plain ones", "default": false },
+    { "key": "extensions", "type": "string", "label": "More extensions that are text", "description": "Comma separated. Common text and code files are known already.", "default": "", "max_length": 512, "placeholder": "cfg2, mcfunction" },
+    { "key": "any_file", "type": "bool", "label": "Offer every file, not only text ones", "default": false },
+    { "key": "binary", "type": "select", "label": "A file that isn't text", "default": "refuse",
+      "options": [
+        { "value": "refuse", "label": "Don't copy it, and say so" },
+        { "value": "lossy", "label": "Copy what reads as text" },
+        { "value": "base64", "label": "Copy it as base64" }
+      ] },
+    { "key": "toast", "type": "bool", "label": "Say when it is copied", "default": true }
+  ]
+}

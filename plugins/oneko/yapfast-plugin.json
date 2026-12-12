@@ -1,0 +1,95 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.oneko",
+  "name": "Oneko",
+  "version": "1.0.1",
+  "description": "The classic Neko cat from oneko.js, 1:1: it runs after your pointer, startles, scratches, gets tired and falls asleep, with the original sprites at 10 frames a second. Pick from 66 cats, dogs and others, or your own sheet. Clicks go straight through it. A port of Vencord's oneko. Sprites: Neko by Masayuki Koba and oneko by Tatsuya Kato; Sakura and Tomoyo skins from Cardcaptor Sakura (CLAMP), drawn by Kiichiroh Mukose and Akihiro Kayama.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/oneko",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 96
+  },
+  "activation": {
+    "on": [
+      "startup"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "overlay",
+      "storage"
+    ]
+  },
+  "assets": {
+    "neko": "oneko.gif",
+    "tora": "sheets/tora.png",
+    "dog": "sheets/dog.png",
+    "kuroneko": "sheets/kuroneko.png",
+    "custom": "sheets/custom.png",
+    "atlas-unix": "sheets/atlas-unix.png",
+    "atlas-spicetify": "sheets/atlas-spicetify.png",
+    "atlas-nekots": "sheets/atlas-nekots.png",
+    "atlas-onekodb": "sheets/atlas-onekodb.png"
+  },
+  "settings": [
+    {
+      "key": "size",
+      "type": "integer",
+      "label": "Size",
+      "description": "Size in pixels. 32 is the original; other sizes scale its pixels without smoothing.",
+      "default": 32,
+      "min": 16,
+      "max": 128
+    },
+    {
+      "key": "speed",
+      "type": "integer",
+      "label": "Speed",
+      "description": "Pixels a tick. 10 is the original (nekoSpeed).",
+      "default": 10,
+      "min": 1,
+      "max": 100
+    },
+    {
+      "key": "fps",
+      "type": "integer",
+      "label": "Fps",
+      "description": "Framerate of your buddy: ticks a second. 10 is oneko.js's pace; Equicord's CursorBuddy starts at 24.",
+      "default": 10,
+      "min": 1,
+      "max": 60
+    },
+    {
+      "key": "fur_color",
+      "type": "string",
+      "label": "Fur Color",
+      "description": "Fur hex color for Oneko",
+      "default": "#ffffff",
+      "max_length": 7,
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "pattern_message": "A colour as #rrggbb"
+    },
+    {
+      "key": "outline_color",
+      "type": "string",
+      "label": "Outline Color",
+      "description": "Outline hex color for Oneko",
+      "default": "#000000",
+      "max_length": 7,
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "pattern_message": "A colour as #rrggbb"
+    },
+    {
+      "key": "pet",
+      "type": "bool",
+      "label": "Petting",
+      "description": "It can be petted: it takes clicks on itself.",
+      "default": false
+    }
+  ]
+}

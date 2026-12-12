@@ -1,0 +1,15 @@
+# Auto DND: a game starting switches the status, the game closing puts it back.
+room: general
+steps:
+  - event: {kind: game_start, payload: {name: Valorant, started_ms: 1767225600000}}
+  - assert: {slot_contains: {toast: "status set to Do Not Disturb"}, wire_contains: "dnd", no_fault: true}
+  - event: {kind: game_stop, payload: {name: Valorant}}
+  - wait: 500
+  - setting: {key: stop_delay, value: 0}
+  - event: {kind: game_start, payload: {name: Minecraft, started_ms: 1767225600000}}
+  - event: {kind: game_stop, payload: {name: Minecraft}}
+  # the plugin posts set_status online; the sandbox's status never left Online (the recorder doesn't apply dnd),
+  # so the core drops it as "already online" and no second set_status reaches the wire here
+  - assert: {ui_contains: "status back to Online"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

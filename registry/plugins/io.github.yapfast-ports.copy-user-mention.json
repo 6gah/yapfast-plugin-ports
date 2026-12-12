@@ -1,0 +1,36 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.copy-user-mention",
+  "name": "Copy User Mention",
+  "version": "1.0.0",
+  "description": "A row in a person's menu that copies their mention, <@id>, to your clipboard. Yapfast's own Mention row already puts the mention in your composer. A port of Equicord's CopyUserMention. Similar: Copier, which also copies mentions.",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/copy-user-mention",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "16e835afcc267876543bb9faa2cdbb3138c3ad32f6799897e890de599f20ab73",
+  "category": "Utility",
+  "tags": [
+    "menu",
+    "clipboard"
+  ],
+  "ported_from": [
+    {
+      "mod": "Equicord",
+      "name": "CopyUserMention",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/copyUserMention"
+    }
+  ],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.copy-user-mention.webp",
+  "permissions": {
+    "capabilities": [
+      "clipboard.write"
+    ],
+    "network": []
+  }
+}

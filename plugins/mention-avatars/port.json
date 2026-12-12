@@ -1,0 +1,42 @@
+{
+  "original": [
+    {
+      "name": "MentionAvatars",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/mentionAvatars",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Ven",
+        "SerStars"
+      ]
+    }
+  ],
+  "category": "Appearance",
+  "tags": [
+    "mentions",
+    "avatars",
+    "messages"
+  ],
+  "icon": {
+    "symbol": "at-sign",
+    "colour": "#d4559a"
+  },
+  "differs": [
+    "A person's picture is whatever Yapfast knows of them (people.get: friends, the open member list, the people who write, you), so a mention of someone it has never seen gets no avatar, or Discord's default one if you choose that.",
+    "No role icons in role mentions: a decoration can set a picture beside a person's mentions only, not a role's.",
+    "Global avatars only, not server avatars, and they don't animate on hover.",
+    "The original's Show @ Symbol setting isn't offered: the mention's words are Yapfast's to draw, and a plugin can't change them.",
+    "Who is mentioned is read from the message's raw text (`<@id>`), not guessed from names, so two people with one name each get their own picture.",
+    "Added: the avatar before or after the name, Discord's default avatar for people Yapfast has no picture of, the name on hover, and leaving out your own, bots' or mentions in your own messages. The settings are grouped under The avatar and Whose mentions."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Vencord": {
+        "showAtSymbol": {
+          "note": "impossible: the @ is Yapfast's mention text. needs-host-API: replace-text decoration"
+        }
+      }
+    }
+  }
+}

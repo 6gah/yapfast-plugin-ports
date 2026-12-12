@@ -1,0 +1,91 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.reply-ping-control",
+  "name": "Reply Ping Control",
+  "version": "1.0.0",
+  "description": "Decide which replies ping their author, person by person and server by server. Yapfast's own Settings > Messages switch and the reply bar's @ already set one default; this adds lists on top: people, and roles, you never or always ping when you reply, replies to bots and to yourself, and people whose replies to you stay quiet (no pop-up, no sound), and where it works (servers, channels, DMs), with the lists picked by name. A port of Vencord's NoReplyMention and Equicord's ReplyPingControl, trimmed to what Yapfast doesn't do itself.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/reply-ping-control",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {
+    "on": [
+      "startup",
+      "event:reply_start"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "messages.intercept",
+      "notifications.intercept",
+      "messages.read",
+      "people.read",
+      "servers.read",
+      "storage"
+    ]
+  },
+  "settings": [
+    {
+      "key": "others",
+      "type": "select",
+      "label": "Replies to everyone not listed",
+      "description": "What happens to a reply when no list below says otherwise. Keep means Yapfast's own switch and the reply bar's @ decide, as they do without the plugin.",
+      "default": "keep",
+      "options": [
+        {
+          "value": "keep",
+          "label": "Keep what Yapfast has"
+        },
+        {
+          "value": "never",
+          "label": "Never ping"
+        },
+        {
+          "value": "always",
+          "label": "Always ping"
+        }
+      ]
+    },
+    {
+      "key": "bots",
+      "type": "select",
+      "label": "Replies to bots",
+      "description": "Bots are told apart from people before the lists are read; a bot you listed by name follows its list.",
+      "default": "keep",
+      "options": [
+        {
+          "value": "keep",
+          "label": "Same as everyone else"
+        },
+        {
+          "value": "never",
+          "label": "Never ping"
+        },
+        {
+          "value": "always",
+          "label": "Always ping"
+        }
+      ]
+    },
+    {
+      "key": "skip_own",
+      "type": "bool",
+      "label": "Leave replies to my own messages alone",
+      "description": "Replying to yourself pings nobody on Discord. On, the plugin does not touch these; off, your lists and the choices above apply to them too.",
+      "default": true
+    },
+    {
+      "key": "notify",
+      "type": "bool",
+      "label": "Say when a reply's ping was changed",
+      "description": "A short line at the top when the plugin turned a reply's @ on or off.",
+      "default": true
+    }
+  ],
+  "limits": {
+    "memory_pages": 64
+  }
+}

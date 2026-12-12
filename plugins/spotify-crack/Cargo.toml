@@ -1,0 +1,15 @@
+[package]
+name = "spotify-crack"
+version = "1.1.0"
+description = "Free listen along, no auto-pausing in voice chat, and allows activity to continue playing when idling"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true

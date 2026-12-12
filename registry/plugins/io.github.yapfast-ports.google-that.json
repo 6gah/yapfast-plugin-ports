@@ -1,0 +1,36 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.google-that",
+  "name": "Google That",
+  "version": "1.0.0",
+  "description": "A /googlethat command that sends a search link for what you type, to the search engine you pick or one of your own, as a bare link, one that shows no preview, or a named link. A port of Equicord's GoogleThat.",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/google-that",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "8e74ec850df4dc546b6894b8c3d5c0c34d0d0a7e70e498f4df0be02c9f5b8136",
+  "category": "Utility",
+  "tags": [
+    "command",
+    "search"
+  ],
+  "ported_from": [
+    {
+      "mod": "Equicord",
+      "name": "GoogleThat",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/googleThat"
+    }
+  ],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.google-that.webp",
+  "permissions": {
+    "capabilities": [
+      "messages.send"
+    ],
+    "network": []
+  }
+}

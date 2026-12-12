@@ -1,0 +1,39 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.wiggly-text",
+  "name": "Wiggly Text",
+  "version": "1.1.0",
+  "description": "A markdown of its own that makes words wiggle: write <~text~>, ^~text~^ or )~text~( and the words between bob, or run through the rainbow, with the delimiters taken off the screen, for everyone who has this plugin on. Pick a style for each, add a pair of your own, and /wiggle writes one into the composer. Nothing you send changes: people without the plugin see the delimiters as typed. A port of Equicord's WigglyText.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/wiggly-text",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 48 },
+  "activation": { "on": ["decorate", "command"] },
+  "permissions": { "capabilities": ["messages.read", "messages.filter"] },
+  "commands": [
+    {
+      "name": "wiggle",
+      "description": "Write wiggly text into the composer",
+      "options": [
+        { "name": "text", "type": "string", "required": true, "description": "The words to make wiggly" },
+        { "name": "way", "type": "choice", "choices": ["left-right", "up-down", "circle"], "description": "Which syntax to write (left-right, up-down or circle)" }
+      ]
+    }
+  ],
+  "settings": [
+    { "key": "x_style", "type": "select", "label": "Left And Right", "description": "By typing <~text~>", "default": "wiggle",
+      "options": [{ "value": "wiggle", "label": "Wiggle" }, { "value": "rainbow", "label": "Rainbow" }, { "value": "off", "label": "Off" }] },
+    { "key": "y_style", "type": "select", "label": "Up And Down", "description": "By typing ^~text~^", "default": "wiggle",
+      "options": [{ "value": "wiggle", "label": "Wiggle" }, { "value": "rainbow", "label": "Rainbow" }, { "value": "off", "label": "Off" }] },
+    { "key": "circle_style", "type": "select", "label": "In A Circle", "description": "By typing )~text~(", "default": "wiggle",
+      "options": [{ "value": "wiggle", "label": "Wiggle" }, { "value": "rainbow", "label": "Rainbow" }, { "value": "off", "label": "Off" }] },
+    { "key": "custom_open", "type": "string", "label": "Custom Open", "description": "A pair of your own opens with this, such as {~. Leave either side empty for none.", "default": "", "max_length": 8 },
+    { "key": "custom_close", "type": "string", "label": "Custom Close", "description": "And closes with this, such as ~}.", "default": "", "max_length": 8 },
+    { "key": "custom_style", "type": "select", "label": "Custom Style", "description": "How your own pair is drawn", "default": "rainbow",
+      "options": [{ "value": "wiggle", "label": "Wiggle" }, { "value": "rainbow", "label": "Rainbow" }] },
+    { "key": "hide_delimiters", "type": "bool", "label": "Hide Delimiters", "description": "Show <~text~> as just its words, as the original does. Only on your screen: what is sent never changes.", "default": true },
+    { "key": "own", "type": "bool", "label": "Own Messages", "description": "Make your own messages wiggle too", "default": true }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.spotify-controls",
+  "name": "Spotify Controls",
+  "version": "1.0.1",
+  "description": "Adds a Spotify player above the account panel: the song's cover, title, artists and album, a seek bar, and shuffle, previous, play, next and repeat, as Vencord's SpotifyControls. Control needs Spotify Premium.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/spotify-controls",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 64
+  },
+  "activation": {
+    "on": [
+      "startup",
+      "event:spotify_state"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "spotify.control",
+      "keybinds",
+      "window.title",
+      "images.web",
+      "open.app",
+      "clipboard.write"
+    ],
+    "network": [
+      "i.scdn.co"
+    ],
+    "schemes": [
+      "spotify"
+    ]
+  },
+  "keybinds": [
+    {
+      "action": "toggle",
+      "label": "Play or pause"
+    },
+    {
+      "action": "next",
+      "label": "Next song"
+    },
+    {
+      "action": "previous",
+      "label": "Previous song"
+    },
+    {
+      "action": "louder",
+      "label": "Spotify louder"
+    },
+    {
+      "action": "quieter",
+      "label": "Spotify quieter"
+    },
+    {
+      "action": "shuffle",
+      "label": "Shuffle on or off"
+    },
+    {
+      "action": "repeat",
+      "label": "Change repeat"
+    }
+  ],
+  "settings": [
+    {
+      "key": "use_spotify_uris",
+      "type": "bool",
+      "label": "Use Spotify URIs",
+      "description": "Open Spotify URIs instead of Spotify URLs. Will only work if you have Spotify installed and might not work on all platforms",
+      "default": false
+    },
+    {
+      "key": "previous_button_restarts_track",
+      "type": "bool",
+      "label": "Previous restarts track",
+      "description": "Restart currently playing track when pressing the previous button if playtime is >3s",
+      "default": true
+    },
+    {
+      "key": "step",
+      "type": "integer",
+      "label": "Volume step",
+      "description": "How much the volume keybinds change it, in percent.",
+      "default": 10,
+      "min": 1,
+      "max": 50
+    },
+    {
+      "key": "art",
+      "type": "bool",
+      "label": "Show the album cover",
+      "description": "Hover it to see it larger.",
+      "default": true
+    },
+    {
+      "key": "album",
+      "type": "bool",
+      "label": "Show the album name",
+      "default": true
+    },
+    {
+      "key": "add_by",
+      "type": "bool",
+      "label": "Add \"by\" and \"on\"",
+      "description": "Puts \"by\" in front of the artists and \"on\" in front of the album. Off, as Vencord's player hides them.",
+      "default": false
+    },
+    {
+      "key": "seek",
+      "type": "bool",
+      "label": "Show the seek bar",
+      "description": "With the time played and the song's length under it.",
+      "default": true
+    },
+    {
+      "key": "share",
+      "type": "bool",
+      "label": "Share button",
+      "description": "Copies the song's link. Off by default, as BD's small player and Vencord's.",
+      "default": false
+    },
+    {
+      "key": "shuffle",
+      "type": "bool",
+      "label": "Shuffle button",
+      "default": true
+    },
+    {
+      "key": "previous_button",
+      "type": "bool",
+      "label": "Previous button",
+      "default": true
+    },
+    {
+      "key": "play_button",
+      "type": "bool",
+      "label": "Pause/Play button",
+      "default": true
+    },
+    {
+      "key": "next_button",
+      "type": "bool",
+      "label": "Next button",
+      "default": true
+    },
+    {
+      "key": "repeat",
+      "type": "bool",
+      "label": "Repeat button",
+      "description": "Off, then the album or playlist, then the one song.",
+      "default": true
+    },
+    {
+      "key": "volume",
+      "type": "bool",
+      "label": "Volume button",
+      "description": "Shows a volume bar under the buttons.",
+      "default": true
+    },
+    {
+      "key": "hide_disabled",
+      "type": "bool",
+      "label": "Hide disabled buttons",
+      "description": "Hides buttons which are unclickable, such as Volume on a phone or a speaker Spotify can't set the volume of.",
+      "default": false
+    },
+    {
+      "key": "panel",
+      "type": "bool",
+      "label": "Controls in the voice panel",
+      "description": "Previous, play and next beside Yapfast's call buttons while you're in a call.",
+      "default": false
+    },
+    {
+      "key": "composer",
+      "type": "bool",
+      "label": "Play and next beside the message box",
+      "default": false
+    },
+    {
+      "key": "title",
+      "type": "bool",
+      "label": "Show the song in the window title",
+      "default": false
+    }
+  ]
+}

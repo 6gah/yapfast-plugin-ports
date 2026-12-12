@@ -1,0 +1,23 @@
+# Oneko: the cat follows the pointer on the overlay; its size / speed / colours / pet settings redraw it; turned off
+# nothing of it may stay on the screen.
+room: general
+steps:
+  - wait: 300
+  - pointer: {x: 300, y: 260}
+  - wait: 1500
+  - assert: {overlay: true}
+  - pointer: {x: 900, y: 500}
+  - wait: 800
+  - setting: {key: size, value: 48}
+  - wait: 800
+  - setting: {key: fur_color, value: "#ffcc00"}
+  - wait: 800
+  - assert: {overlay: true}
+  - setting: {key: pet, value: true}
+  - wait: 800
+  - pointer: {x: 300, y: 300}
+  - wait: 800
+  - assert: {overlay: true, no_fault: true}
+  - disable
+  - wait: 1200
+  - assert: {no_leftovers: true, overlay: false}

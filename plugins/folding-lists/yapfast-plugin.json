@@ -1,0 +1,135 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.folding-lists",
+  "name": "Folding Lists",
+  "version": "1.0.0",
+  "description": "Folds the channel list and the member list out of the way until the pointer is on them, so the chat gets most of the window. The channel list keeps a 34 px sliver of its rows' icons beside the rail (unread and mentions, DM pictures, who's in voice channels, the server's icon), the member list a 56 px column of faces; rest the pointer on one and it unrolls over the chat, staying while the pointer goes back over the rail, and folds again when it leaves. A pin at the top of each keeps it open, beside the chat, through restarts, and Ctrl+Shift+B pins the channel list. A port of Yapfast's own folding panels (not a Vencord plugin).",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/folding-lists",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 32
+  },
+  "activation": {
+    "on": [
+      "startup",
+      "event:pane_fold"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "storage",
+      "servers.read",
+      "ui.modify",
+      "keybinds"
+    ]
+  },
+  "keybinds": [
+    {
+      "action": "pin_channels",
+      "label": "Pin the folding channel list open, or let it fold",
+      "default": "Ctrl+Shift+B",
+      "scope": "window"
+    }
+  ],
+  "settings": [
+    {
+      "key": "fold_channels",
+      "type": "bool",
+      "label": "Fold the channel list",
+      "description": "The channel list folds to a 34 px sliver of its rows' icons beside the server rail, and unrolls to its full width over the chat while the pointer is on it.",
+      "default": true
+    },
+    {
+      "key": "fold_members",
+      "type": "bool",
+      "label": "Fold the member list",
+      "description": "The member list folds to a 56 px column of avatars at the right, and unrolls leftward over the chat the same way.",
+      "default": true
+    },
+    {
+      "key": "unroll_delay",
+      "type": "slider",
+      "label": "Open delay",
+      "description": "How long the pointer rests on a folded list before it unrolls, in milliseconds, so passing over one doesn't flicker.",
+      "default": 120,
+      "min": 0,
+      "max": 1000,
+      "step": 10
+    },
+    {
+      "key": "fold_delay",
+      "type": "slider",
+      "label": "Close delay",
+      "description": "How long after the pointer leaves an unrolled list it folds again, in milliseconds.",
+      "default": 300,
+      "min": 0,
+      "max": 1500,
+      "step": 10
+    },
+    {
+      "key": "unrolled_shadow",
+      "type": "bool",
+      "label": "Shadow while open",
+      "description": "A list unrolled over the chat casts a soft shadow on it. A pinned one never does, since nothing lies over the chat.",
+      "default": true
+    },
+    {
+      "key": "folded_unread",
+      "type": "bool",
+      "label": "Show unread and mentions on folded icons",
+      "description": "An unread channel's icon is bright, with the unread notch at the sliver's edge, and mentions count on the icon's corner.",
+      "default": true,
+      "when": {
+        "enable": {
+          "setting": "fold_channels",
+          "is": true
+        }
+      }
+    },
+    {
+      "key": "folded_voice",
+      "type": "bool",
+      "label": "Show who's in voice channels when folded",
+      "description": "Up to three faces of who's in a voice channel stack under its icon, then +N, with a red dot on anyone streaming.",
+      "default": true,
+      "when": {
+        "enable": {
+          "setting": "fold_channels",
+          "is": true
+        }
+      }
+    },
+    {
+      "key": "folded_server",
+      "type": "bool",
+      "label": "Show the server's icon when folded",
+      "description": "The server's icon, or the logo on the DM home, stands where the list's header was.",
+      "default": true,
+      "when": {
+        "enable": {
+          "setting": "fold_channels",
+          "is": true
+        }
+      }
+    },
+    {
+      "key": "pin_button",
+      "type": "bool",
+      "label": "Keep-open pin",
+      "description": "A pin at the top of each unrolled list keeps it open, taking its room beside the chat, until unpinned; pins stay through restarts.",
+      "default": true
+    },
+    {
+      "key": "animations",
+      "type": "bool",
+      "label": "Extra animations",
+      "description": "The lists slide as they unroll and fold. Off, they snap.",
+      "default": true
+    }
+  ]
+}

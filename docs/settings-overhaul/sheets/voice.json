@@ -1,0 +1,128 @@
+[
+ {
+  "port": "vc-panel-settings",
+  "folder": "plugins/vc-panel-settings",
+  "original": [
+   {
+    "name": "VCPanelSettings",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/vcPanelSettings",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "nin0dev"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/vc-panel-settings",
+  "original_shown": "docs/settings-overhaul/refs/vc-panel-settings/notes.md"
+ },
+ {
+  "port": "voice-buttons",
+  "folder": "plugins/voice-buttons",
+  "original": [
+   {
+    "name": "VoiceButtons",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/voiceButtons",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "nicola02nb",
+     "omaw"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/voice-buttons",
+  "original_shown": "docs/settings-overhaul/refs/voice-buttons/notes.md"
+ },
+ {
+  "port": "voice-join-messages",
+  "folder": "plugins/voice-join-messages",
+  "original": [
+   {
+    "name": "VoiceJoinMessages",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/voiceJoinMessages",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Sqaaakoi",
+     "thororen"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/voice-join-messages",
+  "original_shown": "docs/settings-overhaul/refs/voice-join-messages/notes.md"
+ },
+ {
+  "port": "voice-stats",
+  "folder": "plugins/voice-stats",
+  "original": [
+   {
+    "name": "VoiceStats",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/voiceStats",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Moowi"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/voice-stats",
+  "original_shown": "docs/settings-overhaul/refs/voice-stats/notes.md"
+ },
+ {
+  "port": "voice-channel-log",
+  "folder": "plugins/voice-channel-log",
+  "original": [
+   {
+    "name": "VoiceChannelLog",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/voiceChannelLog",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Sqaaakoi",
+     "thororen",
+     "verticalsync.",
+     "Moxxie",
+     "fres",
+     "Amy"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/voice-channel-log",
+  "original_shown": "docs/settings-overhaul/refs/voice-channel-log/notes.md"
+ },
+ {
+  "port": "exit-sounds",
+  "folder": "plugins/exit-sounds",
+  "original": [
+   {
+    "name": "ExitSounds",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/exitSounds",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "prism"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/exit-sounds",
+  "original_shown": "docs/settings-overhaul/refs/exit-sounds/notes.md"
+ },
+ {
+  "port": "vc-narrator",
+  "folder": "plugins/vc-narrator",
+  "original": [
+   {
+    "name": "VcNarrator",
+    "mod": "Vencord",
+    "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/vcNarrator",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Ven"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/vc-narrator",
+  "original_shown": "docs/settings-overhaul/refs/vc-narrator/notes.md"
+ }
+]

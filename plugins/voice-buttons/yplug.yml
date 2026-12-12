@@ -1,0 +1,22 @@
+# Voice Buttons: with you in a call, the People button (voice.panel) opens a dialog listing everyone with a Message
+# button; the names setting changes the tooltip; Message on a person whose DM is in the list opens it; button=call
+# moves the button to call.actions; self=hide drops your own row.
+room: general
+steps:
+  - wait: 400
+  - event: {kind: voice_state, payload: {room: "$room", server: "$server", watching: "$room", name: Lounge, people: [{id: "1400000000000000001", name: Wren, own: true}, {id: "$person:Marcus", name: Marcus, own: false}, {id: "$person:Bob", name: Bob, own: false, muted: true}]}}
+  - wait: 400
+  - press: {slot: voice.panel, button: people}
+  - wait: 500
+  - assert: {slot_contains: {dialog: "Marcus"}, no_fault: true}
+  - assert: {slot_contains: {dialog: "Open DMs with"}}
+  - press: {slot: dialog, button: "dm.1"}
+  - wait: 500
+  - assert: {no_fault: true}
+  - setting: {key: self, value: hide}
+  - setting: {key: names, value: username}
+  - setting: {key: button, value: call}
+  - wait: 400
+  - assert: {slot_contains: {call.actions: "People in this call"}}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

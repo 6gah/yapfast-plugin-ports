@@ -1,0 +1,51 @@
+# Sticker Blocker: the sticker menu row hides one sticker by its id (the sticker message in #memes carries a picture
+# address with the id, as Discord's), the message gets a hide_media decoration with a blocked picture and an Unblock button;
+# a second click shows it again. (The server's name stays "Server <id>": yplug never delivers the Servers answer.) The person's and the server's rows hide all of their stickers. Settings change the
+# decoration's words (line) and which stickers are hidden (block_all).
+room: memes
+steps:
+  - wait: 300
+  # a live create of the sticker message teaches the plugin the sticker's name
+  - event:
+      kind: message_create
+      envelope: {kind: message_create, network: discord, at: $now, room: $room, author: "1400000000000000023", own: false,
+                 payload: {id: "d:1700000000000000999", room: $room, author: {id: "1400000000000000023", name: lux, display_name: lux, own: false, bot: false},
+                           body: "", body_raw: "", at: $now, edited: false, deleted: false, attachments: [], mentions_me: false, pinned: false,
+                           webhook: false, stickers: [{id: "1600000000000000042", name: "gg"}], flags: 0, embeds: []}}
+  - wait: 300
+  - menu: {target: sticker, row: "Hide or show this sticker"}
+  - wait: 800
+  - assert: {ui_added_contains: "gg is hidden now", decoration_contains: "hide_media"}
+  - assert: {decoration_contains: "Unblock gg"}
+  # the line setting adds the id and name line
+  - setting: {key: line, value: true}
+  - wait: 800
+  - assert: {decoration_contains: "Blocked Sticker. ID: 1600000000000000042, NAME: gg"}
+  # the second click shows it again
+  - menu: {target: sticker, row: "Hide or show this sticker"}
+  - wait: 600
+  - assert: {ui_added_contains: "gg shows again"}
+  # the person's row: Lux's stickers (one person's, by their id)
+  - menu: {target: user, of: "1400000000000000023", row: "Hide or show their stickers"}
+  - wait: 800
+  - assert: {ui_added_contains: "lux's stickers are hidden now", decoration_contains: "Hidden Sticker (from someone whose stickers you hide)"}
+  - menu: {target: user, of: "1400000000000000023", row: "Hide or show their stickers"}
+  - wait: 400
+  - assert: {ui_added_contains: "lux's stickers show again"}
+  # the server's row
+  - menu: {target: server, row: "Hide or show stickers here"}
+  - wait: 800
+  - assert: {ui_added_contains: "Stickers in Server 1500000000000000100 are hidden now", decoration_contains: "in a server whose stickers you hide"}
+  - menu: {target: server, row: "Hide or show stickers here"}
+  - wait: 400
+  - assert: {ui_added_contains: "Stickers in Server 1500000000000000100 show again"}
+  # hide every sticker: the message is hidden with no list entry
+  - setting: {key: block_all, value: true}
+  - wait: 800
+  - assert: {decoration_contains: "every sticker is"}
+  - setting: {key: block_all, value: false}
+  - setting: {key: line, value: false}
+  - setting: {key: button, value: false}
+  - setting: {key: picture, value: false}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

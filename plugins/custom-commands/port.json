@@ -1,0 +1,32 @@
+{
+  "original": [
+    {
+      "name": "CustomCommands (formerly MessageTags)",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/customCommands",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Ven",
+        "Luna"
+      ]
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "commands",
+    "composer"
+  ],
+  "icon": {
+    "symbol": "slash",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "Yapfast's commands are the manifest's, so the tags are sent with one command, `/tag name`, instead of each tag being a command of its own; `args:who=Ada; mood=ok` fills its arguments.",
+    "Tags live in the settings list as well as in /tag-add's store.",
+    "Added: an inline prefix (such as ;;) that expands ;;name as you send."
+  ],
+  "notes": [
+    "`private` answers only you, as Vencord's ephemeral does."
+  ],
+  "status": "ported"
+}

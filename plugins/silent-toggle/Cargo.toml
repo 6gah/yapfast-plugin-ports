@@ -1,0 +1,15 @@
+[package]
+name = "silent-toggle"
+version = "1.0.0"
+description = "Send @silent messages with a composer switch"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true

@@ -1,0 +1,148 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.copier",
+  "name": "Copier",
+  "version": "1.0.0",
+  "description": "A Copy… row on the menus of messages, people, conversations, servers and roles that opens a list of what Yapfast's own menus don't copy: mentions, names, a message's text as a quote, profile and canary/ptb links, role IDs, custom formats. Yapfast already copies a message's text, link and ID, a server's and channel's link and ID, and a person's ID. A port of BetterDiscord's Copier. Similar: Export Messages (saves messages to a file), Copy User Mention.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/copier",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 48
+  },
+  "activation": {
+    "on": [
+      "startup",
+      "menu",
+      "event:room_selected"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "clipboard.write",
+      "servers.read",
+      "people.read",
+      "messages.read"
+    ]
+  },
+  "menus": [
+    {
+      "target": "message",
+      "icon": "copy",
+      "label": "Copy…",
+      "action": "message"
+    },
+    {
+      "target": "user",
+      "icon": "copy",
+      "label": "Copy…",
+      "action": "user"
+    },
+    {
+      "target": "channel",
+      "icon": "copy",
+      "label": "Copy…",
+      "action": "channel"
+    },
+    {
+      "target": "group_dm",
+      "icon": "copy",
+      "label": "Copy…",
+      "action": "channel"
+    },
+    {
+      "target": "server",
+      "icon": "copy",
+      "label": "Copy…",
+      "action": "server"
+    },
+    {
+      "target": "role",
+      "icon": "copy",
+      "label": "Copy…",
+      "action": "role"
+    }
+  ],
+  "settings": [
+    {
+      "key": "show_button",
+      "type": "bool",
+      "label": "Toolbar button",
+      "description": "Shows a button in the message toolbar (the hover bar) that copies a message's raw text. The Copy dialog has its custom format.",
+      "default": true
+    },
+    {
+      "key": "user_custom",
+      "type": "string",
+      "label": "User format",
+      "description": "Replacements: $id $name $tag $discriminator $creation $avatar.",
+      "default": "**$name** - Created at: `$creation`",
+      "max_length": 2000
+    },
+    {
+      "key": "message_custom",
+      "type": "string",
+      "label": "Message format",
+      "description": "Replacements: $authorId $authorTag $authorMention $author $message $id $timestamp $channelId $channelMention. \\n starts a new line.",
+      "default": "`$author` **$timestamp**\\n> $message",
+      "max_length": 2000
+    },
+    {
+      "key": "guild_custom",
+      "type": "string",
+      "label": "Server format",
+      "description": "Replacements: $id $name $icon $members $creation. $members stays empty: Yapfast doesn't know a server's member count.",
+      "default": "**$name** with `$members`",
+      "max_length": 2000
+    },
+    {
+      "key": "channel_custom",
+      "type": "string",
+      "label": "Channel format",
+      "description": "Replacements: $id $name $type $serverId $server $creation $channelMention.",
+      "default": "#$name in **$server**",
+      "max_length": 2000
+    },
+    {
+      "key": "voice_custom",
+      "type": "string",
+      "label": "Voice channel format",
+      "description": "Replacements: $id $name $type $serverId $server $creation $usersConnected $channelMention.",
+      "default": "**#$name** in **$server** with `$usersConnected` connected users.",
+      "max_length": 2000
+    },
+    {
+      "key": "role_custom",
+      "type": "string",
+      "label": "Role format",
+      "description": "Replacements: $colorHEX $colorRGB $colorINT $name $id $position.",
+      "default": "**$name** - `$colorHEX`",
+      "max_length": 2000
+    },
+    {
+      "key": "site",
+      "type": "select",
+      "label": "Links use",
+      "description": "Yapfast's own Copy link rows always give discord.com. Pick canary or ptb to get link rows for it here; profile links always use this.",
+      "default": "discord.com",
+      "options": [
+        {
+          "value": "discord.com",
+          "label": "discord.com"
+        },
+        {
+          "value": "canary.discord.com",
+          "label": "canary.discord.com"
+        },
+        {
+          "value": "ptb.discord.com",
+          "label": "ptb.discord.com"
+        }
+      ]
+    }
+  ]
+}

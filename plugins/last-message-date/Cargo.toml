@@ -1,0 +1,15 @@
+[package]
+name = "last-message-date"
+version = "1.0.1"
+description = "Shows the date of someone's last message in this server or DM on their profile."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true

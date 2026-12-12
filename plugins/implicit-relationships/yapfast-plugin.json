@@ -1,0 +1,24 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.implicit-relationships",
+  "name": "Implicit Relationships",
+  "version": "1.0.0",
+  "description": "Shows your implicit relationships: people you've frecently interacted with and don't have a relationship with, from a button at the foot of the server rail or /implicit. A port of Vencord's ImplicitRelationships. Similar: I Remember You.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/implicit-relationships",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 64 },
+  "activation": { "on": ["command", "menu"] },
+  "permissions": { "capabilities": ["relationships.read", "people.read", "clipboard.write"] },
+  "rail_items": [{ "label": "Implicit", "action": "open" }],
+  "commands": [{ "name": "implicit", "description": "Shows your implicit relationships" }],
+  "settings": [
+    { "key": "sort_by_affinity", "type": "bool", "label": "Sort By Affinity", "description": "Whether to sort implicit relationships by their affinity to you.", "default": true },
+    { "key": "sort", "type": "select", "label": "Affinity to sort by", "default": "overall", "when": { "show": { "setting": "sort_by_affinity", "is": true } },
+      "options": [{ "value": "overall", "label": "Overall closeness" }, { "value": "dm", "label": "How likely you DM" }, { "value": "vc", "label": "How likely you call" }, { "value": "server", "label": "How likely you talk in servers" }] },
+    { "key": "friends", "type": "bool", "label": "Include friends", "default": false },
+    { "key": "most", "type": "integer", "label": "How many to show", "default": 25, "min": 5, "max": 100 }
+  ]
+}

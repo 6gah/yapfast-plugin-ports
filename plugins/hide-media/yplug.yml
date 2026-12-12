@@ -1,0 +1,13 @@
+# Hide Media: the hover-bar button hides one message's media and leaves a Media Hidden line with Show Media;
+# the placeholder setting removes the line; /unhide-media shows everything again.
+room: general
+steps:
+  - hover: {of: picture, button: toggle}
+  - assert: {slot_contains: {message.actions: "Hide media"}, decoration_contains: "Media Hidden", ui_contains: "Media Hidden"}
+  - setting: {key: placeholder, value: false}
+  - assert: {ui_not_contains: "Media Hidden"}
+  - setting: {key: button, value: false}
+  - command: {name: unhide-media}
+  - assert: {ui_contains: "Showing the media of 1 messages again"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

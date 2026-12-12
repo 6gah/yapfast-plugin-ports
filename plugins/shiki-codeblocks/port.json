@@ -1,0 +1,83 @@
+{
+  "original": [
+    {
+      "name": "ShikiCodeblocks",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/shikiCodeblocks.desktop",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Vap"
+      ]
+    },
+    {
+      "name": "ShikiCodeblocks",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/plugins/shikiCodeblocks.desktop",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Vap"
+      ]
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "code",
+    "appearance"
+  ],
+  "icon": {
+    "symbol": "code",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "Vencord runs Shiki with VS Code grammars and themes; this is a small tokenizer with a table per language (about thirty names: Rust, JS/TS, Python, Go, C/C++, C#, Java, Kotlin, Swift, Lua/Luau, shell, SQL, JSON, YAML/TOML, HTML/XML, CSS, PHP, Ruby, and more), coloured with your Yapfast theme's tones rather than a separate code theme.",
+    "No copy button or language icon: Yapfast draws the block itself and a plugin only colours it. So the original's theme, custom theme, background opacity and language icon settings aren't offered, and neither is Try Discord's highlighter: Yapfast has no highlighter of its own to fall back on.",
+    "Ignored languages is Equicord's setting; it starts as ansi, txt, text and plain, since a block with an unknown language is otherwise coloured as C-like code. Added: colour blocks with no language, and switches for function names, capitalised types and operators."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Vencord": {
+        "theme": {
+          "note": "impossible: Yapfast draws the code block itself and a plugin only colours the tokens; no theme or palette hook. needs-host-API: code block palette"
+        },
+        "customTheme": {
+          "note": "impossible: see theme"
+        },
+        "tryDiscordHighlighter": {
+          "note": "not needed: no Discord highlighter here (Yapfast's block)"
+        },
+        "useDevIcon": {
+          "note": "impossible: no slot on a code block for an icon. needs-host-API: code block header slot"
+        },
+        "bgOpacity": {
+          "note": "impossible: the block's ground is Yapfast's. needs-host-API: code block palette"
+        }
+      },
+      "Equicord": {
+        "ignoredLanguages": {
+          "to": "skip",
+          "accept": "starts as ansi, txt, text, plain: a block with an unknown language is otherwise coloured as C-like code"
+        },
+        "theme": {
+          "note": "impossible: see Vencord theme"
+        },
+        "customTheme": {
+          "note": "impossible: see Vencord theme"
+        },
+        "tryDiscordHighlighter": {
+          "note": "not needed: see Vencord"
+        },
+        "useDevIcon": {
+          "note": "impossible: see Vencord useDevIcon"
+        },
+        "bgOpacity": {
+          "note": "impossible: see Vencord bgOpacity"
+        },
+        "skip": {
+          "to": "skip",
+          "accept": "starts as ansi, txt, text, plain: a block with an unknown language is otherwise coloured as C-like code"
+        }
+      }
+    }
+  }
+}

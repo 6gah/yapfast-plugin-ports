@@ -1,0 +1,27 @@
+{
+  "original": [
+    {
+      "name": "PreviewMessage",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/previewMessage",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Aria"
+      ]
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "composer"
+  ],
+  "icon": {
+    "symbol": "eye",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "Vencord shows the preview as a message from Clyde in the channel; this shows it in a dialog or a banner, with the length, word count and how many messages it would take.",
+    "Added: /preview, a keybind, and the text as typed under the rendered one.",
+    "The eye button stays beside the composer when the draft is empty (a plugin's composer button can't follow the draft), and says so with a toast."
+  ],
+  "status": "ported"
+}

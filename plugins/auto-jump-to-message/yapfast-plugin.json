@@ -1,0 +1,26 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.auto-jump-to-message",
+  "name": "Auto Jump To Message",
+  "version": "1.0.0",
+  "description": "While you're in Yapfast, a message in another conversation that you'd be told about (a mention or a DM, or any message) puts up a toast that takes you there in one click, opening the conversation and showing the message. Leaves out muted servers and channels, and works everywhere except the servers and channels you pick or only in those. Yapfast already sends a desktop notification for DMs and mentions while you're away, so this adds only the in-app toast and jumping to the message. Yapfast doesn't let a plugin move the window by itself, so the jump waits for that click. A port of Equicord's AutoJumpToMessage.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/auto-jump-to-message",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 48 },
+  "activation": { "on": ["startup", "event:message_create", "event:app_focus", "event:room_selected", "event:server_join", "event:server_remove"] },
+  "permissions": { "capabilities": ["messages.read", "people.read", "servers.read", "storage"] },
+  "settings": [
+    { "key": "which", "type": "select", "label": "Which messages", "default": "notify",
+      "options": [{ "value": "notify", "label": "Mentions of you and DMs" }, { "value": "all", "label": "Every message" }] },
+    { "key": "muted", "type": "bool", "label": "Leave out muted servers and channels", "description": "As the original does. A channel muted through its category still counts.", "default": true },
+    { "key": "bots", "type": "bool", "label": "Leave out bots and webhooks", "default": false },
+    { "key": "when_away", "type": "bool", "label": "Also while Yapfast isn't in front", "description": "Yapfast's own desktop notification already covers DMs and mentions then; on, the toast shows as well.", "default": false },
+    { "key": "quiet", "type": "select", "label": "After an offer, that conversation waits", "description": "So a busy conversation doesn't stack offers.", "default": "15",
+      "options": [{ "value": "0", "label": "Not at all" }, { "value": "15", "label": "15 seconds" }, { "value": "60", "label": "A minute" }, { "value": "300", "label": "5 minutes" }] },
+    { "key": "preview", "type": "bool", "label": "Say what the message says", "description": "Off, the offer names only who wrote and where.", "default": true },
+    { "key": "jump", "type": "bool", "label": "Show the message itself", "description": "After opening the conversation, scroll to the message.", "default": true }
+  ]
+}

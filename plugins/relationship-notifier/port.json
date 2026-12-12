@@ -1,0 +1,39 @@
+{
+  "original": [
+    {
+      "name": "RelationshipNotifier",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/relationshipNotifier",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "nick"
+      ]
+    }
+  ],
+  "category": "Notifications",
+  "tags": [
+    "friends"
+  ],
+  "icon": {
+    "symbol": "user-minus",
+    "colour": "#e0553f"
+  },
+  "differs": [
+    "The notification is a Yapfast toast drawn as one of Yapfast's own list rows (Yapfast's frame already names the plugin, and the original's 4rem rounded picture is not drawn): the person's round avatar or the server's icon, 40 px, and the line; a click opens the person's profile. Or a system notification, or both, as you choose.",
+    "Offline Removals tells, about 20 seconds after Yapfast starts, of the friends and servers you lost while it was closed. It can't tell of groups (a group chat can't be told from a DM in Yapfast's list) or of requests (Yapfast doesn't list them for plugins). Leaving a server or group yourself is told too: Yapfast's event doesn't say who left.",
+    "Added: a log (/relationships, each change with its picture and the time of day, the newest 250 of Log entries kept), and optional notices for new friends and incoming requests."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Vencord": {
+        "notices": "notices",
+        "offlineRemovals": "offline_removals",
+        "friends": "friend_removed",
+        "friendRequestCancels": "request_gone",
+        "servers": "server_gone",
+        "groups": "group_gone"
+      }
+    }
+  }
+}

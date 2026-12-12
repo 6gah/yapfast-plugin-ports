@@ -1,0 +1,32 @@
+{
+  "original": [
+    {
+      "name": "BetterMutualServers",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/betterMutualServers",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Z1xus"
+      ]
+    }
+  ],
+  "category": "Servers",
+  "tags": [
+    "servers",
+    "roles",
+    "profiles"
+  ],
+  "icon": {
+    "symbol": "community",
+    "colour": "#7c5cd6"
+  },
+  "differs": [
+    "Yapfast already lists mutual servers: a '2 Mutual Servers' line with their icons on the profile card, and a 'Mutual Servers' tab on the full profile with each server's icon, name and the person's nickname there, a click opening the server's card (profile/body.rs mutual_line, profile/full.rs servers tab). So this port draws no second list on the profile and no nickname; it adds only what that list lacks: when they joined each server, their roles in it, and the order.",
+    "Yapfast's list isn't a plugin's to add lines to, so the join dates and roles are in a dialog from the person's menu ('Mutual servers and roles'), not under each row of the profile's own list as in the original. Each row has the server's icon and name so the rows can be told apart.",
+    "Server icons are drawn as pictures from Discord's CDN, at the size of a line of text.",
+    "Each server's join date and roles come from Discord's profile of the person in that server, one request per server, asked one at a time and only for the page shown (18 servers a page), where the original asks Discord's gateway for the members.",
+    "Added: how many roles show before +N (the original always shows 2), join dates on or off, and the order: as listed, by name, joined earliest first or most roles first.",
+    "Removed from the first port: the profile section and its 'Read join dates and roles' setting, and the nickname setting, which repeated what Yapfast's own Mutual Servers list shows."
+  ],
+  "status": "ported"
+}

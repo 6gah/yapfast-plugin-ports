@@ -1,0 +1,29 @@
+{
+  "original": [
+    {
+      "name": "UnitConverter",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/unitConverter",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "sadan"
+      ]
+    }
+  ],
+  "category": "Utility",
+  "tags": [
+    "menu",
+    "utility"
+  ],
+  "icon": {
+    "symbol": "refresh-cw",
+    "colour": "#5b6b85"
+  },
+  "differs": [
+    "The conversion is the original's own rules, written out again because Yapfast's patterns have no look-ahead: its units (°C and °F, cm, m, km, ft and in written as words or as 6' 2\", lb and oz, g and kg, km/h and mph), its constants, its order and its two decimals, quirks included (km/h meets the kilometres rule first and reads 62.15mi/h, \"inch\" is matched only as \"in\", and a pounds-and-ounces text writes NaNkg).",
+    "The message's own text is converted whole and shown under it with a Dismiss, as the original's accessory is; the original's small icon before it is left out. The button is the hover bar's, and its icon is Yapfast's refresh arrows.",
+    "Added: Convert every message that has units (off), a /convert command, Decimal places (2 as the original), a switch for each kind (lengths, weights, temperatures, speeds) and one to hide the hover bar button.",
+    "My units (imperial, the original's default, or metric) is the original's setting. Earlier versions' volumes, millimetres, yards, miles, m/s and Kelvin, which the original does not have, and their Both ways choice are gone."
+  ],
+  "status": "ported"
+}

@@ -1,0 +1,135 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.gif-provider-switcher",
+  "name": "GIF Provider Switcher",
+  "version": "1.0.2",
+  "description": "A GIFs tab in the emoji and sticker picker that searches Tenor or Giphy, with trending GIFs when the search is empty, and sends the GIF you pick. It uses the original's own access to both, so it needs no key. Heads up: what you search for is sent to Tenor or Giphy. A port of Vencord's GifProviderSwitcher.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/gif-provider-switcher",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 96
+  },
+  "activation": {
+    "on": [
+      "startup",
+      "event:room_selected"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "network",
+      "images.web",
+      "messages.send",
+      "storage",
+      "servers.read"
+    ],
+    "network": [
+      "api.giphy.com",
+      "media.giphy.com",
+      "i.giphy.com",
+      "media0.giphy.com",
+      "media1.giphy.com",
+      "media2.giphy.com",
+      "media3.giphy.com",
+      "media4.giphy.com",
+      "media.tenor.com",
+      "c.tenor.com",
+      "api.tenor.com",
+      "media1.tenor.com"
+    ]
+  },
+  "settings": [
+    {
+      "key": "provider",
+      "type": "select",
+      "label": "Provider",
+      "description": "The provider to use. You can also change this directly in the GIF picker",
+      "default": "tenor",
+      "options": [
+        {
+          "value": "tenor",
+          "label": "Tenor"
+        },
+        {
+          "value": "giphy",
+          "label": "Giphy"
+        },
+        {
+          "value": "klipy",
+          "label": "Klipy"
+        }
+      ]
+    },
+    {
+      "key": "both",
+      "type": "bool",
+      "label": "Several providers",
+      "description": "Search Tenor and Giphy together and show both their GIFs, as Equicord's Providers select with both picked.",
+      "default": false,
+      "when": {
+        "enable": {
+          "setting": "provider",
+          "not": "klipy"
+        }
+      }
+    },
+    {
+      "key": "when_picked",
+      "type": "select",
+      "label": "When you pick a GIF",
+      "default": "send",
+      "options": [
+        {
+          "value": "send",
+          "label": "Send it at once"
+        },
+        {
+          "value": "insert",
+          "label": "Add to my message"
+        }
+      ]
+    },
+    {
+      "key": "count",
+      "type": "integer",
+      "label": "GIFs shown",
+      "default": 12,
+      "min": 3,
+      "max": 24
+    },
+    {
+      "key": "rating",
+      "type": "select",
+      "label": "Content rating",
+      "description": "Giphy's rating, and Tenor's closest filter. The original asks for no rating at all.",
+      "default": "any",
+      "options": [
+        {
+          "value": "any",
+          "label": "Any"
+        },
+        {
+          "value": "g",
+          "label": "G"
+        },
+        {
+          "value": "pg",
+          "label": "PG"
+        },
+        {
+          "value": "pg-13",
+          "label": "PG-13"
+        },
+        {
+          "value": "r",
+          "label": "R"
+        }
+      ]
+    }
+  ]
+}

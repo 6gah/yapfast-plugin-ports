@@ -1,0 +1,49 @@
+{
+  "original": [
+    {
+      "name": "Moyai",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/moyai",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Megu",
+        "Nuckyz"
+      ]
+    }
+  ],
+  "category": "Fun",
+  "tags": [
+    "sounds",
+    "fun"
+  ],
+  "icon": {
+    "symbol": "volume-2-bold",
+    "colour": "#e08a3c"
+  },
+  "differs": [
+    "Not here: the original also plays it when a moyai voice effect is used, which Yapfast doesn't tell plugins about.",
+    "The original plays the sound from Equibored's moyai.mp3, or moyai.wav for HD. So does this, downloaded from raw.githubusercontent.com when it first plays and kept while Yapfast runs (the HD recording, 776,686 bytes, is kept by Yapfast and played from there). Yapfast plays an MP3 only in a build with Discord's media stack.",
+    "Added: a pause between sounds (off by default), switches for messages, reactions, your own and bots, and a /moyai command that plays the sound.",
+    "Its Volume is a 0 to 100 slider instead of 0 to 1.",
+    "The 300 ms gap between the booms of one message is the original's; each message counts on its own.",
+    "Ignore Blocked looks at who sent the message, and for a reaction at who reacted (the original looks at the message's author, which a reaction event doesn't name here).",
+    "Volume defaults to 50 like the original's 0.5."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Equicord": {
+        "quality": {
+          "to": "quality"
+        },
+        "volume": {
+          "to": "volume",
+          "accept": "0..100 here (50 = the original's 0.5)"
+        }
+      }
+    }
+  },
+  "notes": [
+    "Downloads the sound from raw.githubusercontent.com (Equicord's Equibored repository) when it plays, as the original does; the network permission is for that host only. The recordings are not bundled."
+  ]
+}

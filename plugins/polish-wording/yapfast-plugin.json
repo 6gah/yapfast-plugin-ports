@@ -1,0 +1,24 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.polish-wording",
+  "name": "Polish Wording",
+  "version": "1.0.0",
+  "description": "Tidies your messages as you send them: puts the apostrophes back in dont and youre, optionally expands contractions, capitalises sentences, and adds full stops. Code, links and the words you list are left alone. Heads up: it changes what you send, and the full-stop switch can annoy people. A port of Equicord's PolishWording.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/polish-wording",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 48 },
+  "activation": { "on": ["startup"] },
+  "permissions": { "capabilities": ["messages.intercept"] },
+  "settings": [
+    { "key": "off", "type": "bool", "label": "Quick disable", "description": "Turns off message modifying without turning the plugin off.", "default": false },
+    { "key": "blocked", "type": "string", "label": "Words that will not be capitalised", "description": "Comma separated.", "default": "", "max_length": 2000 },
+    { "key": "apostrophes", "type": "bool", "label": "Ensure contractions contain apostrophes", "description": "dont becomes don't, youre becomes you're. Words that are also words without the apostrophe (ill, shed, wed) are left alone.", "default": true },
+    { "key": "expand", "type": "bool", "label": "Expand contractions", "description": "don't becomes do not.", "default": false },
+    { "key": "capitals", "type": "bool", "label": "Capitalise sentences", "default": false },
+    { "key": "punctuate", "type": "bool", "label": "Punctuate sentences", "description": "Adds a full stop at the end of each line that ends in a letter or number.", "default": false },
+    { "key": "frequency", "type": "slider", "label": "How often a full stop is added (%)", "default": 100, "min": 0, "max": 100, "step": 10, "when": { "show": { "setting": "punctuate", "is": true } }, "description": "Percent period frequency (this majorly annoys some people)." }
+  ]
+}

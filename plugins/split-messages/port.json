@@ -1,0 +1,86 @@
+{
+  "original": [
+    {
+      "name": "SplitLargeMessages",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/splitLargeMessages",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Reycko",
+        "justjxke"
+      ]
+    },
+    {
+      "name": "SplitLargeMessages",
+      "mod": "BetterDiscord",
+      "url": "https://betterdiscord.app/plugin/SplitLargeMessages",
+      "license": "see the original",
+      "authors": [
+        "DevilBro"
+      ]
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "composer",
+    "automation"
+  ],
+  "icon": {
+    "symbol": "scissors",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "Code blocks are closed at the end of a part and reopened, with their language, at the start of the next.",
+    "Added: numbered parts and what happens to a message that needs more parts than the most.",
+    "From BetterDiscord's SplitLargeMessages: Leave gaps, Most parts (0 for no limit) and sending a long message as a .txt file.",
+    "No part counter on the message box: Yapfast gives plugins no place on it, so the original's red overflow counter and \"3 Messages\" tooltip aren't drawn.",
+    "Not carried over: Equicord's splitting in slowmode and its slowmode maximum. Yapfast doesn't tell a plugin a channel's slowmode.",
+    "Most parts defaults to 0 (no limit) like BetterDiscord's SplitLargeMessages."
+  ],
+  "notes": [
+    "The first part goes as your message; the rest are sent by the plugin, one per delay. After five seconds that is a send without a keystroke, which is why it asks for messages.send.background."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Equicord": {
+        "sendDelay": "delay",
+        "splitMode": {
+          "to": "split_at",
+          "how": "map",
+          "map": {
+            "newlines": "lines",
+            "spaces": "words",
+            "characters": "anywhere"
+          }
+        },
+        "splitInSlowmode": {
+          "note": "impossible: Yapfast doesn't tell a plugin a channel's slowmode. needs-host-API: rooms.get slowmode"
+        },
+        "slowmodeMax": {
+          "note": "impossible: see splitInSlowmode"
+        }
+      },
+      "BetterDiscord": {
+        "general.byNewlines": {
+          "to": "split_at",
+          "accept": "the on/off became lines, words or anywhere"
+        },
+        "general.leaveGaps": "leave_gaps",
+        "amounts.splitCounter": {
+          "to": "limit",
+          "accept": "0 (Discord's limit) is written out as 2000 here"
+        },
+        "amounts.maxMessages": {
+          "to": "most",
+          "accept": "0 means no limit in both; the range goes to 50"
+        },
+        "amounts.attachmentLimit": "txt_after",
+        "amounts.maxMessageLength": {
+          "to": "limit",
+          "accept": "0 (Discord's limit) is written out as 2000 here"
+        }
+      }
+    }
+  }
+}

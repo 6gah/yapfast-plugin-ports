@@ -1,0 +1,112 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.better-formatting-redux",
+  "name": "Better Formatting",
+  "version": "1.0.0",
+  "description": "Formatting for the message you are writing: bold, italic, underline, strikethrough, code, spoiler, quote and code block, plus BetterFormattingRedux's own superscript, smallcaps, full width, upsidedown, varied caps, leet, extra thicc, first caps, uppercase and lowercase, converted from their wrappers (^^like this^^) when you send. Three buttons beside the composer you choose, and key bindings for every format. A port of BetterDiscord's BetterFormattingRedux.",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/better-formatting-redux",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "2c2de49527cc6a22c95a6f92a3cbdc67a2cd7174adc4fb2f4baf9bc8a3c16567",
+  "category": "Chat",
+  "tags": [
+    "formatting",
+    "composer"
+  ],
+  "ported_from": [
+    {
+      "mod": "BetterDiscord",
+      "name": "BetterFormattingRedux",
+      "url": "https://betterdiscord.app/plugin/BetterFormattingRedux"
+    }
+  ],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.better-formatting-redux.webp",
+  "permissions": {
+    "capabilities": [
+      "keybinds",
+      "servers.read",
+      "messages.intercept"
+    ],
+    "network": []
+  },
+  "import": {
+    "settings": {
+      "BetterDiscord": {
+        "settings.superscriptFormat": "superscript_format",
+        "settings.superscriptWrapper": "superscript_wrapper",
+        "settings.smallcapsFormat": "smallcaps_format",
+        "settings.smallcapsWrapper": "smallcaps_wrapper",
+        "settings.fullwidthFormat": "fullwidth_format",
+        "settings.fullwidthWrapper": "fullwidth_wrapper",
+        "settings.upsidedownFormat": "upsidedown_format",
+        "settings.upsidedownWrapper": "upsidedown_wrapper",
+        "settings.variedFormat": "varied_format",
+        "settings.variedWrapper": "varied_wrapper",
+        "settings.leetFormat": "leet_format",
+        "settings.leetWrapper": "leet_wrapper",
+        "settings.thiccFormat": "thicc_format",
+        "settings.thiccWrapper": "thicc_wrapper",
+        "settings.firstcapsFormat": "firstcaps_format",
+        "settings.firstcapsWrapper": "firstcaps_wrapper",
+        "settings.uppercaseFormat": "uppercase_format",
+        "settings.uppercaseWrapper": "uppercase_wrapper",
+        "settings.lowercaseFormat": "lowercase_format",
+        "settings.lowercaseWrapper": "lowercase_wrapper",
+        "settings.reorderUpsidedown": "reorder_upsidedown",
+        "settings.startCaps": "start_caps",
+        "settings.fullWidthMap": {
+          "to": "fullwidth_style",
+          "how": "map",
+          "map": {
+            "true": "wide",
+            "false": "spaced"
+          }
+        },
+        "settings.chainFormats": {
+          "to": "chain_formats",
+          "how": "map",
+          "map": {
+            "true": "outer",
+            "false": "inner"
+          }
+        },
+        "settings.useIcons": {
+          "to": "button_style",
+          "how": "map",
+          "map": {
+            "true": "icons",
+            "false": "text"
+          }
+        },
+        "plugin.hoverOpen": {
+          "note": "impossible: the composer's plugin buttons are always shown; nothing opens on hover. needs-host-API: collapsible composer toolbar"
+        },
+        "plugin.closeOnSend": {
+          "note": "impossible: see plugin.hoverOpen"
+        },
+        "style.rightSide": {
+          "note": "impossible: a plugin's composer buttons sit where Yapfast puts them. needs-host-API: composer button side"
+        },
+        "style.toolbarOpacity": {
+          "note": "built in: the buttons take the theme's look"
+        },
+        "style.fontSize": {
+          "note": "built in: the buttons take the theme's size"
+        },
+        "formatting.fullWidthMap": {
+          "to": "fullwidth_style",
+          "map": {
+            "True": "wide",
+            "False": "spaced"
+          }
+        }
+      }
+    }
+  }
+}

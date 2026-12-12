@@ -1,0 +1,70 @@
+{
+  "original": [
+    {
+      "name": "BlurNSFW",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/blurNsfw",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Ven"
+      ]
+    },
+    {
+      "name": "BlurNSFW",
+      "mod": "BetterDiscord",
+      "url": "https://betterdiscord.app/plugin/BlurNSFW",
+      "license": "see the original",
+      "authors": [
+        "Zerebos"
+      ]
+    }
+  ],
+  "category": "Safety",
+  "tags": [
+    "nsfw",
+    "media"
+  ],
+  "icon": {
+    "symbol": "eye-off",
+    "colour": "#c9962a"
+  },
+  "differs": [
+    "Pictures are covered with Yapfast's spoiler cover and uncovered by a click, not blurred with an amount and uncovered by hovering, so Vencord's Blur Amount and BetterDiscord's Blur Size, Blur Time and Blur When Focused have no match: a plugin can't set the cover's blur, its speed, or keep it on an opened picture.",
+    "Ignored Channels is a list of channels picked by name (with the server's icon) from your sidebar, not typed ids; ids typed into it before still count.",
+    "Added: any channels you list (picked the same way), every channel (Equicord's Blur All Channels), DMs, and whether your own pictures are covered.",
+    "BetterDiscord's Blur Media check row on a channel's menu is a “Blur or unblur media here” row (Yapfast's plugin menu rows have no check mark to show the state): it flips the channel, through Ignored Channels or Also these channels, and a toast says which way it went."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Vencord": {
+        "ignoredChannels": "ignored",
+        "blurAmount": {
+          "note": "impossible: pictures get Yapfast's spoiler cover, not a blur. needs-host-API: blur decoration"
+        }
+      },
+      "BetterDiscord": {
+        "settings.blurNSFW": {
+          "to": "where",
+          "how": "map",
+          "map": {
+            "true": "nsfw"
+          }
+        },
+        "blurSize": {
+          "note": "impossible: see Vencord blurAmount"
+        },
+        "blurTime": {
+          "note": "impossible: see Vencord blurAmount"
+        },
+        "blurOnFocus": {
+          "note": "impossible: the cover lifts on a click, not on hover. needs-host-API: blur decoration"
+        },
+        "blurNSFW": {
+          "to": "where",
+          "accept": "the on/off became where pictures are covered (age-restricted channels, listed ones, everywhere)"
+        }
+      }
+    }
+  }
+}

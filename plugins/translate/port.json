@@ -1,0 +1,109 @@
+{
+  "original": [
+    {
+      "name": "Translate",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/translate",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Ven",
+        "AshtonMemer",
+        "koish1"
+      ]
+    },
+    {
+      "name": "Translator",
+      "mod": "BetterDiscord",
+      "url": "https://betterdiscord.app/plugin/Translator",
+      "license": "see the original",
+      "authors": [
+        "DevilBro"
+      ]
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "language",
+    "messages"
+  ],
+  "icon": {
+    "symbol": "translate",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "No automatic translation of what you send: a send hook has 25 ms and a translation takes a request. The composer button (or its keybind) translates your draft in place before you send.",
+    "Incoming messages are translated from their menu, not automatically.",
+    "The translation shows under the message as soon as it arrives (Yapfast asks the rows again).",
+    "The translation is one muted line under the message, \"… (translated from French)\", without the original's icon and Dismiss button: a plugin's line under a message is text alone. A dialog with it is a setting.",
+    "The languages are one list (Google Translate's, as Vencord shows it) for every service; Vencord swaps in DeepL's or Kagi's own list.",
+    "From BetterDiscord's Translator: the quick Translate button on the hover bar, sending the original under your translation (quote or spoiler), exception prefixes, language prefixes ($fr) and a backup translator. Its other engines (Microsoft, DeepSeek, OAI-compatible, iTranslate, Yandex, Papago, Baidu) and per-channel button state are not carried over.",
+    "The four language choices are searchable dropdowns on the settings page (a search field over them, 64 languages shown at once), since a manifest select holds 32 options; a language prefix's language is typed as its code (fr, zh-TW)."
+  ],
+  "notes": [
+    "Google Translate is used through the same keyless endpoint Vencord uses; DeepL needs your own API key."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Vencord": {
+        "service": {
+          "to": "service",
+          "how": "map",
+          "map": {
+            "google": "google",
+            "deepl": "deepl",
+            "deepl-pro": "deepl_pro",
+            "kagi": "kagi"
+          }
+        },
+        "deeplApiKey": "deepl_key",
+        "kagiSession": "kagi_session",
+        "receivedInput": "from",
+        "receivedOutput": "to",
+        "sentInput": "draft_from",
+        "sentOutput": "draft_to",
+        "autoTranslate": {
+          "note": "impossible: a send hook has 25 ms and a translation takes a request; the composer button translates the draft in place. needs-host-API: async message_pre_send"
+        },
+        "showAutoTranslateTooltip": {
+          "note": "impossible: see autoTranslate"
+        }
+      },
+      "Equicord": "Vencord",
+      "BetterDiscord": {
+        "engines.translator": {
+          "to": "service",
+          "accept": "BD's typed engine name became a select of the services this port speaks"
+        },
+        "engines.backup": {
+          "to": "backup",
+          "accept": "see engines.translator"
+        },
+        "choices.received.input": "from",
+        "choices.received.output": "to",
+        "choices.sent.input": "draft_from",
+        "choices.sent.output": "draft_to",
+        "general.addTranslateButton": "button",
+        "general.addQuickTranslateButton": "hover_button",
+        "general.sendOriginalMessage": "send_original",
+        "general.showOriginalMessage": {
+          "to": "original",
+          "accept": "on here: the translation is a line under the message and the original stays as Vencord shows it"
+        },
+        "general.useSpoilerInOriginal": "spoiler_original",
+        "exceptions.wordStart": {
+          "to": "exceptions",
+          "how": "list",
+          "field": "prefix"
+        },
+        "prefixes.translationPrefixData": {
+          "to": "prefixes",
+          "how": "list"
+        },
+        "general.usePerChatTranslation": {
+          "note": "dropped: one language pair for every conversation; per-conversation languages are a leftover (storage per room + the page)"
+        }
+      }
+    }
+  }
+}

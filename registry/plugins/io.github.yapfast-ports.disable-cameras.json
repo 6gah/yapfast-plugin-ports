@@ -1,0 +1,46 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.disable-cameras",
+  "name": "Disable Cameras",
+  "version": "1.0.1",
+  "description": "Hides other people's cameras in your calls, as if they had them off. It can also keep your own camera off: turn it off whenever it comes on, or only when you join a call. A port of Equicord's DisableCameras.",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/disable-cameras",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "d1a78f858b83ddb37ba7da19e5b5524fb8206efc861cdad2fbda84b7b3e174be",
+  "category": "Voice",
+  "tags": [
+    "voice",
+    "camera",
+    "privacy"
+  ],
+  "ported_from": [
+    {
+      "mod": "Equicord",
+      "name": "DisableCameras",
+      "url": "https://github.com/Equicord/Equicord/tree/8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c/src/equicordplugins/disableCameras"
+    }
+  ],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.disable-cameras.webp",
+  "permissions": {
+    "capabilities": [
+      "voice.read",
+      "voice.control"
+    ],
+    "network": []
+  },
+  "import": {
+    "names": {
+      "Equicord": [
+        "DisableCameras"
+      ]
+    },
+    "settings": {}
+  }
+}

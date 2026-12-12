@@ -1,0 +1,32 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.unit-converter",
+  "name": "Unit Converter",
+  "version": "1.0.1",
+  "description": "Converts the lengths, weights, temperatures, volumes and speeds a message mentions between metric and imperial: from a message's menu, with /convert, or as a line under every message that has any. A port of Equicord's UnitConverter.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/unit-converter",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 64 },
+  "activation": { "on": ["startup", "command", "event:room_selected", "decorate"] },
+  "permissions": { "capabilities": ["messages.read", "servers.read", "storage"] },
+  "commands": [
+    { "name": "convert", "description": "Convert the units in some text",
+      "options": [{ "name": "text", "type": "string", "required": true, "description": "For example: 5 km, 20 C, 3 lb" }] }
+  ],
+  "settings": [
+    { "key": "to", "type": "select", "label": "My units", "description": "The units you use and want things converted to. Imperial converts metric units into imperial, Metric the other way, as the original does;", "default": "imperial",
+      "options": [{ "value": "imperial", "label": "Imperial" }, { "value": "metric", "label": "Metric" }] },
+    { "key": "auto", "type": "bool", "label": "Convert every message that has units", "description": "Shows the conversion under every message it changes, with no click on the hover bar.", "default": false },
+    { "key": "button", "type": "bool", "label": "Show the hover bar button", "description": "The original's Convert Units button on a message's hover bar.", "default": true },
+    { "key": "digits", "type": "integer", "label": "Decimal places", "default": 2, "min": 0, "max": 6 },
+    { "key": "length", "type": "bool", "label": "Lengths", "description": "cm, m, km and ft, in (the original's own units)", "default": true },
+    { "key": "weight", "type": "bool", "label": "Weights", "description": "g, kg, oz, lb", "default": true },
+    { "key": "temperature", "type": "bool", "label": "Temperatures", "description": "°C and °F", "default": true },
+    { "key": "speed", "type": "bool", "label": "Speeds", "description": "km/h and mph", "default": true },
+    { "key": "kinds", "type": "string", "label": "Kinds to convert (old)", "default": "length, weight, temperature, speed", "max_length": 100,
+      "when": { "show": [{ "setting": "to", "is": "imperial" }, { "setting": "to", "not": "imperial" }] } }
+  ]
+}

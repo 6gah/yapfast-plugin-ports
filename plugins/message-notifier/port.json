@@ -1,0 +1,28 @@
+{
+  "original": [
+    {
+      "name": "MessageNotifier",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/messageNotifier",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "cassie",
+        "mochienya"
+      ]
+    }
+  ],
+  "category": "Notifications",
+  "tags": [
+    "notifications",
+    "people"
+  ],
+  "icon": {
+    "symbol": "bell",
+    "colour": "#e0553f"
+  },
+  "differs": [
+    "The toast is Yapfast's, bottom right, drawn as Yapfast's own list row rather than Vencord's card: the sender's round avatar, “<Name> sent a message” in sentence case and “Click to jump to <place>” under it (the original's 4rem rounded picture and capitals are not drawn); Yapfast's frame has Dismiss in place of the X and progress bar. A click opens the message.",
+    "Users are picked by name with their avatars (from your friends, the open conversation's members and the people who write while it runs) or added from a person's menu, not typed as ids; ids typed before are moved into the list once. Added: a system notification as well."
+  ],
+  "status": "ported"
+}

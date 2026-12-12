@@ -1,0 +1,56 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.voice-channel-log",
+  "name": "Voice Channel Log",
+  "version": "1.0.0",
+  "description": "Keeps a log of what happens in the voice call you are in, with joins, leaves, mutes, deafens, cameras and screen shares, and shows it with /vclog. A port of Equicord's VoiceChannelLog.",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/voice-channel-log",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "eb1190f45748e45ebf5b4a5d45fccf69b36fc3a51b097b3eb8ed8ae64306f56d",
+  "category": "Voice",
+  "tags": [
+    "voice",
+    "log"
+  ],
+  "ported_from": [
+    {
+      "mod": "Equicord",
+      "name": "VoiceChannelLog",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/voiceChannelLog"
+    }
+  ],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.voice-channel-log.webp",
+  "permissions": {
+    "capabilities": [
+      "voice.read",
+      "storage",
+      "people.read"
+    ],
+    "network": []
+  },
+  "import": {
+    "settings": {
+      "Equicord": {
+        "logSoundboard": {
+          "note": "impossible: Yapfast sends no soundboard events. needs-host-API: soundboard_play event"
+        },
+        "logActivity": {
+          "note": "impossible: Yapfast sends no embedded-activity events. needs-host-API: voice activity_start event"
+        },
+        "soundboardFileType": {
+          "note": "impossible: see logSoundboard"
+        },
+        "soundboardVolume": {
+          "note": "impossible: see logSoundboard"
+        }
+      }
+    }
+  }
+}

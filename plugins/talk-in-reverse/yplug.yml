@@ -1,0 +1,22 @@
+# Talk In Reverse: the composer button turns reversing on; what is sent is backwards, but with
+# Keep Code And Links the mention, channel, role, emoji, timestamp and link stay exactly as Discord reads them.
+room: general
+steps:
+  - wait: 800
+  - send: "hello <@1400000000000000001>"
+  - assert: {wire_contains: "hello <@1400000000000000001>"}
+  - press: {slot: composer, button: toggle}
+  - setting: {key: keep, value: true}
+  - send: "abc <@1400000000000000001> <#3102> <@&1500000000000000201> <:wave:1500000000000000777> <t:1796004000:R> https://discord.com/channels/1/2/3 `code` xyz"
+  - assert: {wire_contains: "zyx `code` https://discord.com/channels/1/2/3 <t:1796004000:R> <:wave:1500000000000000777> <@&1500000000000000201> <#3102> <@1400000000000000001> cba", wire_not_contains: "discord:"}
+  - assert: {wire_contains: "zyx"}
+  - setting: {key: mode, value: words}
+  - send: "one two three"
+  - assert: {wire_contains: "three two one"}
+  - setting: {key: mode, value: each_word}
+  - send: "one two"
+  - assert: {wire_contains: "eno owt"}
+  - setting: {key: keep, value: false}
+  - setting: {key: show_button, value: false}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

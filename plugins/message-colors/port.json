@@ -1,0 +1,50 @@
+{
+  "original": [
+    {
+      "name": "MessageColors",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/messageColors",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Hen"
+      ]
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "colours",
+    "messages"
+  ],
+  "icon": {
+    "symbol": "eyedropper",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "Block nearby draws a row of small swatches under the message, each with its code, in place of a block beside each code in the text: a plugin can colour words in the text but can't set a block into it. The original's Block view (left, right or both sides) has nothing to choose between for that reason.",
+    "Codes inside code blocks, inline code and links are skipped, and so are short all-digit codes such as #123, which are nearly always issue numbers.",
+    "A colour's alpha (#rrggbbaa) is left out: the code shows in the solid colour.",
+    "In the Text colour view, a colour that would vanish on the chat's ground (under 20% or over 85% lightness, such as #1e1e2e on a dark theme) is shown on a ground of itself with black or white words, as the Background view does.",
+    "At most 16 codes are coloured in one message."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Equicord": {
+        "renderType": {
+          "to": "render",
+          "map": {
+            "RenderType.FOREGROUND": "text",
+            "RenderType.BLOCK": "block",
+            "RenderType.BACKGROUND": "background",
+            "0": "text",
+            "1": "block",
+            "2": "background"
+          }
+        },
+        "blockView": {
+          "note": "impossible: a decoration sits where Yapfast puts it. needs-host-API: decoration side"
+        }
+      }
+    }
+  }
+}

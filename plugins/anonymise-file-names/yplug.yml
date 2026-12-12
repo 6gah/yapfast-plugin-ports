@@ -1,0 +1,19 @@
+# Anonymise File Names: the composer button and menu rows flip the switches and say so; commands take a value.
+# (The upload rename itself has no step in yplug; the harness tests cover it.)
+room: general
+steps:
+  - assert: {slot_contains: {composer: "File names are anonymised"}}
+  - menu: {target: composer, row: "Turn anonymising file names on or off"}
+  - assert: {slot_contains: {composer: "stay as they are"}}
+  - menu: {target: composer, row: "Turn sending files as spoilers on or off"}
+  - command: {name: spoiler, options: {value: true}}
+  - assert: {ui_contains: "Spoiler enabled!"}
+  - command: {name: anonymise-file-names, options: {value: true}}
+  - assert: {slot_contains: {composer: "File names are anonymised"}, ui_contains: "Anonymising file names enabled!"}
+  - command: {name: spoiler, options: {value: false}}
+  - assert: {ui_contains: "Spoiler disabled!"}
+  - setting: {key: method, value: consistent}
+  - assert: {slot_contains: {composer: "one name for every file"}, no_fault: true}
+  - setting: {key: show_button, value: false}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

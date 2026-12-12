@@ -1,0 +1,64 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.call-timer",
+  "name": "Call Timer",
+  "version": "1.1.0",
+  "description": "Shows how long each person has been in a voice channel as a badge on their own row under the channel in the sidebar, in every voice channel of your servers. Yapfast's own voice panel already shows how long you have been in the call. A port of BetterDiscord's AllCallTimeCounter and CallTimeCounter and of Vencord's and Equicord's CallTimer.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/call-timer",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 48
+  },
+  "activation": {
+    "on": [
+      "startup",
+      "event:voice_join",
+      "event:voice_leave"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "voice.read",
+      "servers.read",
+      "channels.decorate"
+    ]
+  },
+  "settings": [
+    {
+      "key": "format",
+      "type": "select",
+      "label": "Format",
+      "description": "How a time is written.",
+      "default": "stopwatch",
+      "options": [
+        {
+          "value": "stopwatch",
+          "label": "30:23:00:42"
+        },
+        {
+          "value": "human",
+          "label": "30d 23h 0m 42s"
+        }
+      ]
+    },
+    {
+      "key": "show_seconds",
+      "type": "bool",
+      "label": "Show seconds",
+      "description": "Off (as the original) writes the time to the minute and updates the badges every few seconds.",
+      "default": false
+    },
+    {
+      "key": "show_without_hover",
+      "type": "bool",
+      "label": "Always show the time",
+      "description": "Off shows a clock on each name's row and the time when you point at it.",
+      "default": false
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+# Wiggly Text: the fixture has no <~ ~>, so your own pair is set to THE ... ???? and "THE 1V4????" gets a mark in the
+# custom style (default rainbow, then wiggle); /wiggle writes the circle syntax into the composer (last: one typed
+# command per run). (A style set BACK to its default is not delivered to the plugin: HOST-BUGS g06 entry.)
+room: general
+steps:
+  - wait: 400
+  - setting: {key: custom_open, value: "THE"}
+  - setting: {key: custom_close, value: "????"}
+  - wait: 500
+  - assert: {decoration_contains: "style: Rainbow", no_fault: true}
+  - setting: {key: custom_style, value: wiggle}
+  - wait: 500
+  - assert: {decoration_contains: "style: Wiggle"}
+  - setting: {key: own, value: false}
+  - command: {name: wiggle, options: {text: hola, way: circle}}
+  - wait: 400
+  - assert: {draft_contains: ")~hola~("}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

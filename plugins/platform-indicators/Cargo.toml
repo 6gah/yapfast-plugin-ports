@@ -1,0 +1,15 @@
+[package]
+name = "platform-indicators"
+version = "1.0.1"
+description = "Adds platform indicators (Desktop, Mobile, Web...) to users"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true

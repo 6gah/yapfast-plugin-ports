@@ -1,0 +1,116 @@
+{
+  "original": [
+    {
+      "name": "CustomTimestamps",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c/src/equicordplugins/customTimestamps",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Rini",
+        "nvhhr",
+        "Suffocate",
+        "Obsidian"
+      ],
+      "commit": "8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c"
+    },
+    {
+      "name": "CompleteTimestamps",
+      "mod": "BetterDiscord",
+      "url": "https://github.com/mwittrien/BetterDiscordAddons/blob/3c99898d89d6516a03f66023d896262e2f438ea1/Plugins/CompleteTimestamps/CompleteTimestamps.plugin.js",
+      "license": "see the original",
+      "authors": [
+        "DevilBro"
+      ],
+      "commit": "3c99898d89d6516a03f66023d896262e2f438ea1"
+    },
+    {
+      "name": "DontRoundMyTimestamps",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/dontRoundMyTimestamps",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Lexi"
+      ]
+    },
+    {
+      "name": "ReplyTimestamp",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/replyTimestamp",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Kyuuhachi"
+      ]
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "messages",
+    "time",
+    "appearance"
+  ],
+  "icon": {
+    "symbol": "clock",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "Already in Yapfast, so not repeated: the 12/24-hour clock, seconds and the date order are Settings > Messages (crates/yapfast-iced/src/settings/pages/messages.rs). This plugin adds free patterns, and a pattern per day.",
+    "Patterns are moment.js tokens as in the originals, but Yapfast keeps four of them by the message's day (today, yesterday, the six days before, older) instead of the original's cozy, compact, tooltip and aria-label patterns. The original's [calendar] word is these four patterns; the 'Start from' choices stand in for its defaults (\"Equicord's own\" is its default set). LT, LLLL and the other moment macros are not tokens: write them out (h:mm A, dddd, MMMM Do YYYY).",
+    "Only a message's time on its author line takes the patterns; each pattern is one line of at most 64 characters (Yapfast's limit).",
+    "needs-host-API: ui.time_options tooltip pattern (the hover time of a message, the original's Tooltip and Edited Time Tooltips settings are left out).",
+    "needs-host-API: ui.time_options for the reply line's time (ReplyTimestamp's time on the replied-to message) and for Discord's <t:...> stamps and their tooltips (the original's Markup/Embed/Audit logs places).",
+    "needs-host-API: relative time rounding (DontRoundMyTimestamps rounds 'in 7.6 years' down; Yapfast's relative stamps and <t:...:R> are not reachable, and [relative]/[calendar] live words are not tokens).",
+    "The plugin's page has the pattern fields with a preview of the four days under them: a copy of what each pattern gives now, worked out in the plugin with its own moment.js formatter, in place of the original's demo message."
+  ],
+  "notes": [],
+  "status": "ported",
+  "import": {
+    "names": {
+      "Equicord": [
+        "CustomTimestamps"
+      ],
+      "BetterDiscord": [
+        "CompleteTimestamps"
+      ]
+    },
+    "settings": {
+      "BetterDiscord": {
+        "settings.places.chat": "chat",
+        "settings.places.embed": "embed",
+        "settings.places.markup": "markup",
+        "settings.places.auditLogs": "audit_logs",
+        "settings.tooltips.chat": "chat",
+        "settings.tooltips.edit": "edit",
+        "settings.tooltips.markup": "markup",
+        "settings.dates.timestampDate": "timestamp_date",
+        "settings.dates.tooltipDate": "tooltip_date",
+        "places.chat": {
+          "note": "mapped: the four patterns (a message's time on its author line)"
+        },
+        "places.embed": {
+          "note": "impossible: no hook on embed times. needs-host-API: ui.time_options for embeds"
+        },
+        "places.markup": {
+          "note": "impossible: Discord's <t:...> stamps aren't reachable. needs-host-API: ui.time_options for markup stamps"
+        },
+        "places.auditLogs": {
+          "note": "impossible: no audit log hook. needs-host-API: audit log slot"
+        },
+        "tooltips.chat": {
+          "note": "impossible: needs-host-API: ui.time_options tooltip pattern"
+        },
+        "tooltips.edit": {
+          "note": "impossible: see tooltips.chat"
+        },
+        "tooltips.markup": {
+          "note": "impossible: see places.markup"
+        },
+        "dates.timestampDate": {
+          "note": "mapped: the four patterns (today, yesterday, the six days before, older)"
+        },
+        "dates.tooltipDate": {
+          "note": "impossible: see tooltips.chat"
+        }
+      }
+    }
+  }
+}

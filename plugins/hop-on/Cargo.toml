@@ -1,0 +1,16 @@
+[package]
+name = "hop-on"
+version = "1.0.1"
+description = "Offer to open a link when a message matches a pattern"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true
+regex-lite = "0.1"

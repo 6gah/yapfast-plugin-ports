@@ -1,0 +1,15 @@
+[package]
+name = "audio-options"
+version = "1.0.0"
+description = "Adds an option button next to voice messages."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true

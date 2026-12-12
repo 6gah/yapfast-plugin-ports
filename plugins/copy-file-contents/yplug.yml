@@ -1,0 +1,51 @@
+# Copy File Contents: the row asks for the TEXT files of the message and reads each with media.get. In #memes: one message
+# has repro.zip + notes.txt (only notes.txt is text, so it is read straight away), another has server.log + config.json
+# (a "Copy which file?" dialog, each Copy button reads its own file), a picture message (the sticker one) has no text file.
+# THIN on the answer: yplug never delivers media.get's answer (HOST-BUGS yplug sandbox), so what the file's text becomes
+# (line endings, preview, binary handling) is covered by the harness test copy_file_contents_function; here the ASK names
+# the right file address each time.
+room: memes
+steps:
+  - wait: 300
+  - menu: {target: message, of: "text:repro and my notes", row: "Copy File Contents"}
+  - wait: 400
+  - assert: {ask_contains: "attachments/3103/1700000000000000002/notes.txt"}
+  # two text files: the dialog lists them and each button reads its own
+  - menu: {target: message, of: "text:two logs", row: "Copy File Contents"}
+  - wait: 400
+  - assert: {ui_contains: "Copy which file?"}
+  - assert: {ui_contains: "server.log"}
+  - assert: {ui_contains: "config.json"}
+  - press: {slot: dialog, button: "file.0"}
+  - wait: 400
+  - assert: {ask_contains: "attachments/3103/1700000000000000003/server.log"}
+  - press: {slot: dialog, button: "file.1"}
+  - wait: 400
+  - assert: {ask_contains: "attachments/3103/1700000000000000004/config.json"}
+  - key: escape
+  # a picture: no text file, said in plain words
+  - menu: {target: message, of: picture, row: "Copy File Contents"}
+  - wait: 300
+  - assert: {ui_added_contains: "no text file"}
+  - key: escape
+  # any file: the zip is offered with the text file
+  - setting: {key: any_file, value: true}
+  - wait: 300
+  - menu: {target: message, of: "text:repro and my notes", row: "Copy File Contents"}
+  - wait: 400
+  - assert: {ui_contains: "repro.zip"}
+  - press: {slot: dialog, button: "file.0"}
+  - wait: 400
+  - assert: {ask_contains: "attachments/3103/1700000000000000001/repro.zip"}
+  - key: escape
+  - menu: {target: message, of: picture, row: "Copy File Contents"}
+  - wait: 300
+  # (the `picture` of #memes is now the sticker message: with every file on, its sticker is read like a file)
+  - assert: {ask_contains: "https://media.discordapp.net/stickers/1600000000000000042.png"}
+  - setting: {key: binary, value: base64}
+  - setting: {key: unix_lines, value: true}
+  - setting: {key: preview, value: true}
+  - setting: {key: toast, value: false}
+  - setting: {key: extensions, value: "log, .cfg"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

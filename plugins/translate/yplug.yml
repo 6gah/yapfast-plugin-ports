@@ -1,0 +1,37 @@
+# Translate: the message row, the /translate command and the draft button each ask Google (stubbed), and the dialog says
+# the language that was ASKED for. (Bug guarded: the dialog read the `to` setting, so /translate to=de fetched tl=de but
+# said "into English".)
+room: general
+net:
+  "https://translate.googleapis.com/": {status: 200, body: '{"sentences":[{"trans":"hello from the yplug stub","orig":"x"}],"src":"fr"}'}
+steps:
+  # message row: the translation sits under the message, language from the `to` setting (en)
+  - menu: {target: message, of: last-other, row: Translate}
+  - wait: 600
+  - assert: {net_contains: "tl=en&dt=t", decoration_contains: "hello from the yplug stub (translated from French)", ui_not_contains: "Translated from"}
+  # the setting `show` = dialog: the dialog opens too and names the setting's language
+  - setting: {key: show, value: dialog}
+  - menu: {target: message, of: last-other, row: Translate}
+  - wait: 600
+  - assert: {ui_contains: "Translated from French into English", no_fault: true}
+  # the command asks for German: fetched tl=de, and the dialog must say German (was: English)
+  - command: {name: translate, options: {text: bonjour, to: de}}
+  - wait: 600
+  - assert: {net_contains: "tl=de&dt=t&dj=1&source=input&q=bonjour", ui_contains: "Translated from French into German", ui_not_contains: "into English"}
+  # no `to`: the setting's language; after changing the setting, the new one
+  - setting: {key: to, value: ja}
+  - command: {name: translate, options: {text: salut}}
+  - wait: 600
+  - assert: {net_contains: "tl=ja&dt=t&dj=1&source=input&q=salut", ui_contains: "Translated from French into Japanese"}
+  # the draft button: $de prefix picks German, the translation goes into the composer
+  - type: "$de guten tag"
+  - press: {slot: composer, button: draft}
+  - wait: 600
+  - assert: {net_contains: "tl=de&dt=t&dj=1&source=input&q=guten", draft_contains: "hello from the yplug stub"}
+  # a service without its key says so instead of asking
+  - setting: {key: service, value: deepl}
+  - command: {name: translate, options: {text: hola}}
+  - wait: 400
+  - assert: {ui_contains: "Add your DeepL API key"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

@@ -1,0 +1,46 @@
+{
+  "original": [
+    {
+      "name": "StreamingChannels",
+      "mod": "BetterDiscord",
+      "url": "https://github.com/zrodevkaan/BDPlugins/blob/eb4f7b00585efa0928fab1e26dffbba2cafd160e/Plugins/StreamingChannels/StreamingChannels.plugin.js",
+      "license": "see the original",
+      "authors": [
+        "Kaan"
+      ],
+      "commit": "eb4f7b00585efa0928fab1e26dffbba2cafd160e"
+    }
+  ],
+  "category": "Voice",
+  "tags": [
+    "streaming",
+    "privacy",
+    "channels"
+  ],
+  "icon": {
+    "symbol": "screen-share-off",
+    "colour": "#2fa66a"
+  },
+  "differs": [
+    "Checked: not built in (no channel hiding while streaming anywhere in Settings, the sidebar or the voice panel).",
+    "The original covers a marked channel with a full-screen \"#name is hidden\" page (Load Anyway, Unmark) and blurs the rows of a hidden category. Yapfast hides instead: the marked rows leave the channel list and the channel's messages fold into Yapfast's own muted \"blocked message\" line with Show Message (the original's Load Anyway, per message). The open channel's row and your call's stay in the list (Yapfast never hides those), so open a marked channel before you stream only if you want to keep it open; its messages are folded either way.",
+    "The original starts when Discord's streamer mode is on or you are sharing a screen. Yapfast has no streamer mode, so the trigger is a setting: while you stream (Go Live), stream or have the camera on, are in any call, or always (to try your marks). The state is read from voice.state and the voice_state event.",
+    "Marks are made from the channel's and the category's menus as in the original (a toggle there); here the row has no check mark, so a toast says Marked or Unmarked (a switch), and the plugin's page lists every mark with Unmark.",
+    "Added: what starts it, hiding rows and messages separately, the Show Message line, and the page's lists.",
+    "A category's channels are found from rooms.list's category id, read at start and whenever you open a channel."
+  ],
+  "notes": [],
+  "status": "ported",
+  "import": {
+    "names": {
+      "BetterDiscord": [
+        "StreamingChannels"
+      ]
+    },
+    "settings": {
+      "BetterDiscord": {
+        "settings.streaming-channels-toggle": "streaming_channels_toggle"
+      }
+    }
+  }
+}

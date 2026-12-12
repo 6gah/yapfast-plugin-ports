@@ -1,0 +1,54 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.character-counter",
+  "name": "Character Counter",
+  "version": "1.0.0",
+  "description": "Counts the characters in the message box against Discord's limit, beside the composer's buttons or in a banner, and turns yellow and red as you near it. A port of Vencord's CharacterCounter and BetterDiscord's CharCounter.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/character-counter",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 48 },
+  "activation": { "on": ["startup", "event:composer_change", "event:room_selected"] },
+  "permissions": { "capabilities": ["drafts.read", "servers.read"] },
+  "settings": [
+    { "key": "plan", "type": "select", "label": "Message limit", "default": "standard",
+      "description": "Discord allows 2000 characters per message, 4000 with Nitro. Yapfast can't tell which account you have.",
+      "options": [
+        { "value": "standard", "label": "2000 (standard)" },
+        { "value": "nitro", "label": "4000 (Nitro)" },
+        { "value": "custom", "label": "My own number" }
+      ] },
+    { "key": "custom_limit", "type": "integer", "label": "Own limit", "default": 2000, "min": 1, "max": 100000,
+      "description": "Counted against instead of Discord's.",
+      "when": { "show": { "setting": "plan", "is": "custom" } } },
+    { "key": "count_spaces", "type": "bool", "label": "Count spaces and line breaks", "default": true,
+      "description": "Discord counts them against the limit." },
+
+    { "key": "where", "type": "select", "label": "Show the counter", "default": "composer",
+      "options": [
+        { "value": "composer", "label": "Beside the composer's buttons" },
+        { "value": "banner", "label": "In a banner over the chat" }
+      ] },
+    { "key": "format", "type": "select", "label": "What it says", "default": "count",
+      "options": [
+        { "value": "count", "label": "Count / limit (120/2000)" },
+        { "value": "left", "label": "Characters left (1880 left)" },
+        { "value": "used", "label": "Count alone (120)" },
+        { "value": "percent", "label": "Percent of the limit (6%)" }
+      ] },
+    { "key": "show_after", "type": "slider", "label": "Only show after this much of the limit", "default": 0, "min": 0, "max": 100, "step": 5,
+      "description": "A percent of the limit; 0 shows the counter as soon as you type." },
+    { "key": "show_empty", "type": "bool", "label": "Show it with an empty box", "default": false },
+    { "key": "show_selected", "type": "bool", "label": "Count the selected text too", "default": false,
+      "description": "Adds the selection's length in front (3/120/2000). Yapfast only learns the selection when you type or click the counter, so it can lag behind the mouse." },
+
+    { "key": "colour_effects", "type": "bool", "label": "Colour it as you near the limit", "default": true,
+      "description": "Muted at first, then yellow, then red." },
+    { "key": "warn_at", "type": "integer", "label": "Turns yellow at (% of the limit)", "default": 50, "min": 1, "max": 100,
+      "when": { "show": { "setting": "colour_effects", "is": true } } },
+    { "key": "danger_at", "type": "integer", "label": "Turns red at (% of the limit)", "default": 90, "min": 1, "max": 100,
+      "when": { "show": { "setting": "colour_effects", "is": true } } }
+  ]
+}

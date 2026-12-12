@@ -1,0 +1,43 @@
+{
+  "original": [
+    {
+      "name": "Mod View (open mod view on a server member)",
+      "mod": "Yapfast (after Discord's Mod View)",
+      "url": "https://github.com/yapfast/yapfast/pull/345",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "6gah"
+      ]
+    }
+  ],
+  "category": "Servers",
+  "tags": [
+    "moderation",
+    "members",
+    "permissions"
+  ],
+  "icon": {
+    "symbol": "gavel",
+    "colour": "#7c5cd6"
+  },
+  "differs": [
+    "Name: the plugin's id and slug stay `mod-view-lite` so installs keep working; its display name is now `Mod View`, since it is no longer a read-only lite version.",
+    "Checked: Yapfast has no Mod View of its own on main (searched crates/yapfast-iced/src, crates/yapfast-core/src, docs). Its member menu already has Time out, Kick, Ban and Roles; this panel is the pull request's: those actions, signals, activity, permissions, roles and account in one place.",
+    "Where it opens: the pull request draws the panel beside the channel in place of the member list. Here it is the host's `aside` slot, beside the channel on the theme's aside ground, with Close; the first row is the title. It stays while you change channels in the same server and closes for another server.",
+    "The row: the pull request shows Open in Mod View first among the moderation rows, for anyone holding Administrator, Manage Server, Kick, Ban, Time Out Members, Manage Roles or Manage Nicknames. A manifest row's `when.permission` names ONE permission, so seven rows would show several times to an administrator. The row is drawn from the menu.user slot from the account's permissions in the open server (any of the seven, as Discord checks) and sits after Yapfast's own rows under the plugins' line. needs-host-API: `when.permission` taking a list (any of), and a row position before Yapfast's moderation rows.",
+    "Actions (DESTRUCTIVE, WARNING): Kick, Ban and Time out open a confirmation in Yapfast's own words (title, text, reason box, Ban's `DELETE THEIR MESSAGES FROM` choices, Time out's `DURATION` choices), then call `discord.moderate`. Remove timeout, the quick timeouts (60s, 5m, 10m, 1h, 1d, 1w: ONE click, no question, a Yapfast addition of the pull request) and a role's x or Add act at once, as the pull request does. They are the account's own actions in the server's audit log; Discord's own permissions decide and a refusal is shown as Discord's sentence. A setting turns each group off.",
+    "Who may do what: the buttons show only when the account's permissions in the server allow it, it outranks the member (the owner outranks everyone and cannot be moderated), they are not the account, and for a timeout they are not an administrator. When the account's own roles can't be read the buttons still show and Discord decides. The Add rows list at most 60 roles (a side panel holds 256 elements).",
+    "Message button: the pull request opens a DM. The panel has a Profile button instead (the profile has Message). needs-host-API: `discord.open_dm {person}`.",
+    "Signals: Unusual DM Activity, and Account's Join Method and Invited by rows, need Discord's members search entry. needs-host-API: `servers.member_lookup {server, person}` answering `joined_at`, `join_source_type` and invite code, `inviter_id`, `unusual_dm_activity_until`. The new-account flag (a Yapfast addition in the pull request, days a setting) is here. The Signals heading is left out when nothing is flagged, where the pull request draws it empty, so it never says a signal is absent that could not be read.",
+    "Moderator Action Log (what moderators did to them, with its own page and Load More) is missing. needs-host-API: `servers.audit_log {server, target?, before?}` (View Audit Log permission).",
+    "Server activity: the pull request asks one `messages/search/tabs` request. Plugins run messages.search: Messages is one search when the panel opens and on Refresh; Links and Media show a Count button that asks the other three (has:link, has:image, has:video) one at a time. Media is pictures plus videos (a message with both counts twice). A count can say Indexing. The counts do not open Yapfast's search as the pull request's do. needs-host-API: `ui.open_search {query}`.",
+    "Permissions: worked out from the server's roles (servers.details) and the roles they hold. The server's owner (servers.details `owner`) is marked with a crown and Server Owner and holds every permission, as in the pull request. Added: All Granted Permissions starts with what the open channel's permission overwrites (rooms.overwrites) allow or deny them there, worked out in Discord's order (@everyone, their roles, then their own overwrite); the pull request does not count overwrites. A timeout doesn't take permissions away, as in the pull request.",
+    "Timeout time left counts down every second by waking the plugin once a second and drawing the panel again while it is open on a timed-out member (Count the timeout down each second is on). Nothing runs otherwise. needs-host-API: a self-updating text cell (`text` with `countdown_to`).",
+    "Look: permission and role chips are Yapfast's own icon-and-words and colour-dot cells; a role's dot is the role's own colour (a literal, from Discord). The pull request's chips have a faint ground (needs-host-API: a `tint` face on a widget `badge` cell, which exists only on author badges) and its icons Discord's logo, a warning triangle and a user-plus (needs-host-API: icons `alert-triangle`, `discord`, `user-plus` in ui::ICONS; the lines use calendar, user, users and crown). None of the three icons has landed.",
+    "Added: settings for Moderation buttons, One-click timeouts, Add and remove roles, This channel's overwrites, each section, Where it shows (a server picker), dates written four ways, the number of days that make an account new. Kept from the pull request's additions: quick timeouts, Copy mention, the new-account flag."
+  ],
+  "notes": [
+    "WARNING: this plugin can kick, ban, time out and change roles of server members as you. Kick, Ban and Time out ask first; the one-click timeouts, Remove timeout and role changes do not. Turn Moderation buttons off to make the panel read-only. It reads a member's profile from Discord and, with Server activity on, searches the server's messages once each time the panel opens (three more when you press Count)."
+  ],
+  "status": "ported"
+}

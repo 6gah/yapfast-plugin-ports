@@ -1,0 +1,21 @@
+# Polish Wording: what you send gets apostrophes, capitals, full stops (each a setting); code spans and links stay.
+room: general
+steps:
+  - wait: 300
+  - send: "i dont know if its ready, cant tell"
+  - assert: {wire_contains: "don't", wire_not_contains: "dont"}
+  - setting: {key: capitals, value: true}
+  - wait: 1200
+  - setting: {key: punctuate, value: true}
+  - wait: 1200
+  - send: "we wont go there"
+  - assert: {wire_contains: "We won't go there."}
+  - send: "keep `dont` and https://example.com/dont as they are"
+  - assert: {wire_contains: "`dont`", wire_not_contains: "`don't`"}
+  - assert: {wire_contains: "https://example.com/dont", wire_not_contains: "example.com/don't"}
+  - setting: {key: expand, value: true}
+  - wait: 1200
+  - send: "they cant come"
+  - assert: {wire_contains: "cannot"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

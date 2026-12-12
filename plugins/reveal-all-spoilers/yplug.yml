@@ -1,0 +1,15 @@
+# Reveal All Spoilers (room #spoilers; the reveal is seen as the attachment SPOILER badge going away): a Ctrl-click on a message asks Yapfast to uncover its spoilers; Ctrl+Shift the whole conversation;
+# a plain click, and a click with another key, do nothing; the key setting moves it.
+room: spoilers
+steps:
+  - event: {kind: message_click, of: last-other, payload: {message: "$msg:last-other", clicks: 1, own: false, ctrl: false, shift: false, alt: false, meta: false}}
+  - assert: {no_fault: true, ui_contains: "SPOILER\n"}
+  - event: {kind: message_click, of: last-other, payload: {message: "$msg:last-other", clicks: 1, own: false, ctrl: true, shift: false, alt: false, meta: false}}
+  - assert: {no_fault: true, ui_not_contains: "SPOILER\n"}
+  - event: {kind: message_click, of: last-other, payload: {message: "$msg:last-other", clicks: 1, own: false, ctrl: true, shift: true, alt: false, meta: false}}
+  - assert: {no_fault: true, ui_not_contains: "SPOILER\n"}
+  - setting: {key: key, value: alt}
+  - event: {kind: message_click, of: last-other, payload: {message: "$msg:last-other", clicks: 1, own: false, ctrl: false, shift: false, alt: true, meta: false}}
+  - assert: {no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

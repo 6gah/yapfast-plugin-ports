@@ -1,0 +1,111 @@
+{
+  "original": [
+    {
+      "name": "FakeNitro",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/ff5810de5ac334c912321d7528d6d923d28c2db5/src/plugins/fakeNitro",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Arjix",
+        "D3SOX",
+        "Ven",
+        "fawn",
+        "captain",
+        "Nuckyz",
+        "AutumnVN",
+        "sadan"
+      ],
+      "commit": "ff5810de5ac334c912321d7528d6d923d28c2db5"
+    },
+    {
+      "name": "FakeNitro",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c/src/plugins/fakeNitro",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Arjix",
+        "D3SOX",
+        "Ven",
+        "fawn",
+        "captain",
+        "Nuckyz",
+        "AutumnVN",
+        "sadan"
+      ],
+      "commit": "8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c"
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "emotes",
+    "chat",
+    "appearance"
+  ],
+  "icon": {
+    "symbol": "smile",
+    "colour": "#2fa66a"
+  },
+  "differs": [
+    "Receiving matches the original: the same regexes (/emojis/<id>.(png|webp|gif), /stickers/<id>.), animated for .gif or animated=true, the name from the link's name= (FakeNitroEmoji when it has none), and the same compound-sentence rule (only a message that is just the link, or one [text](link), unless Transform compound sentences is on). It uses the host's decoration replace (the link shown as <:name:id>, drawn as Yapfast's own custom emoji, large when alone), hide_links (the emoji link's picture hidden) and sticker_links (the sticker link's picture shown as Yapfast's own sticker), added for this port on host branch fakenitro-host.",
+    "The original names an emoji or sticker from Discord's emoji and sticker stores before the link's name=; here only the link's name= is read (decorations get 16 ms, too little to look up every server's emoji).",
+    "A fake sticker is the link's own picture shown as a sticker, so a message whose link Discord made no preview for (no embed permission, or the preview not come yet) shows nothing for it; the original draws the sticker from its id.",
+    "Fake animated stickers sent as GIF attachments (/attachments/.../<id>.gif) are not recognised: the original checks the id against Discord's sticker store, which a plugin has no fast lookup of.",
+    "The original's notice in the emoji and sticker popouts (This is a FakeNitro emoji...) is not shown: Yapfast's emoji and sticker cards have no plugin text.",
+    "Sending is NOT working yet: Yapfast greys out emoji and stickers the account can't use and gives a plugin no way to pick them, and the message_pre_send draft doesn't say which custom emoji are locked. The settings (emoji and sticker bypass, sizes, Equicord's per-kind hyperlinks, hyperlink text, embed permission check) are kept, and the links are built as the original builds them (emoji_link, sticker_link, written, swap_emoji in src/lib.rs, unit-tested), waiting for a host option to pick locked items and a locked_emoji list in the draft. Animated (APNG) stickers would also need converting to GIF, which the original does with a canvas.",
+    "Stream quality: not a setting here. Yapfast's Go Live already offers 480p to 1440p, Source and 15/30/60 fps with no Nitro check (crates/yapfast-iced/src/call/popups/share.rs), so there is nothing to unlock; Discord's servers may still limit what a non-Nitro stream carries.",
+    "Nitro client themes, custom app icons and soundboard sounds: Yapfast doesn't use Discord's client themes (its own themes are free for everyone), has no Nitro app icons, and its soundboard is not gated by this port.",
+    "Settings: Equicord's separate emoji and sticker hyperlink switches are used in place of Vencord's single Use hyperlinks."
+  ],
+  "notes": [],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Vencord": {
+        "enableEmojiBypass": "enable_emoji_bypass",
+        "emojiSize": {
+          "to": "emoji_size",
+          "accept": "the original is a select of mediaSizes (16 to 1024 px) defaulting to DEFAULT_EMOJI_SIZE, 48: the same here"
+        },
+        "transformEmojis": "transform_emojis",
+        "enableStickerBypass": "enable_sticker_bypass",
+        "stickerSize": {
+          "to": "sticker_size",
+          "accept": "the original is a select of mediaSizes (16 to 1024 px) defaulting to DEFAULT_STICKER_SIZE, 160: the same here"
+        },
+        "transformStickers": "transform_stickers",
+        "transformCompoundSentence": "transform_compound_sentence",
+        "enableStreamQualityBypass": {
+          "note": "Yapfast's Go Live has no Nitro limit to bypass"
+        },
+        "useHyperLinks": {
+          "to": "use_emoji_hyper_links",
+          "accept": "split per kind, as Equicord's useEmojiHyperLinks and useStickerHyperLinks"
+        },
+        "hyperLinkText": "hyper_link_text",
+        "disableEmbedPermissionCheck": "disable_embed_permission_check"
+      },
+      "Equicord": {
+        "enableEmojiBypass": "enable_emoji_bypass",
+        "emojiSize": {
+          "to": "emoji_size",
+          "accept": "the original is a select of mediaSizes (16 to 1024 px) defaulting to DEFAULT_EMOJI_SIZE, 48: the same here"
+        },
+        "transformEmojis": "transform_emojis",
+        "enableStickerBypass": "enable_sticker_bypass",
+        "stickerSize": {
+          "to": "sticker_size",
+          "accept": "the original is a select of mediaSizes (16 to 1024 px) defaulting to DEFAULT_STICKER_SIZE, 160: the same here"
+        },
+        "transformStickers": "transform_stickers",
+        "transformCompoundSentence": "transform_compound_sentence",
+        "enableStreamQualityBypass": {
+          "note": "Yapfast's Go Live has no Nitro limit to bypass"
+        },
+        "hyperLinkText": "hyper_link_text",
+        "disableEmbedPermissionCheck": "disable_embed_permission_check",
+        "useEmojiHyperLinks": "use_emoji_hyper_links",
+        "useStickerHyperLinks": "use_sticker_hyper_links"
+      }
+    }
+  }
+}

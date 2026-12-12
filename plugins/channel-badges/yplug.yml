@@ -1,0 +1,22 @@
+# Channel Badges: the open server's channel rows get badges: NSFW from the room, Rules from servers.details' rules channel,
+# Voice, Text, News, Thread from each room's kind (host-r20). Settings change the words, colours and the
+# one-badge choice; disable leaves no mark behind.
+room: general
+discord_answers:
+  "ServerDetails": {roles: [], emojis: [], stickers: [], created_ms: 1709424000000, boosts: 0, boost_tier: 0, text_channels: 5, voice_channels: 3, categories: 2, role_count: 9, rules_channel: "3100"}
+steps:
+  - size: {w: 1400, h: 900}
+  - wait: 1500
+  - assert: {ask_contains: "ServerDetails { server: \\\"1500000000000000100", no_fault: true}
+  - assert: {ui_contains: "Voice"}
+  - assert: {ui_contains: "Rules"}
+  - assert: {ui_contains: "Text"}
+  - assert: {ui_contains: "News"}
+  - shot: badges
+  - setting: {key: label_voice, value: "Call"}
+  - setting: {key: colour_rules, value: "#e91e63"}
+  - setting: {key: one_badge, value: true}
+  - wait: 800
+  - assert: {ui_contains: "Call"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

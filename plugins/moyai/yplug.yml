@@ -1,0 +1,29 @@
+# Moyai: a moyai in a message or reaction plays the sound (the sandbox serves the recording from its fixture; it does not show a line for a sound sent as bytes, so what plays is checked in the harness).
+# stays: so the cases that must stay silent run first, the loud ones after).
+room: general
+net: {"https://raw.githubusercontent.com/Equicord/Equibored/main/sounds/moyai/": {status: 200, body: "RIFF\x28\x00\x00\x00WAVEfmt \x10\x00\x00\x00\x01\x00\x01\x00\x00\x10\x00\x00\x00\x20\x00\x00\x02\x00\x10\x00data\x04\x00\x00\x00\x01\x00\x02\x00"}}
+steps:
+  - wait: 300
+  - event: {kind: message_create, author: Marcus, body: "RIFF\x28\x00\x00\x00WAVEfmt \x10\x00\x00\x00\x01\x00\x01\x00\x00\x10\x00\x00\x00\x20\x00\x00\x02\x00\x10\x00data\x04\x00\x00\x00\x01\x00\x02\x00"}
+  - assert: {ui_not_contains: "playing a sound"}
+  - setting: {key: messages, value: false}
+  - wait: 1200
+  - event: {kind: message_create, author: Marcus, body: "RIFF\x28\x00\x00\x00WAVEfmt \x10\x00\x00\x00\x01\x00\x01\x00\x00\x10\x00\x00\x00\x20\x00\x00\x02\x00\x10\x00data\x04\x00\x00\x00\x01\x00\x02\x00"}
+  - assert: {ui_not_contains: "playing a sound"}
+  - setting: {key: messages, value: true}
+  - wait: 1200
+  - setting: {key: reactions, value: false}
+  - wait: 1200
+  - event: {kind: reaction_add, of: last-other, key: ":moyai:", person: Bob}
+  - assert: {ui_not_contains: "playing a sound"}
+  - setting: {key: reactions, value: true}
+  - wait: 1200
+  - setting: {key: open_only, value: true}
+  - wait: 1200
+  - open: announcements
+  - open: general
+  - event: {kind: message_create, author: Marcus, body: "RIFF\x28\x00\x00\x00WAVEfmt \x10\x00\x00\x00\x01\x00\x01\x00\x00\x10\x00\x00\x00\x20\x00\x00\x02\x00\x10\x00data\x04\x00\x00\x00\x01\x00\x02\x00"}
+  - wait: 300
+  - assert: {ui_not_contains: "couldn't download", no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

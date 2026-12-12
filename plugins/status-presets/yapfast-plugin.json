@@ -1,0 +1,201 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.status-presets",
+  "name": "Status Presets",
+  "version": "1.0.0",
+  "description": "Remember your custom statuses and set them again with one click or a command: /status Lunch. Presets live in settings or are saved from a command, can carry an emoji and clear themselves after a while, and show as buttons on the plugin's page. A port of Equicord's StatusPresets and BetterDiscord's CustomStatusPresets.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/status-presets",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 48
+  },
+  "activation": {
+    "on": [
+      "startup",
+      "command"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "presence.write",
+      "storage"
+    ]
+  },
+  "commands": [
+    {
+      "name": "status",
+      "description": "Set one of your status presets",
+      "options": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "description": "The preset's name"
+        }
+      ]
+    },
+    {
+      "name": "status-save",
+      "description": "Save a status as a preset",
+      "options": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "description": "The status line"
+        },
+        {
+          "name": "emoji",
+          "type": "string",
+          "description": "An emoji to go with it"
+        },
+        {
+          "name": "minutes",
+          "type": "integer",
+          "description": "Clear it after this many minutes; 0 or none keeps it"
+        }
+      ]
+    },
+    {
+      "name": "status-delete",
+      "description": "Remove a preset you saved with /status-save",
+      "options": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "status-list",
+      "description": "List your presets"
+    },
+    {
+      "name": "status-clear",
+      "description": "Clear your custom status"
+    }
+  ],
+  "settings": [
+    {
+      "key": "presets",
+      "type": "list",
+      "label": "Presets",
+      "max_rows": 64,
+      "fields": [
+        {
+          "key": "name",
+          "type": "string",
+          "label": "Name",
+          "max_length": 32
+        },
+        {
+          "key": "emoji",
+          "type": "string",
+          "label": "Emoji",
+          "max_length": 16
+        },
+        {
+          "key": "text",
+          "type": "string",
+          "label": "Status",
+          "max_length": 128
+        },
+        {
+          "key": "clear",
+          "type": "select",
+          "label": "Clear after",
+          "default": "minutes",
+          "options": [
+            {
+              "value": "minutes",
+              "label": "After the minutes set"
+            },
+            {
+              "value": "never",
+              "label": "Never"
+            },
+            {
+              "value": "today",
+              "label": "Today"
+            },
+            {
+              "value": "30",
+              "label": "Clear after 0.5h"
+            },
+            {
+              "value": "60",
+              "label": "Clear after 1h"
+            },
+            {
+              "value": "240",
+              "label": "Clear after 4h"
+            },
+            {
+              "value": "1440",
+              "label": "Clear after 24h"
+            }
+          ]
+        },
+        {
+          "key": "minutes",
+          "type": "integer",
+          "label": "Minutes, for \"after the minutes set\"",
+          "min": 0,
+          "max": 10080
+        },
+        {
+          "key": "status",
+          "type": "select",
+          "label": "Status",
+          "default": "keep",
+          "options": [
+            {
+              "value": "keep",
+              "label": "Keep the one you have"
+            },
+            {
+              "value": "online",
+              "label": "Online"
+            },
+            {
+              "value": "idle",
+              "label": "Idle"
+            },
+            {
+              "value": "dnd",
+              "label": "Do Not Disturb"
+            },
+            {
+              "value": "invisible",
+              "label": "Invisible"
+            }
+          ]
+        },
+        {
+          "key": "on",
+          "type": "bool",
+          "label": "On",
+          "default": true
+        }
+      ],
+      "description": "Each preset: its emoji and status text, when it clears, the online status set with it, and a switch (off, it isn't offered), as CustomStatusPresets' list. Presets saved with /status-save show above too; remove those with /status-delete."
+    },
+    {
+      "key": "panel",
+      "type": "bool",
+      "label": "Show the presets on this page",
+      "default": true
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+# Scheduled Messages: /schedule queues a message for later (nothing goes to Discord yet), /scheduled lists
+# it, /unschedule cancels it, the calendar button opens the form. A 1-minute message is waited for (about 75 s of real time) and must go out as a plain send.
+room: general
+steps:
+  - wait: 300
+  - command: {name: schedule, options: {when: 10m, text: "see you at the lake"}}
+  - assert: {wire_count: 0, ui_contains: "Scheduled", no_fault: true}
+  - command: {name: scheduled}
+  - assert: {slot_contains: {dialog: "see you at the lake"}}
+  - key: escape
+  - command: {name: schedule, options: {when: nonsense, text: "x"}}
+  - assert: {ui_contains: "couldn't read that time"}
+  - press: {slot: composer, button: schedule}
+  - assert: {slot_contains: {dialog: "Schedule Message"}}
+  - key: escape
+  - command: {name: unschedule, options: {number: 1}}
+  - command: {name: scheduled}
+  - assert: {ui_contains: "No scheduled messages"}
+  - key: escape
+  - setting: {key: button, value: false}
+  - command: {name: schedule, options: {when: 1m, text: "later hello"}}
+  - wait: 70000
+  - wait: 3000
+  - assert: {wire_contains: "later hello", wire_not_contains: "discord:", wire_count: 1, ui_contains: "Sent a scheduled message", no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

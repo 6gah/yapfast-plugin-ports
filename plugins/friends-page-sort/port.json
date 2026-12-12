@@ -1,0 +1,106 @@
+{
+  "original": [
+    {
+      "name": "BetterFriendList",
+      "mod": "BetterDiscord",
+      "url": "https://github.com/mwittrien/BetterDiscordAddons/blob/368d78c137e8d6b65eb035330146ab3c8edf8d55/Plugins/BetterFriendList/BetterFriendList.plugin.js",
+      "license": "see the original",
+      "authors": [
+        "DevilBro"
+      ],
+      "commit": "368d78c137e8d6b65eb035330146ab3c8edf8d55"
+    },
+    {
+      "name": "SortFriendRequests",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/ff5810de5ac334c912321d7528d6d923d28c2db5/src/plugins/sortFriendRequests",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Megu"
+      ],
+      "commit": "ff5810de5ac334c912321d7528d6d923d28c2db5"
+    },
+    {
+      "name": "SortFriends",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c/src/plugins/sortFriendRequests",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Megu",
+        "CallMeGii"
+      ],
+      "commit": "8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c"
+    }
+  ],
+  "category": "Social",
+  "tags": [
+    "friends",
+    "menus",
+    "sort"
+  ],
+  "icon": {
+    "symbol": "filters-horizontal",
+    "colour": "#e08a3c"
+  },
+  "differs": [
+    "Checked against Yapfast's own friends page (crates/yapfast-iced/src/friends/mod.rs): it has the Online, All and Pending tabs and a search, and the profile already shows 'Friends Since' and the Mutual Friends and Mutual Servers tabs (profile/full.rs). Those are not repeated. It has no sort, no per-row dates, no mutual servers on rows, no favorites and no hiding: this port adds those.",
+    "BetterFriendList's clickable Username / Status / Date headers over the list are settings here ('Sort friends by' and 'Reverse the order'): the friends page has no header a plugin can add to. Each sort sets the friend rows' order through the friends marks (ui.mark_place order). needs-host-API: friends page header cells (clickable sort headers)",
+    "Sort by status knows a friend's status only from the presence events Yapfast sends while the plugin runs (when a status moves) and from the open conversation's member list at start (people.members); people.friends carries no presence. A friend not heard of counts as offline, so right after start 'N around now' and the status order are short of most online friends, and the sort_by setting says so. needs-host-API: people.friends presence (each friend's online/idle/dnd/offline now)",
+    "Sort by mutual servers needs each friend's profile. Discord has no list of them, so the port asks for one friend's profile every few seconds (a setting, 2 by default) and keeps the answers; it is off until switched on, because hundreds of friends mean hundreds of requests a Discord rate limit can refuse. 'Look up again' reads them anew.",
+    "Friends since is the date after the name (or how long, a setting) with the full date in the row's tooltip, from the friends list's own dates; the original's Date column and 'Adds Relationship Date' are the same idea on one badge. Equicord's 'Added - date' subtext line is the badge.",
+    "Favorites are a star and the top of the list rather than BetterFriendList's Favorites tab; hidden friends are off the list until shown again from the plugin's page, not a Hidden tab. needs-host-API: custom tabs on the friends page (Favorites, Hidden, Blocked, Ignored)",
+    "Not ported: the Blocked and Ignored tabs and the friend, blocked and request counts on the tabs (BetterFriendList's 'Adds total Amount', 'Adds Blocked Category', 'Adds Ignored Category'). needs-host-API: custom tabs on the friends page and tab counts. The plugin's page shows how many friends are around, favorites and hidden instead.",
+    "Not ported: sorting friend requests by date and the dates on requests (Vencord SortFriendRequests, Equicord SortFriends' showDates). The Pending page takes no marks. needs-host-API: friend marks on the Pending (requests) page, order and badges",
+    "relationships.write is not asked for: nothing here adds, accepts or removes friends.",
+    "Dates, badges and the favorite star are Yapfast's own friend-row badges in the theme's tones; nothing is drawn in a colour of the plugin's own."
+  ],
+  "notes": [],
+  "status": "ported",
+  "import": {
+    "names": {
+      "BetterDiscord": [
+        "BetterFriendList"
+      ],
+      "Vencord": [
+        "SortFriendRequests"
+      ],
+      "Equicord": [
+        "SortFriends"
+      ]
+    },
+    "settings": {
+      "BetterDiscord": {
+        "settings.general.addFavorizedCategory": "add_favorized_category",
+        "settings.general.addHiddenCategory": "add_hidden_category",
+        "settings.general.addRelationshipDate": "add_relationship_date",
+        "settings.general.addMutualGuild": "add_mutual_guild",
+        "general.addTotalAmount": {
+          "note": "impossible: the friends page's tabs take no plugin text. needs-host-API: friends tab counts"
+        },
+        "general.addBlockedCategory": {
+          "note": "impossible: no plugin tabs on the friends page. needs-host-API: friends page tab"
+        },
+        "general.addIgnoredCategory": {
+          "note": "impossible: see general.addBlockedCategory"
+        },
+        "general.addSortOptions": {
+          "note": "mapped: sort_by and sort_reverse (the page has no clickable headers)"
+        },
+        "general.addMutualGuild": {
+          "to": "add_mutual_guild",
+          "accept": "off here: it costs one profile read per friend every few seconds"
+        }
+      },
+      "Vencord": {
+        "showDates": {
+          "note": "impossible: the Pending page takes no marks. needs-host-API: friend request row marks"
+        }
+      },
+      "Equicord": {
+        "showDates": {
+          "note": "impossible: see Vencord showDates"
+        }
+      }
+    }
+  }
+}

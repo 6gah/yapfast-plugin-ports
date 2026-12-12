@@ -1,0 +1,110 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.unsuppress-embeds",
+  "name": "Unsuppress Embeds",
+  "version": "1.0.0",
+  "description": "Adds Unsuppress Embeds and Suppress Embeds to a message's menu: shows the link previews of a message whose embeds were hidden, or hides them again. A port of Vencord's UnsuppressEmbeds.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/unsuppress-embeds",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {
+    "on": [
+      "startup",
+      "menu"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "messages.send"
+    ]
+  },
+  "menus": [
+    {
+      "target": "message",
+      "icon": "image",
+      "label": "Unsuppress Embeds",
+      "action": "unsuppress",
+      "when": {
+        "network": "discord",
+        "own": true,
+        "setting": {
+          "setting": "show_unsuppress",
+          "is": true
+        }
+      }
+    },
+    {
+      "target": "message",
+      "icon": "eye-off",
+      "label": "Suppress Embeds",
+      "action": "suppress",
+      "when": {
+        "network": "discord",
+        "own": true,
+        "setting": {
+          "setting": "show_suppress",
+          "is": true
+        },
+        "has_embeds": true
+      }
+    },
+    {
+      "target": "message",
+      "icon": "image",
+      "label": "Unsuppress Embeds",
+      "action": "unsuppress",
+      "when": {
+        "network": "discord",
+        "own": false,
+        "permission": "manage_messages",
+        "setting": {
+          "setting": "show_unsuppress",
+          "is": true
+        }
+      }
+    },
+    {
+      "target": "message",
+      "icon": "eye-off",
+      "label": "Suppress Embeds",
+      "action": "suppress",
+      "when": {
+        "network": "discord",
+        "own": false,
+        "permission": "manage_messages",
+        "setting": {
+          "setting": "show_suppress",
+          "is": true
+        },
+        "has_embeds": true
+      }
+    }
+  ],
+  "settings": [
+    {
+      "key": "show_unsuppress",
+      "type": "bool",
+      "label": "Unsuppress Embeds row",
+      "description": "A row in a message's menu that shows its link previews again. Discord allows it on your own messages, and on others' where you may manage messages.",
+      "default": true
+    },
+    {
+      "key": "show_suppress",
+      "type": "bool",
+      "label": "Suppress Embeds row",
+      "description": "The same row the other way: hide a message's link previews for everyone, as the X on an embed does.",
+      "default": true
+    },
+    {
+      "key": "say_done",
+      "type": "bool",
+      "label": "Say when it is done",
+      "description": "A small notice once Discord has changed the message. A refusal is always said.",
+      "default": true
+    }
+  ]
+}

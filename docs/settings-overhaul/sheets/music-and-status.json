@@ -1,0 +1,176 @@
+[
+ {
+  "port": "spotify-controls",
+  "folder": "plugins/spotify-controls",
+  "original": [
+   {
+    "name": "SpotifyControls",
+    "mod": "Vencord",
+    "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/spotifyControls",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Ven",
+     "afn",
+     "KraXen72",
+     "Av32000",
+     "nin0dev"
+    ]
+   },
+   {
+    "name": "SpotifyControls",
+    "mod": "BetterDiscord",
+    "url": "https://betterdiscord.app/plugin/SpotifyControls",
+    "license": "see the original",
+    "authors": [
+     "DevilBro"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/spotify-controls",
+  "original_shown": null
+ },
+ {
+  "port": "song-link",
+  "folder": "plugins/song-link",
+  "original": [
+   {
+    "name": "SongLink",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/songLink.desktop",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "nin0dev",
+     "NassCT"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/song-link",
+  "original_shown": "docs/settings-overhaul/refs/song-link/notes.md"
+ },
+ {
+  "port": "spotify-share-commands",
+  "folder": "plugins/spotify-share-commands",
+  "original": [
+   {
+    "name": "SpotifyShareCommands",
+    "mod": "Vencord",
+    "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/spotifyShareCommands",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "katlyn"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/spotify-share-commands",
+  "original_shown": "docs/settings-overhaul/refs/spotify-share-commands/notes.md"
+ },
+ {
+  "port": "custom-rpc",
+  "folder": "plugins/custom-rpc",
+  "original": [
+   {
+    "name": "CustomRPC",
+    "mod": "Vencord",
+    "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/customRPC",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "captain",
+     "AutumnVN",
+     "nin0dev",
+     "c0nnorgg"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/custom-rpc",
+  "original_shown": "docs/settings-overhaul/refs/custom-rpc/notes.md"
+ },
+ {
+  "port": "status-presets",
+  "folder": "plugins/status-presets",
+  "original": [
+   {
+    "name": "StatusPresets",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/statusPresets",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "iamme"
+    ]
+   },
+   {
+    "name": "CustomStatusPresets",
+    "mod": "BetterDiscord",
+    "url": "https://betterdiscord.app/plugin/CustomStatusPresets",
+    "license": "see the original",
+    "authors": [
+     "DevilBro"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/status-presets",
+  "original_shown": "docs/settings-overhaul/refs/status-presets/notes.md"
+ },
+ {
+  "port": "copy-status-urls",
+  "folder": "plugins/copy-status-urls",
+  "original": [
+   {
+    "name": "CopyStatusUrls",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/copyStatusUrls",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "sadan"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/copy-status-urls",
+  "original_shown": "docs/settings-overhaul/refs/copy-status-urls/notes.md"
+ },
+ {
+  "port": "better-activities",
+  "folder": "plugins/better-activities",
+  "original": [
+   {
+    "name": "BetterActivities",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/betterActivities",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "D3SOX",
+     "Arjix",
+     "AutumnVN",
+     "thororen"
+    ]
+   },
+   {
+    "name": "ActivityIcons",
+    "mod": "BetterDiscord",
+    "url": "https://github.com/Neodymium7/BetterDiscordStuff/tree/main/ActivityIcons",
+    "license": "MIT",
+    "authors": [
+     "Neodymium"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/better-activities",
+  "original_shown": "docs/settings-overhaul/refs/better-activities/notes.md"
+ },
+ {
+  "port": "hop-on",
+  "folder": "plugins/hop-on",
+  "original": [
+   {
+    "name": "HopOn",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/hopOn",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "ImLvna"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/hop-on",
+  "original_shown": "docs/settings-overhaul/refs/hop-on/notes.md"
+ }
+]

@@ -1,0 +1,78 @@
+{
+  "original": [
+    {
+      "name": "BypassStatus",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c/src/equicordplugins/bypassStatus",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Inbestigator"
+      ],
+      "commit": "8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c"
+    },
+    {
+      "name": "PriorityDM",
+      "mod": "BetterDiscord",
+      "url": "https://github.com/Snusene/BetterDiscordPlugins/blob/a60205b18f394a2a2bf664194ab251532369dfc3/PriorityDM/PriorityDM.plugin.js",
+      "license": "see the original",
+      "authors": [
+        "Snues"
+      ],
+      "commit": "a60205b18f394a2a2bf664194ab251532369dfc3"
+    }
+  ],
+  "category": "Notifications",
+  "tags": [
+    "notifications",
+    "people",
+    "status"
+  ],
+  "icon": {
+    "symbol": "moon",
+    "colour": "#e0553f"
+  },
+  "differs": [
+    "Checked against Yapfast's own features (Settings > Notifications, per-server and per-channel levels, the status menu): nothing lets a message notify while the status is Do Not Disturb (docs/discord/messages.md says nothing notifies then), so the whole plugin is ported.",
+    "Equicord's three comma-separated id boxes and PriorityDM's menu toggles are lists picked by name and icon on the settings page (people, servers, channels and group chats), or added and removed from the right-click menu of a person, server, channel or group chat (Bypass Do Not Disturb), with no typed ids.",
+    "A listed person's DMs show through Do Not Disturb, and 'People break through in servers too' (Equicord's allow-outside-of-DMs) adds their mentions of you in servers. A listed server or channel lets mentions through (Equicord) or, with 'What gets through from servers and channels', every notification Yapfast would have made. A listed group chat lets every message through (PriorityDM).",
+    "The notification is Yapfast's own: its usual pop-up, text and message sound, shown through Do Not Disturb with notification_pre_show. The original draws its own notification and navigates on click; Yapfast's opens the conversation.",
+    "Only notifications Yapfast would have made are asked: a muted channel or one whose level is Nothing stays quiet, which is stricter than the originals.",
+    "Equicord's 'Status to use' is a setting here (Do Not Disturb, Idle, Invisible, Online; Do Not Disturb to start with), and 'Play the notification sound' and 'Respect silent pings' are there too. PriorityDM's 'Override Streamer Mode' has no setting: Yapfast has no streamer mode a plugin can read (needs-host-API: streamer mode state).",
+    "PriorityDM's one-notification-per-second limit is not kept: Yapfast shows what Discord sends.",
+    "Equicord's imported id lists (guilds, channels, users) can't be carried over: they were typed ids, and these lists hold names. Add them again from the page or a menu."
+  ],
+  "notes": [],
+  "status": "ported",
+  "import": {
+    "names": {
+      "Equicord": [
+        "BypassStatus"
+      ],
+      "BetterDiscord": [
+        "PriorityDM"
+      ]
+    },
+    "settings": {
+      "Equicord": {
+        "guilds": {
+          "note": "page: servers picked by name on the plugin's page"
+        },
+        "channels": {
+          "note": "page: channels and group chats picked by name on the plugin's page"
+        },
+        "users": {
+          "note": "page: people picked by name on the plugin's page"
+        },
+        "allowOutsideOfDms": "people_in_servers",
+        "notificationSound": "play_sound",
+        "respectSilentPings": "respect_silent",
+        "statusToUse": "status_to_use"
+      },
+      "BetterDiscord": {
+        "overrideStreamerMode": {
+          "note": "impossible: a plugin can't read streamer mode. needs-host-API: streamer mode state"
+        }
+      }
+    }
+  }
+}

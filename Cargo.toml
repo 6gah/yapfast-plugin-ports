@@ -1,0 +1,25 @@
+# One workspace for every port, so they share one lock file, one target folder
+# and one build. Each plugin is still its own crate and its own module.
+[workspace]
+resolver = "3"
+members = ["pdk", "kit", "harness", "plugins/*"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.85"
+license = "GPL-3.0-or-later"
+publish = false
+
+[workspace.dependencies]
+yapfast-pdk = { path = "pdk" }
+kit = { path = "kit", package = "yapfast-ports-kit" }
+
+# A module is compiled once and its pages count against the person's memory
+# budget for as long as its instance lives, so size beats the last few percent
+# of speed.
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

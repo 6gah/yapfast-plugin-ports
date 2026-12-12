@@ -1,0 +1,29 @@
+{
+  "original": [
+    {
+      "name": "VoiceStats",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/voiceStats",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Moowi"
+      ]
+    }
+  ],
+  "category": "Voice",
+  "tags": [
+    "calls",
+    "stats"
+  ],
+  "icon": {
+    "symbol": "chart-bar",
+    "colour": "#2fa66a"
+  },
+  "differs": [
+    "A profile that opens shows the time you have spent with that person as a line of its own (drawn for them alone); the user menu has a row that opens it in a dialog, and /voicestats lists the most time.",
+    "Time is added up at each change of the call and every minute while you are in one; people are only counted while you are in the call together.",
+    "Added: an option to count only calls with three people or more."
+  ],
+  "notes": [],
+  "status": "ported"
+}

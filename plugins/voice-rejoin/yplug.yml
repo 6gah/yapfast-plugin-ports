@@ -1,0 +1,25 @@
+# Voice Rejoin: the call you are in is kept; after a restart (disable + enable) and sign-in a toast offers to rejoin it
+# and Join asks Yapfast to join; a call you left yourself is not offered; DMs only skips a server's call.
+room: general
+steps:
+  - setting: {key: rejoin_delay, value: 1}
+  - event: {kind: voice_state, payload: {room: "$room:Lounge", server: "$server", phase: connected, people: [{id: "1400000000000000001", name: Me, own: true}, {id: "$person:Marcus", name: Marcus, own: false}]}}
+  - wait: 300
+  - disable
+  - enable
+  - event: {kind: account_ready, payload: {}}
+  - wait: 2200
+  - assert: {ui_contains: "Rejoin Lounge?", no_fault: true}
+  - click: "Join"
+  - wait: 500
+  - assert: {ui_not_contains: "Couldn't rejoin", no_fault: true}
+  - event: {kind: voice_state, payload: {room: "$room:Lounge", server: "$server", phase: connected, people: [{id: "1400000000000000001", name: Me, own: true}]}}
+  - event: {kind: voice_state, payload: {room: null, people: []}}
+  - wait: 300
+  - disable
+  - enable
+  - event: {kind: account_ready, payload: {}}
+  - wait: 2200
+  - assert: {ui_not_contains: "Rejoin Lounge?"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

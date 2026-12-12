@@ -1,0 +1,40 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.guild-picker-dumper",
+  "name": "Guild Picker Dumper",
+  "version": "1.0.0",
+  "description": "A server's menu downloads its emoji, its stickers or both: as zip files or one file each, named as you choose, with a list of names and links if you like. Yapfast saves at most 768 KB a file and opens each save dialog on a click of yours, so a big server comes in several zip parts, a click each. A port of Equicord's GuildPickerDumper.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/guild-picker-dumper",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 128 },
+  "activation": { "on": ["menu"] },
+  "permissions": {
+    "capabilities": ["servers.read", "media.read", "files.save"]
+  },
+  "menus": [
+    { "target": "server", "icon": "download", "label": "Download emojis", "action": "emojis" },
+    { "target": "server", "icon": "download", "label": "Download stickers", "action": "stickers" },
+    { "target": "server", "icon": "download", "label": "Download emojis and stickers", "action": "both" },
+    { "target": "server_header", "icon": "download", "label": "Download emojis", "action": "emojis" },
+    { "target": "server_header", "icon": "download", "label": "Download stickers", "action": "stickers" },
+    { "target": "server_header", "icon": "download", "label": "Download emojis and stickers", "action": "both" }
+  ],
+  "settings": [
+    { "key": "packing", "type": "select", "label": "Save them as", "default": "zip",
+      "options": [{ "value": "zip", "label": "Zip files (as few as fit)" }, { "value": "files", "label": "One file each" }] },
+    { "key": "naming", "type": "select", "label": "File names", "default": "name_id",
+      "options": [{ "value": "name_id", "label": "name_id.png" }, { "value": "name", "label": "name.png" }, { "value": "id", "label": "id.png" }] },
+    { "key": "folders", "type": "bool", "label": "Emoji and stickers in folders of their own in a zip", "default": true, "when": { "show": { "setting": "packing", "is": "zip" } } },
+    { "key": "emoji_size", "type": "select", "label": "Emoji size", "default": "512",
+      "options": [{ "value": "original", "label": "As uploaded" }, { "value": "512", "label": "512 px" }, { "value": "256", "label": "256 px" }, { "value": "128", "label": "128 px" }, { "value": "64", "label": "64 px" }, { "value": "48", "label": "48 px" }] },
+    { "key": "apng_ext", "type": "select", "label": "Animated PNG stickers end in", "default": "apng",
+      "options": [{ "value": "apng", "label": ".apng" }, { "value": "png", "label": ".png" }] },
+    { "key": "lottie", "type": "bool", "label": "Include Lottie stickers (.json animations)", "default": true },
+    { "key": "unavailable", "type": "bool", "label": "Include emoji the server can't use now", "description": "Emoji past the server's boost slots.", "default": true },
+    { "key": "list", "type": "bool", "label": "Add a list of names, IDs and links (JSON)", "default": false },
+    { "key": "part_kb", "type": "integer", "label": "Largest zip part in KB", "description": "One save carries at most about 740 KB once Yapfast encodes it for the trip.", "default": 740, "min": 64, "max": 740, "when": { "show": { "setting": "packing", "is": "zip" } } }
+  ]
+}

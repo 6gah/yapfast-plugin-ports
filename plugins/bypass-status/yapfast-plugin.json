@@ -1,0 +1,125 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.bypass-status",
+  "name": "Bypass Status",
+  "version": "1.0.0",
+  "description": "Lets chosen people, servers, channels and group chats still notify you while your status is Do Not Disturb: pick them by name or from their right-click menu, choose whether a server needs a mention to get through, and whether the people you pick also break through in servers. A port of Equicord's BypassStatus and BetterDiscord's PriorityDM.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/bypass-status",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {
+    "on": [
+      "startup",
+      "menu"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "notifications.intercept",
+      "storage",
+      "servers.read",
+      "people.read"
+    ]
+  },
+  "settings": [
+    {
+      "key": "status_to_use",
+      "type": "select",
+      "label": "Status to use",
+      "description": "The status the account has while the listed people and places break through. Do Not Disturb is what Yapfast holds notifications back in; the others show them the way you listed.",
+      "default": "dnd",
+      "options": [
+        {
+          "value": "dnd",
+          "label": "Do Not Disturb"
+        },
+        {
+          "value": "idle",
+          "label": "Idle"
+        },
+        {
+          "value": "invisible",
+          "label": "Invisible"
+        },
+        {
+          "value": "online",
+          "label": "Online"
+        }
+      ]
+    },
+    {
+      "key": "places_what",
+      "type": "select",
+      "label": "What gets through from servers and channels",
+      "description": "A listed server or channel breaks through Do Not Disturb for mentions of you only, or for every message Yapfast would have notified you about. Listed group chats always let every message through.",
+      "default": "mentions",
+      "options": [
+        {
+          "value": "mentions",
+          "label": "Only when they mention me"
+        },
+        {
+          "value": "all",
+          "label": "Every notification"
+        }
+      ]
+    },
+    {
+      "key": "people_in_servers",
+      "type": "bool",
+      "label": "People break through in servers too",
+      "description": "Off: a listed person only breaks through in DMs. On: their mentions of you in servers do as well.",
+      "default": false
+    },
+    {
+      "key": "respect_silent",
+      "type": "bool",
+      "label": "Respect silent pings",
+      "description": "A message sent @silent does not break through.",
+      "default": true
+    },
+    {
+      "key": "play_sound",
+      "type": "bool",
+      "label": "Play the notification sound",
+      "description": "Off shows the notification without Yapfast's message sound.",
+      "default": true
+    }
+  ],
+  "menus": [
+    {
+      "target": "user",
+      "icon": "bell",
+      "label": "Bypass Do Not Disturb",
+      "action": "person"
+    },
+    {
+      "target": "channel",
+      "icon": "bell",
+      "label": "Bypass Do Not Disturb",
+      "action": "place"
+    },
+    {
+      "target": "group_dm",
+      "icon": "bell",
+      "label": "Bypass Do Not Disturb",
+      "action": "place"
+    },
+    {
+      "target": "server",
+      "icon": "bell",
+      "label": "Bypass Do Not Disturb",
+      "action": "server"
+    },
+    {
+      "target": "server_header",
+      "icon": "bell",
+      "label": "Bypass Do Not Disturb",
+      "action": "server"
+    }
+  ]
+}

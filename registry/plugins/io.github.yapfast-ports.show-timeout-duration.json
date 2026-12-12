@@ -1,0 +1,54 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.show-timeout-duration",
+  "name": "Show Timeout Duration",
+  "version": "1.0.1",
+  "description": "Shows how much longer someone's timeout lasts: a badge after their name on their messages that counts down (or keeps the time in its tooltip), when it ends beside them in the member list, and a line on their profile. Read from the open conversation's member list. A port of Vencord's ShowTimeoutDuration.",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/show-timeout-duration",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "9f9ae94f3622ed282ee09f773fb77a292ef67881eee4e200e5a9d6eb9d998466",
+  "category": "Servers",
+  "tags": [
+    "moderation",
+    "members",
+    "timeouts"
+  ],
+  "ported_from": [
+    {
+      "mod": "Vencord",
+      "name": "ShowTimeoutDuration",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/showTimeoutDuration"
+    }
+  ],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.show-timeout-duration.webp",
+  "permissions": {
+    "capabilities": [
+      "people.read",
+      "servers.read"
+    ],
+    "network": []
+  },
+  "import": {
+    "settings": {
+      "Vencord": {
+        "displayStyle": {
+          "to": "style",
+          "map": {
+            "DisplayStyle.Tooltip": "tooltip",
+            "DisplayStyle.Inline": "inline",
+            "tooltip": "tooltip",
+            "inline": "inline"
+          }
+        }
+      },
+      "Equicord": "Vencord"
+    }
+  }
+}

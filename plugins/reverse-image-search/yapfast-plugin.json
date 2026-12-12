@@ -1,0 +1,288 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.reverse-image-search",
+  "name": "Reverse Image Search",
+  "version": "1.0.0",
+  "description": "A Search row on a picture's, a sticker's, a person's avatar's and a server's menu that looks the picture up on reverse image search engines: Google Lens, Yandex, SauceNAO, IQDB, Bing, TinEye and ImgOps from the start, Google Images, Baidu, Sogou, KarmaDecay, trace.moe and ascii2d to turn on, and any of your own. Pick one from a list, open them all, or go straight to one. Heads up: the engine you open is sent the picture's Discord address, which anyone with it can open until it expires. A port of Vencord's ReverseImageSearch and the search of BetterDiscord's ImageUtilities.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/reverse-image-search",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 48
+  },
+  "activation": {
+    "on": [
+      "menu",
+      "event:room_selected"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "open.app",
+      "messages.read",
+      "servers.read",
+      "people.read"
+    ]
+  },
+  "menus": [
+    {
+      "target": "image",
+      "icon": "search",
+      "label": "Search Image",
+      "action": "image"
+    },
+    {
+      "target": "sticker",
+      "icon": "search",
+      "label": "Search sticker",
+      "action": "sticker"
+    },
+    {
+      "target": "emoji",
+      "icon": "search",
+      "label": "Search emoji",
+      "action": "emoji",
+      "when": { "setting": { "setting": "custom_emojis", "is": true } }
+    },
+    {
+      "target": "server",
+      "icon": "search",
+      "label": "Search server icon",
+      "action": "server",
+      "when": { "setting": { "setting": "server_icons", "is": true } }
+    },
+    {
+      "target": "user",
+      "icon": "search",
+      "label": "Search avatar",
+      "action": "avatar",
+      "when": { "setting": { "setting": "user_avatars", "is": true } }
+    }
+  ],
+  "settings": [
+    {
+      "key": "row",
+      "type": "select",
+      "label": "What the Search row does",
+      "description": "Show the engines that are on to pick from, open every engine that is on, or go straight to one.",
+      "default": "pick",
+      "options": [
+        {
+          "value": "pick",
+          "label": "Pick from a list"
+        },
+        {
+          "value": "all",
+          "label": "Open every engine"
+        },
+        {
+          "value": "google_lens",
+          "label": "Open Google Lens"
+        },
+        {
+          "value": "yandex",
+          "label": "Open Yandex"
+        },
+        {
+          "value": "saucenao",
+          "label": "Open SauceNAO"
+        },
+        {
+          "value": "iqdb",
+          "label": "Open IQDB"
+        },
+        {
+          "value": "bing",
+          "label": "Open Bing"
+        },
+        {
+          "value": "tineye",
+          "label": "Open TinEye"
+        },
+        {
+          "value": "imgops",
+          "label": "Open ImgOps"
+        },
+        {
+          "value": "google",
+          "label": "Open Google Images"
+        },
+        {
+          "value": "baidu",
+          "label": "Open Baidu"
+        },
+        {
+          "value": "sogou",
+          "label": "Open Sogou"
+        },
+        {
+          "value": "karmadecay",
+          "label": "Open KarmaDecay"
+        },
+        {
+          "value": "tracemoe",
+          "label": "Open trace.moe"
+        },
+        {
+          "value": "ascii2d",
+          "label": "Open ascii2d"
+        }
+      ]
+    },
+    {
+      "key": "all_row",
+      "type": "bool",
+      "label": "Offer All in the list",
+      "description": "Opens every engine that is on at once, each in its own tab, as Vencord's All does.",
+      "default": true,
+      "when": {
+        "show": {
+          "setting": "row",
+          "is": "pick"
+        }
+      }
+    },
+    {
+      "key": "user_avatars",
+      "type": "bool",
+      "label": "User Avatars",
+      "description": "Search avatar on a person's menu, as ImageUtilities' switch.",
+      "default": true
+    },
+    {
+      "key": "server_icons",
+      "type": "bool",
+      "label": "Server Icons",
+      "description": "Search server icon on a server's menu.",
+      "default": true
+    },
+    {
+      "key": "custom_emojis",
+      "type": "bool",
+      "label": "Custom Emojis",
+      "description": "Search emoji on a custom emoji's menu.",
+      "default": true
+    },
+    {
+      "key": "google_lens",
+      "type": "bool",
+      "label": "Google",
+      "description": "Google Lens.",
+      "default": true
+    },
+    {
+      "key": "yandex",
+      "type": "bool",
+      "label": "Yandex",
+      "default": true
+    },
+    {
+      "key": "saucenao",
+      "type": "bool",
+      "label": "SauceNAO",
+      "default": true,
+      "description": "Finds the source of anime art, manga and illustrations."
+    },
+    {
+      "key": "iqdb",
+      "type": "bool",
+      "label": "IQDB",
+      "default": true,
+      "description": "Searches the anime image boards."
+    },
+    {
+      "key": "bing",
+      "type": "bool",
+      "label": "Bing",
+      "default": true
+    },
+    {
+      "key": "tineye",
+      "type": "bool",
+      "label": "TinEye",
+      "default": true
+    },
+    {
+      "key": "imgops",
+      "type": "bool",
+      "label": "ImgOps",
+      "default": true,
+      "description": "A page of every other tool for the picture: more engines, metadata, editing."
+    },
+    {
+      "key": "google",
+      "type": "bool",
+      "label": "Google Images",
+      "default": false,
+      "description": "Google's old search by image; Google sends it on to Lens now."
+    },
+    {
+      "key": "baidu",
+      "type": "bool",
+      "label": "Baidu",
+      "default": false
+    },
+    {
+      "key": "sogou",
+      "type": "bool",
+      "label": "Sogou",
+      "default": false
+    },
+    {
+      "key": "karmadecay",
+      "type": "bool",
+      "label": "KarmaDecay (Reddit)",
+      "default": false,
+      "description": "Finds where a picture was posted on Reddit."
+    },
+    {
+      "key": "tracemoe",
+      "type": "bool",
+      "label": "trace.moe (anime scenes)",
+      "default": false,
+      "description": "Finds the anime, episode and moment a screenshot is from."
+    },
+    {
+      "key": "ascii2d",
+      "type": "bool",
+      "label": "ascii2d",
+      "default": false,
+      "description": "An anime and illustration search, good at finding the artist."
+    },
+    {
+      "key": "custom",
+      "type": "list",
+      "label": "Engines",
+      "description": "A name and an address. Write {url} where the picture's address goes, or {raw} for it unencoded; an address with neither gets it on the end.",
+      "max_rows": 32,
+      "fields": [
+        {
+          "key": "name",
+          "type": "string",
+          "label": "Name",
+          "max_length": 32,
+          "placeholder": "My engine"
+        },
+        {
+          "key": "url",
+          "type": "string",
+          "label": "Address",
+          "max_length": 512,
+          "placeholder": "https://example.com/search?url={url}",
+          "pattern": "https?://.+",
+          "pattern_message": "Start the address with https://."
+        },
+        {
+          "key": "on",
+          "type": "bool",
+          "label": "On",
+          "default": true
+        }
+      ]
+    }
+  ]
+}

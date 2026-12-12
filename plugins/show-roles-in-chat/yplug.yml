@@ -1,0 +1,17 @@
+# Show Roles In Chat: a badge beside the author's NAME in chat (the decoration's author, resolved to the member). The
+# role table needs a Discord answer the sandbox can't give, so the "@everyone" badge and the "User ID" badge (the
+# resolved id) prove the author lookup (d62c538). Not driven: the role menu row (Hide or show role in chat waits for
+# the server's role table, a Discord answer that never reaches the plugin in yplug) and Beside names in chat off
+# (HOST-BUGS "A decoration a plugin takes back stays on screen").
+room: general
+steps:
+  - wait: 300
+  - setting: {key: everyone, value: true}
+  - wait: 300
+  - assert: {decoration_contains: "@everyone", ui_contains: "@everyone"}
+  - setting: {key: user_id, value: after}
+  - wait: 300
+  - assert: {decoration_contains: "1400000000000000011", ui_contains: "1400000000000000011"}
+  - assert: {no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

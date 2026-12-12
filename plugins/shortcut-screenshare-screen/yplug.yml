@@ -1,0 +1,18 @@
+# Shortcut Screenshare Screen in the real host: the page draws, Share audio changed with no share running says so as
+# the original's panel does, the game events and every setting run, and nothing is left after disable. yplug cannot
+# press a plugin keybind here (no step for it) and the sandbox has no call to share in, so the six keys, the exact
+# go_live payloads and the switching are covered by harness/tests/shortcut_screenshare_screen.rs.
+steps:
+  - assert: {slot_contains: {settings.page: "Open keybinds"}, no_fault: true}
+  - event: {kind: game_start, payload: {name: "Doom", started_ms: 1}}
+  - event: {kind: game_stop, payload: {name: "Doom"}}
+  - setting: {key: share_audio, value: false}
+  - assert: {ui_contains: "No active screenshare to update!", no_fault: true}
+  - setting: {key: show_toast, value: false}
+  - setting: {key: behavior_if_streaming, value: toggle_source}
+  - setting: {key: screen_to_stream, value: "Main"}
+  - setting: {key: device_to_stream, value: "Capture"}
+  - setting: {key: share_audio, value: true}
+  - assert: {no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

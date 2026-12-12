@@ -1,0 +1,15 @@
+# Better Activities: the user menu row leaves a person out of the activity icons (named from the member list,
+# listed on the settings page) and a second press brings them back. The icons themselves are member-list
+# decorations the sandbox report does not show.
+room: general
+steps:
+  - menu: {target: user, of: Marcus, row: "Hide their activity icons"}
+  - assert: {ui_contains: "Hid mvrcus's activity icons", slot_contains: {settings.page: "People left out · 1"}, ui_not_contains: "discord:"}
+  - menu: {target: user, of: Marcus, row: "Hide their activity icons"}
+  - assert: {ui_contains: "Their activity icons show again", slot_contains: {settings.page: "Nobody is left out"}}
+  - setting: {key: names, value: true}
+  - setting: {key: playing, value: true}
+  - setting: {key: member_list, value: false}
+  - assert: {no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

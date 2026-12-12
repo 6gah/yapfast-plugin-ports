@@ -1,0 +1,44 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.friendship-ranks",
+  "name": "Friendship Ranks",
+  "version": "1.0.0",
+  "description": "Adds badges showcasing how long you have been friends with a user for, from Sprout to Besties, on their profile, and optionally after their name on messages and in the member list. The ranks, their days, words and marks are yours to change. When each friendship began is asked of Discord once per friend and kept. A port of Equicord's FriendshipRanks.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/friendship-ranks",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "assets": { "sprout": "assets/ranks/sprout.png", "blooming": "assets/ranks/blooming.png", "burning": "assets/ranks/burning.png", "fighter": "assets/ranks/fighter.png", "star": "assets/ranks/star.png", "royal": "assets/ranks/royal.png", "besties": "assets/ranks/besties.png" },
+  "limits": { "memory_pages": 96 },
+  "activation": { "on": ["startup", "decorate", "member.decorate", "menu", "event:profile_open"] },
+  "permissions": { "capabilities": ["people.read", "storage"] },
+  "menus": [{ "target": "user", "icon": "crown", "label": "Friendship rank", "action": "rank" }],
+  "settings": [
+    { "key": "chat", "type": "select", "label": "Show Friends In Chat", "description": "Show a friend icon on messages from friends.", "default": "off",
+      "options": [{ "value": "off", "label": "Nothing" }, { "value": "friend", "label": "A Friend badge" }, { "value": "rank", "label": "Their rank" }] },
+    { "key": "members", "type": "bool", "label": "Their rank in the member list", "default": false },
+    { "key": "members_style", "type": "select", "label": "In the member list, a rank shows as", "description": "Its name alone by default, so a mark like the crown isn't read as Discord's own owner crown beside it.", "default": "name",
+      "options": [{ "value": "mark_name", "label": "Its mark and name" }, { "value": "mark", "label": "Its mark" }, { "value": "name", "label": "Its name" }] },
+    { "key": "profile", "type": "bool", "label": "Their rank on their profile", "default": true },
+    { "key": "style", "type": "select", "label": "A rank shows as", "default": "mark_name",
+      "options": [{ "value": "mark_name", "label": "Its mark and name" }, { "value": "mark", "label": "Its mark" }, { "value": "name", "label": "Its name" }] },
+    { "key": "ranks", "type": "list", "label": "Ranks", "description": "Each from the day a friendship reaches; the highest reached shows.", "max_rows": 32,
+      "fields": [
+        { "key": "mark", "type": "string", "label": "Mark", "max_length": 8 },
+        { "key": "name", "type": "string", "label": "Name", "max_length": 20 },
+        { "key": "days", "type": "number", "label": "From day", "min": 0, "max": 36500 },
+        { "key": "description", "type": "string", "label": "Words", "max_length": 120 }
+      ],
+      "default": [
+        { "mark": "🌱", "name": "Sprout", "days": 0, "description": "Your friendship is just starting" },
+        { "mark": "🌸", "name": "Blooming", "days": 30, "description": "Your friendship is getting there! (1 Month)" },
+        { "mark": "🔥", "name": "Burning", "days": 90, "description": "Your friendship has reached terminal velocity (3 Months)" },
+        { "mark": "⚔️", "name": "Fighter", "days": 182.5, "description": "Your friendship is strong (6 Months)" },
+        { "mark": "⭐", "name": "Star", "days": 365, "description": "Your friendship has been going on for a WHILE (1 Year)" },
+        { "mark": "👑", "name": "Royal", "days": 730, "description": "Your friendship has gone through thick and thin- a whole 2 years!" },
+        { "mark": "💞", "name": "Besties", "days": 1826.25, "description": "How do you even manage this??? (5 Years)" }
+      ] },
+    { "key": "lookup_all", "type": "bool", "label": "Look up every friend with no date at start", "description": "The friends list gives most dates; this is one Discord profile request per friend it has none for, 1.5 seconds apart. Otherwise a friend is looked up when they first show on screen.", "default": false }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.last-message-date",
+  "name": "Last Message Date",
+  "version": "1.0.1",
+  "description": "Shows when someone last wrote in this server or DM, on their profile: the date of their last message (a press opens it), the channel it was in and a snippet if you like. It asks Discord's search once when you open a full profile and keeps the answer, because Discord limits searches. A port of BetterDiscord's LastMessageDate.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/last-message-date",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 64, "storage_bytes": 262144 },
+  "activation": { "on": ["startup", "event:profile_open", "event:message_create", "event:message_delete"] },
+  "permissions": { "capabilities": ["people.read", "messages.search", "messages.read", "servers.read", "storage"] },
+  "settings": [
+    { "key": "full", "type": "bool", "label": "On the full profile", "description": "Look up and show their last message when the full profile (or the profile beside a DM) opens. This is the original's User Profile Modal.", "default": true },
+    { "key": "card", "type": "select", "label": "On the small card", "description": "The original's User Popouts. Like the original, it searches as soon as a card opens; Discord limits how often it can be searched, so a press-to-look-up button is a choice too.", "default": "auto",
+      "options": [{ "value": "off", "label": "Not shown" }, { "value": "button", "label": "A button to look it up" }, { "value": "auto", "label": "Look up automatically" }] },
+    { "key": "title", "type": "string", "label": "Section title", "default": "Last sent Message", "max_length": 40 },
+    { "key": "date_format", "type": "select", "label": "Date format", "default": "mdy_mon",
+      "options": [
+        { "value": "mdy_mon", "label": "Mar 13, 2024" },
+        { "value": "dmy_mon", "label": "13 Mar 2024" },
+        { "value": "dmy_long", "label": "13 March 2024" },
+        { "value": "mdy_long", "label": "March 13, 2024" },
+        { "value": "dmy_dot", "label": "13.03.2024" },
+        { "value": "dmy_slash", "label": "13/03/2024 (day first)" },
+        { "value": "mdy_slash", "label": "03/13/2024 (month first)" },
+        { "value": "iso", "label": "2024-03-13" }
+      ] },
+    { "key": "weekday", "type": "bool", "label": "Weekday before the date", "default": false },
+    { "key": "time", "type": "select", "label": "Time of day", "default": "off",
+      "options": [{ "value": "off", "label": "Date only" }, { "value": "h24", "label": "24-hour (14:05)" }, { "value": "h12", "label": "12-hour (2:05 PM)" }] },
+    { "key": "relative", "type": "select", "label": "How long ago", "default": "off",
+      "options": [{ "value": "off", "label": "Not shown" }, { "value": "after", "label": "After the date" }, { "value": "only", "label": "Instead of the date" }] },
+    { "key": "channel", "type": "bool", "label": "Name the channel under the date", "description": "The original names it in a tooltip, which is kept either way.", "default": false },
+    { "key": "snippet", "type": "bool", "label": "Show the start of the message", "default": false },
+    { "key": "snippet_length", "type": "integer", "label": "Snippet length", "description": "Characters of the message shown.", "default": 80, "min": 10, "max": 300, "when": { "show": { "setting": "snippet", "is": true } } },
+    { "key": "keep", "type": "select", "label": "Keep a lookup for", "description": "Opening their profile again within this time shows the kept date and asks Discord nothing.", "default": "30",
+      "options": [{ "value": "5", "label": "5 minutes" }, { "value": "30", "label": "30 minutes" }, { "value": "120", "label": "2 hours" }, { "value": "0", "label": "Until Yapfast closes" }] },
+    { "key": "live", "type": "bool", "label": "Keep kept dates current", "description": "A new message from someone with a kept date replaces it, and a deleted last message clears it, as the original does.", "default": true }
+  ]
+}

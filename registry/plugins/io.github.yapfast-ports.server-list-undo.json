@@ -1,0 +1,38 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.server-list-undo",
+  "name": "Server List Undo",
+  "version": "1.0.0",
+  "description": "After your server list changes (a drag on the rail) a line offers Undo for six seconds, which puts the list back as it was. A folder's menu gets Folder settings: its name and one of Discord's 21 colours. A new folder can take a colour you pick. A port of Yapfast's server list undo and folder settings.",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/server-list-undo",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "bf8a06ccaea78b12bf901bf7ee8a2894601c85d4664f862536379e4700d6b553",
+  "category": "Servers",
+  "tags": [
+    "servers",
+    "folders",
+    "undo"
+  ],
+  "ported_from": [
+    {
+      "mod": "Yapfast",
+      "name": "Server list undo and folder settings",
+      "url": "https://github.com/yapfast/yapfast/pull/347"
+    }
+  ],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.server-list-undo.webp",
+  "permissions": {
+    "capabilities": [
+      "servers.read",
+      "servers.arrange"
+    ],
+    "network": []
+  }
+}

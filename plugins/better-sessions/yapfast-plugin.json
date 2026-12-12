@@ -1,0 +1,43 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.better-sessions",
+  "name": "Better Sessions",
+  "version": "1.0.1",
+  "description": "Your signed-in devices with their exact last-used time, your own name for each, a NEW mark on ones you haven't seen, and a notification when a new device signs in to your account, checked at start and, if you want, every few minutes. A port of Vencord's and Equicord's BetterSessions. It only reads the list; it never signs a device out.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/better-sessions",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 64 },
+  "activation": { "on": ["startup", "command"] },
+  "permissions": { "capabilities": ["account.sessions", "storage", "notifications"] },
+  "commands": [
+    { "name": "sessions", "description": "Open the list of devices signed in to your account" }
+  ],
+  "settings": [
+    { "key": "check_on_start", "type": "bool", "label": "Check when Yapfast starts", "description": "Look at your devices once at start, as the original does, and tell you about new ones.", "default": true },
+    { "key": "background_check", "type": "bool", "label": "Check in the background", "description": "Look for new devices every few minutes while Yapfast runs. Each look is one request to Discord.", "default": false },
+    { "key": "check_interval", "type": "integer", "label": "Check every (minutes)", "description": "How often the background check looks. Discord rate-limits requests, so the shorter this is, the likelier it is to be refused; 20 is gentle.", "default": 20, "min": 1, "max": 1440, "step": 1,
+      "when": { "enable": { "setting": "background_check", "is": true } } },
+    { "key": "notify_new", "type": "bool", "label": "Tell me about new devices", "description": "A notification for each device that wasn't there at the last look.", "default": true },
+    { "key": "how", "type": "select", "label": "Tell me with", "description": "A desktop notification, a toast in Yapfast, or both. Clicking either opens the device list.", "default": "system",
+      "options": [{ "value": "system", "label": "Desktop notification" }, { "value": "toast", "label": "Toast in Yapfast" }, { "value": "both", "label": "Both" }],
+      "when": { "enable": { "setting": "notify_new", "is": true } } },
+    { "key": "new_text", "type": "string", "label": "Notification words", "description": "$os, $platform, $location and $name stand for the new device's.", "default": "New session: $os · $platform · $location", "max_length": 200,
+      "when": { "enable": { "setting": "notify_new", "is": true } } },
+    { "key": "tell_existing", "type": "bool", "label": "Tell me about every device the first time", "description": "The original tells you about all your current devices the first time it runs. Off, the first look only learns them.", "default": true,
+      "when": { "enable": { "setting": "notify_new", "is": true } } },
+    { "key": "show_new", "type": "bool", "label": "NEW mark", "description": "Mark devices you haven't seen in the list yet.", "default": true },
+    { "key": "time_style", "type": "select", "label": "Last used", "description": "How a device's last-used time is written; the other form shows when you point at it.", "default": "both",
+      "options": [{ "value": "both", "label": "Ago, exact on hover" }, { "value": "exact", "label": "Exact date and time" }, { "value": "relative", "label": "How long ago only" }] },
+    { "key": "clock", "type": "select", "label": "Clock", "description": "The exact time as a 24-hour or a 12-hour clock.", "default": "24h",
+      "options": [{ "value": "24h", "label": "24-hour" }, { "value": "12h", "label": "12-hour" }] },
+    { "key": "show_location", "type": "bool", "label": "Location", "description": "Show where Discord says the device is.", "default": true },
+    { "key": "show_icons", "type": "bool", "label": "Icons", "description": "An icon for the kind of app or browser, in a tone for its system.", "default": true },
+    { "key": "default_name", "type": "string", "label": "Name of an unnamed device", "description": "$os, $platform and $location stand for the device's.", "default": "$os · $platform", "max_length": 100 },
+    { "key": "named_mark", "type": "string", "label": "Mark after a name you gave", "description": "Added after your own names so you can tell them from Discord's; empty for none.", "default": "*", "max_length": 8 },
+    { "key": "forget_gone", "type": "bool", "label": "Forget devices that signed out", "description": "Drop the names of devices that are no longer on your account.", "default": true },
+    { "key": "min_gap", "type": "integer", "label": "Least seconds between looks", "description": "Opening the list again within this time shows what was seen, not a new request.", "default": 60, "min": 5, "max": 3600, "step": 5 }
+  ]
+}

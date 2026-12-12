@@ -1,0 +1,109 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.sidebar-chat",
+  "name": "Sidebar Chat",
+  "version": "1.0.0",
+  "description": "Open a channel, thread or DM beside the conversation you are in, from its menu (Open Sidebar Chat) or a person's menu, and step back to the one before with Open Previous Chat (a keybind). It stays beside other rooms and comes back on the next start. Yapfast's own Split View plugin does the opening with Ctrl+click as well; this is the Equicord SidebarChat's menu rows and its Open Previous Chat. Popout windows are not possible in Yapfast. A port of Equicord's SidebarChat.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/sidebar-chat",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {
+    "on": [
+      "startup",
+      "menu",
+      "event:room_selected",
+      "event:beside_change"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "storage",
+      "servers.read",
+      "people.read",
+      "keybinds",
+      "startup.open"
+    ]
+  },
+  "menus": [
+    {
+      "target": "channel",
+      "icon": "external",
+      "label": "Open Sidebar Chat",
+      "action": "open"
+    },
+    {
+      "target": "thread",
+      "icon": "external",
+      "label": "Open Sidebar Chat",
+      "action": "open"
+    },
+    {
+      "target": "group_dm",
+      "icon": "external",
+      "label": "Open Sidebar Chat",
+      "action": "open"
+    },
+    {
+      "target": "user",
+      "icon": "external",
+      "label": "Open Sidebar Chat",
+      "action": "user",
+      "when": {
+        "setting": {
+          "setting": "user_menu",
+          "is": true
+        }
+      }
+    }
+  ],
+  "keybinds": [
+    {
+      "action": "previous",
+      "label": "Open previous sidebar chat"
+    },
+    {
+      "action": "close",
+      "label": "Close the sidebar chat"
+    }
+  ],
+  "settings": [
+    {
+      "key": "persist_sidebar",
+      "type": "bool",
+      "label": "Keep the sidebar chat open across restarts",
+      "default": true,
+      "description": "Reopens the room beside the conversation once, soon after Yapfast starts."
+    },
+    {
+      "key": "user_menu",
+      "type": "bool",
+      "label": "Open Sidebar Chat in a person's menu",
+      "default": true,
+      "description": "Opens your direct message with them beside the open conversation. It finds the direct message by the person's name, so two people who share one name may open the wrong one."
+    },
+    {
+      "key": "say_refusals",
+      "type": "bool",
+      "label": "Say when a conversation can't open beside",
+      "default": true,
+      "description": "Voice channels, forums, locked channels, message requests and the open conversation itself cannot."
+    },
+    {
+      "key": "history_size",
+      "type": "slider",
+      "label": "Sidebar chats remembered",
+      "description": "How many rooms Open Previous Chat can step back through.",
+      "default": 10,
+      "min": 2,
+      "max": 30,
+      "step": 1
+    }
+  ],
+  "limits": {
+    "memory_pages": 96
+  }
+}

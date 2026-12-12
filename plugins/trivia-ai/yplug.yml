@@ -1,0 +1,30 @@
+# Trivia AI (fix 3855e0b: the open room is asked from the host when no room_selected came): "Answer with AI" on a
+# message calls the chat endpoint (stubbed), the answer goes to the draft; mode=dialog shows it; the provider setting
+# changes the endpoint; mode=reply sends it (last: a send).
+room: general
+net:
+  "https://openrouter.ai/": {status: 200, body: '{"choices":[{"message":{"content":"The clip is a 1v4 clutch."}}]}'}
+  "https://api.groq.com/": {status: 200, body: '{"choices":[{"message":{"content":"Groq says hi."}}]}'}
+steps:
+  - wait: 300
+  - setting: {key: api_key, value: "sk-test-123"}
+  - menu: {target: message, of: "text:check out this clip", row: "Answer with AI"}
+  - wait: 700
+  - assert: {net_contains: "openrouter.ai/api/v1/chat/completions", draft_contains: "The clip is a 1v4 clutch.", no_fault: true}
+  - setting: {key: names, value: false}
+  - setting: {key: mode, value: dialog}
+  - menu: {target: message, of: "text:THE 1V4", row: "Answer with AI"}
+  - wait: 700
+  - assert: {ui_contains: "Answer with AI", slot_contains: {dialog: "The clip is a 1v4 clutch."}}
+  - key: escape
+  - setting: {key: provider, value: groq}
+  - menu: {target: message, of: last-other, row: "Answer with AI"}
+  - wait: 700
+  - assert: {net_contains: "api.groq.com/openai/v1/chat/completions", slot_contains: {dialog: "Groq says hi."}}
+  - key: escape
+  - setting: {key: mode, value: reply}
+  - menu: {target: message, of: last-other, row: "Answer with AI"}
+  - wait: 700
+  - assert: {wire_contains: "Groq says hi.", wire_not_contains: "discord:"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

@@ -1,0 +1,16 @@
+# Notification Volume: a message from someone else in another room raises a notification; the plugin answers it with
+# the volume its settings name (the window's own notification path calls notification_pre_show). Setting changes and
+# disable run clean.
+room: general
+steps:
+  - setting: {key: notification_volume, value: 30}
+  - event: {kind: message_create, author: Marcus, body: "hello there", room: "#random"}
+  - wait: 600
+  - assert: {no_fault: true}
+  - setting: {key: per_kind, value: true}
+  - setting: {key: server_volume, value: 55}
+  - event: {kind: message_create, author: Bob, body: "second one", room: "#random"}
+  - wait: 600
+  - assert: {no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

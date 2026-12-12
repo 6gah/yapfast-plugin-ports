@@ -1,0 +1,52 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.message-peek",
+  "name": "Message Peek",
+  "version": "1.0.0",
+  "description": "Shows the last message of each direct message under its name in the DM list, as \"Ann: see you at 8\", with how long ago it was beside the name (5m, 3h, 2d). Gifs, voice messages, pictures, files and stickers read as what they are. Hide the preview for muted DMs. A port of Equicord's MessagePeek.",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/message-peek",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "2f79ccbd23c6e913683b3217ca41bea6f4448c3070725d471dc01ac6de194260",
+  "category": "Appearance",
+  "tags": [
+    "appearance",
+    "dms",
+    "chat"
+  ],
+  "ported_from": [
+    {
+      "mod": "Equicord",
+      "name": "MessagePeek",
+      "url": "https://github.com/Equicord/Equicord/tree/8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c/src/equicordplugins/messagePeek"
+    }
+  ],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.message-peek.webp",
+  "permissions": {
+    "capabilities": [
+      "servers.read",
+      "messages.read",
+      "channels.decorate",
+      "ui.modify"
+    ],
+    "network": []
+  },
+  "import": {
+    "settings": {
+      "Equicord": {
+        "hideMuted": "hide_muted"
+      }
+    },
+    "names": {
+      "Equicord": [
+        "MessagePeek"
+      ]
+    }
+  }
+}

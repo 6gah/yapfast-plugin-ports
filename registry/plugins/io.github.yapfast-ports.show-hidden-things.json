@@ -1,0 +1,53 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.show-hidden-things",
+  "name": "Show Hidden Things",
+  "version": "1.0.0",
+  "description": "Shows things Discord only shows to moderators, whatever your permissions: the clock on timed-out members (on their messages) and a server's paused or switched-off invites on its tile in the server list, with the server's age restriction and 2FA requirement if you want them. Yapfast already shows the timeout clock when you may time the member out; this adds it for everyone else. A port of Vencord's and Equicord's ShowHiddenThings.",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/show-hidden-things",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "9a9026220d04350bad4a896a6e5daba98f293a6c00dc313e1c69cf728cd77606",
+  "category": "Servers",
+  "tags": [
+    "moderation",
+    "servers",
+    "members"
+  ],
+  "ported_from": [
+    {
+      "mod": "Vencord",
+      "name": "ShowHiddenThings",
+      "url": "https://github.com/Vendicated/Vencord/tree/ff5810de5ac334c912321d7528d6d923d28c2db5/src/plugins/showHiddenThings"
+    },
+    {
+      "mod": "Equicord",
+      "name": "ShowHiddenThings",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/plugins/showHiddenThings"
+    }
+  ],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.show-hidden-things.webp",
+  "permissions": {
+    "capabilities": [
+      "people.read",
+      "servers.read",
+      "storage"
+    ],
+    "network": []
+  },
+  "import": {
+    "settings": {
+      "Vencord": {
+        "showTimeouts": "show_timeouts",
+        "showInvitesPaused": "show_invites_paused"
+      },
+      "Equicord": "Vencord"
+    }
+  }
+}

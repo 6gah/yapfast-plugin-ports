@@ -1,0 +1,19 @@
+# Mod View Lite: the member menu's "Open in Mod View" row and the panel (people.member / servers.details /
+# messages.search with a discord:<guild> place; copy id / <@id>).
+# NOTE: yplug never delivers discord_answers to the plugin, and the row is drawn only after rooms.selected and the
+# account's permissions are answered, so the row, the panel and the search place are covered by the harness test
+# mod_view_lite_function, not here. This checks the plugin asks for them, takes its settings and leaves cleanly.
+room: general
+steps:
+  - wait: 800
+  - assert: {ask_contains: "Servers", no_fault: true}
+  - setting: {key: only_mods, value: false}
+  - setting: {key: signals, value: false}
+  - setting: {key: activity, value: false}
+  - setting: {key: new_account_days, value: 30}
+  - setting: {key: date_format, value: iso}
+  - setting: {key: menu_row, value: false}
+  - assert: {no_fault: true}
+  - setting: {key: menu_row, value: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

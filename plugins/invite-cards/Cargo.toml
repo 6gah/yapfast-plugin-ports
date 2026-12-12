@@ -1,0 +1,15 @@
+[package]
+name = "invite-cards"
+version = "1.0.0"
+description = "Invite cards under messages"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true

@@ -1,0 +1,34 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.favorite-anything",
+  "name": "Favorite Anything",
+  "version": "1.0.0",
+  "description": "Favourite any message's files, links and GIFs, or the message itself, from its menu, and send them again from a Favourites tab in the emoji picker. Sort them into folders. Yapfast already has a star on GIFs (in messages and the picker) that keeps them in your Discord favourite GIFs, and favourite emoji and stickers, so this adds only what that lacks: folders, and keeping links, files, text and whole messages. A port of Equicord's FavoriteAnything, BetterDiscord's FavoriteMedia and Equicord's GifCollections.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/favorite-anything",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 96, "storage_bytes": 2097152 },
+  "activation": { "on": ["startup", "event:room_selected", "menu", "command"] },
+  "permissions": { "capabilities": ["messages.read", "servers.read", "storage", "messages.send", "messages.attach", "media.read", "files.open", "files.save", "clipboard.write"] },
+  "menus": [
+    { "target": "message", "label": "Add to favourites", "icon": "star", "action": "favourite" }
+  ],
+  "commands": [
+    { "name": "fav", "description": "Add a link or text to your favourites", "options": [{ "name": "what", "type": "string", "required": true }, { "name": "folder", "type": "string" }] }
+  ],
+  "settings": [
+    { "key": "click", "type": "select", "label": "Choosing a favourite", "default": "insert", "options": [{ "value": "insert", "label": "Puts it in the composer" }, { "value": "send", "label": "Sends it at once" }] },
+    { "key": "whole", "type": "select", "label": "From a message, keep", "description": "Its links, or its text when it has none; or its whole text.", "default": "links", "options": [{ "value": "links", "label": "Its links" }, { "value": "text", "label": "Its whole text" }] },
+    { "key": "files", "type": "bool", "label": "Favourite a message's files too", "description": "Sent again as files, from what Yapfast holds of them.", "default": true },
+    { "key": "folder", "type": "string", "label": "Folder for new favourites", "default": "Favourites", "max_length": 32 },
+    { "key": "most", "type": "integer", "label": "Most favourites kept", "default": 300, "min": 10, "max": 2000 },
+    { "key": "newest", "type": "bool", "label": "Newest first", "default": true },
+    { "key": "prevent_duplicates", "type": "bool", "label": "Prevent adding the same favourite twice", "description": "Off lets the same link or text be added again, to any folder.", "default": true },
+    { "key": "skip_confirm", "type": "bool", "label": "Skip deletion confirmation dialogs", "description": "Remove deletes a favourite without asking first.", "default": false },
+    { "key": "copy_button", "type": "bool", "label": "Show a Copy link button on each favourite", "description": "Copies the favourite's link or text.", "default": false },
+    { "key": "folder_sort", "type": "select", "label": "Sort folders by", "default": "name", "options": [{ "value": "name", "label": "Name" }, { "value": "created", "label": "Creation date" }, { "value": "modified", "label": "Modified date" }] },
+    { "key": "folder_order", "type": "select", "label": "Folder order", "default": "asc", "options": [{ "value": "asc", "label": "Ascending" }, { "value": "desc", "label": "Descending" }] }
+  ]
+}

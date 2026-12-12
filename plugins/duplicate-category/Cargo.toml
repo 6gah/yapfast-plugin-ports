@@ -1,0 +1,15 @@
+[package]
+name = "duplicate-category"
+version = "1.0.0"
+description = "Adds an option to duplicate a category with the same permissions."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true

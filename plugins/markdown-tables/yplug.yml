@@ -1,0 +1,14 @@
+# Markdown Tables: settings flip without faults and the plugin leaves nothing behind.
+# NOTE: the rich fixture has no message holding a markdown table and yplug cannot put one in the timeline (a sent
+# message gets no row, edits and plugin events do not change a row's text), so the drawn table is not asserted.
+room: general
+steps:
+  - send: "| a | b |\n|---|---|\n| 1 | 2 |"
+  - wait: 400
+  - setting: {key: hide_toggle, value: false}
+  - setting: {key: markdown, value: false}
+  - setting: {key: mine, value: false}
+  - wait: 400
+  - assert: {no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

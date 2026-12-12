@@ -1,0 +1,33 @@
+# Toast Notifications: a message from a DM (not the open room) while the app is in front pops a toast card with the
+# sender and the text; raw Discord tags in the text read as words (<@id> is the person's real name, <:name:id> ":name:",
+# <t:..> the day and time it names), never as ids. The settings page's Ignore Users picker (Juno offered once she writes: the
+# page was not redrawn for a new person, fixed; then Add) keeps one
+# person quiet while another still toasts; the "Direct Messages" switch keeps every DM quiet. (A server message's
+# toast needs the Servers/room-name answers, which never reach the plugin in yplug: left out.) Toasts are brief, so
+# the screen is asserted right after each message, each with its own words.
+room: general
+steps:
+  - wait: 300
+  - event: {kind: app_focus, payload: {focused: true}}
+  - event: {kind: message_create, envelope: {kind: message_create, network: discord, at: "$now", room: "discord:@me:1600000000000000121", author: "1400000000000000010", own: false, payload: {id: "d:157648416669696920", room: "discord:@me:1600000000000000121", at: "$now", body: "hey <@1400000000000000014> look <:partyblob:1700000000000000000> at <t:1796000000:R> and <#1500000000000000200>", body_raw: "hey <@1400000000000000014> look <:partyblob:1700000000000000000> at <t:1796000000:R> and <#1500000000000000200>", author: {id: "1400000000000000010", name: "Juno", display_name: "Juno", own: false, bot: false}, attachments: [], embeds: [], stickers: [], flags: 0, mentions_me: false, pinned: false, webhook: false, deleted: false, edited: false}}}
+  - wait: 500
+  - assert: {ui_contains: "hey @sofi.wav look :partyblob: at ", ui_not_contains: "someone", slot_contains: {toast: "Juno"}, no_fault: true}
+  - assert: {ui_not_contains: "a date"}
+  - assert: {ui_not_contains: "<@"}
+  - wait: 800
+  - press: {slot: settings.page, button: ignored_users.add}
+  - wait: 400
+  - assert: {slot_contains: {settings.page: "Ignore Users · 1"}}
+  - event: {kind: message_create, envelope: {kind: message_create, network: discord, at: "$now", room: "discord:@me:1600000000000000121", author: "1400000000000000010", own: false, payload: {id: "d:157648416669696921", room: "discord:@me:1600000000000000121", at: "$now", body: "ignored juno words", body_raw: "ignored juno words", author: {id: "1400000000000000010", name: "Juno", display_name: "Juno", own: false, bot: false}, attachments: [], embeds: [], stickers: [], flags: 0, mentions_me: false, pinned: false, webhook: false, deleted: false, edited: false}}}
+  - wait: 500
+  - assert: {ui_not_contains: "ignored juno words"}
+  - event: {kind: message_create, envelope: {kind: message_create, network: discord, at: "$now", room: "discord:@me:1600000000000000120", author: "1400000000000000002", own: false, payload: {id: "d:157648416669696922", room: "discord:@me:1600000000000000120", at: "$now", body: "bob still toasts", body_raw: "bob still toasts", author: {id: "1400000000000000002", name: "Bob", display_name: "Bob", own: false, bot: false}, attachments: [], embeds: [], stickers: [], flags: 0, mentions_me: false, pinned: false, webhook: false, deleted: false, edited: false}}}
+  - wait: 500
+  - assert: {ui_contains: "bob still toasts", slot_contains: {toast: "Bob"}}
+  - setting: {key: dms, value: false}
+  - wait: 300
+  - event: {kind: message_create, envelope: {kind: message_create, network: discord, at: "$now", room: "discord:@me:1600000000000000120", author: "1400000000000000002", own: false, payload: {id: "d:157648416669696923", room: "discord:@me:1600000000000000120", at: "$now", body: "quiet dm words here", body_raw: "quiet dm words here", author: {id: "1400000000000000002", name: "Bob", display_name: "Bob", own: false, bot: false}, attachments: [], embeds: [], stickers: [], flags: 0, mentions_me: false, pinned: false, webhook: false, deleted: false, edited: false}}}
+  - wait: 500
+  - assert: {ui_not_contains: "quiet dm words here"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

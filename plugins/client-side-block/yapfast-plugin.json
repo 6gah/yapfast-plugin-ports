@@ -1,0 +1,92 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.client-side-block",
+  "name": "Client Side Block",
+  "version": "1.0.0",
+  "description": "Hide everything chosen people write, only on your side, without blocking them on Discord: add them by id or from their menu, and pick which servers it applies to. A port of Equicord's ClientSideBlock.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/client-side-block",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 48
+  },
+  "activation": {
+    "on": [
+      "startup",
+      "decorate",
+      "menu",
+      "command"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "messages.filter",
+      "storage",
+      "servers.read",
+      "people.read"
+    ]
+  },
+  "menus": [
+    {
+      "target": "user",
+      "label": "Hide or show this person",
+      "icon": "ban",
+      "action": "toggle"
+    }
+  ],
+  "commands": [
+    {
+      "name": "hidden-people",
+      "description": "List the people hidden by Client Side Block"
+    }
+  ],
+  "settings": [
+    {
+      "key": "servers_off",
+      "type": "string",
+      "label": "Guild Black List",
+      "description": "Guild ids to disable functionality in",
+      "default": "",
+      "max_length": 2000
+    },
+    {
+      "key": "servers_only",
+      "type": "string",
+      "label": "Guild White List",
+      "description": "Guild ids to enable functionality in. Empty works in every server.",
+      "default": "",
+      "max_length": 2000
+    },
+    {
+      "key": "dms",
+      "type": "bool",
+      "label": "Hide In DMs",
+      "description": "Should messages from blocked users also be hidden in DMs and group chats",
+      "default": true
+    },
+    {
+      "key": "users",
+      "type": "string",
+      "label": "Users To Block",
+      "description": "Kept for older versions: moved once into Users To Block on the plugin's page.",
+      "default": "",
+      "max_length": 4000,
+      "when": {
+        "show": [
+          {
+            "setting": "dms",
+            "is": true
+          },
+          {
+            "setting": "dms",
+            "is": false
+          }
+        ]
+      }
+    }
+  ]
+}

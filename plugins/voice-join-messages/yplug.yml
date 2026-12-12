@@ -1,0 +1,19 @@
+# Voice Join Messages (THIN: yplug cannot stage a join. The plugin compares rooms.list looks on a timer and the
+# fixture's voice channels never change; the sandbox ran only the first look, and a reload did not give a second one,
+# so no announcement could be seen). Proved: it starts, asks friends / blocked / servers (bare), the settings that
+# change who and where are accepted, and disabling leaves nothing behind.
+room: general
+steps:
+  - wait: 300
+  - assert: {ask_contains: "Relations { blocked: false }", no_fault: true}
+  - setting: {key: who, value: everyone}
+  - setting: {key: startup, value: true}
+  - setting: {key: notice, value: true}
+  - setting: {key: join_text, value: "{user} arrived in {channel}"}
+  - setting: {key: interval, value: 2}
+  - setting: {key: places, value: allow}
+  - setting: {key: ignore_blocked, value: false}
+  - wait: 2500
+  - assert: {no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

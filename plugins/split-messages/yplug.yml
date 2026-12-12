@@ -1,0 +1,18 @@
+# Split Messages: a typed "@silent " draft over the limit goes out as numbered parts: the first through the normal
+# send, the rest queued and sent after the delay to the same room, EVERY part silent (a later part that lost its
+# @silent would ping: the host turns the prefix into the "silent": true flag, checked by hand in the report json,
+# yplug needs a wire flag assert). One send per scenario: after a split send the composer keeps the next send held
+# (sandbox: no echo for the queued parts). One space before each number (there were two: fixed). The other settings are in yplug-most.yml / yplug-txt.yml (run by hand).
+room: general
+steps:
+  - setting: {key: limit, value: 100}
+  - setting: {key: delay, value: 0.5}
+  - setting: {key: split_at, value: words}
+  - setting: {key: numbered, value: true}
+  - send: "@silent alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima mike november oscar papa quebec romeo sierra tango uniform victor whiskey xray yankee zulu alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima mike november oscar papa quebec romeo sierra tango uniform victor whiskey xray yankee zulu"
+  - wait: 4500
+  - assert: {wire_contains: "alpha bravo charlie delta echo foxtrot golf hotel india (1/6)", wire_not_contains: "discord:", no_fault: true}
+  - assert: {wire_contains: "whiskey xray yankee zulu (6/6)", wire_count: 6}
+  - assert: {wire_not_contains: "  ("}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

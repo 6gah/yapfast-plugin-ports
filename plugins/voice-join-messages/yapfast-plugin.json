@@ -1,0 +1,161 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.voice-join-messages",
+  "name": "Voice Join Messages",
+  "version": "1.0.0",
+  "description": "Tells you when your friends (or anyone) join a voice channel, and if you like when they leave or move, with who else is there: a toast you can click to open the channel, a notification or a line in the chat banner, and a chime if you want one. Only you see these messages. Friends and places are chosen from lists. A port of Equicord's VoiceJoinMessages.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/voice-join-messages",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 96
+  },
+  "activation": {
+    "on": ["startup"]
+  },
+  "permissions": {
+    "capabilities": ["servers.read", "people.read", "notifications", "audio.play", "storage"]
+  },
+  "assets": {
+    "join": "sounds/join.wav",
+    "leave": "sounds/leave.wav",
+    "move": "sounds/move.wav"
+  },
+  "settings": [
+    {
+      "key": "join",
+      "type": "bool",
+      "label": "Friend Direct Messages",
+      "description": "Receive notifications when your friends join a voice channel",
+      "default": true
+    },
+    {
+      "key": "members",
+      "type": "bool",
+      "label": "Friend Direct Messages Show Members",
+      "description": "Show a list of other members in the voice channel when receiving a notification of your friend joining a voice channel",
+      "default": true
+    },
+    {
+      "key": "count",
+      "type": "bool",
+      "label": "Friend Direct Messages Show Member Count",
+      "description": "Show the count of other members in the voice channel when receiving a notification of your friend joining a voice channel",
+      "default": false
+    },
+    {
+      "key": "same_channel",
+      "type": "bool",
+      "label": "Friend Direct Messages Self",
+      "description": "Receive notifications even if you are in the same voice channel as them",
+      "default": false
+    },
+    {
+      "key": "notify",
+      "type": "bool",
+      "label": "System notification",
+      "description": "Also as a system notification; click it to open the channel. The original's messages could be made silent instead.",
+      "default": false
+    },
+    {
+      "key": "ignore_blocked",
+      "type": "bool",
+      "label": "Ignore Blocked Users",
+      "description": "Do not send messages about blocked users joining/leaving/moving voice channels",
+      "default": true
+    },
+    {
+      "key": "who",
+      "type": "select",
+      "label": "Whose joins",
+      "description": "Your friends, or everyone in the voice channels you can see.",
+      "default": "friends",
+      "options": [
+        { "value": "friends", "label": "Your friends" },
+        { "value": "everyone", "label": "Everyone you can see" }
+      ]
+    },
+    {
+      "key": "places",
+      "type": "select",
+      "label": "Servers and channels",
+      "description": "The servers and voice channels listed below.",
+      "default": "block",
+      "options": [
+        { "value": "block", "label": "Everywhere except these" },
+        { "value": "allow", "label": "Only in these" }
+      ]
+    },
+    { "key": "dm_calls", "type": "bool", "label": "Calls in DMs and groups", "default": true },
+    {
+      "key": "join_text",
+      "type": "string",
+      "label": "Join message",
+      "description": "{user}, {channel} and {server} are filled in.",
+      "default": "{user} joined {channel}",
+      "when": { "show": {"setting": "join", "is": true} }
+    },
+    { "key": "leave", "type": "bool", "label": "When someone leaves", "default": false },
+    {
+      "key": "leave_text",
+      "type": "string",
+      "label": "Leave message",
+      "default": "{user} left {channel}",
+      "when": { "show": {"setting": "leave", "is": true} }
+    },
+    { "key": "move", "type": "bool", "label": "When someone moves to another channel", "default": false },
+    {
+      "key": "move_text",
+      "type": "string",
+      "label": "Move message",
+      "description": "{from} is the channel they left.",
+      "default": "{user} moved to {channel}",
+      "when": { "show": {"setting": "move", "is": true} }
+    },
+    {
+      "key": "toast",
+      "type": "bool",
+      "label": "Toast",
+      "description": "Click it to open the channel.",
+      "default": true
+    },
+    { "key": "notice", "type": "bool", "label": "Line in the chat's banner", "default": false },
+    {
+      "key": "sound",
+      "type": "bool",
+      "label": "Play a chime",
+      "description": "A rising chime for a join, a falling one for a leave, a step for a move.",
+      "default": false
+    },
+    {
+      "key": "volume",
+      "type": "slider",
+      "label": "Chime volume",
+      "default": 60,
+      "min": 0,
+      "max": 100,
+      "when": { "show": {"setting": "sound", "is": true} }
+    },
+    {
+      "key": "interval",
+      "type": "integer",
+      "label": "Seconds between looks at the voice channels",
+      "description": "Yapfast tells plugins about other channels' calls when asked, so the plugin looks this often. Shorter is quicker and wakes it more.",
+      "default": 5,
+      "min": 2,
+      "max": 120
+    },
+    {
+      "key": "most",
+      "type": "integer",
+      "label": "Most messages at once",
+      "description": "The rest are summed up in one.",
+      "default": 5,
+      "min": 1,
+      "max": 50
+    },
+    { "key": "startup", "type": "bool", "label": "When Yapfast starts, tell who is already in voice", "default": false }
+  ]
+}

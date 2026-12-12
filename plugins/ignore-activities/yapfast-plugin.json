@@ -1,0 +1,77 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.ignore-activities",
+  "name": "Ignore Activities",
+  "version": "1.0.0",
+  "description": "Keeps activities off your status. Ignore a whole kind (playing, streaming, listening, watching, competing) or single games and apps, from the list of what Yapfast has seen you run, with a filter list in Whitelist or Blacklist mode. Only what Yapfast publishes as your status is changed: a game still shows as detected. A port of Vencord's IgnoreActivities.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/ignore-activities",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {
+    "on": [
+      "startup"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "presence.write",
+      "storage"
+    ]
+  },
+  "settings": [
+    {
+      "key": "list_mode",
+      "type": "select",
+      "label": "Filter list mode",
+      "description": "Whitelist: the apps on the filter list are never ignored, whatever their kind or the list below. Blacklist: the apps on the filter list are ignored.",
+      "default": "whitelist",
+      "options": [
+        {
+          "value": "whitelist",
+          "label": "Whitelist"
+        },
+        {
+          "value": "blacklist",
+          "label": "Blacklist"
+        }
+      ]
+    },
+    {
+      "key": "ignore_playing",
+      "type": "bool",
+      "label": "Ignore all playing activities",
+      "description": "These are usually game and Rich Presence activities.",
+      "default": false
+    },
+    {
+      "key": "ignore_streaming",
+      "type": "bool",
+      "label": "Ignore all streaming activities",
+      "default": false
+    },
+    {
+      "key": "ignore_listening",
+      "type": "bool",
+      "label": "Ignore all listening activities",
+      "description": "These are usually Spotify activities.",
+      "default": false
+    },
+    {
+      "key": "ignore_watching",
+      "type": "bool",
+      "label": "Ignore all watching activities",
+      "default": false
+    },
+    {
+      "key": "ignore_competing",
+      "type": "bool",
+      "label": "Ignore all competing activities",
+      "description": "These are normally special game activities.",
+      "default": false
+    }
+  ]
+}

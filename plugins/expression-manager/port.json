@@ -1,0 +1,48 @@
+{
+  "original": [
+    {
+      "name": "ExpressionManager",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/expressionManager",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Ven",
+        "Nuckyz",
+        "scattagain",
+        "sadan"
+      ]
+    }
+  ],
+  "category": "Servers",
+  "tags": [
+    "emoji",
+    "stickers",
+    "servers"
+  ],
+  "icon": {
+    "symbol": "sticker",
+    "colour": "#7c5cd6"
+  },
+  "differs": [
+    "The menus are the right-click of a custom emoji in a message's text or on a reaction, a sticker's menu and a picture's menu in a message; Yapfast has no plugin rows in the expression picker's, a status emoji's or a forum tag's menu, so an emoji there can't be cloned. A message's emoji needs the Yapfast build that adds the plugin rows to the message menu for an emoji in its text; an older build shows them on reactions only.",
+    "Not here: Edit and Delete of a server's own emoji and stickers, and Remove from Recents. A plugin can add expressions (`discord.add_emoji`, `discord.add_sticker`) but has no call to edit or delete one, nor to read or change the frequently used list.",
+    "The dialog lists the servers you may add expressions to (Create or Manage Expressions, or Administrator, as Yapfast reads your roles; a channel's own rules aren't in it), each as a round 64 px icon from Discord's CDN with its name under it, or its initials in a button, where the original draws the icons alone; a server with no free slot is refused when you pick it, and Yapfast says so.",
+    "An emoji is cloned as Discord keeps it (PNG or GIF); there is no crop or resize step like Discord's Emoji Studio, so a picture over Discord's cap (256 KB for an emoji, 512 KB for a sticker) is refused with its size; a sticker over its cap is asked again at Discord's smaller size first. Lottie stickers can't be cloned, as in the original.",
+    "Copy and open links are rows of the sticker's and emoji's menus, and buttons in the dialog that a setting hides; the original's setting hides its menu rows, which a plugin's fixed rows can't do.",
+    "Added: save the emoji, sticker or picture to a file, upload a picture as a sticker as well as an emoji, the server you cloned to last listed first, and the related emoji a cloned sticker gets when its own isn't known."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Vencord": {
+        "editAndDelete": {
+          "note": "impossible: Yapfast's picker takes no plugin edit/delete rows. needs-host-API: expression edit and delete calls"
+        },
+        "stickerCopyAndOpen": "links",
+        "recents": {
+          "note": "impossible: the picker's recents are Yapfast's. needs-host-API: picker recents"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+# Streaming Channels: the channel's menu marks it ("Streaming Channel"); while the trigger holds (always, here) its
+# messages fold away; settings re-draw; the mark can be taken back; disable leaves nothing behind.
+room: general
+steps:
+  - menu: {target: channel, row: "Streaming channel"}
+  - wait: 600
+  - assert: {no_fault: true, ui_contains: "Marked channel"}
+  - setting: {key: trigger, value: always}
+  - wait: 1200
+  - shot: hidden
+  - assert: {no_fault: true, ui_contains: "Show Message"}
+  - setting: {key: placeholder, value: false}
+  - wait: 800
+  - assert: {no_fault: true, ui_not_contains: "Show Message"}
+  - setting: {key: hide_rows, value: false}
+  - setting: {key: hide_messages, value: false}
+  - wait: 600
+  - menu: {target: channel, row: "Streaming channel"}
+  - wait: 600
+  - assert: {no_fault: true, ui_contains: "Unmarked channel"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

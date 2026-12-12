@@ -1,0 +1,28 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.better-blocked-users",
+  "name": "Better Blocked Users",
+  "version": "1.1.0",
+  "description": "Search the people you blocked, open their profile without a prompt, copy their names and unblock them, from the plugin's page; a run of blocked messages folds into one line. A port of Equicord's BetterBlockedUsers.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/better-blocked-users",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {"on": ["startup", "decorate"]},
+  "permissions": {"capabilities": ["people.read", "relationships.write", "clipboard.write", "storage", "messages.filter", "messages.read"]},
+  "settings": [
+    {"key": "group_messages", "type": "bool", "label": "Group blocked messages", "description": "A run of blocked people's messages shows as one blocked message line, with how many more hide said under it, as the original groups them. Off, Yapfast shows each on its own line.", "default": true},
+    {"key": "search_names", "type": "bool", "label": "Search display names", "description": "A search matches the name the person shows, anywhere in it.", "default": true},
+    {"key": "search_usernames", "type": "bool", "label": "Search usernames", "description": "A search matches the @username, anywhere in it.", "default": true},
+    {"key": "search_ids", "type": "bool", "label": "Search user IDs", "description": "A search that is a whole user ID finds that person, as the original does.", "default": true},
+    {"key": "remember_search", "type": "bool", "label": "Remember the last search", "description": "The page opens with the words you last searched for, as the original does until it is reloaded.", "default": true},
+    {"key": "sort", "type": "select", "label": "Order", "default": "discord", "options": [{"value": "discord", "label": "As Discord lists them"}, {"value": "name", "label": "Name, A to Z"}, {"value": "username", "label": "Username, A to Z"}]},
+    {"key": "page_size", "type": "slider", "label": "People shown at once", "description": "More are shown with See more at the end of the list.", "default": 25, "min": 5, "max": 200, "step": 5},
+    {"key": "show_profile_button", "type": "bool", "label": "Show profile button", "description": "Opens the person's full profile at once, with no question about it being a blocked account.", "default": true},
+    {"key": "show_copy_button", "type": "bool", "label": "Show copy button", "description": "Copies a name or ID, which a row's words can't be selected for.", "default": true},
+    {"key": "copy_what", "type": "select", "label": "Copy button copies", "default": "username", "options": [{"value": "username", "label": "Username"}, {"value": "name", "label": "Display name"}, {"value": "id", "label": "User ID"}], "when": {"show": {"setting": "show_copy_button", "is": true}}},
+    {"key": "show_unblock_button", "type": "bool", "label": "Show unblock button", "description": "Unblocking takes a person off Discord's blocked list at once.", "default": true},
+    {"key": "show_ids", "type": "bool", "label": "Show user IDs", "description": "The ID goes under each name.", "default": false}
+  ]
+}

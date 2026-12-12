@@ -1,0 +1,13 @@
+# Picker: Emoji: two switches and a select that become the picker's options; no surface of its own.
+room: general
+steps:
+  - assert: {no_fault: true, wire_not_contains: "ui.picker_options"}
+  - setting: {key: hide_unavailable, value: false}
+  - assert: {no_fault: true}
+  - setting: {key: shown_emojis, value: all}
+  - setting: {key: shown_emojis, value: currentServer}
+  - assert: {no_fault: true, wire_count: 0}
+  - setting: {key: favourites_first, value: false}
+  - setting: {key: favourites_first, value: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

@@ -1,0 +1,50 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.in-role",
+  "name": "In Role",
+  "version": "1.0.0",
+  "description": "See who has a role: right-click a role on a profile, a server's icon or a message that mentions roles, or type /inrole. Pick any of the server's roles from a list, search the people, and copy their names, mentions or IDs or mention them in your message. It lists who the open member list holds, which in a large server is the part Discord has sent. A port of Equicord's InRole and ClickableRoles and BetterDiscord's RoleMembers.",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/in-role",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "40e4b5ad94a99647e93e84b23fd520e5dee06dd614596bc356f83cd666f06bf0",
+  "category": "Servers",
+  "tags": [
+    "roles",
+    "members",
+    "commands"
+  ],
+  "ported_from": [
+    {
+      "mod": "Equicord",
+      "name": "InRole",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/inRole"
+    },
+    {
+      "mod": "Equicord",
+      "name": "ClickableRoles",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/clickableRoles"
+    },
+    {
+      "mod": "BetterDiscord",
+      "name": "RoleMembers",
+      "url": "https://github.com/zerebos/BetterDiscordAddons/tree/master/Plugins/RoleMembers"
+    }
+  ],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.in-role.webp",
+  "permissions": {
+    "capabilities": [
+      "servers.read",
+      "people.read",
+      "messages.read",
+      "clipboard.write"
+    ],
+    "network": []
+  }
+}

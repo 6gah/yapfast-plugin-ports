@@ -1,0 +1,15 @@
+[package]
+name = "picker-gif-sticker"
+version = "1.0.0"
+description = "Makes picking a gif in the gif picker insert a link into the chatbox instead…"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true

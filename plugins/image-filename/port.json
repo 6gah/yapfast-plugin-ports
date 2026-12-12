@@ -1,0 +1,35 @@
+{
+  "original": [
+    {
+      "name": "ImageFilename",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/imageFilename",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Ven"
+      ]
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "media",
+    "messages"
+  ],
+  "icon": {
+    "symbol": "image",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "A plugin can't add a tooltip to a picture, so the names are a line under the message, always shown, instead of on hover.",
+    "It names files attached to messages. Pictures from links and embeds have no attachment name.",
+    "Added: name other files, show sizes, and a minimum count."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Vencord": {
+        "showFullUrl": "show_full_url"
+      }
+    }
+  }
+}

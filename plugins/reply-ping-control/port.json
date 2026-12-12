@@ -1,0 +1,89 @@
+{
+  "original": [
+    {
+      "name": "NoReplyMention",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/ff5810de5ac334c912321d7528d6d923d28c2db5/src/plugins/noReplyMention",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "DustyAngel47",
+        "rae",
+        "pylix",
+        "outfoxxed"
+      ],
+      "commit": "ff5810de5ac334c912321d7528d6d923d28c2db5"
+    },
+    {
+      "name": "ReplyPingControl",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c/src/equicordplugins/replyPingControl",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "ant0n",
+        "MrDiamond",
+        "keircn"
+      ],
+      "commit": "8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c"
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "notifications",
+    "replies",
+    "mentions"
+  ],
+  "icon": {
+    "symbol": "reply",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "Yapfast already has the global switch: Settings > Messages 'Mention people you reply to' (reply_ping, default on) and the reply bar's @ On/Off for one reply. So this port has no 'always ping' / 'never ping' master switch of its own except 'Replies to everyone not listed', which defaults to Keep (Yapfast's own switch decides). It adds only the lists: people, roles, bots, your own messages, and where it works.",
+    "Sets the reply bar's @ when a reply starts (reply_start, composer.reply_ping), as Vencord does, and again when you send: a listed person's rule wins over the reply bar's @ for that reply (Vencord only sets the starting state, which you can still flip).",
+    "Incoming replies: 'Don't notify me of their replies' (Equicord's replyPingBlacklist) keeps back the pop-up and sound of a reply to you from the people you pick, through notification_pre_show; the notification itself says who the reply answers, so it works in every conversation. The badge count stays Discord's. 'Always get pinged when someone replies to you' and the whitelist force a ping Discord never raised, and need a host that can raise one. needs-host-API: incoming reply mention rewrite (raise a notification Discord did not).",
+    "Vencord's 'Invert Discord's shift replying behaviour' is not ported: Yapfast has no shift-click Reply; the reply bar's @ switch is the way to flip one reply, and it is already the starting point the plugin reads.",
+    "Vencord's 'Do not ping / Only ping the listed' is two lists here: 'Never ping these people' and 'Always ping these people', plus 'Replies to everyone not listed' (Keep, Never ping, Always ping). Never ping beats Always ping; a person's own entry beats their roles.",
+    "People and roles are picked by name with their avatars and server icons from the friends list, the open conversation's members and the people seen while the plugin runs, not typed as ids. A person who is in none of those cannot be added by id.",
+    "The role lists need the replied-to person's roles in the server (people.member). When Yapfast cannot answer at once, the roles do not count for that reply.",
+    "At reply start and at send, the replied-to message is read from the timeline Yapfast holds (messages.get, answered at once for the open conversation), only to know whether it is a bot. If Yapfast would have to fetch it first, the reply is left as the reply bar has it, because a send hook has 25 ms.",
+    "Added: Replies to bots (Same as everyone else, Never, Always), leave replies to your own messages alone, a line saying when the ping was changed (on by default), the quiet-replies list, and a Where picker (everywhere except, or only in, the servers and channels you pick)."
+  ],
+  "notes": [],
+  "status": "ported",
+  "import": {
+    "names": {
+      "Vencord": [
+        "NoReplyMention"
+      ],
+      "Equicord": [
+        "ReplyPingControl"
+      ]
+    },
+    "settings": {
+      "Vencord": {
+        "userList": {
+          "note": "page: Never ping / Always ping these people, picked by name"
+        },
+        "roleList": {
+          "note": "page: the role lists, picked by name"
+        },
+        "shouldPingListed": {
+          "note": "mapped: two lists (never, always) plus others (replies to everyone not listed)"
+        },
+        "inverseShiftReply": {
+          "note": "built in: Yapfast has no shift-click Reply; the reply bar's @ switch flips one reply"
+        }
+      },
+      "Equicord": {
+        "alwaysPingOnReply": {
+          "note": "impossible: forcing a ping on an incoming reply needs a hook that can add mentions; notification_pre_show can only keep a notification back. needs-host-API: message_pre_show hook with mentions"
+        },
+        "replyPingWhitelist": {
+          "note": "impossible: see alwaysPingOnReply"
+        },
+        "replyPingBlacklist": {
+          "note": "page: Don't notify me of their replies (people picked by name)"
+        }
+      }
+    }
+  }
+}

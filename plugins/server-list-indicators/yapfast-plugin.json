@@ -1,0 +1,85 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.server-list-indicators",
+  "name": "Server List Indicators",
+  "version": "1.0.0",
+  "description": "Adds an online friend count and a server count to the server list: a button each at the rail's foot with the number in its pill and the words in its tooltip (\"12 online\", \"34 servers\"). Choose which show, which statuses count as online, and how often the count is read. A port of Vencord's ServerListIndicators.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/server-list-indicators",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {
+    "on": [
+      "startup",
+      "menu"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "people.read",
+      "servers.read",
+      "ui.modify"
+    ]
+  },
+  "settings": [
+    {
+      "key": "mode",
+      "type": "select",
+      "label": "Mode",
+      "description": "What the server list shows: only the online friend count, only the server count, or both.",
+      "default": "friend",
+      "options": [
+        {
+          "value": "friend",
+          "label": "Only online friend count"
+        },
+        {
+          "value": "server",
+          "label": "Only server count"
+        },
+        {
+          "value": "both",
+          "label": "Servers and friends"
+        }
+      ]
+    },
+    {
+      "key": "count_idle",
+      "type": "bool",
+      "label": "Count idle friends as online",
+      "description": "Discord's own count is everyone not offline.",
+      "default": true
+    },
+    {
+      "key": "count_dnd",
+      "type": "bool",
+      "label": "Count Do Not Disturb friends as online",
+      "default": true
+    },
+    {
+      "key": "refresh_seconds",
+      "type": "slider",
+      "label": "Read the count every (seconds)",
+      "description": "Discord says when a friend's status moves only for the open conversation's members, so the plugin reads who is online on a timer. Each read is one call per 200 friends.",
+      "default": 60,
+      "min": 15,
+      "max": 600,
+      "step": 15
+    }
+  ],
+  "rail_items": [
+    {
+      "label": "Friends online",
+      "action": "friends",
+      "icon": "users"
+    },
+    {
+      "label": "Servers",
+      "action": "servers",
+      "icon": "globe"
+    }
+  ]
+}

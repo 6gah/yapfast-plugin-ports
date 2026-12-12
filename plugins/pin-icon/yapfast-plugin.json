@@ -1,0 +1,27 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.pin-icon",
+  "name": "Pin Icon",
+  "version": "1.0.0",
+  "description": "Puts a pin on pinned messages, after the author's name or on a small card under the message: the pin, another icon or words of your own, in the tone and with the tooltip you choose. Everywhere except the servers and channels you pick, or only in those. It never reads what messages say. A port of Equicord's PinIcon.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/pin-icon",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 48 },
+  "activation": { "on": ["startup", "decorate"] },
+  "permissions": { "capabilities": ["storage", "servers.read"] },
+  "settings": [
+    { "key": "icon", "type": "select", "label": "The pin", "default": "pin",
+      "options": [{ "value": "pin", "label": "Pin icon" }, { "value": "📌", "label": "📌 Pushpin" }, { "value": "📍", "label": "📍 Round pin" }, { "value": "📎", "label": "📎 Paperclip" }, { "value": "⭐", "label": "⭐ Star" }, { "value": "PINNED", "label": "PINNED" }, { "value": "Pinned", "label": "Pinned" }, { "value": "custom", "label": "Words of your own" }] },
+    { "key": "custom_icon", "type": "string", "label": "Your own", "description": "Up to 24 characters, an emoji or a word.", "default": "", "max_length": 24,
+      "when": { "show": { "setting": "icon", "is": "custom" } } },
+    { "key": "place", "type": "select", "label": "Where it goes", "default": "author",
+      "options": [{ "value": "author", "label": "After the author's name" }, { "value": "card", "label": "A small card under the message" }] },
+    { "key": "tone", "type": "select", "label": "Its tone", "description": "Muted by default, as the original's small grey pin.", "default": "muted",
+      "options": [{ "value": "muted", "label": "Muted" }, { "value": "accent", "label": "Accent" }, { "value": "normal", "label": "Normal" }, { "value": "success", "label": "Green" }, { "value": "warning", "label": "Yellow" }] },
+    { "key": "tooltip", "type": "string", "label": "Its tooltip", "description": "Shown when the pointer rests on it; empty for none.", "default": "Pinned message", "max_length": 120 },
+    { "key": "own", "type": "bool", "label": "On your own messages too", "default": true }
+  ]
+}

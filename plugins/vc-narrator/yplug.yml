@@ -1,0 +1,21 @@
+# VC Narrator (thin: audio.speak is not recorded by yplug, so the voice events are only checked for no fault; the wording
+# is proved through the test line): voice_state events make it speak (audio.speak) a line per change: Bob joins, Marcus mutes, Marcus
+# leaves; settings change the wording; /narrator-test speaks the test line (last).
+room: general
+steps:
+  - wait: 300
+  - event: {kind: voice_state, payload: {room: "$room", server: "$server", watching: "$room", name: Lounge, people: [{id: "1400000000000000001", name: Me, own: true}, {id: "$person:Marcus", name: Marcus, own: false}]}}
+  - wait: 300
+  - event: {kind: voice_state, payload: {room: "$room", server: "$server", watching: "$room", name: Lounge, people: [{id: "1400000000000000001", name: Me, own: true}, {id: "$person:Marcus", name: Marcus, own: false}, {id: "$person:Bob", name: Bob, own: false}]}}
+  - wait: 300
+  - event: {kind: voice_state, payload: {room: "$room", server: "$server", watching: "$room", name: Lounge, people: [{id: "1400000000000000001", name: Me, own: true}, {id: "$person:Marcus", name: Marcus, own: false, muted: true}, {id: "$person:Bob", name: Bob, own: false}]}}
+  - wait: 300
+  - assert: {no_fault: true}
+  - setting: {key: join, value: "{user} hopped in"}
+  - setting: {key: self, value: true}
+  - setting: {key: most, value: 5}
+  - command: {name: narrator-test}
+  - wait: 300
+  - assert: {ui_contains: "Ada hopped in"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

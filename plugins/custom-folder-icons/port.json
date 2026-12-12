@@ -1,0 +1,52 @@
+{
+  "original": [
+    {
+      "name": "CustomFolderIcons",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c/src/equicordplugins/customFolderIcons",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "sadan"
+      ],
+      "commit": "8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c"
+    }
+  ],
+  "category": "Servers",
+  "tags": [
+    "servers",
+    "folders",
+    "local",
+    "menus"
+  ],
+  "icon": {
+    "symbol": "folder",
+    "colour": "#7c5cd6"
+  },
+  "differs": [
+    "Checked, not built in: Yapfast shows a folder's name and colour as Discord has them and can't change either (renaming and recolouring folders is listed as Later; the server-list-undo port adds a folder settings dialog), and a closed folder shows its servers' icons; there is no picture for a folder. This adds a local picture and a local colour that only this computer sees.",
+    "The picture must be on Discord's CDN (cdn.discordapp.com or media.discordapp.net), as the host's rail loads only those; a local file or any other address is not kept, and Save says so. The original takes any png address.",
+    "The picture shows on the closed folder in place of the 2x2 server icons. Yapfast's ui.mark_place draws it in its own tile, so the original's background tint behind the picture and its 'Use a solid background' switch are not ported: needs-host-API: ui.mark_place folder icon background / opacity.",
+    "The original's size slider (25 to 200 percent) is not ported: needs-host-API: ui.mark_place folder icon scale. The tile fits the picture as Yapfast draws it.",
+    "The open folder keeps Yapfast's own folder icon; a second tab, Colour, sets the folder's colour on this computer: its background while closed, its icon and strip while open (a user-chosen colour, so the one hard-coded colour). A different picture for the open state is not possible: needs-host-API: ui.mark_place folder icon for the open state.",
+    "Yapfast's folder menu has no submenus, so the original's one Change Icon row is two: Change Folder Icon (a window with Closed and Open tabs and Save/Unset) and Reset Folder Icon. The original needed a hover to refresh; the rail updates at once.",
+    "Added: a settings page listing Changed Folders (Edit, Remove), a picker of your folders by name (an unnamed folder is named by its servers, as Discord does), Reset all with a confirmation, and a Show custom folder icons switch. Only folders Discord gives an id can be changed."
+  ],
+  "notes": [
+    "A folder the account no longer has keeps its saved choice but nothing is drawn for it."
+  ],
+  "status": "ported",
+  "import": {
+    "names": {
+      "Equicord": [
+        "CustomFolderIcons"
+      ]
+    },
+    "settings": {
+      "Equicord": {
+        "solidIcon": {
+          "note": "dropped: the folder's colour is its background while closed (Yapfast's folder mark); a solid-ground switch is a leftover"
+        }
+      }
+    }
+  }
+}

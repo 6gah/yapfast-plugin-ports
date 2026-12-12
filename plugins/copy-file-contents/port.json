@@ -1,0 +1,32 @@
+{
+  "original": [
+    {
+      "name": "CopyFileContents",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/copyFileContents",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Obsidian",
+        "Nuckyz"
+      ]
+    }
+  ],
+  "category": "Utility",
+  "tags": [
+    "files",
+    "attachments",
+    "clipboard"
+  ],
+  "icon": {
+    "symbol": "clipboard-paste",
+    "colour": "#5b6b85"
+  },
+  "differs": [
+    "Vencord's button sits on a text file's preview; Yapfast gives plugins no button on a file card, so the row is on the message's menu (for a message with a file) and asks which file when there are several.",
+    "Vencord copies only what Discord's preview loaded and won't copy a cut-off file; this reads the whole file, up to what one answer to a plugin carries (about 765 KB), and says so for a bigger one. Text longer than one copy from a plugin carries (about 1 MB) offers its first part.",
+    "Added: show the file before copying, plain line endings, extra extensions, other files as text or base64, and a toast with the length copied.",
+    "With Show the file before copying on, the window copies Discord's preview: the contents, then the name and size with Vencord's copy icon at the end (its tooltip Copy File Contents); Vencord's checkmark for two seconds after a copy is the toast Copied to clipboard! here."
+  ],
+  "notes": [],
+  "status": "ported"
+}

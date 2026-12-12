@@ -1,0 +1,19 @@
+# Message Link Embeds: a card with the linked message under a https://discord.com/channels/... link.
+# NOTE: the rich fixture has no row that carries a Discord message link and yplug cannot add a row, so only what
+# the plugin reads (open room history, servers, blocked people), its settings and a clean disable are checked;
+# the card text (no raw <@id>, <:e:id>, <t:..> in it) is covered by the harness tests message_link_embeds_function.
+room: general
+steps:
+  - wait: 800
+  - assert: {ask_contains: "Messages", no_fault: true}
+  - setting: {key: author, value: false}
+  - setting: {key: jump, value: true}
+  - setting: {key: own, value: false}
+  - setting: {key: length, value: 60}
+  - setting: {key: automod_embeds, value: always}
+  - setting: {key: list_mode, value: whitelist}
+  - event: {kind: message_create, author: Marcus, body: "see https://discord.com/channels/1500000000000000100/3102/1575455077433344000 <@1400000000000000001> <:wave:1500000000000000777>"}
+  - wait: 500
+  - assert: {no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

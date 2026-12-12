@@ -1,0 +1,50 @@
+{
+  "original": [
+    {
+      "name": "InRole",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/inRole",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "nin0dev"
+      ]
+    },
+    {
+      "name": "ClickableRoles",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/clickableRoles",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "prism"
+      ]
+    },
+    {
+      "name": "RoleMembers",
+      "mod": "BetterDiscord",
+      "url": "https://github.com/zerebos/BetterDiscordAddons/tree/master/Plugins/RoleMembers",
+      "license": "see the original",
+      "authors": [
+        "Zerebos"
+      ]
+    }
+  ],
+  "category": "Servers",
+  "tags": [
+    "roles",
+    "members",
+    "commands"
+  ],
+  "icon": {
+    "symbol": "user-check",
+    "colour": "#7c5cd6"
+  },
+  "differs": [
+    "Who has a role comes from the open conversation's member list: Discord sends a large server's list a part at a time, so (as the originals warned) people it hasn't sent, often those offline, are missing. ClickableRoles' full count from Discord's role-members endpoint isn't possible: a plugin can't reach Discord's REST API.",
+    "/inrole takes the role's name, @mention or ID as text, or nothing to pick it from a list in the dialog: a Yapfast command option's choices are fixed in the manifest, so it can't list a server's roles itself.",
+    "Clicking a role pill or a role mention in a message doesn't open it (Yapfast has no click hook there); the role's right-click menu, the server's menu (RoleMembers' submenu), the message's menu (InRole's) and /inrole do.",
+    "The dialog follows InRole's modal (\"Members of role @Role (N)\", one member a line), but each member is a round-avatar row with their name, not a mention pill, and the role is its colour's words \"@Role\" with no pill behind them: a plugin's text can't draw Discord's mention pills.",
+    "A name in the dialog opens that person's profile.",
+    "Added: search the members, choose any role of the server from a list (with counts when Show Member Counts is on: RoleMembers puts them in the server's role menu, whose rows a plugin can't word as it goes, so here they are in the dialog's role list), leave out bots or offline people, sort by name, and copy their names, mentions or IDs or mention them all in your message."
+  ],
+  "status": "ported"
+}

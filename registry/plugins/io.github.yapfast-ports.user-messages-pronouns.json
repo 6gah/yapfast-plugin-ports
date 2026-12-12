@@ -1,0 +1,70 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.user-messages-pronouns",
+  "name": "User Messages Pronouns",
+  "version": "1.0.0",
+  "description": "Shows people's pronouns beside their names in chat, from their Discord profile (their server profile first) or from PronounDB, whichever you prefer, lowercase or capitalised. Yapfast already shows Discord's pronouns on profile cards, so the plugin adds PronounDB's there. A port of Vencord's UserMessagesPronouns and its earlier PronounDB.",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/user-messages-pronouns",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "9aafcf4386616d93c98249d3935724d97f42efcf18d31356b2953360d6c6626b",
+  "category": "Chat",
+  "tags": [
+    "pronouns",
+    "profiles"
+  ],
+  "ported_from": [
+    {
+      "mod": "Vencord",
+      "name": "UserMessagesPronouns",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/userMessagesPronouns"
+    },
+    {
+      "mod": "Vencord",
+      "name": "PronounDB",
+      "url": "https://github.com/Vendicated/Vencord/tree/409f47bf2441b24ceac8fc0f2388490e1b10d69d/src/plugins/pronoundb"
+    }
+  ],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.user-messages-pronouns.webp",
+  "permissions": {
+    "capabilities": [
+      "people.read",
+      "messages.read",
+      "network"
+    ],
+    "network": [
+      "pronoundb.org"
+    ]
+  },
+  "import": {
+    "names": {
+      "Vencord": [
+        "UserMessagesPronouns",
+        "PronounDB"
+      ],
+      "Equicord": [
+        "UserMessagesPronouns"
+      ]
+    },
+    "settings": {
+      "Vencord": {
+        "pronounsFormat": {
+          "to": "format",
+          "how": "map",
+          "map": {
+            "LOWERCASE": "lowercase",
+            "CAPITALIZED": "capitalized"
+          }
+        },
+        "showSelf": "self"
+      },
+      "Equicord": "Vencord"
+    }
+  }
+}

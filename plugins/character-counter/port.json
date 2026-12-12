@@ -1,0 +1,63 @@
+{
+  "original": [
+    {
+      "name": "CharacterCounter",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/characterCounter",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "thororen",
+        "creations"
+      ]
+    },
+    {
+      "name": "CharacterCounter",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/plugins/characterCounter",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "thororen",
+        "creations"
+      ]
+    },
+    {
+      "name": "CharCounter",
+      "mod": "BetterDiscord",
+      "url": "https://github.com/mwittrien/BetterDiscordAddons/tree/master/Plugins/CharCounter",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "DevilBro"
+      ]
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "composer",
+    "utility"
+  ],
+  "icon": {
+    "symbol": "text-case",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "The originals draw the counter inside the message box's bottom-right corner; this draws it beside the composer's buttons (or in a banner over the chat), as Yapfast's own controls there look, because a plugin can't draw inside the box.",
+    "Words beside the composer can't take a colour, so the yellow and red are carried by a small glyph in front of the count that shows from the warning level up (nothing but the count shows below it, as the original draws no icon); the originals colour the number itself. needs-host-API: tone on composer word buttons. Yapfast has one warning and one danger tone, so Vencord's separate yellow and orange steps are one yellow step here; where each starts is a setting.",
+    "Vencord reads the limit from the box and the account (2000, 4000 with Nitro); Yapfast can't tell the plan, so the limit is a setting (2000, 4000 or your own number).",
+    "Vencord counts the selected text live and hides the Nitro upsell; Yapfast learns the selection only when you type or click the counter, so counting the selection is a setting (off by default) and the upsell isn't touched.",
+    "BetterDiscord also adds counters to nickname, custom status, notes and thread titles; Yapfast draws one for the message box only.",
+    "Added: counting with or without spaces, four ways to say it (count/limit, characters left, count, percent), show only after a share of the limit (BetterDiscord's setting), show with an empty box, the colour levels, a page in sections, and a click on the counter that says what the count comes to.",
+    "needs-host-API: composer.overlay (draw in the box's corner, coloured words) and a selection event (a live selection count)."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Vencord": {
+        "colorEffects": "colour_effects"
+      },
+      "Equicord": "Vencord",
+      "BetterDiscord": {
+        "sliders.showPercentage": "show_after"
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+# Relationship Notifier: friend removed / request gone / removed from a server or group chat -> a toast with
+# the person's or server's name (no ids), kept in /relationships, each kind off by its own setting; the
+# port's own "is your friend now" / incoming request toasts are off by default and come on with their switch.
+room: general
+steps:
+  - wait: 300
+  - event: {kind: relationship_remove, payload: {person: "1400000000000000011", name: "Marcus", was: friend}}
+  - assert: {ui_added_contains: "Marcus removed you as a friend."}
+  - event: {kind: relationship_remove, payload: {person: "1400000000000000002", name: "Bob", was: incoming}}
+  - assert: {ui_added_contains: "A friend request from Bob has been removed."}
+  - event: {kind: server_remove, payload: {server: "1500000000000000100", name: "the hangout"}}
+  - assert: {ui_added_contains: "You were removed from the server the hangout."}
+  - event: {kind: group_dm_remove, payload: {room: "discord:@me:1600000000000000122", name: "Weekend plans"}}
+  - assert: {ui_added_contains: "You were removed from the group Weekend plans."}
+  - event: {kind: relationship_add, payload: {person: "1400000000000000015", name: "kai"}}
+  - assert: {ui_not_contains: "kai is your friend now."}
+  - setting: {key: friend_added, value: true}
+  - wait: 300
+  - event: {kind: relationship_add, payload: {person: "1400000000000000014", name: "sofia"}}
+  - assert: {ui_added_contains: "sofia is your friend now."}
+  - setting: {key: request_in, value: true}
+  - wait: 300
+  - event: {kind: relationship_request, payload: {person: "1400000000000000012", name: "Priya", incoming: true}}
+  - assert: {ui_added_contains: "Priya sent you a friend request."}
+  - setting: {key: friend_removed, value: false}
+  - wait: 300
+  - event: {kind: relationship_remove, payload: {person: "1400000000000000012", name: "Priya", was: friend}}
+  - assert: {ui_not_contains: "Priya removed you"}
+  - setting: {key: server_gone, value: false}
+  - wait: 300
+  - event: {kind: server_remove, payload: {server: "1500000000000000300", name: "Raiders"}}
+  - assert: {ui_not_contains: "server Raiders"}
+  - command: {name: relationships}
+  - assert: {slot_contains: {dialog: "Marcus removed you as a friend."}, ui_not_contains: "discord:", no_fault: true}
+  - key: escape
+  - command: {name: relationships-clear}
+  - assert: {ui_added_contains: "Cleared the log"}
+  - command: {name: relationships}
+  - assert: {slot_contains: {dialog: "Nothing has happened yet"}}
+  - key: escape
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

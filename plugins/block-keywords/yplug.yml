@@ -1,0 +1,13 @@
+# Block Keywords: a message on screen holding a blocked word is hidden (its decorate answer says "hide").
+# Exact is on by default (whole words only, so "cli" does not hide kai's "check out this clip"); with Exact off a
+# part of a word hides it.
+room: general
+steps:
+  - setting: {key: words, value: "cli"}
+  - wait: 400
+  - assert: {ui_contains: "check out this clip from last night lol", no_fault: true}
+  - setting: {key: exact, value: false}
+  - wait: 400
+  - assert: {decoration_contains: "hide", no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

@@ -1,0 +1,39 @@
+{
+  "original": [
+    {
+      "name": "DisableCameras",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c/src/equicordplugins/disableCameras",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Joona"
+      ],
+      "commit": "8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c"
+    }
+  ],
+  "category": "Voice",
+  "tags": [
+    "voice",
+    "camera",
+    "privacy"
+  ],
+  "icon": {
+    "symbol": "video-off",
+    "colour": "#2fa66a"
+  },
+  "differs": [
+    "The original patches the raw voice-state records Discord sends (`/\\i\\.self_video\\|\\|!1/g` becomes `false`, in the module that holds `.identifyStartTime))`), so every person's camera counts as off on your screen. Yapfast has no voice-state record to patch; 'Hide other people's cameras' does the same with voice.hide_video and is on to start with. The original does not touch your own camera.",
+    "Added, off to start with: 'Keep my own camera off' turns your own camera off whenever it comes on, or only within a number of seconds after you join (voice.set_camera). It watches the call (voice_state), so the camera can flicker on for a moment before the host turns it off.",
+    "Checked against Yapfast's own features (Settings > Voice & Video, docs/voice.md, the call dock): nothing hides other people's cameras, so the whole plugin is ported."
+  ],
+  "notes": [],
+  "status": "ported",
+  "import": {
+    "names": {
+      "Equicord": [
+        "DisableCameras"
+      ]
+    },
+    "settings": {}
+  }
+}

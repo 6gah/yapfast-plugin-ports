@@ -1,0 +1,33 @@
+{
+  "original": [
+    {
+      "name": "QuickMention",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/quickMention",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "kemo"
+      ]
+    },
+    {
+      "name": "QuickMention",
+      "mod": "BetterDiscord",
+      "url": "https://betterdiscord.app/plugin/QuickMention",
+      "license": "see the original"
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "hover bar",
+    "composer"
+  ],
+  "icon": {
+    "symbol": "at-sign",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "Added: insert the plain name instead of a ping, a mention with a quote of the message, start a reply too, and a message-menu row.",
+    "The quote format starts on its own line: when your draft already has text, a line break goes before the quote."
+  ],
+  "status": "ported"
+}

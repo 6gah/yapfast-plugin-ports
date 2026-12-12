@@ -1,0 +1,58 @@
+{
+  "original": [
+    {
+      "name": "CustomSounds",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/customSounds",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "ScattrdBlade",
+        "TheKodeToad"
+      ]
+    },
+    {
+      "name": "NotificationSounds",
+      "mod": "BetterDiscord",
+      "url": "https://betterdiscord.app/plugin/NotificationSounds",
+      "license": "see the original",
+      "authors": [
+        "DevilBro"
+      ]
+    }
+  ],
+  "category": "Sounds",
+  "tags": [
+    "sounds"
+  ],
+  "icon": {
+    "symbol": "soundboard",
+    "colour": "#2a9da8"
+  },
+  "differs": [
+    "Yapfast plays twelve sounds of its own, not Discord's recordings, so the list is those twelve under Discord's names (Message stands for Message 1, 2 and 3, Mention for Mention 1, 2 and 3); the original's other sounds (activities, calls ringing, clips, DDR, Poggermode and the rest) have no Yapfast sound to replace.",
+    "Sound source offers Default and Custom: the original's other choices are a sound's Halloween and winter recordings, which Yapfast doesn't have. Its Soundpack choice isn't here either: Yapfast's Settings > Sounds picks its own sound set.",
+    "A custom file is a WAV, Ogg or MP3 up to 744 KB (what Yapfast takes inside one call, since the plugin hands its files over again each time it starts); Yapfast plays its first 10 seconds. The original also takes M4A, FLAC, AAC, WebM and WMA.",
+    "There is no Stop button: Yapfast has no call to stop a plugin's sound early.",
+    "Debug writes to the plugin's log instead of the browser console.",
+    "NotificationSounds' own volume per sound and its muting while Do Not Disturb, streaming or invisible aren't here; the volume of each sound is CustomSounds' own."
+  ],
+  "notes": [],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Equicord": {
+        "soundpack": {
+          "note": "impossible: Discord's soundpacks aren't reachable; Yapfast's Settings > Sounds picks its own sound set"
+        }
+      },
+      "BetterDiscord": {
+        "volumes.globalVolume": {
+          "note": "impossible: NotificationSounds' global volume has no counterpart; each sound has its own volume here, as in CustomSounds"
+        },
+        "toggles.playIfMuted": {
+          "note": "impossible: a muted channel's notification never reaches the plugin. needs-host-API: notification_pre_show for muted rooms"
+        }
+      }
+    }
+  }
+}

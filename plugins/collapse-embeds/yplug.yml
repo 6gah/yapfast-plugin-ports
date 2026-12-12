@@ -1,0 +1,24 @@
+# Collapse Embeds: a message with files gets a fold button (the fixture's #memes holds repro.zip + notes.txt and
+# server.log + config.json; yplug's rows carry no link previews, those are covered by harness/tests/collapse_embeds.rs).
+# Folding hides the files for this person and leaves a muted line naming them, or counting them.
+room: memes
+steps:
+  - wait: 2500
+  - assert: {no_fault: true, slot_contains: {settings.page: "Remembering"}}
+  - setting: {key: collapse_by_default, value: true}
+  - wait: 400
+  - assert: {decoration_contains: "Show attachments", ui_contains: "repro.zip"}
+  - setting: {key: collapse_by_default, value: false}
+  - wait: 400
+  - assert: {decoration_contains: "Collapse attachments", ui_not_contains: "repro.zip, "}
+  - setting: {key: collapse_by_default, value: true}
+  - wait: 400
+  - setting: {key: names, value: false}
+  - wait: 400
+  - assert: {decoration_contains: "2 attachments", ui_contains: "2 attachments", ui_not_contains: "notes.txt, "}
+  - setting: {key: attachments, value: false}
+  - wait: 400
+  - assert: {ui_not_contains: "2 attachments", no_fault: true}
+  - setting: {key: save_states, value: false}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

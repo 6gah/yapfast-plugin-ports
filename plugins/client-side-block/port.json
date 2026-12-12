@@ -1,0 +1,52 @@
+{
+  "original": [
+    {
+      "name": "ClientSideBlock",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/clientSideBlock",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Samwich",
+        "KamiRu"
+      ]
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "blocking",
+    "messages"
+  ],
+  "icon": {
+    "symbol": "user-x",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "Hides the messages of the people you list. The member list, voice channels, role headers and replies to hidden people are drawn by Yapfast and a plugin can’t hide them, so those stay.",
+    "Yapfast already hides messages from people you blocked on Discord (Settings > Discord), so the original’s switch for Discord’s own blocks is left out.",
+    "Added: a Hide or show this person row on a person’s menu (one row that flips them, with a toast saying which way, as Yapfast can’t show a row only for hidden people), a /hidden-people list of the hidden people, and a list of servers to hide in or leave alone.",
+    "Guild Black List and Guild White List are lists of your servers picked by name, with their icons, not typed ids; ids typed into them before still count. Users To Block is a list of people picked by name with their avatars (or from a person's menu); typed ids and menu picks of older versions are moved into it once. Not here: Hide Vc, Hide Blocked Users (everywhere), Hide Empty Roles, Blocked Reply Display and showing a collapsed row instead of hiding fully (Hide Blocked Messages off): Yapfast draws those parts itself."
+  ],
+  "notes": [
+    "Hiding is on your screen only, and the other person can still see your messages."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Equicord": {
+        "usersToBlock": "users",
+        "hideVc": {
+          "note": "impossible: the sidebar's voice lists are Yapfast's. needs-host-API: hide voice channel row"
+        },
+        "hideBlockedMessages": {
+          "note": "built in: Yapfast hides messages from people you blocked on Discord (Settings > Discord)"
+        },
+        "hideEmptyRoles": {
+          "note": "impossible: the member list's role headers are Yapfast's. needs-host-API: hide member list header"
+        },
+        "blockedReplyDisplay": {
+          "note": "impossible: the reply preview is Yapfast's. needs-host-API: reply preview decoration"
+        }
+      }
+    }
+  }
+}

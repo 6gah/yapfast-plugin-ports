@@ -1,0 +1,34 @@
+# Copier: the Copy... dialog on a message, person, channel, role, server. The author id and mention a
+# message copies must be Discord's bare snowflake / <@id>, the channel <#id>, the role <@&id>.
+room: general
+steps:
+  - wait: 800
+  - menu: {target: message, of: last-other, row: "Copy…"}
+  - press: {slot: dialog, button: c1}
+  - assert: {clipboard_contains: "1400000000000000002"}
+  - key: escape
+  - wait: 500
+  - menu: {target: message, of: last-other, row: "Copy…"}
+  - press: {slot: dialog, button: c2}
+  - assert: {clipboard_contains: "<@1400000000000000002>"}
+  - key: escape
+  - wait: 500
+  - menu: {target: channel, row: "Copy…"}
+  - press: {slot: dialog, button: c0}
+  - assert: {clipboard_contains: "<#3102>"}
+  - key: escape
+  - wait: 500
+  - menu: {target: role, of: "1500000000000000100:1500000000000000201", row: "Copy…"}
+  - press: {slot: dialog, button: c1}
+  - assert: {clipboard_contains: "<@&1500000000000000201>"}
+  - key: escape
+  - wait: 500
+  - menu: {target: server, row: "Copy…"}
+  - assert: {slot_contains: {dialog: "Copy from this server"}}
+  - key: escape
+  - wait: 500
+  - hover: {of: last-other, button: raw}
+  - assert: {clipboard_contains: "Great"}
+  - setting: {key: show_button, value: false}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

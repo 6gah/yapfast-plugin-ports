@@ -1,0 +1,36 @@
+# UserPFP: the shared database (stubbed, in its real format {"avatars": {id: url}}) is fetched once identities are asked
+# for, and a person in it gets its picture as their avatar. The sandbox cannot load that picture, so the window draws the
+# person's initial instead (a text line on screen: "  M" for Marcus, "  W" for the own account Wren); a person NOT in the
+# database keeps their fixture picture and has no such line. The "own" setting takes the own account out of it again.
+# (yplug has no IDENTITY line in its report, so the initials are the visible proof that the override reached the drawing.)
+room: general
+net:
+  "https://userpfp.github.io/UserPFP/source/data.json": {status: 200, body: '{"avatars":{"1400000000000000011":"https://raw.githubusercontent.com/UserPFP/img/main/Avatars/1/1400000000000000011.png","1400000000000000001":"https://example.org/me.gif"}}'}
+steps:
+  - wait: 1200
+  - assert: {net_contains: "https://userpfp.github.io/UserPFP/source/data.json", no_fault: true}
+  - assert: {ui_contains: "  M\n"}
+  - assert: {ui_contains: "  W\n", ui_not_contains: "  K\n"}
+  # the own switch: the own account goes back to its own picture
+  - setting: {key: own, value: false}
+  - wait: 800
+  - assert: {ui_not_contains: "  W\n"}
+  # (a setting change forgets every identity and the window does not ask again for the ones on screen until the room is
+  # opened again: HOST-BUGS "identity refresh". Open another room and back to see the new answers.)
+  - open: memes
+  - open: general
+  - wait: 800
+  - assert: {ui_contains: "  M\n", ui_not_contains: "  W\n"}
+  # the Set avatar row opens the Custom Avatar window
+  - menu: {target: user, of: Marcus, row: "Set avatar"}
+  - wait: 500
+  - assert: {ui_contains: "ENTER PNG/GIF URL"}
+  - key: escape
+  # database off: nobody is looked up in it (the plugin keeps running); on again
+  - setting: {key: database, value: false}
+  - wait: 600
+  - setting: {key: database, value: true}
+  - setting: {key: hours, value: 1}
+  - wait: 400
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

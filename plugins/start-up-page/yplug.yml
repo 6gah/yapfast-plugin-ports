@@ -1,0 +1,32 @@
+# Start Up Page: a page with nothing picked says what to pick and opens nothing; Where Yapfast starts opens nothing; with
+# Settings > Appearance chosen, starting the plugin again (Yapfast restarted) opens that page once with no click and says so
+# (ui.open_page, host-r20). A plugin may open only one page or room without a click per start, so the one real opening is
+# the last; the channel path (discord.open_room) is the same gate and was checked the same way on host-r19.
+room: general
+steps:
+  - setting: {key: startup_page, value: server}
+  - disable
+  - enable
+  - wait: 500
+  - assert: {ui_contains: "Pick a server", no_fault: true}
+  - setting: {key: startup_page, value: own}
+  - open: food-pics
+  - disable
+  - enable
+  - wait: 500
+  - assert: {ui_contains: "i see it", no_fault: true}
+  - setting: {key: startup_page, value: channel}
+  - setting: {key: channel, value: "discord:1500000000000000100:3103"}
+  - wait: 200
+  - setting: {key: startup_page, value: settings}
+  - setting: {key: settings_page, value: appearance}
+  - open: food-pics
+  - wait: 200
+  - assert: {ui_contains: "i see it"}
+  - disable
+  - enable
+  - wait: 1500
+  - assert: {ui_contains: "Opened Settings", ui_contains: "Appearance", no_fault: true}
+  - shot: settings
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

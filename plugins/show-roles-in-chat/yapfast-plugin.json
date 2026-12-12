@@ -1,0 +1,48 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.show-roles-in-chat",
+  "name": "Show Roles In Chat",
+  "version": "1.0.0",
+  "description": "Shows a person's highest role beside their name in chat and in the member list, with the role's colour. Choose the highest role, the highest with a colour or their top three, hide roles (or show only some) per server from a list of the server's roles or the role's own menu, and add the server owner and user IDs. A port of Equicord's ShowRolesInChat and BetterDiscord's TopRoleEverywhere.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/show-roles-in-chat",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 96, "storage_bytes": 262144 },
+  "activation": { "on": ["startup", "decorate", "member.decorate", "menu", "event:room_selected", "event:member_join", "event:member_leave"] },
+  "permissions": { "capabilities": ["people.read", "servers.read", "storage"] },
+  "menus": [
+    { "target": "role", "icon": "eye-off", "label": "Hide or show role in chat", "action": "toggle-role" }
+  ],
+  "settings": [
+    { "key": "bots", "type": "bool", "label": "Show Bots", "description": "Whether to show the highest role on bots.", "default": false },
+    { "key": "dot", "type": "bool", "label": "Use Role Color", "description": "Use the role's color for the icon.", "default": true },
+    { "key": "chat", "type": "bool", "label": "Beside names in chat", "default": true },
+    { "key": "member_list", "type": "bool", "label": "In the member list", "default": true },
+    { "key": "which", "type": "select", "label": "Which roles", "default": "top",
+      "options": [
+        { "value": "top", "label": "Their highest role" },
+        { "value": "top_coloured", "label": "Top role with a colour" },
+        { "value": "all", "label": "Their three highest roles" }
+      ] },
+    { "key": "name", "type": "bool", "label": "The role's name", "default": true },
+    { "key": "tone", "type": "select", "label": "Badge style", "default": "muted",
+      "options": [
+        { "value": "muted", "label": "Quiet" },
+        { "value": "normal", "label": "Plain" },
+        { "value": "accent", "label": "Accent" }
+      ] },
+    { "key": "owner", "type": "bool", "label": "Show the server's owner as Owner", "description": "Known once the member list has shown them.", "default": false },
+    { "key": "everyone", "type": "bool", "label": "Show @everyone for people with no role", "default": false },
+    { "key": "user_id", "type": "select", "label": "Their user ID as a badge", "default": "off",
+      "options": [
+        { "value": "off", "label": "No" },
+        { "value": "after", "label": "After the roles" },
+        { "value": "before", "label": "Before the roles" }
+      ] },
+    { "key": "lookup", "type": "bool", "label": "Look up people the member list hasn't sent", "description": "Reads their server profile from Discord, as opening their card does, a few at a time. Off, only people the member list holds get a role.", "default": true },
+    { "key": "mode", "type": "select", "label": "The roles listed on this page are", "default": "hide",
+      "options": [{ "value": "hide", "label": "Hidden" }, { "value": "only", "label": "The only ones shown" }] }
+  ]
+}

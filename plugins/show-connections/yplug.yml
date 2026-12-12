@@ -1,0 +1,17 @@
+# Show Connections: a profile that opens makes the plugin ask Discord for the person's linked accounts and
+# draw them as service logos. THIN: discord_answers never reach the plugin, so no connections arrive and
+# nothing is drawn; the profile ask (and its person/server) is asserted, with the settings flipped.
+# yplug needs: answers reaching plugins (PersonProfile with connections).
+room: general
+net: {"https://api.github.com/": {status: 200, body: '[{"login":"lantern-org"}]'}}
+discord_answers: {"PersonProfile": {"connections": [{"type": "github", "name": "mvrcus", "verified": true}]}}
+steps:
+  - wait: 300
+  - event: {kind: profile_open, payload: {person: "1400000000000000011", server: "1500000000000000100", large: false, beside_dm: false}}
+  - assert: {ask_contains: "PersonProfile", no_fault: true}
+  - setting: {key: show_popout, value: false}
+  - setting: {key: show_sidebar, value: false}
+  - event: {kind: profile_open, payload: {person: "1400000000000000012", large: true, beside_dm: false}}
+  - assert: {no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

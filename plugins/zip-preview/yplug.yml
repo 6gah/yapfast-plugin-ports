@@ -1,0 +1,33 @@
+# Zip Preview: "Look inside the ZIP" is on a message with a file; it picks the message's ZIP-like files and reads the one
+# with media.get (the central directory is then listed, 40 entries a page). In #memes: repro.zip + notes.txt (the ZIP is
+# read straight away), server.log + config.json (no ZIP: said in words), the sticker message (no ZIP either).
+# The sandbox answers media.get from discord_answers with a small ZIP (readme.txt, src/main.rs), so the listing opens; the folders,
+# file view and Copy are covered by the unit tests in src/lib.rs and the harness; the ASK must name repro.zip's address and nothing else.
+room: memes
+discord_answers:
+  "repro.zip": {bytes: 330, bytes_base64: "UEsDBBQAAAAAALy6fV2GphA2BQAAAAUAAAAKAAAAcmVhZG1lLnR4dGhlbGxvUEsDBBQAAAAAALy6fV3G/ZNiDAAAAAwAAAALAAAAc3JjL21haW4ucnNmbiBtYWluKCl7fQpQSwECFAMUAAAAAAC8un1dhqYQNgUAAAAFAAAACgAAAAAAAAAAAAAAgAEAAAAAcmVhZG1lLnR4dFBLAQIUAxQAAAAAALy6fV3G/ZNiDAAAAAwAAAALAAAAAAAAAAAAAACAAS0AAABzcmMvbWFpbi5yc1BLBQYAAAAAAgACAHEAAABiAAAAAAA="}
+steps:
+  - wait: 300
+  - menu: {target: message, of: "text:repro and my notes", row: "Look inside the ZIP"}
+  - wait: 500
+  - assert: {ask_contains: "attachments/3103/1700000000000000001/repro.zip", ui_contains: "readme.txt"}
+  - key: escape
+  # not the text file of the same message, nor anything of the other messages
+  # each "No ZIP" case is checked on a screen that did not show the toast just before (ui_added_contains is cumulative
+  # and the same toast text would repeat): a disable/enable takes the first toast away
+  - assert: {ui_not_contains: "No ZIP in that message"}
+  - menu: {target: message, of: "text:two logs", row: "Look inside the ZIP"}
+  - wait: 400
+  - assert: {ui_contains: "No ZIP in that message"}
+  - disable
+  - enable
+  - wait: 600
+  - assert: {ui_not_contains: "No ZIP in that message"}
+  - menu: {target: message, of: picture, row: "Look inside the ZIP"}
+  - wait: 400
+  - assert: {ui_contains: "No ZIP in that message"}
+  - setting: {key: rows, value: 10}
+  - menu: {target: message, of: "text:repro and my notes", row: "Look inside the ZIP"}
+  - wait: 400
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

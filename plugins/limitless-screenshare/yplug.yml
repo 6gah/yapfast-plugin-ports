@@ -1,0 +1,20 @@
+# Limitless Screenshare: the voice panel's button opens the quality dialog; a preset sets the frame rate;
+# Go live starts the share at it; the settings change the presets, the button's place and the resolutions offered.
+room: general
+steps:
+  - wait: 400
+  - press: {slot: voice.panel, button: open}
+  - wait: 400
+  - assert: {slot_contains: {dialog: "Stream quality"}, no_fault: true}
+  - assert: {slot_contains: {dialog: "60 fps"}}
+  - click: "30 fps"
+  - wait: 300
+  - press: {slot: dialog, button: golive}
+  - wait: 400
+  - assert: {no_fault: true}
+  - setting: {key: fps_presets, value: "24, 144"}
+  - setting: {key: button, value: call}
+  - wait: 400
+  - assert: {slot_contains: {call.actions: "Stream quality"}}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

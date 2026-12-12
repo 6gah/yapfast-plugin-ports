@@ -1,0 +1,22 @@
+# Who Reacted: a message with reactions gets avatars on each reaction chip (emoji, count, avatars, +N), or a card under
+# it. The sandbox's Discord answers the two lookups through discord_answers; a reaction event makes the plugin look again;
+# settings re-draw; disable leaves nothing.
+room: general
+discord_answers:
+  "ReactionUsers": [{id: "1400000000000000011", name: Marcus, username: marcus, avatar: "https://cdn.discordapp.com/embed/avatars/1.png"}, {id: "1400000000000000012", name: Juno, username: juno, avatar: "https://cdn.discordapp.com/embed/avatars/2.png"}]
+steps:
+  - size: {w: 1240, h: 1100}
+  - setting: {key: most_reactions, value: 25}
+  - wait: 12000
+  - shot: chips
+  - assert: {no_fault: true, decoration_contains: "reactions"}
+  - setting: {key: place, value: card}
+  - wait: 800
+  - shot: card
+  - assert: {no_fault: true}
+  - setting: {key: avatars, value: 1}
+  - setting: {key: show_count, value: false}
+  - wait: 800
+  - assert: {no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

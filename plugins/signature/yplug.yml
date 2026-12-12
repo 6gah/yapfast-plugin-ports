@@ -1,0 +1,25 @@
+# Signature: pre_send appends the signature line ("> name" by default, the header before the name) to what you send;
+# messages of one word can be skipped; the composer menu row (and its button's tooltip) switches it off. Each case has
+# its own words, and each assert names the exact text Discord gets.
+room: general
+steps:
+  - wait: 300
+  - send: "hello there friend"
+  - assert: {wire_contains: "hello there friend\n> a chronic discord user", wire_not_contains: "discord:", no_fault: true}
+  - setting: {key: skip_short, value: true}
+  - wait: 300
+  - send: "hi"
+  - assert: {wire_count: 2, wire_not_contains: "hi\n>"}
+  - setting: {key: name, value: "sent from yapfast"}
+  - wait: 300
+  - setting: {key: header, value: "~"}
+  - wait: 300
+  - send: "second message here"
+  - assert: {wire_contains: "second message here\n~ sent from yapfast"}
+  - menu: {target: composer, row: "Enable Signature"}
+  - wait: 300
+  - assert: {slot_contains: {composer: "Enable Signature"}}
+  - send: "third message without it"
+  - assert: {wire_count: 4, wire_not_contains: "third message without it\n~"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

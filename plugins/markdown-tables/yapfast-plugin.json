@@ -1,0 +1,116 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.markdown-tables",
+  "name": "Markdown Tables",
+  "version": "1.1.0",
+  "description": "Renders GitHub-style markdown tables found in messages: as a real table under the message (the pipes text taken away), or as aligned columns in place. A port of Equicord's MarkdownTables.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/markdown-tables",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 64
+  },
+  "activation": {
+    "on": [
+      "decorate"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "messages.read",
+      "messages.filter"
+    ]
+  },
+  "settings": [
+    {
+      "key": "style",
+      "type": "select",
+      "label": "Draw tables as",
+      "description": "A table under the message, or aligned columns where the table was.",
+      "default": "table",
+      "options": [
+        {
+          "value": "table",
+          "label": "A table under the message"
+        },
+        {
+          "value": "text",
+          "label": "Aligned text in place"
+        }
+      ]
+    },
+    {
+      "key": "hide_toggle",
+      "type": "bool",
+      "label": "Hide toggle",
+      "description": "Hide the Table/Raw toggle and always show rendered tables.",
+      "default": true
+    },
+    {
+      "key": "hide_source",
+      "type": "bool",
+      "label": "Take the table's own text away",
+      "description": "The pipes and dashes are not shown above the table; Raw shows them again.",
+      "default": true,
+      "when": {
+        "show": {
+          "setting": "style",
+          "is": "table"
+        }
+      }
+    },
+    {
+      "key": "mine",
+      "type": "bool",
+      "label": "Draw tables in your own messages too",
+      "default": true
+    },
+    {
+      "key": "most",
+      "type": "integer",
+      "label": "Most tables in one message",
+      "default": 8,
+      "min": 1,
+      "max": 30
+    },
+    {
+      "key": "rows",
+      "type": "integer",
+      "label": "Most rows drawn in a table",
+      "default": 20,
+      "min": 1,
+      "max": 200
+    },
+    {
+      "key": "markdown",
+      "type": "bool",
+      "label": "Show bold, italic and code in cells",
+      "default": true,
+      "when": {
+        "show": {
+          "setting": "style",
+          "is": "table"
+        }
+      }
+    },
+    {
+      "key": "max_cell",
+      "type": "integer",
+      "label": "Longest cell in aligned text",
+      "description": "Longer cells are cut short with an ellipsis.",
+      "default": 40,
+      "min": 8,
+      "max": 200,
+      "when": {
+        "show": {
+          "setting": "style",
+          "is": "text"
+        }
+      }
+    }
+  ]
+}

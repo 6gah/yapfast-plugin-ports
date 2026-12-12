@@ -1,0 +1,15 @@
+# Rich Magnet Links: a card/line under messages holding a magnet: link, with Copy / Open. THIN: the
+# rich fixture has no message with a magnet link and an event doesn't add a timeline row, so
+# nothing gets decorated; this proves load, the three display modes and a clean disable.
+# yplug needs: a way to add a message with given text to the timeline.
+room: general
+steps:
+  - wait: 300
+  - setting: {key: show, value: line}
+  - setting: {key: show, value: mark}
+  - setting: {key: show, value: card}
+  - setting: {key: highlight, value: true}
+  - setting: {key: hash, value: true}
+  - assert: {no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

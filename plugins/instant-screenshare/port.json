@@ -1,0 +1,64 @@
+{
+  "original": [
+    {
+      "name": "InstantScreenshare",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c/src/equicordplugins/instantScreenshare",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "HAHALOSAH",
+        "thororen",
+        "mart"
+      ],
+      "commit": "8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c"
+    }
+  ],
+  "category": "Voice",
+  "tags": [
+    "voice",
+    "screenshare",
+    "automation"
+  ],
+  "icon": {
+    "symbol": "screen-share",
+    "colour": "#2fa66a"
+  },
+  "differs": [
+    "The original starts Discord's own stream with a source you pick in its settings (a screen, a window, or a camera or capture card). Here 'What to share' picks screen, window or camera and 'Name to look for' picks which by part of its title or name; 'Include audio' is All, the window's program, or none. On Wayland the system's own dialog still opens each time a share starts, whatever is named. 'The one you picked last' leaves it to Yapfast's Go Live menu.",
+    "Auto mute and Auto deafen are left out: Yapfast has no call for muting or deafening your account (voice.set changes volumes and devices only). Settings > Voice & Video already has \"Turn on your microphone when you join a call\" (crates/yapfast-iced/src/settings/voice.rs:470) for joining muted. needs-host-API: voice.set_mute / voice.set_deafen",
+    "\"Only start with the keybind when Discord is focused\" is left out: Yapfast's keybinds can run while another window has the focus (docs/keybinds.md, the Wayland portal and X11 sections), and plugins can't read whether Yapfast has the focus. needs-host-API: window focus state",
+    "The original skips stage channels (the port does too, from rooms.list) and channels where you may not stream. Yapfast does not tell plugins your permission in a channel, so the port tries and shows a toast with Discord's or the host's reason when it is refused. needs-host-API: your permissions in a channel",
+    "The original's keybind is a Discord keybind added to its Keybinds page and needs a restart; here it is a Yapfast keybind (Settings > Keybinds, \"Instant Screenshare: Start or stop a screenshare\") that works at once once the setting is on (pressed while it is off, it shows a toast saying so), and starts a share when none runs and stops it when one does.",
+    "The original's Equicord Toolbox entry that turns the plugin on or off is a second keybind here (\"Turn Instant Screenshare on or off\", with a toast); the switch is also the first setting.",
+    "Added: Quality (resolution and frame rate for the share it starts; 0 and \"the one you used last\" leave them to Yapfast) and \"Where a share starts\" (servers and channels, only these or all except these).",
+    "Starts only once the call is connected, once per call until you leave it, and not for a call that was already up when the plugin started. Cost: one voice.go_live request per call you join, one voice.state read per key press, nothing else.",
+    "Sharing needs Yapfast's voice.screen permission (voice.camera for a camera or capture card), shown in red at install; the first share asks you once, and the answer is kept (Revoke on the plugin's page). The original runs inside Discord and asks nothing."
+  ],
+  "notes": [],
+  "status": "ported",
+  "import": {
+    "names": {
+      "Equicord": [
+        "InstantScreenshare"
+      ]
+    },
+    "settings": {
+      "Equicord": {
+        "includeVideoDevices": {
+          "note": "mapped: source_kind = camera (What to share)"
+        },
+        "autoMute": {
+          "note": "impossible: no call mutes your own microphone. needs-host-API: voice.set_self_mute"
+        },
+        "autoDeafen": {
+          "note": "impossible: needs-host-API: voice.set_self_deafen"
+        },
+        "instantScreenshare": "instant_screenshare",
+        "keybindScreenshare": "keybind_screenshare",
+        "focusDiscord": {
+          "note": "impossible: a plugin can't read whether Yapfast is focused at a keybind. needs-host-API: app focus in keybind input"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+# Sidebar Chat: a channel's menu row "Open Sidebar Chat" opens that room in Yapfast's panel beside the conversation
+# (ui.open_beside), a person's menu row finds their DM and opens it, settings re-read, disable leaves nothing behind.
+room: general
+steps:
+  - size: {w: 1400, h: 900}
+  - menu: {target: channel, of: "#memes", row: "Open Sidebar Chat"}
+  - wait: 800
+  - assert: {no_fault: true}
+  - shot: beside
+  - menu: {target: user, of: Marcus, row: "Open Sidebar Chat"}
+  - wait: 600
+  - assert: {no_fault: true}
+  - setting: {key: persist_sidebar, value: false}
+  - setting: {key: say_refusals, value: false}
+  - wait: 300
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

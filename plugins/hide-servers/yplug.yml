@@ -1,0 +1,23 @@
+# Hide servers: Hide server from the open server's rail menu says the tile stays until another server opens (the host keeps
+# the open server's tile), then another server is opened and the plugin runs on without a fault. NOT covered here: yplug has
+# no way to press a plugin's rail item, so the Hidden servers dialog, its Show buttons and the tile leaving the rail are
+# covered by the harness tests (the_button_lists_what_is_hidden_and_show_brings_one_back, show_all_empties_the_lists_and_the_button). yplug's
+# discord_answers never reach the plugin, so servers.list stays unanswered and the toast says "The server" (no name).
+room: general
+steps:
+  - wait: 300
+  - menu: {target: server, row: "Hide server"}
+  - wait: 300
+  - assert: {ui_added_contains: "leaves the rail when you open another server", no_fault: true}
+  - open: "Lantern (open source)/dev"
+  - wait: 300
+  - assert: {no_fault: true}
+  - menu: {target: server, row: "Hide server"}
+  - wait: 300
+  - assert: {ui_added_contains: "leaves the rail when you open another server", no_fault: true}
+  - setting: {key: tell_me, value: false}
+  - setting: {key: show_indicator, value: false}
+  - wait: 200
+  - assert: {no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

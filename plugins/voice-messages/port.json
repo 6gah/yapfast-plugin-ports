@@ -1,0 +1,56 @@
+{
+  "original": [
+    {
+      "name": "VoiceMessages",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/voiceMessages",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Ven",
+        "Vap",
+        "Nickyux"
+      ]
+    },
+    {
+      "name": "VoiceMessages",
+      "mod": "BetterDiscord",
+      "url": "https://betterdiscord.app/plugin/VoiceMessages",
+      "license": "see the original"
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "voice",
+    "microphone"
+  ],
+  "icon": {
+    "symbol": "mic",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "No listening back before sending: the confirmation shows the length. No uploading an audio file as a voice message.",
+    "Yapfast asks you the first time the plugin uses the microphone, and shows its own red bar with Stop while it records.",
+    "Vencord's Noise Suppression and Echo Cancellation switches aren't here: a plugin's recording can't ask the microphone for either. BetterDiscord's Voice Download button on voice messages isn't either: a plugin can't add a button to a message's attachment."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Vencord": {
+        "noiseSuppression": {
+          "note": "impossible: microphone.start takes no processing options. needs-host-API: microphone.start noise_suppression"
+        },
+        "echoCancellation": {
+          "note": "impossible: needs-host-API: microphone.start echo_cancellation"
+        }
+      },
+      "BetterDiscord": {
+        "skipMetadata": {
+          "note": "not needed: the waveform and length are worked out by the plugin in no time"
+        },
+        "screenSharing": {
+          "note": "built in: a voice message's file is saved from Yapfast's own attachment menu"
+        }
+      }
+    }
+  }
+}

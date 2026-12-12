@@ -1,0 +1,33 @@
+# Ignore Calls: the DM menu's rows ignore a conversation for now or for good (voice.ignore_call, host-r20) and the page
+# lists it; an incoming call from an ignored conversation says so; one from anyone else gets the Ignore toast, whose
+# button quiets that conversation; the row again lets it ring; disable leaves nothing.
+room: general
+steps:
+  - wait: 300
+  - assert: {slot_contains: {settings.page: "Nobody yet"}, no_fault: true}
+  - menu: {target: dm, row: "Always ignore calls"}
+  - wait: 300
+  - assert: {ui_contains: "are always ignored", slot_contains: {settings.page: "Remove"}, no_fault: true}
+  - shot: page
+  - event: {kind: call_incoming, payload: {room: "discord:@me:1600000000000000120", caller: "1400000000000000010", caller_name: "Bob", group: false}}
+  - wait: 300
+  - assert: {ui_contains: "Ignored a call from Bob", no_fault: true}
+  - event: {kind: call_incoming, payload: {room: "discord:@me:1600000000000000121", caller: "1400000000000000011", caller_name: "Juno", group: false}}
+  - wait: 300
+  - assert: {ui_contains: "Juno is calling"}
+  - shot: ringing
+  - click: "Ignore"
+  - wait: 300
+  - assert: {ui_contains: "Ignoring Juno for 60 seconds", no_fault: true}
+  - menu: {target: dm, row: "Always ignore calls"}
+  - wait: 300
+  - assert: {ui_contains: "ring again"}
+  - menu: {target: dm, row: "Ignore calls for now"}
+  - wait: 300
+  - assert: {ui_contains: "until Yapfast closes", slot_contains: {settings.page: "Ring again"}}
+  - press: {slot: settings.page, button: "untemp:1600000000000000120"}
+  - wait: 300
+  - assert: {ui_contains: "ring again", no_fault: true}
+  - setting: {key: say, value: false}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

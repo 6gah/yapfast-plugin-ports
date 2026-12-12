@@ -1,0 +1,41 @@
+# Write Uppercase: each sentence's first letter goes out capitalised (pre_send); words in `blocked` (default http,
+# https, ok) keep their case (so "ok then" stays), code and mentions stay, normal=false switches sends off, edits are
+# fixed too (edits setting). Each case has its own words (wire checks are cumulative).
+room: general
+steps:
+  - wait: 400
+  - send: "hello there. how are you? fine! ok then"
+  - assert: {wire_contains: "Hello there. How are you? Fine! ok then"}
+  - send: "see http://x.org and `code here` sure. then ping @Marcus :wave:"
+  - assert: {wire_contains: "See http://x.org and `code here` sure. Then ping <@1400000000000000011> :wave:"}
+  # your own word list: a sentence starting with "lima" keeps it; after a line break only with lines=true
+  - setting: {key: blocked, value: "http, https, ok, lima"}
+  - wait: 300
+  - send: "lima mike. november\noscar papa"
+  - assert: {wire_contains: "lima mike. November\noscar papa"}
+  - setting: {key: lines, value: true}
+  - wait: 300
+  - send: "quebec\nromeo"
+  - assert: {wire_contains: "Quebec\nRomeo"}
+  # the quick toggle beside the composer turns it off in this conversation
+  - setting: {key: quick_toggle, value: true}
+  - wait: 400
+  - press: {slot: composer, button: toggle}
+  - wait: 300
+  - send: "sierra tango"
+  - assert: {wire_contains: "sierra tango", wire_not_contains: "Sierra tango"}
+  - press: {slot: composer, button: toggle}
+  - wait: 300
+  - send: "uniform victor"
+  - assert: {wire_contains: "Uniform victor"}
+  - setting: {key: normal, value: false}
+  - send: "juliet kilo"
+  - assert: {wire_contains: "juliet kilo", wire_not_contains: "Juliet kilo"}
+  - setting: {key: normal, value: true}
+  - edit: {of: own, text: "edited charlie. delta echo"}
+  - assert: {wire_contains: "Edited charlie. Delta echo"}
+  - setting: {key: edits, value: false}
+  - edit: {of: own, text: "foxtrot golf. hotel india"}
+  - assert: {wire_contains: "foxtrot golf. hotel india", wire_not_contains: "Foxtrot golf"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

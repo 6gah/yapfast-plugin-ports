@@ -1,0 +1,74 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.disable-cameras",
+  "name": "Disable Cameras",
+  "version": "1.0.1",
+  "description": "Hides other people's cameras in your calls, as if they had them off. It can also keep your own camera off: turn it off whenever it comes on, or only when you join a call. A port of Equicord's DisableCameras.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/disable-cameras",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {
+    "on": [
+      "startup",
+      "event:voice_state"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "voice.read",
+      "voice.control"
+    ]
+  },
+  "settings": [
+    {
+      "key": "mode",
+      "type": "select",
+      "label": "Keep my own camera off",
+      "description": "Never leaves your camera alone, as the original does. Always turns it off whenever it comes on, for the whole call. Only when joining lets you turn it on yourself afterwards.",
+      "default": "never",
+      "options": [
+        {
+          "value": "never",
+          "label": "Never, leave my camera alone"
+        },
+        {
+          "value": "always",
+          "label": "Always, the whole call"
+        },
+        {
+          "value": "join",
+          "label": "Only when joining a call"
+        }
+      ]
+    },
+    {
+      "key": "join_seconds",
+      "type": "number",
+      "label": "Seconds after joining",
+      "description": "A camera that comes on this soon after you join a call is turned off, such as a video call's own camera.",
+      "default": 10,
+      "min": 1,
+      "max": 120,
+      "when": {
+        "enable": {
+          "setting": "mode",
+          "is": "join"
+        }
+      }
+    },
+    {
+      "key": "hide_others",
+      "type": "bool",
+      "label": "Hide other people's cameras too",
+      "description": "Other people's cameras stop showing in your calls, as if they had them off, which is what the original's patch does to every voice state. Off shows them as usual.",
+      "default": true
+    }
+  ],
+  "limits": {
+    "memory_pages": 48
+  }
+}

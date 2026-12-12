@@ -1,0 +1,40 @@
+{
+  "original": [
+    {
+      "name": "KeepCurrentChannel",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/ff5810de5ac334c912321d7528d6d923d28c2db5/src/plugins/keepCurrentChannel",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Nuckyz"
+      ],
+      "commit": "ff5810de5ac334c912321d7528d6d923d28c2db5"
+    }
+  ],
+  "category": "Utility",
+  "tags": [
+    "startup",
+    "channels",
+    "navigation"
+  ],
+  "icon": {
+    "symbol": "restore",
+    "colour": "#5b6b85"
+  },
+  "differs": [
+    "Checked against Yapfast's own features: Yapfast remembers the last channel of each section while it runs but doesn't open the one you closed it on at the next start (settings/pages/advanced.rs only lists open at startup and start minimized), so the whole plugin is ported.",
+    "The original also keeps the channel across Discord's Switch Accounts; Yapfast has no account switching a plugin can see, so only the restart half applies.",
+    "startup.open lets a plugin open one room without a click in the first minute after Yapfast starts, so the saved channel is opened once at start (when the account is signed in; else when it signs in). A room that was deleted, or you can no longer see, is forgotten. Opening a second time later would need a click, so a reconnect does not move you.",
+    "Added: Open the last channel on start, Remember direct messages and Remember threads switches (the original has no settings); the original's Favorites section has no counterpart in Yapfast."
+  ],
+  "notes": [],
+  "status": "ported",
+  "import": {
+    "names": {
+      "Vencord": [
+        "KeepCurrentChannel"
+      ]
+    },
+    "settings": {}
+  }
+}

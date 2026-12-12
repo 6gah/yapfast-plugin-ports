@@ -1,0 +1,30 @@
+# Friend Notifications: the user menu lists a person, then their status change tells you with a toast and a system notification;
+# the quiet time holds a second change back; statuses switched off stay quiet; the message template and the "how" setting change the text and where it goes.
+room: general
+steps:
+  - event: {kind: presence, person: Marcus, presence: offline}
+  - wait: 400
+  - assert: {ui_not_contains: "Marcus changed status"}
+  - menu: {target: user, of: Marcus, row: Notify me of their status}
+  - assert: {ui_contains: "You'll be told when their status changes"}
+  - event: {kind: presence, person: Marcus, presence: offline}
+  - wait: 400
+  - assert: {ui_contains: "Marcus changed status to offline"}
+  - event: {kind: presence, person: Marcus, presence: idle}
+  - wait: 400
+  - assert: {ui_not_contains: "to idle"}
+  - setting: {key: idle, value: true}
+  - setting: {key: words, value: "$user is now $status"}
+  - setting: {key: how, value: toast}
+  - event: {kind: presence, person: Marcus, presence: dnd}
+  - wait: 400
+  - setting: {key: dnd, value: true}
+  - event: {kind: presence, person: Marcus, presence: online}
+  - wait: 400
+  - assert: {ui_not_contains: "Marcus is now online"}
+  - setting: {key: quiet, value: 0}
+  - event: {kind: presence, person: Marcus, presence: online}
+  - wait: 400
+  - assert: {ui_contains: "Marcus is now online", wire_not_contains: "discord:"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

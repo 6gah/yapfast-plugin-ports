@@ -1,0 +1,150 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.limitless-screenshare",
+  "name": "Limitless Screenshare",
+  "version": "1.0.3",
+  "description": "Go Live at any frame rate from 1 to 120 and at any of Yapfast's resolutions, from one dialog in the voice panel: pick a resolution, type a frame rate or press one of your presets, then Go live. Yapfast's own share menu stops at 60 fps; this adds the rest. Sharing at a high rate needs a fast connection and a strong computer. A port of Equicord's LimitlessScreenshare.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/limitless-screenshare",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {
+    "on": [
+      "startup"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "voice.read",
+      "voice.control",
+      "voice.screen",
+      "storage"
+    ]
+  },
+  "settings": [
+    {
+      "key": "max_fps",
+      "type": "integer",
+      "label": "Max FPS for the range",
+      "description": "The most the frame rate field takes. Yapfast's encoder allows up to 120.",
+      "default": 120,
+      "min": 1,
+      "max": 120
+    },
+    {
+      "key": "fps_presets",
+      "type": "string",
+      "label": "Frame rate presets",
+      "description": "Numbers separated by commas; each is a button in the dialog. Numbers above the max are left out.",
+      "default": "15, 30, 60",
+      "max_length": 64,
+      "pattern": "^[0-9 ,]*$"
+    },
+    {
+      "key": "show_480",
+      "type": "bool",
+      "label": "Offer 480p",
+      "description": "Whether the dialog lists 480p as a resolution.",
+      "default": true
+    },
+    {
+      "key": "show_720",
+      "type": "bool",
+      "label": "Offer 720p",
+      "description": "Whether the dialog lists 720p as a resolution.",
+      "default": true
+    },
+    {
+      "key": "show_1080",
+      "type": "bool",
+      "label": "Offer 1080p",
+      "description": "Whether the dialog lists 1080p as a resolution.",
+      "default": true
+    },
+    {
+      "key": "show_1440",
+      "type": "bool",
+      "label": "Offer 1440p",
+      "description": "Whether the dialog lists 1440p as a resolution.",
+      "default": true
+    },
+    {
+      "key": "show_source",
+      "type": "bool",
+      "label": "Offer Source",
+      "description": "Whether the dialog lists Source as a resolution.",
+      "default": true
+    },
+    {
+      "key": "default_resolution",
+      "type": "select",
+      "label": "Starting resolution",
+      "description": "What the dialog starts on when there's no pick to remember.",
+      "default": "1080",
+      "options": [
+        {
+          "value": "480",
+          "label": "480p"
+        },
+        {
+          "value": "720",
+          "label": "720p"
+        },
+        {
+          "value": "1080",
+          "label": "1080p"
+        },
+        {
+          "value": "1440",
+          "label": "1440p"
+        },
+        {
+          "value": "source",
+          "label": "Source"
+        }
+      ]
+    },
+    {
+      "key": "default_fps",
+      "type": "integer",
+      "label": "Starting frame rate",
+      "default": 60,
+      "min": 1,
+      "max": 120
+    },
+    {
+      "key": "remember",
+      "type": "bool",
+      "label": "Remember my last pick",
+      "description": "The dialog opens on what Go live last used.",
+      "default": true
+    },
+    {
+      "key": "button",
+      "type": "select",
+      "label": "Stream quality button",
+      "description": "Where the button that opens the dialog sits.",
+      "default": "panel",
+      "options": [
+        {
+          "value": "panel",
+          "label": "In the voice panel"
+        },
+        {
+          "value": "call",
+          "label": "In the call's controls"
+        },
+        {
+          "value": "off",
+          "label": "No button"
+        }
+      ]
+    }
+  ],
+  "limits": {
+    "memory_pages": 48
+  }
+}

@@ -1,0 +1,14 @@
+# Unsuppress Embeds: a message's menu has the two rows; the call goes to Discord (stubbed in the sandbox, which refuses, so the refusal is what is said).
+room: general
+steps:
+  - wait: 800
+  - menu: {target: message, of: own, row: "Unsuppress Embeds"}
+  - assert: {ui_contains: "Couldn't show the embeds"}
+  # Suppress Embeds shows only on a message that has embeds (menu when has_embeds, host-r19): your own message here has none.
+  - menu: {target: message, of: own, row: "Suppress Embeds", absent: true}
+  - setting: {key: show_suppress, value: false}
+  - setting: {key: say_done, value: false}
+  - menu: {target: message, of: own, row: "Unsuppress Embeds"}
+  - assert: {ui_not_contains: "Embeds hidden"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

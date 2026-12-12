@@ -1,0 +1,19 @@
+# Keyword Notify: the keyword editor opens an entry, /keyword-log says when nothing matched, the switches flip.
+# NOTE: yplug cannot type into a plugin's input (press sends an empty value) and the old `keywords` setting is only
+# migrated on the very first activation, so a keyword cannot be created here: the toast/log text fixes (0227378:
+# readable <@id>/<:e:id>/<t:..>, "not for the open chat") are covered by the old harness test, not by this run.
+room: general
+steps:
+  - press: {slot: settings.page, button: "kw.new"}
+  - wait: 300
+  - assert: {slot_contains: {settings.page: "kw.0"}}
+  - event: {kind: message_create, author: Marcus, body: "launch <@1400000000000000001> <:wave:1500000000000000009>"}
+  - wait: 300
+  - command: {name: keyword-log}
+  - assert: {ui_contains: "Nothing has matched", ui_not_contains: "<@"}
+  - setting: {key: skip_open, value: true}
+  - setting: {key: also_system, value: true}
+  - setting: {key: log_size, value: 5}
+  - wait: 200
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

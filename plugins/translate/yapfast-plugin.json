@@ -1,0 +1,42 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.translate",
+  "name": "Translate",
+  "version": "1.0.0",
+  "description": "Translate any message from its menu, and your own draft before you send it, with Google Translate or DeepL. The translation shows in a dialog and under the message. Pick the languages, the service and how it's shown. A port of Vencord's Translate and BetterDiscord's Translator. Similar: Message Translate (translates every message you read, without a click).",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/translate",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 128 },
+  "activation": { "on": ["startup", "event:room_selected", "decorate", "menu", "command"] },
+  "permissions": { "capabilities": ["network", "messages.read", "servers.read", "storage", "keybinds"], "network": ["api-free.deepl.com", "api.deepl.com", "translate.googleapis.com", "translate.kagi.com"] },
+  "menus": [
+    { "target": "message", "label": "Translate", "icon": "translate", "action": "translate" }
+  ],
+  "commands": [
+    { "name": "translate", "description": "Translate some text", "options": [{ "name": "text", "type": "string", "required": true }, { "name": "to", "type": "string", "description": "Language code, such as de or ja" }] }
+  ],
+  "keybinds": [
+    { "action": "draft", "label": "Translate your draft" }
+  ],
+  "settings": [
+    { "key": "service", "type": "select", "label": "Service", "description": "Translation provider", "default": "google", "options": [{ "value": "google", "label": "Google Translate" }, { "value": "deepl", "label": "DeepL Free (key)" }, { "value": "deepl_pro", "label": "DeepL Pro (key)" }, { "value": "kagi", "label": "Kagi (key)" }] },
+    { "key": "deepl_key", "type": "string", "label": "DeepL API key", "description": "Your DeepL API key (from deepl.com/your-account)", "default": "", "max_length": 128, "when": { "show": { "setting": "service", "in": ["deepl", "deepl_pro"] } } },
+    { "key": "kagi_session", "type": "string", "label": "Kagi session token", "description": "Your Kagi session token (from kagi.com/settings?p=user_details)", "default": "", "max_length": 256, "when": { "show": { "setting": "service", "is": "kagi" } } },
+    { "key": "backup", "type": "select", "label": "Backup translator", "description": "Asked once when the service fails (a quota, a wrong key, no answer).", "default": "none", "options": [{ "value": "none", "label": "None" }, { "value": "google", "label": "Google Translate" }, { "value": "deepl", "label": "DeepL Free (key)" }, { "value": "deepl_pro", "label": "DeepL Pro (key)" }, { "value": "kagi", "label": "Kagi (key)" }] },
+    { "key": "from", "type": "string", "label": "Language incoming messages are translated from", "description": "Detect language (auto) works it out for each message.", "default": "auto", "max_length": 12, "pattern": "auto|[A-Za-z]{2,3}(-[A-Za-z]{2,4})?", "pattern_message": "A language code, such as fr or zh-TW, or auto." },
+    { "key": "to", "type": "string", "label": "Language incoming messages are translated to", "default": "en", "max_length": 12, "pattern": "[A-Za-z]{2,3}(-[A-Za-z]{2,4})?", "pattern_message": "A language code, such as fr or zh-TW." },
+    { "key": "draft_from", "type": "string", "label": "Language your messages are translated from", "description": "Detect language (auto) works it out for each draft.", "default": "auto", "max_length": 12, "pattern": "auto|[A-Za-z]{2,3}(-[A-Za-z]{2,4})?", "pattern_message": "A language code, such as fr or zh-TW, or auto." },
+    { "key": "draft_to", "type": "string", "label": "Language your messages are translated to", "default": "en", "max_length": 12, "pattern": "[A-Za-z]{2,3}(-[A-Za-z]{2,4})?", "pattern_message": "A language code, such as fr or zh-TW." },
+    { "key": "show", "type": "select", "label": "Show a translation", "description": "Under message and dialog shows it under the message and in a dialog.", "default": "line", "options": [{ "value": "line", "label": "Under the message" }, { "value": "both", "label": "Under message and dialog" }, { "value": "dialog", "label": "In a dialog" }] },
+    { "key": "original", "type": "bool", "label": "Also show the original when translating a received message", "default": true, "description": "In the dialog, under the translation." },
+    { "key": "hover_button", "type": "bool", "label": "Show the Translate button on the message hover bar", "description": "Adds a quick Translate button to the message actions bar.", "default": true },
+    { "key": "button", "type": "bool", "label": "Show the Translate button beside the composer", "default": true, "description": "Translates your draft in place before you send it." },
+    { "key": "send_original", "type": "bool", "label": "Also send the original when translating your message", "description": "The original goes under the translation, as an italic quote.", "default": false },
+    { "key": "spoiler_original", "type": "bool", "label": "Use spoilers instead of quotes for the original", "default": false, "when": { "enable": { "setting": "send_original", "is": true } } },
+    { "key": "exceptions", "type": "list", "label": "Prefixes that disable translation", "description": "Words starting with one of these are left as written (without the prefix).", "max_rows": 16, "default": [{ "prefix": "!" }], "fields": [{ "key": "prefix", "type": "string", "label": "Prefix", "max_length": 3, "placeholder": "New exception prefix (e.g. !)" }] },
+    {"key": "prefixes", "type": "list", "label": "Language prefixes", "description": "A draft that starts with one of these (e.g. $fr, $de, $jp) is translated into its language, without the prefix. The language is its code: fr, de, ja, zh-TW.", "max_rows": 64, "default": [{"prefix": "$fr", "language": "fr"}, {"prefix": "$de", "language": "de"}, {"prefix": "$es", "language": "es"}, {"prefix": "$jp", "language": "ja"}], "fields": [{"key": "prefix", "type": "string", "label": "Prefix", "max_length": 16, "placeholder": "Prefix (e.g. $fr)"}, {"key": "language", "type": "string", "label": "Language", "default": "en", "max_length": 12, "placeholder": "Language code (e.g. fr)", "pattern": "[A-Za-z]{2,3}(-[A-Za-z]{2,4})?", "pattern_message": "A language code, such as fr or zh-TW."}]}
+  ]
+}

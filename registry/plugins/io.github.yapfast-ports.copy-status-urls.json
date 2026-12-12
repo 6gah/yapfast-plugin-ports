@@ -1,0 +1,39 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.copy-status-urls",
+  "name": "Copy Status URLs",
+  "version": "1.0.0",
+  "description": "A row in a person's menu that copies the links of what they're doing: their stream's address and the links in their custom status and activity, and, when you turn them on, their connected accounts' pages and the links in their bio. One link is copied at once; several are listed to copy one or all. A port of Equicord's CopyStatusUrls.",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/copy-status-urls",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "b4a6e57d99ed7f103dd9ba1e7d7441835bc81d1090a1a1528154d827bc3859ab",
+  "category": "Profile",
+  "tags": [
+    "activity",
+    "status",
+    "clipboard",
+    "menus"
+  ],
+  "ported_from": [
+    {
+      "mod": "Equicord",
+      "name": "CopyStatusUrls",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/copyStatusUrls"
+    }
+  ],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.copy-status-urls.webp",
+  "permissions": {
+    "capabilities": [
+      "clipboard.write",
+      "people.read"
+    ],
+    "network": []
+  }
+}

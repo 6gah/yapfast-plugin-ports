@@ -1,0 +1,48 @@
+# Message Notifier: watch a person from their menu; their message in ANOTHER room toasts (rendered text, no
+# raw markup), their message in the room on screen does not (open room known without a room_selected, 4cd9d0f).
+room: general
+steps:
+  - wait: 300
+  - menu: {target: user, of: Marcus, row: Toast me when they message}
+  - assert: {ui_contains: "toast when they message"}
+  - event:
+      envelope:
+        kind: message_create
+        network: discord
+        at: $now
+        room: $room
+        author: $person:Marcus
+        own: false
+        payload: {id: "d:1500000000000000002", room: $room, author: {id: $person:Marcus, name: Marcus, display_name: Marcus, own: false, bot: false}, body: "you can see me already", body_raw: "you can see me already", at: $now, edited: false, deleted: false, attachments: [], mentions_me: false, pinned: false, webhook: false, stickers: [], flags: 0, embeds: []}
+  - wait: 500
+  - assert: {ui_not_contains: "Marcus sent a message"}
+  - event:
+      envelope:
+        kind: message_create
+        network: discord
+        at: $now
+        room: "discord:@me:1500000000000000555"
+        author: $person:Marcus
+        own: false
+        payload: {id: "d:1500000000000000001", room: "discord:@me:1500000000000000555", author: {id: $person:Marcus, name: Marcus, display_name: Marcus, own: false, bot: false}, body: "look <@1400000000000000001> :wave: <:pog:1500000000000000009>", body_raw: "look <@1400000000000000001> :wave: <:pog:1500000000000000009>", at: $now, edited: false, deleted: false, attachments: [], mentions_me: false, pinned: false, webhook: false, stickers: [], flags: 0, embeds: []}
+  - wait: 500
+  - assert: {ui_contains: "Marcus sent a message", ui_not_contains: "<@"}
+  - setting: {key: also_system, value: true}
+  - wait: 1200
+  - event:
+      envelope:
+        kind: message_create
+        network: discord
+        at: $now
+        room: "discord:@me:1500000000000000555"
+        author: $person:Marcus
+        own: false
+        payload: {id: "d:1500000000000000003", room: "discord:@me:1500000000000000555", author: {id: $person:Marcus, name: Marcus, display_name: Marcus, own: false, bot: false}, body: "system too", body_raw: "system too", at: $now, edited: false, deleted: false, attachments: [], mentions_me: false, pinned: false, webhook: false, stickers: [], flags: 0, embeds: []}
+  - wait: 500
+  # also_system also posts a system notification (NOTIFY in the report; yplug has no assert for it).
+  - menu: {target: user, of: Marcus, row: Toast me when they message}
+  - assert: {ui_contains: "No toasts"}
+  # NOT asserted: no card after unwatching. The sandbox can't falsify it: cards never expire without a later event,
+  # a repeat card adds no new text, and a server-room card waits for a room name the sandbox never answers.
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

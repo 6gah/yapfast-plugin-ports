@@ -1,0 +1,11 @@
+# Better Mutual Servers: the user menu row opens "Mutual Servers with <name>" and asks Discord for THAT person's
+# profile by bare id (the `discord:` form finds nobody).
+# (The sandbox never hands a stubbed Discord answer back to a plugin, so the list stays on "Reading their profile".)
+room: general
+steps:
+  - menu: {target: user, of: Marcus, row: "Mutual servers and roles"}
+  - assert: {slot_contains: {dialog: "Mutual Servers with mvrcus"}, ask_contains: "PersonProfile { person: \\\"1400000000000000011\\\"", wire_not_contains: "discord:", no_fault: true}
+  - setting: {key: max_roles, value: 1}
+  - key: escape
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

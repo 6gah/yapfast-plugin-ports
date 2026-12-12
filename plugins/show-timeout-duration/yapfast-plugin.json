@@ -1,0 +1,32 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.show-timeout-duration",
+  "name": "Show Timeout Duration",
+  "version": "1.0.1",
+  "description": "Shows how much longer someone's timeout lasts: a badge after their name on their messages that counts down (or keeps the time in its tooltip), when it ends beside them in the member list, and a line on their profile. Read from the open conversation's member list. A port of Vencord's ShowTimeoutDuration.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/show-timeout-duration",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 48 },
+  "activation": { "on": ["startup", "decorate", "member.decorate", "event:room_selected", "event:member_join", "event:member_leave", "event:profile_open"] },
+  "permissions": { "capabilities": ["people.read", "servers.read"] },
+  "settings": [
+    { "key": "chat", "type": "bool", "label": "On their messages", "description": "A badge after the name of a timed-out member.", "default": true },
+    { "key": "style", "type": "select", "label": "Display Style", "description": "How to display the timeout duration", "default": "inline",
+      "options": [{ "value": "tooltip", "label": "In the Tooltip" }, { "value": "inline", "label": "On the badge" }],
+      "when": { "show": { "setting": "chat", "is": true } } },
+    { "key": "format", "type": "select", "label": "Time written as", "default": "short",
+      "options": [{ "value": "short", "label": "2h 13m timeout remaining" }, { "value": "long", "label": "2 hours 13 minutes left" }, { "value": "clock", "label": "until 14:05" }],
+      "when": { "show": [{ "setting": "chat", "is": true }, { "setting": "style", "is": "inline" }] } },
+    { "key": "members", "type": "bool", "label": "In the member list", "description": "When the timeout ends, beside their name.", "default": true },
+    { "key": "profile", "type": "bool", "label": "On profiles", "description": "A line on the profile of a timed-out member: how long is left and when it ends.", "default": true },
+    { "key": "tone", "type": "select", "label": "Badge colour", "default": "red",
+      "options": [{ "value": "red", "label": "Red" }, { "value": "warning", "label": "Yellow" }, { "value": "accent", "label": "Accent" }, { "value": "muted", "label": "Muted" }] },
+    { "key": "red_colour", "type": "string", "label": "Red badge colour", "description": "The chip's colour for Red: a hex such as #ed4245, Discord's danger red as the original shows it. Empty takes the theme's accent. Yellow, Accent and Muted are the theme's own colours.", "default": "#ed4245", "placeholder": "#ed4245", "max_length": 7, "when": { "show": { "setting": "tone", "is": "red" } } },
+    { "key": "red_text_colour", "type": "string", "label": "Red badge words", "description": "The words' colour on the red chip, a hex such as #ffffff.", "default": "#ffffff", "placeholder": "#ffffff", "max_length": 7, "when": { "show": { "setting": "tone", "is": "red" } } },
+    { "key": "every", "type": "select", "label": "Count down every", "description": "Each time, the messages on screen are drawn again while anyone in the list is timed out.", "default": "60",
+      "options": [{ "value": "60", "label": "Minute" }, { "value": "30", "label": "30 seconds" }, { "value": "15", "label": "15 seconds" }] }
+  ]
+}

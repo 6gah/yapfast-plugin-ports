@@ -1,0 +1,36 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.fix-file-extensions",
+  "name": "Fix File Extensions",
+  "version": "1.0.0",
+  "description": "Renames files with extensions Discord cannot preview (.jpe, .m4v, .bmp and the like) to a format it can, as you attach them. A port of Equicord's FixFileExtensions.",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/fix-file-extensions",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "34dc8afe77e7ae00032b1b8422bb2e4a585f33dab740b54a70e8639091ff3777",
+  "category": "Media",
+  "tags": [
+    "files",
+    "uploads"
+  ],
+  "ported_from": [
+    {
+      "mod": "Equicord",
+      "name": "FixFileExtensions",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/fixFileExtensions"
+    }
+  ],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.fix-file-extensions.webp",
+  "permissions": {
+    "capabilities": [
+      "uploads.intercept"
+    ],
+    "network": []
+  }
+}

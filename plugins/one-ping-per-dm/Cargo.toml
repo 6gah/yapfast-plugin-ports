@@ -1,0 +1,15 @@
+[package]
+name = "one-ping-per-dm"
+version = "1.0.0"
+description = "If unread messages are sent by a user in DMs multiple times, you'll only…"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true

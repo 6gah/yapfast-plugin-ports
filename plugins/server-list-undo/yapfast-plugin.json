@@ -1,0 +1,88 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.server-list-undo",
+  "name": "Server List Undo",
+  "version": "1.0.0",
+  "description": "After your server list changes (a drag on the rail) a line offers Undo for six seconds, which puts the list back as it was. A folder's menu gets Folder settings: its name and one of Discord's 21 colours. A new folder can take a colour you pick. A port of Yapfast's server list undo and folder settings.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/server-list-undo",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 48
+  },
+  "activation": {
+    "on": [
+      "event:folders_change",
+      "menu"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "servers.read",
+      "servers.arrange"
+    ]
+  },
+  "assets": {
+    "swatch00": "assets/swatch-00.png",
+    "swatch01": "assets/swatch-01.png",
+    "swatch02": "assets/swatch-02.png",
+    "swatch03": "assets/swatch-03.png",
+    "swatch04": "assets/swatch-04.png",
+    "swatch05": "assets/swatch-05.png",
+    "swatch06": "assets/swatch-06.png",
+    "swatch07": "assets/swatch-07.png",
+    "swatch08": "assets/swatch-08.png",
+    "swatch09": "assets/swatch-09.png",
+    "swatch10": "assets/swatch-10.png",
+    "swatch11": "assets/swatch-11.png",
+    "swatch12": "assets/swatch-12.png",
+    "swatch13": "assets/swatch-13.png",
+    "swatch14": "assets/swatch-14.png",
+    "swatch15": "assets/swatch-15.png",
+    "swatch16": "assets/swatch-16.png",
+    "swatch17": "assets/swatch-17.png",
+    "swatch18": "assets/swatch-18.png",
+    "swatch19": "assets/swatch-19.png",
+    "swatch20": "assets/swatch-20.png"
+  },
+  "menus": [
+    {
+      "target": "folder",
+      "icon": "settings",
+      "label": "Folder settings",
+      "action": "settings"
+    }
+  ],
+  "settings": [
+    {
+      "key": "undo",
+      "type": "bool",
+      "label": "Offer Undo after the server list changes",
+      "description": "A line over the conversation for six seconds, with Undo and Dismiss.",
+      "default": true
+    },
+    {
+      "key": "colour_new",
+      "type": "bool",
+      "label": "Give a new folder a colour",
+      "description": "Discord makes a folder in its default colour. Folder settings changes it later.",
+      "default": false
+    },
+    {
+      "key": "new_colour",
+      "type": "color",
+      "label": "Colour of a new folder",
+      "default": "#5865f2",
+      "when": {
+        "show": {
+          "setting": "colour_new",
+          "is": true
+        }
+      }
+    }
+  ]
+}

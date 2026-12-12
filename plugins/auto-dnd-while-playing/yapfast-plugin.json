@@ -1,0 +1,30 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.auto-dnd-while-playing",
+  "name": "Auto DND While Playing",
+  "version": "1.0.1",
+  "description": "Switches your status (Do Not Disturb by default) while a game runs and puts it back when the game closes. Pick the status, what comes back and after how long, and which games count, by allow or block list. A port of Vencord's and Equicord's AutoDNDWhilePlaying and BetterDiscord's AutoDNDOnGame and GameZen.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/auto-dnd-while-playing",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 48 },
+  "activation": { "on": ["startup", "event:game_start", "event:game_stop"] },
+  "permissions": { "capabilities": ["activity.read", "presence.write", "storage"] },
+  "settings": [
+    { "key": "status", "type": "select", "label": "Status to set while playing", "description": "What your status becomes while a game that counts is running.", "default": "dnd",
+      "options": [{ "value": "online", "label": "Online" }, { "value": "idle", "label": "Idle" }, { "value": "dnd", "label": "Do Not Disturb" }, { "value": "invisible", "label": "Invisible" }] },
+    { "key": "start_delay", "type": "integer", "label": "Wait before switching, in seconds", "description": "A game has to run this long first, so a launcher that opens and closes doesn't flip your status. 0 switches at once.", "default": 0, "min": 0, "max": 300, "step": 1 },
+    { "key": "skip_invisible", "type": "bool", "label": "Leave Invisible alone", "description": "If you are Invisible when a game starts, your status isn't changed.", "default": true },
+    { "key": "after", "type": "select", "label": "Status after the game", "description": "Previous puts back the status you had before the game.", "default": "previous",
+      "options": [{ "value": "previous", "label": "The one I had before" }, { "value": "online", "label": "Online" }, { "value": "idle", "label": "Idle" }, { "value": "dnd", "label": "Do Not Disturb" }, { "value": "invisible", "label": "Invisible" }] },
+    { "key": "stop_delay", "type": "integer", "label": "Wait before switching back, in seconds", "description": "How long after the last game closes your status stays as it is, so a game that restarts doesn't flip it twice. 0 switches back at once.", "default": 10, "min": 0, "max": 600, "step": 1 },
+    { "key": "keep_manual", "type": "bool", "label": "Keep a status I changed myself", "description": "If you picked another status while the game ran, it isn't put back over yours.", "default": true },
+    { "key": "startup_online", "type": "bool", "label": "Set Online on Startup", "description": "Change your status to online when Yapfast starts if you're not already online (BetterDiscord's setting, on there). It also puts a status back that a game switched before Yapfast closed.", "default": true },
+    { "key": "change_limit", "type": "integer", "label": "Most automatic changes in ten minutes", "description": "BetterDiscord stops after 5 games switch your status in ten minutes. At the limit every automatic change is skipped, the change back too, until the ten minutes are up. 0 has no limit.","default": 5, "min": 0, "max": 1000, "step": 1 },
+    { "key": "games_mode", "type": "select", "label": "Which games count", "description": "The list is on the plugin's page, under this setting.", "default": "all",
+      "options": [{ "value": "all", "label": "Every game" }, { "value": "block", "label": "All except listed" }, { "value": "allow", "label": "Only the games on the list" }] },
+    { "key": "toast", "type": "bool", "label": "Say when it changes your status", "description": "A line at the top when a game switches your status and when it goes back.", "default": true }
+  ]
+}

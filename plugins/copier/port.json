@@ -1,0 +1,78 @@
+{
+  "original": [
+    {
+      "name": "Copier",
+      "mod": "BetterDiscord",
+      "url": "https://betterdiscord.app/plugin/Copier",
+      "license": "see the original",
+      "authors": [
+        "Strencher",
+        "domi.btnr"
+      ]
+    }
+  ],
+  "category": "Utility",
+  "tags": [
+    "clipboard",
+    "menus"
+  ],
+  "icon": {
+    "symbol": "copy",
+    "colour": "#5b6b85"
+  },
+  "differs": [
+    "One Copy row per menu opens a list of what can be copied, instead of a row for each; a click copies it.",
+    "Yapfast already has these, so this port doesn't copy them: Copy text, Copy Message Link and Copy Message ID on a message's menu (menus.rs), Copy link and Copy ID on server, channel and conversation menus and Copy ID on a person's menu (Copy ID needs Settings > Advanced > Developer Mode), and Ctrl+Shift+L copies the open channel's link. It adds only what Yapfast lacks: mentions, names, a message's text as a quote, the profile link, role IDs and mentions, the Custom Formats, and links for canary.discord.com or ptb.discord.com (shown only when you pick one of them; Yapfast's own links are always discord.com).",
+    "Names, a message's text and its author arrive after the list opens and join it.",
+    "Copier's Copy row opens a submenu; a Yapfast menu row can't hold one, so it opens a dialog listing the same kind of plain rows, each with what it copies under its name.",
+    "Copier's Custom Format for people, messages, servers, channels, voice channels and roles is a setting each with its replacements; the Copy dialog has a Custom Format row. Its category format isn't: Yapfast's rooms don't say whether one is a category. A server's $members is empty (Yapfast doesn't know the count) and a user's $discriminator is 0.",
+    "The setting 'Copy a message's text as a quote' is now its own row, Text as a quote (the plain Copy text is Yapfast's own). Toolbar Button is a Copy button on a message's hover bar that copies its raw text (mentions as <@id>, which Yapfast's own Copy text doesn't give); holding Ctrl or Shift for the custom format isn't possible (a click carries no keys), so that is in the Copy dialog.",
+    "Copier's settings panel opens one item at a time with its replacements as chips; here they are rows with the replacements listed under each."
+  ],
+  "notes": [],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "BetterDiscord": {
+        "settings.showButton": "show_button",
+        "settings.userCustom": "user_custom",
+        "settings.messageCustom": "message_custom",
+        "settings.guildCustom": "guild_custom",
+        "settings.channelCustom": "channel_custom",
+        "settings.voiceCustom": "voice_custom",
+        "settings.roleCustom": "role_custom",
+        "categoryCustom": {
+          "note": "impossible: no category menu target. needs-host-API: category menu target"
+        },
+        "showButton": {
+          "to": "show_button",
+          "accept": "Copier's string choice became a switch for the message toolbar button"
+        },
+        "userCustom": {
+          "to": "user_custom",
+          "accept": "an empty format hides the Custom Format row; the samples show the replacements"
+        },
+        "messageCustom": {
+          "to": "message_custom",
+          "accept": "see userCustom"
+        },
+        "guildCustom": {
+          "to": "guild_custom",
+          "accept": "see userCustom"
+        },
+        "channelCustom": {
+          "to": "channel_custom",
+          "accept": "see userCustom"
+        },
+        "voiceCustom": {
+          "to": "voice_custom",
+          "accept": "see userCustom"
+        },
+        "roleCustom": {
+          "to": "role_custom",
+          "accept": "see userCustom"
+        }
+      }
+    }
+  }
+}

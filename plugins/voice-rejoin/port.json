@@ -1,0 +1,48 @@
+{
+  "original": [
+    {
+      "name": "VoiceRejoin",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c/src/equicordplugins/voiceRejoin",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "omaw",
+        "keircn"
+      ],
+      "commit": "8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c"
+    }
+  ],
+  "category": "Voice",
+  "tags": [
+    "voice",
+    "startup",
+    "calls"
+  ],
+  "icon": {
+    "symbol": "refresh-cw",
+    "colour": "#2fa66a"
+  },
+  "differs": [
+    "Checked against Yapfast's own features: Yapfast doesn't rejoin a call when it starts again (a call ends with the process, and no setting or doc says otherwise), so the whole plugin is ported.",
+    "The original joins the call by itself after the delay. Yapfast lets a plugin join a call only on a click (voice.join needs a recent user gesture), so a toast under the banners, Rejoin <call>? with a Join button, offers it after the delay; one click joins. Nothing else changes: the timeout, the call-ended test and Only apply to DMs decide whether the offer shows.",
+    "The original keeps the call in its datastore at each voice-state change and ends the session when you leave; here the call, the time and whether you were in it are kept in the plugin's own storage the same way, and a call you left yourself while Yapfast ran isn't offered next time.",
+    "Whether the call has others in it is read from the sidebar's list of who is in a voice channel (rooms.get), as the original reads the voice state store."
+  ],
+  "notes": [],
+  "status": "ported",
+  "import": {
+    "names": {
+      "Equicord": [
+        "VoiceRejoin"
+      ]
+    },
+    "settings": {
+      "Equicord": {
+        "rejoinDelay": "rejoin_delay",
+        "rejoinTimeout": "rejoin_timeout",
+        "preventReconnectIfCallEnded": "prevent_reconnect_if_call_ended",
+        "applyOnlyToDms": "apply_only_to_dms"
+      }
+    }
+  }
+}

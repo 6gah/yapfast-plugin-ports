@@ -1,0 +1,54 @@
+{
+  "original": [
+    {
+      "name": "JumpToTop",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/ff5810de5ac334c912321d7528d6d923d28c2db5/src/plugins/jumpToTop",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Kaerion"
+      ],
+      "commit": "ff5810de5ac334c912321d7528d6d923d28c2db5"
+    },
+    {
+      "name": "JumpTo",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c/src/equicordplugins/jumpTo",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Samwich",
+        "thororen"
+      ],
+      "commit": "8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c"
+    }
+  ],
+  "category": "Utility",
+  "tags": [
+    "utility",
+    "chat",
+    "navigation"
+  ],
+  "icon": {
+    "symbol": "arrow-up",
+    "colour": "#5b6b85"
+  },
+  "differs": [
+    "One port covers Vencord's JumpToTop (a button in the conversation's header) and Equicord's JumpTo (menu rows). Yapfast has no up-arrow icon, so the header button and the First rows use the skip-back glyph and the Last rows skip-forward. The button is in every conversation; a forum post is not told apart from any other thread.",
+    "The first message is asked of Discord (messages.history after \"0\", one message) and shown with messages.jump_to; Discord's client jumps to the message whose id is the channel's, which Yapfast cannot do. The last message is the newest page's last message. Either can take a moment; a toast says when Discord had nothing or didn't answer.",
+    "Equicord's per-person jump uses a guild search only, so it works in servers; here it is Discord's search through messages.search (from:<id> in the open conversation), so it also works in a DM or group chat, and finds the first message by asking for the oldest hit of all of them (a second search at the last offset). A very old conversation or one Discord hasn't indexed finds nothing.",
+    "A DM's person menu has the First and Last rows for the DM that is open (a person's menu doesn't name their DM). Added: three switches for where the rows show, and two keybinds (jump to the first and last message of the open conversation) you can bind in Settings > Keybinds."
+  ],
+  "notes": [],
+  "status": "ported",
+  "import": {
+    "names": {
+      "Vencord": [
+        "JumpToTop"
+      ],
+      "Equicord": [
+        "JumpTo",
+        "JumpToTop"
+      ]
+    }
+  }
+}

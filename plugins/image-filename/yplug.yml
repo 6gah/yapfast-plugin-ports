@@ -1,0 +1,24 @@
+# Image Filename: a message with a picture/video gets a muted line naming the file; a changed setting redraws the lines
+# already shown (0679f5c): sizes on and off, other files named too. (Waits between settings: a second change within
+# ~0.3 s was once lost on a loaded machine.)
+room: general
+steps:
+  - open: general
+  - wait: 500
+  - assert: {decoration_contains: "clutch-1v4.mp4", ui_contains: "clutch-1v4.mp4", ui_not_contains: "voice-message.ogg"}
+  - setting: {key: sizes, value: true}
+  - wait: 500
+  - assert: {decoration_contains: "clutch-1v4.mp4 (659 KB)", ui_contains: "clutch-1v4.mp4 (659 KB)"}
+  - setting: {key: sizes, value: false}
+  - wait: 500
+  - assert: {ui_contains: "clutch-1v4.mp4", ui_not_contains: "clutch-1v4.mp4 ("}
+  - setting: {key: all_files, value: true}
+  - wait: 500
+  - assert: {ui_contains: "voice-message.ogg"}
+  - setting: {key: show_full_url, value: true}
+  - wait: 300
+  - assert: {no_fault: true}
+  - setting: {key: min, value: 5}
+  # (the line should go now; a decoration taken back stays drawn: HOST-BUGS "A decoration a plugin takes back stays on screen")
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

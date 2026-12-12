@@ -1,0 +1,32 @@
+{
+  "original": [
+    {
+      "name": "BetterPlusReacts",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/betterPlusReacts",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Joona"
+      ]
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "reactions",
+    "composer"
+  ],
+  "icon": {
+    "symbol": "plus",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "Messages are counted from the ones this plugin has seen in the open conversation (it reads the recent history when you open one), not from Discord’s own cache.",
+    "The message you typed is stopped with a short note saying what was reacted to; there is a switch to leave the note out.",
+    "The +:emoji: you typed stays in the message box after the reaction, for you to clear or change: Yapfast lets a plugin write the box only right after you used that plugin, and sending a message isn't that."
+  ],
+  "notes": [
+    "Needs the plugin to be allowed to stop a send: that is how +:emoji: is kept from being posted as text.",
+    "The reaction is made while your message is being sent, which Yapfast doesn't count as you asking this plugin for something, so it needs the permission to act without a keystroke. It only ever reacts when you send a +:emoji: message."
+  ],
+  "status": "ported"
+}

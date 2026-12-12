@@ -1,0 +1,30 @@
+# User Voice Show (fix 177319f: the chat badge looks the voice list up by the author's id read from messages.get, the
+# decorate request only has the display name): Marcus (in Lounge, streaming) gets a LIVE badge in chat with the call's
+# people in its tooltip; words=channel shows the channel name; the user menu jumps to the call; the
+# ignore rows put the channel on the skip list and take it off again (toasts); messages=false.
+room: general
+steps:
+  - wait: 800
+  - assert: {decoration_contains: "LIVE", no_fault: true}
+  - assert: {decoration_contains: "In a Voice Channel: Lounge (streaming)"}
+  - setting: {key: words, value: channel}
+  - wait: 800
+  - assert: {decoration_contains: "Lounge"}
+  - setting: {key: tone, value: accent}
+  - wait: 500
+  - menu: {target: user, of: Marcus, row: "Go to their voice channel"}
+  - wait: 500
+  - assert: {no_fault: true, ui_contains: "Marcus is here. Join and hang out."}
+  # back in #general: ignoring the channel takes the badge away there, a second pick brings it back
+  - open: general
+  - wait: 600
+  - assert: {ui_contains: "LIVE"}
+  # Ignore in User Voice Show is on voice channels' menus only (menu when voice, host-r19): a text channel has none. The
+  # ignore / unignore toasts are covered by harness/tests/user_voice_show.rs.
+  - menu: {target: channel, row: "Ignore in User Voice Show", absent: true}
+  # messages off. The badge's going (after the ignore, and here) is not asserted: a decoration the plugin takes back
+  # stays on the row (HOST-BUGS "A decoration a plugin takes back stays on screen").
+  - setting: {key: messages, value: false}
+  - wait: 500
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

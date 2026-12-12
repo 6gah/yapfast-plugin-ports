@@ -1,0 +1,26 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.i-remember-you",
+  "name": "I Remember You",
+  "version": "1.0.0",
+  "description": "Locally saves everyone you've been communicating with (including servers), in case of loss: who wrote to you, where, how often and when you last saw them. Search it on the plugin's page, export it to a file, or clear it. Everything stays on this computer. A port of Equicord's IRememberYou. Similar: Implicit Relationships.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/i-remember-you",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 128, "storage_bytes": 4194304 },
+  "activation": { "on": ["startup", "command", "event:message_create", "event:room_selected"] },
+  "permissions": { "capabilities": ["messages.read", "servers.read", "storage", "files.save", "clipboard.write"] },
+  "commands": [
+    { "name": "remember", "description": "Look someone up in what you remember",
+      "options": [{ "name": "search", "type": "string", "description": "A name or an ID" }] },
+    { "name": "remember-forget", "description": "Forget everything this plugin remembers" }
+  ],
+  "settings": [
+    { "key": "dms_only", "type": "bool", "label": "Only remember people in direct messages", "default": false },
+    { "key": "places", "type": "bool", "label": "Remember conversations and servers too", "default": true },
+    { "key": "bots", "type": "bool", "label": "Remember bots", "default": false },
+    { "key": "most", "type": "integer", "label": "Most people kept", "description": "The longest-unseen go first.", "default": 3000, "min": 100, "max": 20000 }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.unread-count-badge",
+  "name": "Unread Count Badge",
+  "version": "1.0.0",
+  "description": "Shows how many unread messages a channel or DM has as a number after its name in the sidebar. Counts the messages that arrive while Yapfast runs; a conversation that was already unread says 1+. Choose whether muted channels count, cap it at 99+, and whether DMs get one. A port of Equicord's UnreadCountBadge.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/unread-count-badge",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {
+    "on": [
+      "startup",
+      "event:message_create",
+      "event:room_selected"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "servers.read",
+      "messages.read",
+      "channels.decorate"
+    ]
+  },
+  "settings": [
+    {
+      "key": "h_where",
+      "type": "heading",
+      "label": "Where"
+    },
+    {
+      "key": "show_muted",
+      "type": "bool",
+      "label": "Show on muted channels",
+      "description": "Count unread messages in channels and DMs you muted too.",
+      "default": false
+    },
+    {
+      "key": "dms",
+      "type": "bool",
+      "label": "Direct messages too",
+      "description": "Show the count after a DM's name on the DM home. The original is for channels only.",
+      "default": true
+    },
+    {
+      "key": "h_look",
+      "type": "heading",
+      "label": "The number"
+    },
+    {
+      "key": "limit",
+      "type": "bool",
+      "label": "Show 99+ instead of the real amount",
+      "description": "The original calls this +99.",
+      "default": false
+    },
+    {
+      "key": "tone",
+      "type": "select",
+      "label": "Colour",
+      "default": "accent",
+      "options": [
+        {
+          "value": "accent",
+          "label": "Accent"
+        },
+        {
+          "value": "success",
+          "label": "Green"
+        },
+        {
+          "value": "warning",
+          "label": "Yellow"
+        },
+        {
+          "value": "normal",
+          "label": "Plain"
+        }
+      ]
+    },
+    {
+      "key": "look",
+      "type": "select",
+      "label": "Face",
+      "default": "solid",
+      "options": [
+        {
+          "value": "solid",
+          "label": "Solid"
+        },
+        {
+          "value": "tint",
+          "label": "Tinted"
+        },
+        {
+          "value": "plain",
+          "label": "Plain"
+        }
+      ]
+    }
+  ]
+}

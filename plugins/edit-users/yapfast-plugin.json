@@ -1,0 +1,36 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.edit-users",
+  "name": "Edit Users",
+  "version": "1.0.0",
+  "description": "Change how anyone looks to you alone: their name, name colour, avatar, banner and pronouns. Edit someone from their menu, or pick them on the plugin's page. Nobody else sees it. Yapfast's own friend nickname (person menu) covers friends in the DM and friends lists only; this changes anyone, wherever they are drawn. A port of BetterDiscord's EditUsers and Equicord's CustomUserColors.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/edit-users",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 64 },
+  "activation": { "on": ["identity", "menu"] },
+  "permissions": { "capabilities": ["people.read", "storage"] },
+  "menus": [{ "target": "user", "icon": "pencil", "label": "Local user settings", "action": "edit" }],
+  "settings": [
+    { "key": "servers", "type": "bool", "label": "Color in servers", "description": "If names, colors and pictures should be changed within servers. Off, only in DMs and on their profile.", "default": true },
+    { "key": "dms", "type": "bool", "label": "Color in direct messages", "description": "If names, colors and pictures should be changed in DMs and group DMs. Off, only in servers.", "default": true },
+    { "key": "in_messages", "type": "bool", "label": "Messages", "description": "Change users in the author line of messages.", "default": true },
+    { "key": "in_mentions", "type": "bool", "label": "Mentions", "description": "Change users when they are mentioned in a message.", "default": true },
+    { "key": "in_members", "type": "bool", "label": "Member list", "description": "Change users in the member list.", "default": true },
+    { "key": "in_voice", "type": "bool", "label": "Voice list", "description": "Change users among the people in a call.", "default": true },
+    { "key": "in_typing", "type": "bool", "label": "Typing strip", "description": "Change users in who is typing.", "default": true },
+    { "key": "in_profile", "type": "bool", "label": "Profile", "description": "Change users on the profile card and the full profile.", "default": true },
+    { "key": "people", "type": "list", "label": "People (old)", "description": "Moved to Changed Users on the plugin's page.", "max_rows": 256,
+      "when": { "show": [{ "setting": "servers", "is": true }, { "setting": "servers", "is": false }] },
+      "fields": [
+        { "key": "id", "type": "string", "label": "User ID", "pattern": "[0-9]{15,21}", "pattern_message": "A Discord user ID: 15 to 21 digits." },
+        { "key": "name", "type": "string", "label": "Name", "max_length": 64 },
+        { "key": "colour", "type": "string", "label": "Name colour", "placeholder": "#ff8800", "pattern": "#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})", "pattern_message": "A colour such as #ff8800." },
+        { "key": "avatar", "type": "string", "label": "Avatar picture address", "max_length": 2048, "pattern": "https://.+", "pattern_message": "An https:// address." },
+        { "key": "banner", "type": "string", "label": "Banner picture address", "max_length": 2048, "pattern": "https://.+", "pattern_message": "An https:// address." },
+        { "key": "pronouns", "type": "string", "label": "Pronouns", "max_length": 64 }
+      ] }
+  ]
+}

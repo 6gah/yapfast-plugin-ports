@@ -1,0 +1,31 @@
+# Keyboard Sounds: keys pressed anywhere in the window (key_down / key_up, as the original's document
+# listener) play the pack's sounds (the sandbox has no audio, so nothing is heard); held keys, ignored keys,
+# the osu! pack's Caps Lock / Enter / arrow sounds, a pack change and disabling do not fault.
+room: general
+net: {"https://raw.githubusercontent.com/Equicord/Equibored/main/sounds/keyboardSounds/": {status: 200, body: "RIFF\x28\x00\x00\x00WAVEfmt \x10\x00\x00\x00\x01\x00\x01\x00\x00\x10\x00\x00\x00\x20\x00\x00\x02\x00\x10\x00data\x04\x00\x00\x00\x01\x00\x02\x00"}}
+steps:
+  - wait: 1500
+  - event: {kind: key_down, payload: {code: KeyH, repeat: false}}
+  - event: {kind: key_down, payload: {code: KeyH, repeat: true}}
+  - event: {kind: key_up, payload: {code: KeyH, repeat: false}}
+  - event: {kind: key_down, payload: {code: Backspace, key: Backspace, repeat: false}}
+  - event: {kind: key_up, payload: {code: Backspace, key: Backspace, repeat: false}}
+  - event: {kind: key_down, payload: {code: ShiftLeft, key: Shift, repeat: false}}
+  - event: {kind: key_up, payload: {code: ShiftLeft, key: Shift, repeat: false}}
+  - wait: 300
+  - assert: {no_fault: true, ui_not_contains: "couldn't download"}
+  - setting: {key: sound, value: "osu"}
+  - wait: 1500
+  - event: {kind: key_down, payload: {code: CapsLock, key: CapsLock, repeat: false}}
+  - event: {kind: key_up, payload: {code: CapsLock, key: CapsLock, repeat: false}}
+  - event: {kind: key_down, payload: {code: Enter, key: Enter, repeat: false}}
+  - event: {kind: key_up, payload: {code: Enter, key: Enter, repeat: false}}
+  - event: {kind: key_down, payload: {code: ArrowLeft, key: ArrowLeft, repeat: false}}
+  - event: {kind: key_up, payload: {code: ArrowLeft, key: ArrowLeft, repeat: false}}
+  - wait: 300
+  - assert: {no_fault: true, ui_not_contains: "couldn't download"}
+  - setting: {key: sound, value: "thock"}
+  - event: {kind: key_down, payload: {code: KeyX, repeat: false}}
+  - wait: 300
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

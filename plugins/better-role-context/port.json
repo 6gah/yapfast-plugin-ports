@@ -1,0 +1,32 @@
+{
+  "original": [
+    {
+      "name": "BetterRoleContext",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/betterRoleContext",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Ven",
+        "goodbee",
+        "Nightmare"
+      ]
+    }
+  ],
+  "category": "Servers",
+  "tags": [
+    "roles",
+    "menus"
+  ],
+  "icon": {
+    "symbol": "crown",
+    "colour": "#7c5cd6"
+  },
+  "differs": [
+    "Edit Role is in the menu and the details dialog: it opens the role in the server's settings. When Yapfast has read the server's permissions and they lack Manage Roles, it says so instead.",
+    "View Role Icon shows the icon at 128 px in a dialog, as the original's image modal, with Open in Browser under it (at the size you choose, after Yapfast's leaving question).",
+    "View Role Members is a dialog in place of Discord's role member popout: the people in the open member list who have the role, with their avatars and count, a click opening their profile. In a large server that is the part of the list Discord has sent, as the original's popout was.",
+    "The rows are on a role's right-click menu on a profile, where Yapfast puts them; the member list's role headers have no menu yet. Developer Mode isn't needed.",
+    "Added after the original's rows: Copy Role Mention and Role Details (the role's colour, position, permissions, whether it is mentionable or managed); copy a colour as #rrggbb, rrggbb, rgb() or a number; open icons at a size; the role is found in whichever of your servers has it."
+  ],
+  "status": "ported"
+}

@@ -1,0 +1,53 @@
+{
+  "original": [
+    {
+      "name": "Dearrow",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/dearrow",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Ven"
+      ]
+    }
+  ],
+  "category": "Media",
+  "tags": [
+    "youtube",
+    "embeds"
+  ],
+  "icon": {
+    "symbol": "tv",
+    "colour": "#2a9da8"
+  },
+  "differs": [
+    "Vencord swaps the title and picture inside the YouTube embed. A plugin can’t change an embed in Yapfast, so the DeArrow title and thumbnail are drawn in a card under the message and the embed above it stays as it is.",
+    "Asks sponsor.ajay.app (DeArrow’s own service) for each video once and keeps the answer on this computer; a video nobody has voted on gets no card.",
+    "The card appears a moment after the message, once the answer is in.",
+    "Vencord's Dearrow button is its 24 px logo at the embed's top right, grey when off; here the same logo sits at the top right of the card, with Vencord's tooltips.",
+    "The card is drawn like Discord's YouTube embed (YouTube line, title in the link colour, thumbnail) but without the embed's red side bar and the channel's name, which DeArrow doesn't give, and Yapfast draws it up to 520 px wide where an embed is 432."
+  ],
+  "notes": [
+    "Each YouTube link seen in a message you read is sent to sponsor.ajay.app as a video id, which tells that service you looked at the video."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Vencord": {
+        "hideButton": "hide_button",
+        "replaceElements": {
+          "to": "replace_elements",
+          "map": {
+            "ReplaceElements.ReplaceAllElements": "all",
+            "ReplaceElements.ReplaceTitlesOnly": "titles",
+            "ReplaceElements.ReplaceThumbnailsOnly": "thumbnails",
+            "0": "all",
+            "1": "titles",
+            "2": "thumbnails"
+          }
+        },
+        "dearrowByDefault": "dearrow_by_default"
+      },
+      "Equicord": "Vencord"
+    }
+  }
+}

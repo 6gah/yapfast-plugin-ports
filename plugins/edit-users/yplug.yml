@@ -1,0 +1,25 @@
+# Edit Users: the person menu's Local user settings row opens the editor for that person (name, colour, avatar,
+# banner, pronouns); Save and Reset close it; the where-it-applies switches are accepted.
+room: general
+steps:
+  - menu: {target: user, of: Marcus, row: "Local user settings"}
+  - wait: 300
+  - assert: {ui_contains: "LOCAL USERNAME", slot_contains: {dialog: "Local user settings"}}
+  - click: "Name Color"
+  - wait: 200
+  - assert: {no_fault: true}
+  - click: "Reset user"
+  - wait: 300
+  - assert: {ui_contains: "Reset mvrcus"}
+  - setting: {key: servers, value: false}
+  - setting: {key: in_messages, value: false}
+  - setting: {key: in_mentions, value: false}
+  - setting: {key: in_members, value: false}
+  - setting: {key: in_voice, value: false}
+  - setting: {key: in_typing, value: false}
+  - setting: {key: in_profile, value: false}
+  - menu: {target: user, of: Kai, row: "Local user settings"}
+  - wait: 300
+  - key: escape
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

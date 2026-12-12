@@ -1,0 +1,14 @@
+# Custom Folder Icons: the plugin's page names the folders and the switch is accepted. The sandbox's menu has no
+# folder target, so the folder menu rows (Change folder icon, Reset folder icon) and the window are covered by the
+# harness test, not here.
+room: general
+steps:
+  - wait: 300
+  - assert: {no_fault: true, slot_contains: {settings.page: "Changed Folders"}}
+  - setting: {key: show_icons, value: false}
+  - wait: 200
+  - setting: {key: show_icons, value: true}
+  - wait: 200
+  - assert: {no_fault: true, slot_contains: {settings.page: "No folder changed yet"}}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

@@ -1,0 +1,22 @@
+# Whitelisted Emojis: filters the : suggestions as the original does (queryEmojiResults); it draws nothing on
+# messages (the original's message-text hiding does not exist). The emoji menu row on an emoji without an id says it
+# could not read it (known: the emoji menu target has no id, left as a note); the server rows read the server's
+# emoji list; the switches (unicode, custom, toasts) are accepted without a fault. THIN: the suggestions themselves
+# are covered by cargo tests (the_allowed_custom_emoji_are_suggested_as_discord_writes_them).
+room: general
+steps:
+  - wait: 400
+  - assert: {no_fault: true}
+  - menu: {target: emoji, row: "Add to or remove from whitelist"}
+  - wait: 300
+  - assert: {ui_contains: "Couldn't read that emoji"}
+  # the server rows read the server's emoji list (servers.details; its answer is not delivered in the sandbox)
+  - menu: {target: server, row: "Add all guild emojis"}
+  - wait: 300
+  - assert: {ask_contains: "ServerDetails", no_fault: true}
+  - setting: {key: custom, value: false}
+  - setting: {key: unicode, value: false}
+  - setting: {key: toasts, value: false}
+  - wait: 400
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

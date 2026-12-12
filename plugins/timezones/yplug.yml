@@ -1,0 +1,50 @@
+# Timezones: the public database (stubbed) says where people are; each of their messages gets their local time
+# beside the name; the user menu says someone's local time; settings change the clock (24h, zone name).
+room: general
+discord_answers:
+  "Relations": [{id: "1400000000000000099", name: "Amy Tester", avatar: ""}, {id: "1400000000000000011", name: "Zed Tester", avatar: ""}]
+net:
+  "https://timezone.creations.works/": {status: 200, body: '{"1400000000000000011":{"username":"marcus","timezone":"Asia/Tokyo"},"1400000000000000012":{"username":"juno","timezone":"America/Los_Angeles"}}'}
+steps:
+  - wait: 1500
+  - assert: {net_contains: "timezone.creations.works", decoration_contains: "JST", ui_contains: "JST", no_fault: true}
+  - assert: {decoration_contains: "3:41 PM JST"}
+  - setting: {key: twenty_four, value: true}
+  - wait: 300
+  - assert: {decoration_contains: "15:41 JST", ui_not_contains: "3:41 PM"}
+  - setting: {key: show_info, value: false}
+  - wait: 300
+  - assert: {decoration_contains: "15:41", ui_not_contains: "JST"}
+  - setting: {key: seconds, value: true}
+  - wait: 300
+  - assert: {decoration_contains: "text: \\\"15:41:"}
+  - menu: {target: user, of: Marcus, row: "Their local time"}
+  - wait: 300
+  - assert: {ui_added_contains: "mvrcus:", no_fault: true}
+  # The page's friend picker shows the friend picked (Zed Tester is Marcus), Set opens the zone dialog, a zone
+  # chosen in its drop-down and saved lands in the page's list and beside Marcus's messages.
+  - setting: {key: show_info, value: true}
+  - setting: {key: twenty_four, value: false}
+  - setting: {key: seconds, value: false}
+  - setting: {key: prefer_database, value: false}
+  - size: {w: 1240, h: 1900}
+  - settings_page
+  - wait: 800
+  - assert: {ui_contains: "Amy Tester"}
+  - click: "Amy Tester"
+  - wait: 300
+  - click: "Zed Tester"
+  - wait: 400
+  - assert: {ui_not_contains: "Amy Tester", no_fault: true}
+  - press: {slot: settings.page, button: add}
+  - wait: 600
+  - assert: {ui_contains: "Select Timezone"}
+  - click: "Asia/Tokyo (JST)"
+  - wait: 300
+  - click: "Asia/Kuwait (UTC+3)"
+  - wait: 300
+  - press: {slot: dialog, button: save}
+  - wait: 600
+  - assert: {decoration_contains: "UTC+3", ui_contains: "Asia/Kuwait", no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

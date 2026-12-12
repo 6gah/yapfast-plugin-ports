@@ -1,0 +1,32 @@
+# Show Me Your Name: the identity hook composes names ("Nickname [display] (@username)" by default) for the member
+# list and chat. Each format must change what the member list shows, with its own words (the default and
+# nick_at_user both read "Marcus (@mvrcus)" for Marcus, so the formats checked are default, user_nick, user and a
+# custom template), and the person menu row opens the private-nickname dialog.
+# After a setting change the core forgets the composed names and does not ask again until the message or member
+# list changes (HOST-BUGS g07 entry: plugins_dress only asks when those lists change), so each format step reopens
+# the room.
+room: general
+steps:
+  - wait: 300
+  - assert: {ui_contains: "Marcus (@mvrcus)"}
+  - setting: {key: format, value: user_nick}
+  - open: "Lantern (open source)/dev"
+  - open: general
+  - assert: {ui_contains: "mvrcus (Marcus)", ui_not_contains: "Marcus (@mvrcus)"}
+  - setting: {key: format, value: user}
+  - open: "Lantern (open source)/dev"
+  - open: general
+  - assert: {ui_contains: "mvrcus", ui_not_contains: "mvrcus (Marcus)"}
+  - assert: {ui_not_contains: "(@mvrcus)"}
+  - setting: {key: format, value: custom}
+  - wait: 500
+  - setting: {key: template, value: "{user} [{nick}]"}
+  - wait: 500
+  - open: "Lantern (open source)/dev"
+  - open: general
+  - assert: {ui_contains: "mvrcus [Marcus]"}
+  - menu: {target: user, of: "1400000000000000011", row: Set SMYN nickname}
+  - assert: {ui_contains: "A nickname only you see", no_fault: true}
+  - key: escape
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

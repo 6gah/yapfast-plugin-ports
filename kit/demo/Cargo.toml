@@ -1,0 +1,28 @@
+# A test-only plugin that uses the kit's settings pieces (form, colour,
+# settings.set + migrate, people, roles, a second scope list), so
+# harness/tests/kit_demo.rs can run them in Yapfast's real plugin helper.
+# Not a port: not in the catalog, built on its own by kit/demo/build.sh.
+[package]
+name = "kit-demo"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk = { path = "../../pdk" }
+kit = { path = "..", package = "yapfast-ports-kit" }
+serde = { version = "1", features = ["derive"] }
+
+# Its own workspace, so the ports' workspace stays as it is.
+[workspace]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

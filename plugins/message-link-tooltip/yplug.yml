@@ -1,0 +1,19 @@
+# Message Link Tooltip: hovering a https://discord.com/channels/... link says what the linked message says.
+# NOTE: the rich fixture has no row carrying a Discord message link and yplug cannot add one, so the tooltip text
+# (no raw <@id>, <:e:id>, <t:..>) is covered by the harness tests; here the live events, settings and disable run.
+room: general
+steps:
+  - wait: 800
+  - assert: {no_fault: true}
+  - event: {kind: message_create, author: Marcus, body: "see https://discord.com/channels/1500000000000000100/3102/1575455077433344000 <@1400000000000000001> <:wave:1500000000000000777> <t:1796004000:R>"}
+  - event: {kind: message_update, of: last-other, body: "edited https://discord.com/channels/1500000000000000100/3102/1575455077433344000"}
+  - wait: 500
+  - setting: {key: on_link, value: false}
+  - setting: {key: author, value: false}
+  - setting: {key: channel, value: false}
+  - setting: {key: server, value: false}
+  - setting: {key: time, value: false}
+  - setting: {key: length, value: 40}
+  - setting: {key: on_link, value: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

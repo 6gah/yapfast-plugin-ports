@@ -1,0 +1,23 @@
+# Voice Stats: Marcus and you are in a call; a few seconds later he leaves; the menu row "Voice time together"
+# answers for him; /voicestats lists "Marcus: 3s.. in 1 calls" (bare id in code style, no discord: prefix); top=3
+# is accepted. /voicestats is last (one typed command per run).
+room: general
+steps:
+  - wait: 300
+  - event: {kind: voice_state, payload: {room: "$room", server: "$server", watching: "$room", name: Lounge, people: [{id: "1400000000000000001", name: Wren, own: true}, {id: "$person:Marcus", name: Marcus, own: false}]}}
+  - wait: 3200
+  - event: {kind: voice_state, payload: {room: "$room", server: "$server", watching: "$room", name: Lounge, people: [{id: "1400000000000000001", name: Wren, own: true}]}}
+  - wait: 400
+  - menu: {target: user, of: Marcus, row: "Voice time together"}
+  - wait: 400
+  - assert: {no_fault: true, ui_added_contains: "Marcus"}
+  - setting: {key: top, value: 3}
+  - command: {name: voicestats}
+  - wait: 400
+  - assert: {ui_contains: "`1400000000000000011`: 3s in 1 calls", ui_not_contains: "discord:"}
+  # reset forgets every total (a notice, no send)
+  - command: {name: voicestats-reset}
+  - wait: 300
+  - assert: {ui_added_contains: "Forgot all voice time"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

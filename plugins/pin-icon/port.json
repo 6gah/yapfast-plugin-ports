@@ -1,0 +1,29 @@
+{
+  "original": [
+    {
+      "name": "PinIcon",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/pinIcon",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "iamme"
+      ]
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "messages",
+    "pins"
+  ],
+  "icon": {
+    "symbol": "pin",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "The original draws a pin icon in the top right corner of a pinned message. A plugin can't draw in a message's corner, so the pin is a small badge after the author's name (or a small card under the message), drawn in Yapfast's own style and saying which plugin put it there on hover.",
+    "A pinned message that isn't the first of its group shows no author line, so it carries no badge there; choose the card to mark every pinned message.",
+    "BetterDiscord's PinnedMessageIcons also tints a pinned message's background (Pinned Message Background, on by default); a plugin can't tint a message row in Yapfast, so that isn't offered.",
+    "The original has no settings. Added: the pin or another icon or words of your own, where it goes, its tone and tooltip, leaving your own messages unmarked, and servers and channels picked from the sidebar as a blocklist or an allowlist."
+  ],
+  "status": "ported"
+}

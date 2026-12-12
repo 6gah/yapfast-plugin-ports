@@ -1,0 +1,32 @@
+{
+  "original": [
+    {
+      "name": "CopyStatusUrls",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/copyStatusUrls",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "sadan"
+      ]
+    }
+  ],
+  "category": "Profile",
+  "tags": [
+    "activity",
+    "status",
+    "clipboard",
+    "menus"
+  ],
+  "icon": {
+    "symbol": "link",
+    "colour": "#d4559a"
+  },
+  "differs": [
+    "Not possible here: the original copies an activity button's address (right-click a button such as Watch or Join on someone's activity). Discord sends other people's buttons to a client as labels only and hands the addresses out through an activity metadata request, which Yapfast doesn't make for plugins, so no button address can be copied.",
+    "What it copies instead, from a row in the person's menu: a stream's address, the links written in their custom status and activity, and (when turned on) their connected accounts' pages and their bio's links.",
+    "Their custom status is read from the open conversation's member list, so it counts only for someone in it; their activities are the member list's too, as Yapfast's profile has them.",
+    "Added: the sources as switches, a list to copy one link or all of them, and a toast with what was copied."
+  ],
+  "notes": [],
+  "status": "ported"
+}

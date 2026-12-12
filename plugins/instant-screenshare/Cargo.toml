@@ -1,0 +1,15 @@
+[package]
+name = "instant-screenshare"
+version = "1.0.3"
+description = "Instantly screenshare when joining a voice channel with support for desktop…"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true

@@ -1,0 +1,179 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.split-view",
+  "name": "Split View",
+  "version": "1.1.1",
+  "description": "Opens a channel, thread or DM beside the open one, with its own messages, composer and width: from its menu, with Ctrl+click or a middle click on its row, by dragging its row onto the conversation's right half, or from a message notification's Open in split view. Ctrl+clicking the open room moves it to the split and the conversation goes back to the room before it. The split's head swaps sides, Ctrl+Tab moves typing between the two sides and Ctrl+W closes it while it shows, a dot marks it when someone writes there while you type elsewhere, and it stays beside other rooms, the friends list and a call, and comes back on the next start. A port of Yapfast's own Split view (not a Vencord plugin). Similar: Sidebar Chat.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/split-view",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 48
+  },
+  "activation": {
+    "on": [
+      "startup",
+      "event:room_selected",
+      "event:beside_change",
+      "event:beside_focus",
+      "event:message_create"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "storage",
+      "servers.read",
+      "messages.read",
+      "channels.decorate",
+      "keybinds",
+      "startup.open",
+      "notifications.intercept"
+    ]
+  },
+  "row_clicks": [
+    "ctrl",
+    "middle"
+  ],
+  "keybinds": [
+    {
+      "action": "other_side",
+      "label": "Move typing to the other side of the split",
+      "default": "Ctrl+Tab",
+      "scope": "window",
+      "when": {
+        "beside": "split"
+      }
+    },
+    {
+      "action": "close",
+      "label": "Close the split view",
+      "default": "Ctrl+W",
+      "scope": "window",
+      "when": {
+        "beside": "split"
+      }
+    }
+  ],
+  "menus": [
+    {
+      "target": "channel",
+      "icon": "external",
+      "label": "Open in split view",
+      "action": "open",
+      "when": {
+        "network": "discord",
+        "setting": {
+          "setting": "split_view",
+          "is": true
+        }
+      }
+    },
+    {
+      "target": "thread",
+      "icon": "external",
+      "label": "Open in split view",
+      "action": "open",
+      "when": {
+        "network": "discord",
+        "setting": {
+          "setting": "split_view",
+          "is": true
+        }
+      }
+    },
+    {
+      "target": "group_dm",
+      "icon": "external",
+      "label": "Open in split view",
+      "action": "open",
+      "when": {
+        "network": "discord",
+        "setting": {
+          "setting": "split_view",
+          "is": true
+        }
+      }
+    }
+  ],
+  "settings": [
+    {
+      "key": "split_view",
+      "type": "bool",
+      "label": "Split view",
+      "description": "A channel, thread or DM opens beside the open one with its own messages and composer. Off, the plugin does nothing and a split goes away. Not offered for voice channels, forums, locked channels, message requests or Matrix rooms.",
+      "default": true
+    },
+    {
+      "key": "split_click",
+      "type": "bool",
+      "label": "Ctrl+click and middle click to open",
+      "description": "Ctrl+click or a middle click on a channel or DM in the sidebar opens it in the split. Off, those clicks open the room as a plain click does.",
+      "default": true,
+      "when": {
+        "enable": {
+          "setting": "split_view",
+          "is": true
+        }
+      }
+    },
+    {
+      "key": "split_drag",
+      "type": "bool",
+      "label": "Drag rows to open",
+      "description": "Drag a channel or DM row onto the conversation's right half and let go to open it in the split. Off, letting go there does nothing.",
+      "default": true,
+      "when": {
+        "enable": {
+          "setting": "split_view",
+          "is": true
+        }
+      }
+    },
+    {
+      "key": "split_notify",
+      "type": "bool",
+      "label": "Notification button",
+      "description": "A message's notification offers Open in split view beside Open. Linux only; Windows' notifications keep Open alone.",
+      "default": true,
+      "when": {
+        "enable": {
+          "setting": "split_view",
+          "is": true
+        }
+      }
+    },
+    {
+      "key": "split_dot",
+      "type": "bool",
+      "label": "Unread dot",
+      "description": "If someone else writes in the split while you're typing on the other side, a dot shows by its name until typing moves to it.",
+      "default": true,
+      "when": {
+        "enable": {
+          "setting": "split_view",
+          "is": true
+        }
+      }
+    },
+    {
+      "key": "split_restore",
+      "type": "bool",
+      "label": "Reopen the split on start",
+      "description": "If Yapfast closes with a split open, it comes back on the next start. Turning this off also forgets the kept room.",
+      "default": true,
+      "when": {
+        "enable": {
+          "setting": "split_view",
+          "is": true
+        }
+      }
+    }
+  ],
+  "row_drags": [
+    "beside"
+  ]
+}

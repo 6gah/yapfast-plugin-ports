@@ -1,0 +1,52 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.spotify-crack",
+  "name": "Spotify Crack",
+  "version": "1.1.0",
+  "description": "Free listen along, no auto-pausing in voice chat, and allows activity to continue playing when idling",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/spotify-crack",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "4c74ce305876409ad66fcb26ca2c9ac8d2b532d80f661bd753fd175b23da64f0",
+  "category": "Media",
+  "tags": [
+    "media",
+    "spotify",
+    "activity",
+    "utility"
+  ],
+  "ported_from": [
+    {
+      "mod": "Vencord",
+      "name": "SpotifyCrack",
+      "url": "https://github.com/Vendicated/Vencord/tree/ff5810de5ac334c912321d7528d6d923d28c2db5/src/plugins/spotifyCrack"
+    }
+  ],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.spotify-crack.webp",
+  "permissions": {
+    "capabilities": [
+      "spotify.overrides"
+    ],
+    "network": []
+  },
+  "import": {
+    "names": {
+      "Vencord": [
+        "SpotifyCrack"
+      ]
+    },
+    "settings": {
+      "Vencord": {
+        "noSpotifyAutoPause": "no_spotify_auto_pause",
+        "keepSpotifyActivityOnIdle": "keep_spotify_activity_on_idle"
+      },
+      "Equicord": "Vencord"
+    }
+  }
+}

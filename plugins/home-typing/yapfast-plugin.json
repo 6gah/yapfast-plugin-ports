@@ -1,0 +1,96 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.home-typing",
+  "name": "Home Typing",
+  "version": "1.0.0",
+  "description": "Changes the home button to a typing indicator while someone in your DMs is typing: its icon changes, with an optional count badge and a tooltip saying who. Choose the icon, how long a typist counts, and people to ignore. A port of Equicord's HomeTyping.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/home-typing",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {
+    "on": [
+      "event:typing",
+      "event:message_create"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "messages.read",
+      "ui.modify"
+    ]
+  },
+  "settings": [
+    {
+      "key": "icon",
+      "type": "select",
+      "label": "Home button icon while typing",
+      "description": "Replaces the Yapfast logo until nobody is typing. \"Logo\" keeps the logo and only adds the badge and tooltip.",
+      "default": "message",
+      "options": [
+        {
+          "value": "message",
+          "label": "Speech bubble"
+        },
+        {
+          "value": "pencil",
+          "label": "Pencil"
+        },
+        {
+          "value": "smile",
+          "label": "Smile"
+        },
+        {
+          "value": "sparkles",
+          "label": "Sparkles"
+        },
+        {
+          "value": "bell",
+          "label": "Bell"
+        },
+        {
+          "value": "at",
+          "label": "At sign"
+        },
+        {
+          "value": "logo",
+          "label": "Keep the logo"
+        }
+      ]
+    },
+    {
+      "key": "badge",
+      "type": "bool",
+      "label": "Count badge",
+      "description": "A badge with how many people are typing.",
+      "default": false
+    },
+    {
+      "key": "tooltip",
+      "type": "bool",
+      "label": "Say who is typing",
+      "description": "The home button's tooltip names them.",
+      "default": true
+    },
+    {
+      "key": "hold_seconds",
+      "type": "slider",
+      "label": "Keep a typist for (seconds)",
+      "description": "Discord never says someone stopped, so a person counts this long after their last keystroke, or until their message arrives. Discord's own is about 10.",
+      "default": 10,
+      "min": 3,
+      "max": 30,
+      "step": 1
+    },
+    {
+      "key": "ignored_people",
+      "type": "person",
+      "multiple": true,
+      "label": "Ignore these people",
+      "description": "Their typing never marks the home button."
+    }
+  ]
+}

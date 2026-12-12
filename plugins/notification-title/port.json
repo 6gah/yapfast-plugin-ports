@@ -1,0 +1,41 @@
+{
+  "original": [
+    {
+      "name": "NotificationTitle",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c/src/equicordplugins/notificationTitle.discordDesktop",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "Kyuuhachi"
+      ],
+      "commit": "8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c"
+    }
+  ],
+  "category": "Notifications",
+  "tags": [
+    "notifications",
+    "appearance"
+  ],
+  "icon": {
+    "symbol": "message-square-text",
+    "colour": "#e0553f"
+  },
+  "differs": [
+    "Checked against Yapfast's own features (Settings > Notifications: desktop notifications on or off and what they show; per-server and per-channel levels): its notification title already reads 'Name in #channel (Server)' and nothing lets you change its layout or add who a reply answers, so the plugin is ported whole.",
+    "Equicord rewrites the title from Discord's own channel, guild and user stores. Yapfast gives the plugin the title it would show, 'Name in #channel (Server)', and the plugin takes that apart and puts it together again; a title in any other shape is left as Yapfast made it.",
+    "The reply's other author is the one Yapfast puts in the notification (reply_author_name), in every conversation, whether it is open or not. It is the name where the message was sent, so a server nickname when there is one. A reply whose original Discord didn't send shows only the author. The words are 'Name replied to Other'; Discord's own translated label (CHANNEL_MESSAGE_REPLY_A11Y_LABEL) isn't available to plugins.",
+    "Threads and forum posts: Yapfast's title doesn't say a thread's parent channel, so it reads as Yapfast names the place, not Equicord's 'thread in #parent'. Group DMs show the group's name as Yapfast gives it.",
+    "Added: one-line layout, leaving out the place or only the server name, leaving out the reply, and servers, channels and DMs to include or leave out. The original has no settings.",
+    "Only message notifications are asked (friend requests and calls are not); a notification held back (Do Not Disturb, muted) stays held back, with the new title, and one another plugin showed through Do Not Disturb stays shown. The body is not changed."
+  ],
+  "notes": [],
+  "status": "ported",
+  "import": {
+    "names": {
+      "Equicord": [
+        "NotificationTitle"
+      ]
+    },
+    "settings": {}
+  }
+}

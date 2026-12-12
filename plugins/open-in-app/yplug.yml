@@ -1,0 +1,10 @@
+# Open In App: offers links that open in a desktop app. Only its switches (settings page) are visible to a scenario.
+room: general
+steps:
+  - wait: 300
+  - setting: {key: spotify, value: false}
+  - setting: {key: steam, value: false}
+  - setting: {key: roblox, value: false}
+  - setting: {key: spotify, value: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

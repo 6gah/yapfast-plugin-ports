@@ -1,0 +1,36 @@
+# View icons (fixes d7814a1: the server menu hands discord:<guild>, servers.list ids are bare; View server avatar needs
+# the open room): View avatar opens a dialog with the picture; View server avatar in a server room asks the member;
+# View icon on the server and on its header finds the server's icon; click=copy puts the full-size link on the
+# clipboard; the format setting changes the link.
+# THIN: the fixture people have no avatar, and the Servers ask (View icon) never gets its answer in the sandbox, so the
+# dialog / clipboard parts are not reached; these prove the menu rows reach the host with the open room and bare ids.
+room: general
+discord_answers: {"Servers": [{"id": "1500000000000000100", "name": "Hangout", "icon": "https://cdn.discordapp.com/icons/1500000000000000100/abc.webp"}]}
+steps:
+  - wait: 400
+  - menu: {target: user, of: Marcus, row: "View avatar"}
+  - wait: 400
+  - assert: {ui_contains: "has no avatar to show", no_fault: true}
+  - key: escape
+  - menu: {target: user, of: Marcus, row: "View server avatar"}
+  - wait: 400
+  - assert: {no_fault: true, ui_contains: "has no server avatar here", ui_not_contains: "This isn't a server"}
+  - key: escape
+  - menu: {target: server, row: "View icon"}
+  - assert: {no_fault: true, ask_contains: "Servers"}
+  - key: escape
+  - menu: {target: server_header, row: "View icon"}
+  - assert: {no_fault: true, ui_not_contains: "Couldn't read the picture"}
+  - key: escape
+  # View banner asks for the person's profile (its answer is not delivered in the sandbox)
+  - menu: {target: user, of: Marcus, row: "View banner"}
+  - wait: 300
+  - assert: {no_fault: true, ask_contains: "PersonProfile"}
+  - key: escape
+  - setting: {key: format, value: png}
+  - setting: {key: click, value: copy}
+  - menu: {target: user, of: Marcus, row: "View avatar"}
+  - wait: 400
+  - assert: {no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

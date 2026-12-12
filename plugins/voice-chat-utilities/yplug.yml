@@ -1,0 +1,21 @@
+# Voice Chat Utilities: a voice channel's menu has Voice Tools rows; Mute all asks Discord to server-mute each person in it
+# (discord.moderate, one per person, a batch then a pause); Mention all puts <@id> for everyone else in the composer;
+# Move all opens a dialog to pick the channel.
+room: general
+discord_answers: {"Moderate": true}
+steps:
+  - menu: {target: channel, of: Lounge, row: "Mention all users"}
+  - wait: 400
+  - menu: {target: channel, of: Lounge, row: "Mute all"}
+  - wait: 600
+  - assert: {ask_contains: "Moderate", ui_contains: "Muted 5 people", no_fault: true}
+  - setting: {key: wait_after, value: 1}
+  - setting: {key: wait_seconds, value: 1}
+  - menu: {target: channel, of: Lounge, row: "Deafen all"}
+  - wait: 2500
+  - assert: {ask_contains: "deafen"}
+  - menu: {target: channel, of: Lounge, row: "Move all"}
+  - wait: 500
+  - assert: {ui_contains: "Move to"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

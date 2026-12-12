@@ -1,0 +1,10 @@
+# Split Messages: "txt after" 120: a longer draft goes as one message.txt file instead of parts.
+room: general
+steps:
+  - setting: {key: limit, value: 100}
+  - setting: {key: txt_after, value: 120}
+  - send: "alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima mike november oscar papa quebec romeo sierra tango uniform victor whiskey xray yankee zulu alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima mike november oscar papa quebec romeo sierra tango uniform victor whiskey xray yankee zulu"
+  - wait: 1000
+  - assert: {wire_count: 1, wire_not_contains: "alpha bravo", no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

@@ -1,0 +1,16 @@
+# Decor: the people shown on screen are looked up at decor.fieryflames.dev by bare Discord id, and a person with a
+# decoration gets its picture from the Decor CDN. (Only the lookup is visible to yplug; the picture is drawn by the window.)
+room: general
+net:
+  "https://decor.fieryflames.dev/api/users": {status: 200, body: '{"1400000000000000011":"a_marcusdeco","1400000000000000015":"plaindeco"}'}
+  "https://ugc.decor.fieryflames.dev/": {status: 200, body: ""}
+steps:
+  - wait: 1200
+  - assert: {net_contains: "ids=%5B%221400000000000000011%22%5D", no_fault: true}
+  - wait: 1000
+  - setting: {key: animate, value: false}
+  - setting: {key: own, value: false}
+  - setting: {key: hours, value: 1}
+  - wait: 600
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

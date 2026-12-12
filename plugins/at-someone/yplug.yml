@@ -1,0 +1,17 @@
+# @someone: the trigger word becomes the Discord mention <@snowflake> of someone random in the room on send.
+# wire_contains looks at every send so far, so each send carries its own words around the mention.
+room: general
+steps:
+  - send: "ping @someone now"
+  - assert: {wire_contains: "ping <@14", wire_not_contains: "discord:"}
+  - assert: {wire_not_contains: "@someone"}
+  - setting: {key: every, value: false}
+  - send: "two @someone and @someone"
+  - assert: {wire_contains: "two <@14", wire_not_contains: "@someone"}
+  - assert: {wire_contains: "> and <@14"}
+  - setting: {key: trigger, value: "@anyone"}
+  - send: "hi @anyone and @someone"
+  - assert: {wire_contains: "hi <@14", wire_not_contains: "discord:"}
+  - assert: {wire_contains: "> and @someone"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

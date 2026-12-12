@@ -1,0 +1,38 @@
+{
+  "kind": "plugin",
+  "api": 1,
+  "id": "io.github.yapfast-ports.repeat-messages",
+  "name": "Repeat Messages",
+  "version": "1.0.0",
+  "description": "Adds Repeat and Repeat as reply to a message's menu: send the same text again, or put it in the message box as a reply. A port of Equicord's RepeatMessages.",
+  "authors": [
+    "6gah"
+  ],
+  "repo": "https://github.com/6gah/yapfast-plugin-ports",
+  "path": "plugins/repeat-messages",
+  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "sha256": "20495620cc7f4693fa5edc9251275b4d80cfb6406b4e7644bc090d42804ef343",
+  "category": "Chat",
+  "tags": [
+    "messages",
+    "menu"
+  ],
+  "ported_from": [
+    {
+      "mod": "Equicord",
+      "name": "RepeatMessages",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/repeatMessages"
+    }
+  ],
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "license": "GPL-3.0-or-later",
+  "icon": "icons/io.github.yapfast-ports.repeat-messages.webp",
+  "permissions": {
+    "capabilities": [
+      "messages.read",
+      "messages.send",
+      "servers.read"
+    ],
+    "network": []
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.dearrow",
+  "name": "DeArrow",
+  "version": "1.0.0",
+  "description": "Shows the crowd-sourced DeArrow title and thumbnail under messages that link to a YouTube video, in place of the clickbait ones. A port of Vencord's Dearrow.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/dearrow",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "assets": { "logo": "assets/logo.png", "logo_off": "assets/logo-off.png" },
+  "limits": {
+    "memory_pages": 64
+  },
+  "activation": {
+    "on": [
+      "event:room_selected",
+      "decorate"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "messages.read",
+      "network",
+      "storage",
+      "images.web"
+    ],
+    "network": [
+      "sponsor.ajay.app",
+      "dearrow-thumb.ajay.app"
+    ]
+  },
+  "settings": [
+    {
+      "key": "hide_button",
+      "type": "bool",
+      "label": "Hide button",
+      "description": "Hides the Dearrow button from YouTube embeds",
+      "default": false
+    },
+    {
+      "key": "replace_elements",
+      "type": "select",
+      "label": "Replace elements",
+      "description": "Choose which elements of the embed will be replaced",
+      "default": "all",
+      "options": [
+        { "value": "all", "label": "Everything" },
+        { "value": "titles", "label": "Titles" },
+        { "value": "thumbnails", "label": "Thumbnails" }
+      ]
+    },
+    {
+      "key": "dearrow_by_default",
+      "type": "bool",
+      "label": "Dearrow by default",
+      "description": "Dearrow videos automatically",
+      "default": true
+    },
+    {
+      "key": "most",
+      "type": "integer",
+      "label": "Most videos under one message",
+      "description": "Not in Vencord: an embed there is one video each.",
+      "default": 2,
+      "min": 1,
+      "max": 16
+    },
+    {
+      "key": "mine",
+      "type": "bool",
+      "label": "Also under my own messages",
+      "description": "Not in Vencord, which dearrows every embed.",
+      "default": true
+    }
+  ]
+}

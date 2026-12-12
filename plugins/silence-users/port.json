@@ -1,0 +1,72 @@
+{
+  "original": [
+    {
+      "name": "SilenceUsers",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c/src/equicordplugins/silenceUsers",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "dka"
+      ],
+      "commit": "8d63e9694b2ef5195806b3f8b2e03135a4b4ea2c"
+    },
+    {
+      "name": "NotificationWhitelist",
+      "mod": "BetterDiscord",
+      "url": "https://github.com/deathbyprograms/BetterDiscordAddons/blob/41e0911b8c317c589abc702b34d9d5b4af8a0b22/dist/NotificationWhitelist/NotificationWhitelist.plugin.js",
+      "license": "see the original",
+      "authors": [
+        "DeathByPrograms"
+      ],
+      "commit": "41e0911b8c317c589abc702b34d9d5b4af8a0b22"
+    }
+  ],
+  "category": "Notifications",
+  "tags": [
+    "notifications",
+    "people",
+    "sounds"
+  ],
+  "icon": {
+    "symbol": "volume-x",
+    "colour": "#e0553f"
+  },
+  "differs": [
+    "Checked against Yapfast's own features (Settings > Notifications: desktop notifications on or off and what they show; per-server and per-channel notification levels and mutes; a person's menu: Ignore, Block): none of them keeps one person's notifications back while their messages stay visible (Ignore hides the messages), so the whole plugin is ported.",
+    "Equicord's plugin does two things: it drops the notification of a message from a listed id, and it strips the mentions from the message so the server badge doesn't count them. Yapfast keeps the first: a silenced person's notification makes no pop-up and no message sound (notification_pre_show). The second can't be done: unread and mention counts are Discord's own and a plugin can't change them (needs-host-API: a read-state or mention-count hook).",
+    "Equicord's comma-separated id box is a list of people picked by name with their avatars, or added and removed from a person's menu (Silence or unsilence this person), with no typed ids.",
+    "Added: 'What to silence' (every notification, or only when they mention you), 'Silence their DMs too' (Equicord's text says DMs are untouched, its code silences them: the setting takes either), and where it works as servers, channels and DMs to include or leave out, the BetterDiscord NotificationWhitelist's idea of scope applied to people. NotificationWhitelist's own whitelist/blacklist of servers, folders and channels, with no people, is not ported separately: Yapfast has per-server and per-channel notification levels.",
+    "Only message notifications are asked (friend requests and calls are not), and a notification Yapfast was not going to show (Do Not Disturb, muted) is left as it was."
+  ],
+  "notes": [],
+  "status": "ported",
+  "import": {
+    "names": {
+      "Equicord": [
+        "SilenceUsers"
+      ],
+      "BetterDiscord": [
+        "NotificationWhitelist"
+      ]
+    },
+    "settings": {
+      "Equicord": {
+        "mutedUserIds": {
+          "note": "page: people picked by name and avatar on the plugin's page (and a person's menu row)"
+        }
+      },
+      "BetterDiscord": {
+        "enableWhitelisting": {
+          "note": "mapped: the picked people are the list; what (everything or mentions) says what is silenced"
+        },
+        "filterDMs": {
+          "to": "in_dms",
+          "accept": "on here: Equicord's SilenceUsers silences a person's DMs too"
+        },
+        "allowNonMessageNotifications": {
+          "note": "not needed: only message notifications pass through notification_pre_show; nothing else is touched"
+        }
+      }
+    }
+  }
+}

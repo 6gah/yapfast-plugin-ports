@@ -1,0 +1,63 @@
+{
+  "original": [
+    {
+      "name": "QuickReply",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/quickReply",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "fawn",
+        "Ven",
+        "pylix"
+      ]
+    },
+    {
+      "name": "QuickReply",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/plugins/quickReply",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "fawn",
+        "Ven",
+        "pylix"
+      ]
+    }
+  ],
+  "category": "Chat",
+  "tags": [
+    "shortcuts",
+    "composer"
+  ],
+  "icon": {
+    "symbol": "arrows-up-down",
+    "colour": "#4f7be8"
+  },
+  "differs": [
+    "Yapfast already edits your last message with Up in an empty composer and replies or edits with R / E after Alt+Up steps onto a message (crates/yapfast-iced/src/timeline/keys.rs, composer.rs UpFromEmpty). This port adds only what is missing: stepping a reply or an edit back and forth through the messages with one key each.",
+    "Reply up and reply down start on Ctrl+Up and Ctrl+Down, as in Vencord (bound once, the first time the plugin is on; change them in Settings > Keybinds). The four actions are reply up, reply down, edit up and edit down; the edit ones have no key until you bind one.",
+    "A keybind works wherever Yapfast hears it, not only while the composer has focus (needs-host-API: keybinds[].scope).",
+    "Vencord's Ping reply by default (follow NoReplyMention / enabled / disabled) is not offered: discord.start_reply takes no mention choice (needs-host-API: discord.start_reply.mention).",
+    "Going past the newest or oldest message clears the reply in Vencord; Yapfast can't clear a reply or end an edit (needs-host-API: discord.cancel_reply, discord.cancel_edit), so the choice is stay or wrap round.",
+    "The plugin can't see a reply or edit you started with the mouse (needs-host-API: a reply_started / edit_started event), so stepping continues from its own last step in the room, and starts at the newest after you send or change room.",
+    "Vencord scrolls to the message only when it is off screen; Yapfast has no way to tell, so Scroll to the message scrolls every time (needs-host-API: timeline.visible). It is on by default, as Vencord always scrolls.",
+    "Messages of types a reply can't target (system messages) and channels you can't send in aren't filtered out: Yapfast's messages carry no type and there is no channel permission read; the host refuses the reply quietly.",
+    "Added: skip bots, whether to reply to your own messages, wrap round at the ends. Skipping blocked people uses people.blocked; Discord's ignored list isn't readable (needs-host-API: people.ignored)."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Vencord": {
+        "shouldMention": {
+          "note": "impossible: discord.start_reply takes no mention choice. needs-host-API: discord.start_reply ping option"
+        },
+        "ignoreBlockedAndIgnored": "ignore_blocked"
+      },
+      "Equicord": {
+        "shouldMention": {
+          "note": "impossible: see Vencord"
+        },
+        "ignoreBlockedAndIgnored": "ignore_blocked"
+      }
+    }
+  }
+}

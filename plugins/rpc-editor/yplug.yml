@@ -1,0 +1,25 @@
+# RPCEditor: the page shows the responsibility note, the rules list and the variables; the switch flips; it leaves nothing behind.
+# NOTE: yplug has no step for the activity_pre_publish hook, so the editing itself is proved by harness/tests/rpc_editor.rs.
+room: general
+steps:
+  - wait: 500
+  - assert: {slot_contains: {settings.page: "Applications"}, no_fault: true}
+  - assert: {slot_contains: {settings.page: "Changes what Yapfast publishes"}}
+  - assert: {slot_contains: {settings.page: "Running activities"}}
+  - assert: {slot_contains: {settings.page: ":large_image:"}}
+  - press: {slot: settings.page, button: "rule.new"}
+  - wait: 300
+  - assert: {slot_contains: {settings.page: "Hide timestamps"}}
+  - press: {slot: settings.page, button: "rule.0.close"}
+  - wait: 300
+  - assert: {slot_contains: {settings.page: "No application yet"}}
+  - press: {slot: settings.page, button: "rule.0.open"}
+  - press: {slot: settings.page, button: "rule.0.delete"}
+  - wait: 300
+  - assert: {slot_contains: {settings.page: "No rules yet"}}
+  - setting: {key: "on", value: false}
+  - wait: 200
+  - setting: {key: "on", value: true}
+  - wait: 200
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

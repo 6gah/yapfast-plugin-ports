@@ -1,0 +1,129 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.voice-chat-utilities",
+  "name": "Voice Chat Utilities",
+  "version": "1.0.0",
+  "description": "Voice Tools for a whole voice channel: mention everyone in it, or mute, unmute, deafen, undeafen, disconnect or move all of them, a few at a time so Discord's rate limit isn't hit. A port of Equicord's VoiceChatUtilities.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/voice-chat-utilities",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "activation": {
+    "on": [
+      "startup",
+      "menu",
+      "timer"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "people.read",
+      "servers.read",
+      "servers.manage"
+    ]
+  },
+  "menus": [
+    {
+      "target": "channel",
+      "label": "Mention all users",
+      "action": "voice-tools-mention-all",
+      "icon": "at",
+      "when": {
+        "voice": true
+      }
+    },
+    {
+      "target": "channel",
+      "label": "Disconnect all",
+      "action": "voice-tools-disconnect-all",
+      "icon": "close",
+      "when": {
+        "voice": true
+      }
+    },
+    {
+      "target": "channel",
+      "label": "Mute all",
+      "action": "voice-tools-mute-all",
+      "icon": "mic-off",
+      "when": {
+        "voice": true
+      }
+    },
+    {
+      "target": "channel",
+      "label": "Unmute all",
+      "action": "voice-tools-unmute-all",
+      "icon": "mic",
+      "when": {
+        "voice": true
+      }
+    },
+    {
+      "target": "channel",
+      "label": "Deafen all",
+      "action": "voice-tools-deafen-all",
+      "icon": "volume-off",
+      "when": {
+        "voice": true
+      }
+    },
+    {
+      "target": "channel",
+      "label": "Undeafen all",
+      "action": "voice-tools-undeafen-all",
+      "icon": "volume",
+      "when": {
+        "voice": true
+      }
+    },
+    {
+      "target": "channel",
+      "label": "Move all",
+      "action": "voice-tools-move-all",
+      "icon": "forward",
+      "when": {
+        "voice": true
+      }
+    }
+  ],
+  "settings": [
+    {
+      "key": "wait_after",
+      "type": "slider",
+      "label": "Actions before waiting",
+      "description": "How many people are changed before a pause, to stay inside Discord's rate limit.",
+      "default": 5,
+      "min": 1,
+      "max": 20,
+      "step": 1
+    },
+    {
+      "key": "wait_seconds",
+      "type": "slider",
+      "label": "Seconds to wait between batches",
+      "description": "The pause after each batch.",
+      "default": 2,
+      "min": 1,
+      "max": 10,
+      "step": 0.5
+    },
+    {
+      "key": "include_self",
+      "type": "bool",
+      "label": "Include yourself",
+      "description": "Mute, deafen and disconnect also act on your own account when you are in the channel (Move all always moves you, as the original).",
+      "default": false
+    },
+    {
+      "key": "report",
+      "type": "bool",
+      "label": "Say how it went",
+      "description": "A note when a batch is done: how many were changed and how many Discord refused.",
+      "default": true
+    }
+  ]
+}

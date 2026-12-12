@@ -1,0 +1,243 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.music-rich-presence",
+  "name": "Music Rich Presence",
+  "version": "1.0.1",
+  "description": "Shows the song you're scrobbling to Last.fm, ListenBrainz or a ListenBrainz-compatible server as an activity on your profile, with its cover, album and buttons. Looks for a new song every 16 seconds, as Vencord's does and nothing while it is hidden. A port of Vencord and Equicord's MusicRichPresence and BetterDiscord's LastFMRichPresence.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/music-rich-presence",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": {
+    "memory_pages": 64
+  },
+  "activation": {
+    "on": ["startup", "event:spotify_state", "event:game_start", "event:game_stop"]
+  },
+  "permissions": {
+    "capabilities": ["activity.set", "activity.read", "spotify.control", "network", "images.web", "open.app"],
+    "network": [
+      "ws.audioscrobbler.com",
+      "www.last.fm",
+      "lastfm.freetls.fastly.net",
+      "api.listenbrainz.org",
+      "musicbrainz.org",
+      "coverartarchive.org",
+      "*.archive.org",
+      "i.ytimg.com",
+      "api-v2.soundcloud.com"
+    ]
+  },
+  "settings": [
+    {
+      "key": "backend",
+      "type": "select",
+      "label": "Scrobbler Backend",
+      "description": "The scrobbler backend to use. ListenBrainz-compatible is for a self-hosted server.",
+      "default": "lastfm",
+      "options": [
+        { "value": "lastfm", "label": "Last.FM" },
+        { "value": "listenbrainz", "label": "ListenBrainz" },
+        { "value": "listenbrainz_compatible", "label": "ListenBrainz-compatible" }
+      ]
+    },
+    {
+      "key": "username",
+      "type": "string",
+      "label": "Username",
+      "default": "",
+      "max_length": 64,
+      "placeholder": "Your scrobbler username"
+    },
+    {
+      "key": "api_key",
+      "type": "string",
+      "label": "API Key",
+      "description": "Last.fm API key. Not required but highly recommended to avoid rate limiting with the shared key.",
+      "default": "",
+      "max_length": 64,
+      "secret": true,
+      "when": { "show": { "setting": "backend", "is": "lastfm" } }
+    },
+    {
+      "key": "instance_url",
+      "type": "string",
+      "label": "Instance Base URL",
+      "description": "The base address of your ListenBrainz instance.",
+      "default": "",
+      "max_length": 256,
+      "placeholder": "https://example.org",
+      "pattern": "https://.+",
+      "pattern_message": "An https:// address.",
+      "when": { "show": { "setting": "backend", "is": "listenbrainz_compatible" } }
+    },
+    {
+      "key": "instance_api_url",
+      "type": "string",
+      "label": "Instance API Base URL",
+      "description": "The base address of your ListenBrainz API. Yapfast asks you to allow it the first time.",
+      "default": "",
+      "max_length": 256,
+      "placeholder": "https://api.example.org",
+      "pattern": "https://.+",
+      "pattern_message": "An https:// address.",
+      "when": { "show": { "setting": "backend", "is": "listenbrainz_compatible" } }
+    },
+    {
+      "key": "soundcloud_key",
+      "type": "string",
+      "label": "SoundCloud Authorization Key",
+      "description": "Optional (BetterDiscord's LastFMRichPresence). With it, a Listen on Soundcloud button is looked up for each new song.",
+      "default": "",
+      "max_length": 256,
+      "secret": true,
+      "when": { "show": { "setting": "backend", "is": "lastfm" } }
+    },
+    {
+      "key": "refresh_seconds",
+      "type": "integer",
+      "label": "Check For A New Song Every (seconds)",
+      "description": "Vencord checks every 16 seconds (the default) and BetterDiscord every 20. A song that goes on playing costs one request each time.",
+      "default": 16,
+      "min": 15,
+      "max": 300
+    },
+    {
+      "key": "clear_after",
+      "type": "integer",
+      "label": "Failed Checks Before The Presence Clears",
+      "description": "Vencord clears the presence the first time the service can't be asked (1). A higher number rides out a network blip without the presence flickering.",
+      "default": 1,
+      "min": 1,
+      "max": 10
+    },
+    {
+      "key": "back_off",
+      "type": "bool",
+      "label": "Ask Less Often After A Failure",
+      "description": "Off, as in the originals: the service is asked at every check. On, each failure in a row skips more checks (up to every 16th) so a service that is down isn't hammered.",
+      "default": false
+    },
+    {
+      "key": "recent_minutes",
+      "type": "integer",
+      "label": "Count A Scrobble As Playing For (minutes)",
+      "description": "For a service that never says what is playing now, such as Deezer through Last.fm (BetterDiscord uses 7). 0 follows only the now playing mark.",
+      "default": 0,
+      "min": 0,
+      "max": 30,
+      "when": { "show": { "setting": "backend", "is": "lastfm" } }
+    },
+    {
+      "key": "name_format",
+      "type": "select",
+      "label": "Status Name",
+      "description": "Show name of song and artist in status name. Music service name and Album name fall back to the custom status text when they are empty.",
+      "default": "status_name",
+      "options": [
+        { "value": "status_name", "label": "Use custom status name" },
+        { "value": "service_name", "label": "Music service name" },
+        { "value": "artist_first", "label": "Use format 'artist - song'" },
+        { "value": "song_first", "label": "Use format 'song - artist'" },
+        { "value": "artist", "label": "Use artist name only" },
+        { "value": "song", "label": "Use song name only" },
+        { "value": "album", "label": "Album name" }
+      ]
+    },
+    {
+      "key": "status_name",
+      "type": "string",
+      "label": "Custom Status Text",
+      "description": "You can use the following variables: {artist} | {album} | {title}",
+      "default": "some music",
+      "max_length": 128
+    },
+    {
+      "key": "use_listening",
+      "type": "bool",
+      "label": "Use \"Listening To\"",
+      "description": "Show \"Listening to\" status instead of \"Playing\".",
+      "default": false
+    },
+    {
+      "key": "state_format",
+      "type": "select",
+      "label": "Second Line",
+      "description": "What the line under the song's name says.",
+      "default": "artist",
+      "options": [
+        { "value": "artist", "label": "The artist" },
+        { "value": "artist_album", "label": "Artist and album" },
+        { "value": "album", "label": "The album" }
+      ]
+    },
+    {
+      "key": "show_elapsed",
+      "type": "bool",
+      "label": "Show Time Played",
+      "description": "Counts up from when this plugin first saw the song (BetterDiscord does; Vencord doesn't).",
+      "default": false
+    },
+    {
+      "key": "show_album_cover",
+      "type": "bool",
+      "label": "Show Album Cover",
+      "description": "Disabling this will display a placeholder. Useful if your music has inappropriate art.",
+      "default": true
+    },
+    {
+      "key": "missing_art",
+      "type": "select",
+      "label": "When Album Or Album Art Is Missing",
+      "default": "logo",
+      "options": [
+        { "value": "logo", "label": "Use large scrobbler logo" },
+        { "value": "placeholder", "label": "Use generic placeholder" }
+      ]
+    },
+    {
+      "key": "show_logo",
+      "type": "bool",
+      "label": "Show Scrobbler Logo",
+      "description": "Show the scrobbler service logo by the album cover.",
+      "default": true
+    },
+    {
+      "key": "share_username",
+      "type": "bool",
+      "label": "Show Profile Button",
+      "description": "Show a link to your scrobbler profile.",
+      "default": false
+    },
+    {
+      "key": "track_button",
+      "type": "bool",
+      "label": "Show Song Button",
+      "description": "A button to the song's page on the service (BetterDiscord's Add Last.fm button).",
+      "default": false
+    },
+    {
+      "key": "youtube_button",
+      "type": "bool",
+      "label": "Show YouTube Button",
+      "description": "A button to the song on YouTube, from the link on its Last.fm page: one more request for each new song. Last.fm only.",
+      "default": false,
+      "when": { "show": { "setting": "backend", "is": "lastfm" } }
+    },
+    {
+      "key": "hide_with_spotify",
+      "type": "bool",
+      "label": "Hide With Spotify",
+      "description": "Hide presence if Spotify is playing.",
+      "default": true
+    },
+    {
+      "key": "hide_with_activity",
+      "type": "bool",
+      "label": "Hide With Any Game",
+      "description": "Hide presence while Yapfast sees you playing a game.",
+      "default": false
+    }
+  ]
+}

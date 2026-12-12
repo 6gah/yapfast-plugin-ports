@@ -1,0 +1,16 @@
+[package]
+name = "zip-preview"
+version = "1.0.0"
+description = "Look inside ZIP attachments without downloading them"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yapfast-pdk.workspace = true
+kit.workspace = true
+miniz_oxide = { version = "0.8.9", default-features = false, features = ["with-alloc"] }

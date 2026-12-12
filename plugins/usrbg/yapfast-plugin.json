@@ -1,0 +1,19 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.usrbg",
+  "name": "USRBG",
+  "version": "1.0.0",
+  "description": "Shows the free custom profile banners people set through USRBG. Each person is looked up once and remembered for a day. A port of Vencord's USRBG.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/usrbg",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 64 },
+  "activation": { "on": ["identity"] },
+  "permissions": { "capabilities": ["people.read", "network", "storage"], "network": ["usrbg.is-hardly.online"] },
+  "settings": [
+    { "key": "own", "type": "bool", "label": "Show yours too", "default": true },
+    { "key": "hours", "type": "integer", "label": "Hours before a person is looked up again", "default": 24, "min": 1, "max": 720 }
+  ]
+}

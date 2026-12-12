@@ -1,0 +1,22 @@
+# Preview Message: the composer button / command shows the draft as it will be sent (counts, raw text, limit).
+room: general
+steps:
+  - wait: 300
+  - type: "hello **bold** world"
+  - press: {slot: composer, button: preview}
+  - wait: 500
+  - assert: {ui_contains: "20 characters"}
+  - key: escape
+  - setting: {key: where, value: banner}
+  - wait: 1200
+  - press: {slot: composer, button: preview}
+  - wait: 500
+  - assert: {slot_contains: {banner: "bold"}}
+  - setting: {key: raw, value: true}
+  - wait: 1200
+  - press: {slot: composer, button: preview}
+  - wait: 500
+  - assert: {slot_contains: {banner: "As typed"}}
+  - assert: {slot_contains: {banner: "**bold**"}}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

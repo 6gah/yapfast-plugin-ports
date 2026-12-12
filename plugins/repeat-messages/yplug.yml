@@ -1,0 +1,26 @@
+# Repeat Messages: the menu row (and the hover button) sends a message's text again, from Discord's raw text so a
+# mention stays a real <@id> (f15cd55); "Repeat as reply" drafts a reply to it; attachment names are listed under the
+# text unless switched off; the hover button goes when its switch is off (shown as SLOT cleared; yplug has no slot-absent assert). Asserts are cumulative, so the
+# attachments-off case runs before any "Attachments:" has been sent.
+room: general
+steps:
+  - wait: 300
+  - setting: {key: attachments, value: false}
+  - wait: 300
+  - menu: {target: message, of: picture, row: Repeat}
+  - assert: {wire_count: 1, wire_not_contains: "Attachments:"}
+  - setting: {key: attachments, value: true}
+  - wait: 300
+  - menu: {target: message, of: picture, row: Repeat}
+  - assert: {wire_contains: "Attachments:\n - ", wire_count: 2}
+  - menu: {target: message, of: "text:marshmallows", row: Repeat}
+  - assert: {wire_contains: "<@1400000000000000001> don't forget the marshmallows", wire_not_contains: "discord:", wire_count: 3}
+  - hover: {of: "text:hissed at me", button: repeat}
+  - assert: {wire_contains: "it hissed at me last time", wire_count: 4}
+  - menu: {target: message, of: "text:trip notes", row: Repeat as reply}
+  - assert: {ui_contains: "Replying to", draft_contains: "Did you see the trip notes?", wire_count: 4}
+  - setting: {key: hover_button, value: false}
+  - wait: 300
+  - assert: {no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

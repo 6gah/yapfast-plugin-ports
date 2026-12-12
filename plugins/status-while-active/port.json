@@ -1,0 +1,27 @@
+{
+  "original": [
+    {
+      "name": "StatusWhileActive",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/statusWhileActive.desktop",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "smuki"
+      ]
+    }
+  ],
+  "category": "Voice",
+  "tags": [
+    "status",
+    "calls"
+  ],
+  "icon": {
+    "symbol": "moon",
+    "colour": "#2fa66a"
+  },
+  "differs": [
+    "The status you had is kept in storage, so it is put back even if the plugin was put to sleep during a long call."
+  ],
+  "notes": [],
+  "status": "ported"
+}

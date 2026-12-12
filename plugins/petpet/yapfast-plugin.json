@@ -1,0 +1,340 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.petpet",
+  "name": "PetPet",
+  "version": "1.1.0",
+  "description": "Pet anyone: /petpet makes the head-pat GIF from a person's avatar, a picture link or the last picture in the chat, and sends it. Pick the size, speed, squish, shape and background, or right-click a picture or a person. Heads up: it fetches links you give it from any website, reads messages to find the picture, and sends the GIF itself when it is done, which can be more than five seconds after you ask. A port of Vencord's petpet and Equicord's PetPet.",
+  "authors": [
+    "6gah"
+  ],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/petpet",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "icon": "icon.webp",
+  "limits": {
+    "memory_pages": 512,
+    "http_response_bytes": 8388608
+  },
+  "activation": {
+    "on": [
+      "command",
+      "menu"
+    ]
+  },
+  "permissions": {
+    "capabilities": [
+      "messages.send",
+      "messages.send.background",
+      "messages.attach",
+      "messages.read",
+      "media.read",
+      "people.read",
+      "servers.read",
+      "files.save",
+      "net.any"
+    ]
+  },
+  "commands": [
+    {
+      "name": "petpet",
+      "description": "Create a petpet gif. Give a user or a url; with neither, the setting says whose picture",
+      "options": [
+        {
+          "name": "user",
+          "type": "person",
+          "description": "User whose avatar to use as image"
+        },
+        {
+          "name": "url",
+          "type": "string",
+          "description": "URL to fetch image from"
+        },
+        {
+          "name": "last",
+          "type": "bool",
+          "description": "Use the last picture sent in this chat"
+        },
+        {
+          "name": "delay",
+          "type": "integer",
+          "description": "The delay between each frame in ms. Rounded to nearest 10ms. At least 20."
+        },
+        {
+          "name": "resolution",
+          "type": "integer",
+          "description": "Resolution for the gif, in pixels. Defaults to the setting (128)."
+        },
+        {
+          "name": "size",
+          "type": "integer",
+          "description": "How big the picture is at rest, in percent of the gif (50 to 100). Defaults to 80."
+        },
+        {
+          "name": "squish",
+          "type": "integer",
+          "description": "How far the hand squashes it, in percent (0 to 200). Defaults to 100."
+        },
+        {
+          "name": "shape",
+          "type": "choice",
+          "choices": [
+            "square",
+            "circle",
+            "rounded"
+          ],
+          "description": "Cut the picture to a shape"
+        }
+      ]
+    }
+  ],
+  "menus": [
+    {
+      "target": "image",
+      "label": "Petpet this picture",
+      "action": "image",
+      "icon": "gif",
+      "when": {
+        "setting": {
+          "setting": "menu_image",
+          "is": true
+        }
+      }
+    },
+    {
+      "target": "user",
+      "label": "Petpet their avatar",
+      "action": "user",
+      "icon": "smile",
+      "when": {
+        "setting": {
+          "setting": "menu_user",
+          "is": true
+        }
+      }
+    }
+  ],
+  "settings": [
+    {
+      "key": "h_gif",
+      "type": "heading",
+      "label": "The GIF",
+      "description": "The defaults for /petpet; each can be given in the command too."
+    },
+    {
+      "key": "resolution",
+      "type": "integer",
+      "label": "Resolution",
+      "description": "Width and height in pixels (Vencord's default is 128). A GIF over about 740 KB is more than one send carries, so it is made smaller on its own.",
+      "default": 128,
+      "min": 16,
+      "max": 1024,
+      "step": 1
+    },
+    {
+      "key": "delay",
+      "type": "integer",
+      "label": "Delay between frames (ms)",
+      "description": "Rounded to the nearest 10. Browsers play anything under 20 ms at 100 ms, so 20 is the least.",
+      "default": 20,
+      "min": 20,
+      "max": 5000,
+      "step": 10
+    },
+    {
+      "key": "loops",
+      "type": "integer",
+      "label": "Times it plays",
+      "description": "0 plays forever.",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "h_pic",
+      "type": "heading",
+      "label": "The picture",
+      "description": "How the picture sits under the hand."
+    },
+    {
+      "key": "size",
+      "type": "slider",
+      "label": "Size at rest (%)",
+      "description": "Vencord draws it at 80% of the GIF.",
+      "default": 80,
+      "min": 50,
+      "max": 100,
+      "step": 5
+    },
+    {
+      "key": "squish",
+      "type": "slider",
+      "label": "Squish (%)",
+      "description": "How far the hand squashes it; 100 is Vencord's, 0 never moves it.",
+      "default": 100,
+      "min": 0,
+      "max": 200,
+      "step": 10
+    },
+    {
+      "key": "shape",
+      "type": "select",
+      "label": "Shape",
+      "description": "The picture itself, cut before it is squashed.",
+      "default": "square",
+      "options": [
+        {
+          "value": "square",
+          "label": "Square (as Vencord)"
+        },
+        {
+          "value": "circle",
+          "label": "Circle"
+        },
+        {
+          "value": "rounded",
+          "label": "Rounded square"
+        }
+      ]
+    },
+    {
+      "key": "mirror",
+      "type": "bool",
+      "label": "Hand on the other side",
+      "default": false
+    },
+    {
+      "key": "background",
+      "type": "select",
+      "label": "Background",
+      "description": "See-through is how Vencord's GIFs are.",
+      "default": "clear",
+      "options": [
+        {
+          "value": "clear",
+          "label": "See-through"
+        },
+        {
+          "value": "colour",
+          "label": "A colour"
+        }
+      ]
+    },
+    {
+      "key": "background_colour",
+      "type": "color",
+      "label": "Background colour",
+      "default": "#2b2d31",
+      "when": {
+        "show": {
+          "setting": "background",
+          "is": "colour"
+        }
+      }
+    },
+    {
+      "key": "h_who",
+      "type": "heading",
+      "label": "Whose picture"
+    },
+    {
+      "key": "no_picture",
+      "type": "select",
+      "label": "With no user or link",
+      "description": "Vencord answers \"No Image specified!\".",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "Say no picture was given"
+        },
+        {
+          "value": "me",
+          "label": "Pet my own avatar"
+        },
+        {
+          "value": "last",
+          "label": "Last picture in chat"
+        }
+      ]
+    },
+    {
+      "key": "menu_image",
+      "type": "bool",
+      "label": "Menu row on pictures",
+      "description": "Petpet this picture, in a picture's right-click menu: Yapfast has no attachment option for a command.",
+      "default": true
+    },
+    {
+      "key": "menu_user",
+      "type": "bool",
+      "label": "Menu row on people",
+      "description": "Petpet their avatar, in a person's menu.",
+      "default": true
+    },
+    {
+      "key": "h_out",
+      "type": "heading",
+      "label": "When it is made"
+    },
+    {
+      "key": "deliver",
+      "type": "select",
+      "label": "What to do with it",
+      "description": "Vencord puts it in the message box to send; Yapfast can't stage an attachment, so it is sent at once or saved.",
+      "default": "send",
+      "options": [
+        {
+          "value": "send",
+          "label": "Send it in the chat"
+        },
+        {
+          "value": "save",
+          "label": "Save it as a file"
+        }
+      ]
+    },
+    {
+      "key": "message",
+      "type": "string",
+      "label": "Words sent with it",
+      "default": "",
+      "max_length": 2000,
+      "when": {
+        "show": {
+          "setting": "deliver",
+          "is": "send"
+        }
+      }
+    },
+    {
+      "key": "spoiler",
+      "type": "bool",
+      "label": "Send it as a spoiler",
+      "default": false,
+      "when": {
+        "show": {
+          "setting": "deliver",
+          "is": "send"
+        }
+      }
+    },
+    {
+      "key": "file_name",
+      "type": "string",
+      "label": "File name",
+      "default": "petpet.gif",
+      "max_length": 60,
+      "pattern": "[A-Za-z0-9._ -]+",
+      "pattern_message": "Letters, digits, spaces, . _ and -."
+    },
+    {
+      "key": "progress",
+      "type": "bool",
+      "label": "Say when it starts",
+      "description": "A toast while it is being made.",
+      "default": true
+    }
+  ]
+}

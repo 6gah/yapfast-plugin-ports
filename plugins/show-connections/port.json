@@ -1,0 +1,103 @@
+{
+  "original": [
+    {
+      "name": "ShowConnections",
+      "mod": "Vencord",
+      "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/showConnections",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "TheKodeToad"
+      ]
+    },
+    {
+      "name": "ShowConnections",
+      "mod": "Equicord",
+      "url": "https://github.com/Equicord/Equicord/tree/main/src/plugins/showConnections",
+      "license": "GPL-3.0-or-later",
+      "authors": [
+        "TheKodeToad"
+      ]
+    },
+    {
+      "name": "ShowConnections",
+      "mod": "BetterDiscord",
+      "url": "https://betterdiscord.app/plugin/ShowConnections",
+      "license": "see the original",
+      "authors": [
+        "DevilBro"
+      ]
+    }
+  ],
+  "category": "Social",
+  "tags": [
+    "profiles",
+    "connections",
+    "friends"
+  ],
+  "icon": {
+    "symbol": "link",
+    "colour": "#e08a3c"
+  },
+  "differs": [
+    "The accounts are a section of the profile, titled Connections, drawn for the person whose profile opened: on the profile card and the profile beside a DM (Vencord's popout and sidebar). Yapfast has no slot inside the card's header, so it sits after Yapfast's own sections.",
+    "Yapfast already lists connections on the full profile (each account's name, verified tick, link and 'Member since', as a chain icon: profile/body.rs connections) and, when Appearance 'Show connections on profile cards' is on (off by default), on the floating card. So this port draws nothing on the full profile (Equicord's 'show on modal' option is dropped, and its 'Only when the full profile opens' read choice with it); it adds only what Yapfast lacks: the service logos, on cards and beside a DM (which Yapfast shows no connections on), the layout, size, order, services filter, copy-name and GitHub organisations. Yapfast's list can't be hidden by a plugin (needs-host-API: ui.parts.hide for profile.connections), so with that Appearance setting on, a card shows both lists: leave it off.",
+    "The accounts are read with the profile Yapfast already fetched for the card (kept for five minutes), so reading on every card costs no extra request to Discord; a setting reads on the full profile only, or only on a Show connections button, and an answer is kept for the minutes you choose.",
+    "The 22 services' logos ship in a light and a dark variant on a transparent ground (re-drawn from the Simple Icons set, CC0, not Discord's own artwork) and the one for the current light or dark theme is drawn, as the originals do; the theme is read from app.theme_mode when the plugin starts and on each profile opened, so a theme changed while a profile is already drawn shows on the next profile. A service with no logo, such as a website or Mastodon, is Yapfast's chain glyph. BetterDiscord's white icons and coloured tooltips are not drawn.",
+    "The verified badge on a logo's corner is an accent ring round the logo (and a check in the list layout), and 'verified' on hover; Yapfast's pictures can't carry a corner badge.",
+    "The original's tooltip icon (link or copy) is the words 'Click to open' / 'Click to copy' on hover, and the spacing choice is whole gaps (none, one, two) between logos rather than 4, 6 or 8 pixels.",
+    "BetterDiscord's right-click menu (copy name, copy link) is two small buttons per row in the list layout; the logo row has no right-click menu, so a press either opens or copies as the Pressing a logo setting says.",
+    "needs-host-API: people.profile connection metadata (BetterDiscord's 'member since' line from each account's created date): Yapfast's profile answer gives only kind, name, verified and url.",
+    "An Xbox account with no address opens its xbox.com page, as Equicord does; GitHub organisations are kept in one list of at most 64 accounts.",
+    "Added: the logo size, the layout (logos or list), the order, at most N accounts with +N, naming the service on hover, verified marks on or off, opening or copying on a press, a services list that shows only the listed or all but them (BetterDiscord's per-service switches), GitHub organisations (Equicord) as GitHub logos that open them, cached for the same minutes, and a surface choice (card, DM panel, full profile).",
+    "Removed from the first port: the 'On the full profile' setting and its read choice, which drew a second Connections row where Yapfast already has one.",
+    "Space between logos defaults to Compact like Vencord's."
+  ],
+  "status": "ported",
+  "import": {
+    "settings": {
+      "Vencord": {
+        "iconSize": "icon_size",
+        "iconSpacing": {
+          "to": "icon_spacing",
+          "how": "map",
+          "map": {
+            "0": "compact",
+            "1": "cozy",
+            "2": "roomy"
+          }
+        }
+      },
+      "Equicord": {
+        "iconSize": "icon_size",
+        "iconSpacing": {
+          "to": "icon_spacing",
+          "how": "map",
+          "map": {
+            "0": "compact",
+            "1": "cozy",
+            "2": "roomy"
+          }
+        },
+        "showGithubOrgs": "show_github_orgs",
+        "showOnModal": {
+          "note": "built in: Yapfast's full profile lists connections already (profile/body.rs)"
+        }
+      },
+      "BetterDiscord": {
+        "general.showVerifiedBadge": "show_verified",
+        "general.useColoredIcons": {
+          "note": "dropped: the logos ship as light and dark single-colour marks (Simple Icons, CC0); no coloured set"
+        },
+        "general.useColoredTooltips": {
+          "note": "built in: tooltips take the theme's colours"
+        },
+        "general.showDetails": {
+          "note": "impossible: needs-host-API: people.profile connection metadata"
+        },
+        "general.openWebpage": {
+          "note": "mapped: click (open or copy)"
+        }
+      }
+    }
+  }
+}

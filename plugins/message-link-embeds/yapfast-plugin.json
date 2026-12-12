@@ -1,0 +1,28 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.message-link-embeds",
+  "name": "Message Link Embeds",
+  "version": "1.0.0",
+  "description": "Under a message that links to another Discord message, shows who wrote the linked one and what it says, with a button to jump to it. A port of Vencord's MessageLinkEmbeds. Similar: Message Link Tooltip.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/message-link-embeds",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 128 },
+  "activation": { "on": ["startup", "event:room_selected", "event:message_create", "decorate"] },
+  "permissions": { "capabilities": ["messages.read", "servers.read", "people.read", "storage"] },
+  "settings": [
+    { "key": "automod_embeds", "type": "select", "label": "Automod embeds", "description": "Use automod embeds instead of rich embeds (smaller but less info). Prefer uses rich embeds when some content can't be shown.", "default": "never",
+      "options": [{ "value": "always", "label": "Always" },
+        { "value": "prefer", "label": "Prefer" },
+        { "value": "never", "label": "Never" }] },
+    { "key": "list_mode", "type": "select", "label": "List mode", "description": "Whether to use the servers, channels and users listed below as a blacklist or a whitelist", "default": "blacklist",
+      "options": [{ "value": "blacklist", "label": "Blacklist" }, { "value": "whitelist", "label": "Whitelist" }] },
+    { "key": "most", "type": "integer", "label": "Most previews under one message", "default": 2, "min": 1, "max": 5 },
+    { "key": "length", "type": "integer", "label": "Characters of the linked message shown", "default": 300, "min": 40, "max": 2000 },
+    { "key": "author", "type": "bool", "label": "Show who wrote it", "default": true },
+    { "key": "jump", "type": "bool", "label": "Show a Jump to message button", "default": false },
+    { "key": "own", "type": "bool", "label": "Preview links in your own messages", "default": true }
+  ]
+}

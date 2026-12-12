@@ -1,0 +1,12 @@
+# Google That: /googlethat sends a search link; engine, hyperlink and embed settings change its shape.
+# (One command per scenario: the sandbox keeps a typed command's send held, so a second send never goes.)
+room: general
+steps:
+  - wait: 800   # an Idle command/menu-only plugin can miss its first trigger under load (HOST-BUGS g01)
+  - setting: {key: engine, value: Bing}
+  - setting: {key: hyperlink, value: true}
+  - setting: {key: embed, value: false}
+  - command: {name: googlethat, options: {input: "  yapfast plugins  "}}
+  - assert: {wire_contains: "[yapfast plugins](<https://www.bing.com/search?q=yapfast%20plugins>)", wire_not_contains: "discord:"}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

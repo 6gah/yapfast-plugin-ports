@@ -1,0 +1,20 @@
+# One Ping Per DM: the settings page lists its sections, a person's menu row adds them to "always ping" and the same row takes them off,
+# every setting can be changed live, and the plugin leaves nothing behind once disabled.
+room: general
+steps:
+  - assert: {no_fault: true}
+  - menu: {target: user, of: Marcus, row: Always ping for this person}
+  - assert: {ui_contains: "Their messages always ping"}
+  - menu: {target: user, of: Marcus, row: Always ping for this person}
+  - assert: {ui_contains: "ping like anyone's again"}
+  - setting: {key: channel_to_affect, value: group_dm}
+  - setting: {key: allow_mentions, value: true}
+  - setting: {key: allow_everyone, value: true}
+  - setting: {key: forget_after, value: 30}
+  - setting: {key: channel_to_affect, value: both_dms}
+  - event: {kind: app_focus, payload: {focused: false}}
+  - event: {kind: message_create, author: Marcus, body: "hello"}
+  - wait: 300
+  - assert: {no_fault: true}
+  - disable
+  - assert: {no_fault: true, no_leftovers: true}

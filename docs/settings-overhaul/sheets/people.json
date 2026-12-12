@@ -1,0 +1,286 @@
+[
+ {
+  "port": "edit-users",
+  "folder": "plugins/edit-users",
+  "original": [
+   {
+    "name": "EditUsers",
+    "mod": "BetterDiscord",
+    "url": "https://betterdiscord.app/plugin/EditUsers",
+    "license": "see the original",
+    "authors": [
+     "DevilBro"
+    ]
+   },
+   {
+    "name": "CustomUserColors",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/customUserColors",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "mochienya"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/edit-users",
+  "original_shown": "docs/settings-overhaul/refs/edit-users/notes.md"
+ },
+ {
+  "port": "more-user-tags",
+  "folder": "plugins/more-user-tags",
+  "original": [
+   {
+    "name": "MoreUserTags",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/moreUserTags",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Cyn",
+     "TheSun",
+     "RyanCaoDev",
+     "LordElias",
+     "AutumnVN",
+     "Hen",
+     "meowabyte"
+    ]
+   },
+   {
+    "name": "StaffTag",
+    "mod": "BetterDiscord",
+    "url": "https://betterdiscord.app/plugin/StaffTag",
+    "license": "see the original",
+    "authors": [
+     "DevilBro"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/more-user-tags",
+  "original_shown": "docs/settings-overhaul/refs/more-user-tags/notes.md"
+ },
+ {
+  "port": "review-db",
+  "folder": "plugins/review-db",
+  "original": [
+   {
+    "name": "ReviewDB",
+    "mod": "Vencord",
+    "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/reviewDB",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "mantikafasi",
+     "Ven"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/review-db",
+  "original_shown": "docs/settings-overhaul/refs/review-db/notes.md"
+ },
+ {
+  "port": "implicit-relationships",
+  "folder": "plugins/implicit-relationships",
+  "original": [
+   {
+    "name": "ImplicitRelationships",
+    "mod": "Vencord",
+    "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/implicitRelationships",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Dolfies"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/implicit-relationships",
+  "original_shown": "docs/settings-overhaul/refs/implicit-relationships/screenshot.png"
+ },
+ {
+  "port": "friendship-ranks",
+  "folder": "plugins/friendship-ranks",
+  "original": [
+   {
+    "name": "FriendshipRanks",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/friendshipRanks",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Samwich",
+     "lucabeyer"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/friendship-ranks",
+  "original_shown": "docs/settings-overhaul/refs/friendship-ranks/icons/besties.png"
+ },
+ {
+  "port": "github-repos",
+  "folder": "plugins/github-repos",
+  "original": [
+   {
+    "name": "GitHubRepos",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/githubRepos",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "talhakf",
+     "Panniku",
+     "benjii"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/github-repos",
+  "original_shown": "docs/settings-overhaul/refs/github-repos/notes.md"
+ },
+ {
+  "port": "timezones",
+  "folder": "plugins/timezones",
+  "original": [
+   {
+    "name": "Timezones",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/timezones",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Aria",
+     "creations"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/timezones",
+  "original_shown": "docs/settings-overhaul/refs/timezones/notes.md"
+ },
+ {
+  "port": "copy-user-mention",
+  "folder": "plugins/copy-user-mention",
+  "original": [
+   {
+    "name": "CopyUserMention",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/copyUserMention",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Cortex",
+     "castdrian"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/copy-user-mention",
+  "original_shown": "docs/settings-overhaul/refs/copy-user-mention/notes.md"
+ },
+ {
+  "port": "copy-profile-colors",
+  "folder": "plugins/copy-profile-colors",
+  "original": [
+   {
+    "name": "CopyProfileColors",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/copyProfileColors",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Crxa",
+     "Cortex",
+     "Gir0fa"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/copy-profile-colors",
+  "original_shown": "docs/settings-overhaul/refs/copy-profile-colors/notes.md"
+ },
+ {
+  "port": "show-badges-in-chat",
+  "folder": "plugins/show-badges-in-chat",
+  "original": [
+   {
+    "name": "ShowBadgesInChat",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/showBadgesInChat",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Inbestigator",
+     "KrystalSkull"
+    ]
+   },
+   {
+    "name": "ShowBadgesInChat",
+    "mod": "BetterDiscord",
+    "url": "https://betterdiscord.app/plugin/ShowBadgesInChat",
+    "license": "see the original"
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/show-badges-in-chat",
+  "original_shown": "docs/settings-overhaul/refs/show-badges-in-chat/notes.md"
+ },
+ {
+  "port": "decor",
+  "folder": "plugins/decor",
+  "original": [
+   {
+    "name": "Decor",
+    "mod": "Vencord",
+    "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/decor",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "FieryFlames"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/decor",
+  "original_shown": "docs/settings-overhaul/refs/decor/shot-chat.png"
+ },
+ {
+  "port": "usrbg",
+  "folder": "plugins/usrbg",
+  "original": [
+   {
+    "name": "USRBG",
+    "mod": "Vencord",
+    "url": "https://github.com/Vendicated/Vencord/tree/main/src/plugins/usrbg",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "AutumnVN",
+     "katlyn",
+     "pylix",
+     "TheKodeToad"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/usrbg",
+  "original_shown": "docs/settings-overhaul/refs/usrbg/notes.md"
+ },
+ {
+  "port": "userpfp",
+  "folder": "plugins/userpfp",
+  "original": [
+   {
+    "name": "UserPFP",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/userpfp",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Nexpid",
+     "thororen",
+     "soap phia",
+     "sketchmyname"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/userpfp",
+  "original_shown": "docs/settings-overhaul/refs/userpfp/notes.md"
+ },
+ {
+  "port": "streaks",
+  "folder": "plugins/streaks",
+  "original": [
+   {
+    "name": "Streaks",
+    "mod": "Equicord",
+    "url": "https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/streaks",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+     "Moowi",
+     "thororen"
+    ]
+   }
+  ],
+  "refs": "docs/settings-overhaul/refs/streaks",
+  "original_shown": "docs/settings-overhaul/refs/streaks/notes.md"
+ }
+]

@@ -1,0 +1,37 @@
+{
+  "api": 1,
+  "id": "io.github.yapfast-ports.read-all-notifications-button",
+  "name": "Read All Notifications Button",
+  "version": "1.0.0",
+  "description": "Mark every server (and, if you like, your direct messages) read with one button at the foot of the server rail or /read-all. A port of Vencord's ReadAllNotificationsButton with BetterDiscord's options.",
+  "authors": ["6gah"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/6gah/yapfast-plugin-ports/tree/main/plugins/read-all-notifications-button",
+  "source": "https://github.com/6gah/yapfast-plugin-ports",
+  "wasm": "plugin.wasm",
+  "limits": { "memory_pages": 48 },
+  "activation": { "on": ["command", "menu"] },
+  "permissions": { "capabilities": ["notifications.manage", "servers.read"] },
+  "rail_items": [{ "label": "Read All", "action": "read_all", "icon": "check" }],
+  "commands": [
+    {
+      "name": "read-all",
+      "description": "Mark servers and direct messages read",
+      "options": [{ "name": "what", "type": "string", "description": "servers, dms or all; leave empty for what the button marks" }]
+    }
+  ],
+  "settings": [
+    { "key": "h_marks", "type": "heading", "label": "What the button marks", "description": "Yapfast marks only what is unread, so a server or conversation with nothing new is left alone." },
+    { "key": "servers", "type": "bool", "label": "Servers", "description": "Mark every server's unread channels read.", "default": true },
+    { "key": "muted", "type": "bool", "label": "Muted servers", "description": "Include servers you muted, as Vencord does. Off: they keep their unread marks.", "default": true, "when": { "show": { "setting": "servers", "is": true } } },
+    { "key": "dms", "type": "bool", "label": "Direct messages", "description": "Mark your direct messages and group chats read too (the first 200 conversations of the sidebar).", "default": false },
+    { "key": "h_scope", "type": "heading", "label": "Which servers", "description": "The original's Server Black List, with an allow list as well." },
+    { "key": "scope_mode", "type": "select", "label": "Servers it works on", "description": "All except listed marks every server except the ones listed.", "default": "everywhere",
+      "options": [{ "value": "everywhere", "label": "Every server" }, { "value": "leave_out", "label": "All except listed" }, { "value": "only", "label": "Only the servers listed" }] },
+    { "key": "servers_off", "type": "server", "multiple": true, "label": "Leave out these servers", "description": "Their unread marks stay when you press the button.", "when": { "show": { "setting": "scope_mode", "is": "leave_out" } } },
+    { "key": "servers_only", "type": "server", "multiple": true, "label": "Only these servers", "description": "The button marks only these servers read.", "when": { "show": { "setting": "scope_mode", "is": "only" } } },
+    { "key": "h_button", "type": "heading", "label": "The button" },
+    { "key": "confirm", "type": "bool", "label": "Ask before marking", "description": "Asks for your confirmation before marking anything read.", "default": false },
+    { "key": "report", "type": "bool", "label": "Say what was marked", "description": "Shows a short note with how many servers and conversations were marked.", "default": true }
+  ]
+}
