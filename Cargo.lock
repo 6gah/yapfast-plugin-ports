@@ -579,8 +579,10 @@ dependencies = [
 
 [[package]]
 name = "fake-nitro"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
+ "gif",
+ "png",
  "yapfast-pdk",
  "yapfast-ports-kit",
 ]

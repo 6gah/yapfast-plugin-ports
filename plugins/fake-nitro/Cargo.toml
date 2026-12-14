@@ -1,6 +1,6 @@
 [package]
 name = "fake-nitro"
-version = "1.0.0"
+version = "1.1.0"
 description = "Allows you to send fake emojis/stickers, use nitro themes, and stream in nitro…"
 edition.workspace = true
 rust-version.workspace = true
@@ -13,3 +13,6 @@ crate-type = ["cdylib", "rlib"]
 [dependencies]
 yapfast-pdk.workspace = true
 kit.workspace = true
+# The original's `sendAnimatedSticker`: APNG frames read, GIF written.
+png = "0.18.1"
+gif = "0.14.2"

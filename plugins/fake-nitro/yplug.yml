@@ -1,10 +1,12 @@
-# Fake Nitro, receiving side, end to end on the rich fixture's #memes (yplug fixture rows added for this port):
-# rory's message is only a fake emoji link (Discord leaves the link out of the text and shows its picture),
+# Fake Nitro end to end on the rich fixture's #memes (yplug fixture rows added for this port).
+# Receiving: rory's message is only a fake emoji link (Discord leaves the link out of the text and shows its picture),
 # kai's has a fake emoji link inside a sentence, lux's is only a fake sticker link.
 # Default settings: the lone emoji link shows as the animated custom emoji (large, as an emoji alone) with its
 # picture hidden, the lone sticker link shows as a sticker, the sentence is left alone (compound sentences off).
 # Turning compound sentences on puts the owl inline in kai's sentence. Turning both transforms off leaves the links.
-# Sending: not driven (Yapfast can't pick a locked emoji or sticker yet; port.json differs).
+# Sending (needs the locked-expressions fixture: a Discord snapshot with no Nitro, the hangout's animated emoji and
+# the sketch club's emoji and stickers): a locked animated emoji goes as its hyperlinked CDN link, a usable one stays
+# <:pog:id>; a locked still sticker goes as its link in place of the sticker; hyperlinks off sends the bare link.
 room: memes
 steps:
   - wait: 600
@@ -19,5 +21,15 @@ steps:
   - wait: 600
   - assert: {no_fault: true, decoration_count: 0}
   - shot: off
+  - send: "hi :zoomies: and :pog:"
+  - wait: 300
+  - assert: {no_fault: true, wire_contains: "hi [zoomies](https://cdn.discordapp.com/emojis/1700000000000000010.gif?size=48&name=zoomies&lossless=true) and <:pog:1700000000000000000>"}
+  - sticker: "1700000000000000090"
+  - wait: 300
+  - assert: {no_fault: true, wire_contains: "[Wave](https://media.discordapp.net/stickers/1700000000000000090.png?size=160&name=Wave&lossless=true)", wire_not_contains: "sticker_ids"}
+  - setting: {key: use_emoji_hyper_links, value: false}
+  - send: ":blobheart:"
+  - wait: 300
+  - assert: {no_fault: true, wire_contains: "https://cdn.discordapp.com/emojis/1700000000000000003.webp?size=48&name=blobheart&lossless=true"}
   - disable
   - assert: {no_fault: true, no_leftovers: true}

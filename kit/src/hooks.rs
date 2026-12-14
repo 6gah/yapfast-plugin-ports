@@ -200,7 +200,7 @@ mod tests {
 
     #[test]
     fn reply_pings() {
-        let draft = Draft { room: "r".into(), body: "b".into(), reply_to: Some("d:5".into()), attachments: vec![], reply_ping: Some(true) };
+        let draft = Draft { room: "r".into(), body: "b".into(), reply_to: Some("d:5".into()), attachments: vec![], reply_ping: Some(true), ..Draft::default() };
         assert_eq!(pings(&draft), Some(true));
         let HookOutcome::Changed(HookSubject::Draft(quiet)) = reply_ping(&draft, false) else { panic!() };
         assert_eq!(quiet.reply_ping, Some(false));
