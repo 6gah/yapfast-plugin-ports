@@ -10,7 +10,7 @@
   ],
   "repo": "https://github.com/6gah/yapfast-plugin-ports",
   "path": "plugins/reply-ping-control",
-  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
   "sha256": "16c288872b8530ba14ed07292403acfd8f3097376f4d96a9f335773b4a7a86c2",
   "category": "Chat",
   "tags": [

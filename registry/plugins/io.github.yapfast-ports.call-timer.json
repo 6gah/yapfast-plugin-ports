@@ -10,7 +10,7 @@
   ],
   "repo": "https://github.com/6gah/yapfast-plugin-ports",
   "path": "plugins/call-timer",
-  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
   "sha256": "51f4ad8752c3a98c2a55db4fae6f33d508fa18e5d623b9beb2218f3fb8a2e650",
   "category": "Voice",
   "tags": [

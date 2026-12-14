@@ -10,7 +10,7 @@
   ],
   "repo": "https://github.com/6gah/yapfast-plugin-ports",
   "path": "plugins/text-replace",
-  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
   "sha256": "018d7165e59668e76b46c6563ce91b9ff0aebd760c8cde1f931d8dc90cd8e92f",
   "category": "Chat",
   "tags": [

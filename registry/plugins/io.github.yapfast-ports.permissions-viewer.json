@@ -10,7 +10,7 @@
   ],
   "repo": "https://github.com/6gah/yapfast-plugin-ports",
   "path": "plugins/permissions-viewer",
-  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
   "sha256": "6a4b02babf2b5cb8b49386743b485bcba71e29ec817d50b70a1cf1c1688bc46a",
   "category": "Servers",
   "tags": [

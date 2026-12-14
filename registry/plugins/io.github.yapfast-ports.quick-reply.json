@@ -10,7 +10,7 @@
   ],
   "repo": "https://github.com/6gah/yapfast-plugin-ports",
   "path": "plugins/quick-reply",
-  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
   "sha256": "589f9bbc00b57601eba34d117f9cbd27c71e5c35301cf2090fc4fb7071df2dfb",
   "category": "Chat",
   "tags": [

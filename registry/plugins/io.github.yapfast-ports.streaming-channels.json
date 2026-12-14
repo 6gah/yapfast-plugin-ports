@@ -10,7 +10,7 @@
   ],
   "repo": "https://github.com/6gah/yapfast-plugin-ports",
   "path": "plugins/streaming-channels",
-  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+  "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
   "sha256": "eafcb95be88d0c78d8eb6287c133386e3704088b18c7aafa4bdf0a6da8dba2b0",
   "category": "Voice",
   "tags": [

@@ -3,15 +3,15 @@
   "api": 1,
   "id": "io.github.yapfast-ports.fake-nitro",
   "name": "Fake Nitro",
-  "version": "1.0.0",
-  "description": "Shows fake emoji and sticker links as real emoji and stickers (the receiving side; sending them waits on the host). A port of Vencord's FakeNitro.",
+  "version": "1.1.0",
+  "description": "Lets you pick emoji and stickers you can't use and sends them as links, and shows fake emoji and sticker links as real emoji and stickers. A port of Vencord's FakeNitro.",
   "authors": [
     "6gah"
   ],
   "repo": "https://github.com/6gah/yapfast-plugin-ports",
   "path": "plugins/fake-nitro",
-  "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
-  "sha256": "a44c341c1fc830c558cb7974fee228b563d5fdefec293ae44e9bdbbac231b3c5",
+  "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
+  "sha256": "6a033482d52561bf3114f13baad63ae5ef68ac3dd51e0d15ff486db812a9ebe4",
   "category": "Chat",
   "tags": [
     "emotes",
@@ -37,7 +37,10 @@
     "capabilities": [
       "messages.read",
       "messages.filter",
-      "messages.intercept"
+      "messages.intercept",
+      "messages.send",
+      "messages.attach",
+      "media.read"
     ],
     "network": []
   },

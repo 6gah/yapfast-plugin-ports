@@ -13,7 +13,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/always-trust",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "86216cb8b31918ee5222dbf19263ed9e8abf5ded4bc77b156bf936b318404a43",
       "category": "Utility",
       "tags": [
@@ -134,7 +134,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/animalese",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "6b447ac9bf576599a1333c098ebeaa59ce2c5a84552721a3095a6e3c6623eff0",
       "category": "Sounds",
       "tags": [
@@ -228,7 +228,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/anonymise-file-names",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "0ba7d0cd1f5d6c9f1a03fe2a36ea4c11b15accbfc443335d5fda41d97f37761a",
       "category": "Privacy",
       "tags": [
@@ -439,7 +439,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/at-someone",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "55d55244169b42a065f1442dec591d64d478bfd1d9464666b13008bbfcf8d05e",
       "category": "Fun",
       "tags": [
@@ -509,7 +509,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/audio-options",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "d9b3daeca85e86375c3eb12fa5d32e591ca0019f5209d128aaf29c676d7660c4",
       "category": "Media",
       "tags": [
@@ -599,7 +599,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/auto-dnd-while-playing",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "a3c199967d85f2542b5c5bc18e9b941012632cc961efdc66fd2d8a52512292dc",
       "category": "Activity",
       "tags": [
@@ -744,7 +744,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/auto-jump-to-message",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "e558ea447da35e865b185e99ee5922a7cafc05231c1b4fc499dd417ab0408d06",
       "category": "Notifications",
       "tags": [
@@ -833,7 +833,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/badges-lite",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "5ecac06d1dc692513aad51cf3c42d501c6b2087c36d7636c44ae352f64ca1f1b",
       "category": "Profile",
       "tags": [
@@ -903,7 +903,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/better-activities",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "a6c9a84cc8a74acef670ff008e0513b5baf2d387886563280d8df0035973be82",
       "category": "Social",
       "tags": [
@@ -1081,7 +1081,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/better-blocked-users",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "1e274ad8910b648df8649c1b2978bd1352870ee982fdc085d22750d8e3260fb4",
       "category": "Utility",
       "tags": [
@@ -1173,7 +1173,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/better-folders",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "acf86282ee260fd453cfbe34915aecc6c8eb8dc107705b67f5c42d9ce97c8a58",
       "category": "Appearance",
       "tags": [
@@ -1367,7 +1367,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/better-formatting-redux",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "2c2de49527cc6a22c95a6f92a3cbdc67a2cd7174adc4fb2f4baf9bc8a3c16567",
       "category": "Chat",
       "tags": [
@@ -1582,7 +1582,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/better-mutual-servers",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "2414fccecde13910ceb25a456c54af6cb9c9f145ee7a3aa815cac3609d5b60ab",
       "category": "Servers",
       "tags": [
@@ -1652,7 +1652,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/better-plus-reacts",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "cb2f37f0621f7edbedb24ca9268ebad412786dd64d321b7377104a24f6e814ce",
       "category": "Chat",
       "tags": [
@@ -1724,7 +1724,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/better-role-context",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "0fad6bfdafe83908c15f1cefc9e94d4d523fa79a13841f5fa383ccf2eab90681",
       "category": "Servers",
       "tags": [
@@ -1795,7 +1795,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/better-sessions",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "41a092a212e2ac5ba4be9b9052c28730b1ea3d8e31d65a313084360372297308",
       "category": "Notifications",
       "tags": [
@@ -1884,7 +1884,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/better-volume",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "512d527389011137f408703fc87291287b0656701d4444dfe0795f8955f2d603",
       "category": "Voice",
       "tags": [
@@ -1971,7 +1971,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/block-keywords",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "0566f96a767d4955a0210ce47255726519e6c00af1876b51e0b48fb8674602ae",
       "category": "Chat",
       "tags": [
@@ -2110,7 +2110,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/blur-nsfw",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "49ddea56e4c3ed63b30dbbd3e956d34c9882b26c3e9c95ee48c09fcd9dec97e6",
       "category": "Safety",
       "tags": [
@@ -2254,7 +2254,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/bypass-status",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "18bfc3f45ac1f51d0b3a79d295621a603885d8cdaadf52c8b1c05af047dc1553",
       "category": "Notifications",
       "tags": [
@@ -2409,7 +2409,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/call-timer",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "51f4ad8752c3a98c2a55db4fae6f33d508fa18e5d623b9beb2218f3fb8a2e650",
       "category": "Voice",
       "tags": [
@@ -2641,7 +2641,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/channel-badges",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "11cc80e2b61ade677dc53b468f85d3d11a3582c1e55fd9ccf20a5c381902bceb",
       "category": "Servers",
       "tags": [
@@ -2831,7 +2831,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/channel-tabs",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "2d73b25803da75129062452761d93df3582cce4b30a430ad20290f8441cb9a48",
       "category": "Appearance",
       "tags": [
@@ -3372,7 +3372,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/character-counter",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "4e0bee3ec392ec176482203837c15ca952ac1efb3964ee082fbed6be33edff8a",
       "category": "Chat",
       "tags": [
@@ -3493,7 +3493,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/clean-channel-name",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "33df5d6b34e9ada3f1d279882729440cb7a2623665a8ae76b170d2033134e4ab",
       "category": "Appearance",
       "tags": [
@@ -3579,7 +3579,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/clear-urls",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "03b1863e10e61e2d518e9b6134e2d4b18832fb4d1caaa9d2e84631cc5321857c",
       "category": "Chat",
       "tags": [
@@ -3707,7 +3707,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/client-side-block",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "b4bb1dfc28e82283ad8abf8021b0117732cf55359c42e859e92e89b5871d2cf0",
       "category": "Chat",
       "tags": [
@@ -3817,7 +3817,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/collapse-embeds",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "b46959886d19ecc08966557833b86933ffdf430c6507b313f0e512406358b752",
       "category": "Chat",
       "tags": [
@@ -3890,7 +3890,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/content-warning",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "cecb475eca2bcdae74e6d2f971552d7cdfdbd71419900442fa7cdfb33211b1c2",
       "category": "Safety",
       "tags": [
@@ -3980,7 +3980,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/copier",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "08f9e155b7742ef71c7488d37590a1ae2bea61a68fd2bd51ce1caba9055fc697",
       "category": "Utility",
       "tags": [
@@ -4141,7 +4141,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/copy-emoji-markdown",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "b6d25c71b43305a4792318a9a18ac7b44e8d67a039bacac29cd10cae5a9570f5",
       "category": "Utility",
       "tags": [
@@ -4212,7 +4212,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/copy-file-contents",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "749fbfa4297f5d667ea7b8389269a852d31619e3cd6637a8c3f08afdf488b798",
       "category": "Utility",
       "tags": [
@@ -4284,7 +4284,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/copy-profile-colors",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "5f5cc4ae349d8dd70c4bfa217c41e6d5c30bc6db717a3cae0ae9a3c52a0487c8",
       "category": "Profile",
       "tags": [
@@ -4357,7 +4357,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/copy-status-urls",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "b4a6e57d99ed7f103dd9ba1e7d7441835bc81d1090a1a1528154d827bc3859ab",
       "category": "Profile",
       "tags": [
@@ -4428,7 +4428,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/copy-user-mention",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "16e835afcc267876543bb9faa2cdbb3138c3ad32f6799897e890de599f20ab73",
       "category": "Utility",
       "tags": [
@@ -4493,7 +4493,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/custom-commands",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "ad02850edbe69b4a0baeebfce92f4e52798739e7098d1cfcae2569e2648a7df8",
       "category": "Chat",
       "tags": [
@@ -4564,7 +4564,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/custom-folder-icons",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "ef719c56e337a912d8790797e69e439369d136191316007439bbefe0e5de197e",
       "category": "Servers",
       "tags": [
@@ -4670,7 +4670,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/custom-rpc",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "9730e665f77d36f343849e614f4cfde71d0029172abe8dffa8b8381d1ecc777c",
       "category": "Profile",
       "tags": [
@@ -4826,7 +4826,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/custom-sounds",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "363963bda4ca1387d3c3a031a72ca75b20de826c28511c06380ac677f34cf198",
       "category": "Sounds",
       "tags": [
@@ -4945,7 +4945,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/custom-timestamps",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "3c40aeb675f8ac3f3d97476770f15151efca628ad5bd05601eb78374d94c3252",
       "category": "Chat",
       "tags": [
@@ -5163,7 +5163,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/dearrow",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "a7bf43f55da07cc3d583dcdf9f5d86fb06c62c2cbd83f4dc6752c3c060c83e81",
       "category": "Media",
       "tags": [
@@ -5278,7 +5278,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/decode-base64",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "34ac291122d5e5903f41abda79019c4fbc3ef5ee2adf9ae1b7229f9b7a5433cd",
       "category": "Chat",
       "tags": [
@@ -5365,7 +5365,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/decor",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "34c32468bc827571a908cd81497fe56f8009ee0dd111391f86ef3818b03da899",
       "category": "Appearance",
       "tags": [
@@ -5435,7 +5435,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/disable-cameras",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "d1a78f858b83ddb37ba7da19e5b5524fb8206efc861cdad2fbda84b7b3e174be",
       "category": "Voice",
       "tags": [
@@ -5520,7 +5520,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/duplicate-category",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "3a58a53b7ea727ff8bb91411ca810bef73695c9c1a7af073c94afeacd1631328",
       "category": "Servers",
       "tags": [
@@ -5607,7 +5607,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/edit-channels",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "77f0d1b2661bc7225d3741cf15bfb8d737bd5faf832abe80e668b14fc04235b8",
       "category": "Servers",
       "tags": [
@@ -5714,7 +5714,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/edit-servers",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "a518e0bd079728fddcdded6fa28cc134e06fb8bc400387ec227d7113afc5d0e1",
       "category": "Servers",
       "tags": [
@@ -5853,7 +5853,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/edit-users",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "257a366c9443a042e35b1691185cd8df051aa671b2ea2e3243b2b786a9132df0",
       "category": "Appearance",
       "tags": [
@@ -6069,7 +6069,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/exit-sounds",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "7b6ed78f11f3e8ad11eb6a5bed638fa6cdb67587ed752153e25b05b6353fd34b",
       "category": "Sounds",
       "tags": [
@@ -6158,7 +6158,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/export-messages",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "25599722008a8350b0ec9c8049edc3e165ef93dad700ad8c528e8c97d16c3059",
       "category": "Utility",
       "tags": [
@@ -6246,7 +6246,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/expression-manager",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "ceec32885dae9b6fd6b6ba766df13985b17cb15172fc29485ccceaa9dd9fe1bd",
       "category": "Servers",
       "tags": [
@@ -6344,15 +6344,15 @@
       "api": 1,
       "id": "io.github.yapfast-ports.fake-nitro",
       "name": "Fake Nitro",
-      "version": "1.0.0",
-      "description": "Shows fake emoji and sticker links as real emoji and stickers (the receiving side; sending them waits on the host). A port of Vencord's FakeNitro.",
+      "version": "1.1.0",
+      "description": "Lets you pick emoji and stickers you can't use and sends them as links, and shows fake emoji and sticker links as real emoji and stickers. A port of Vencord's FakeNitro.",
       "authors": [
         "6gah"
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/fake-nitro",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
-      "sha256": "a44c341c1fc830c558cb7974fee228b563d5fdefec293ae44e9bdbbac231b3c5",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
+      "sha256": "6a033482d52561bf3114f13baad63ae5ef68ac3dd51e0d15ff486db812a9ebe4",
       "category": "Chat",
       "tags": [
         "emotes",
@@ -6378,7 +6378,10 @@
         "capabilities": [
           "messages.read",
           "messages.filter",
-          "messages.intercept"
+          "messages.intercept",
+          "messages.send",
+          "messages.attach",
+          "media.read"
         ],
         "network": []
       },
@@ -6485,7 +6488,13 @@
           "A fake sticker is the link's own picture shown as a sticker, so a message whose link Discord made no preview for (no embed permission, or the preview not come yet) shows nothing for it; the original draws the sticker from its id.",
           "Fake animated stickers sent as GIF attachments (/attachments/.../<id>.gif) are not recognised: the original checks the id against Discord's sticker store, which a plugin has no fast lookup of.",
           "The original's notice in the emoji and sticker popouts (This is a FakeNitro emoji...) is not shown: Yapfast's emoji and sticker cards have no plugin text.",
-          "Sending is NOT working yet: Yapfast greys out emoji and stickers the account can't use and gives a plugin no way to pick them, and the message_pre_send draft doesn't say which custom emoji are locked. The settings (emoji and sticker bypass, sizes, Equicord's per-kind hyperlinks, hyperlink text, embed permission check) are kept, and the links are built as the original builds them (emoji_link, sticker_link, written, swap_emoji in src/lib.rs, unit-tested), waiting for a host option to pick locked items and a locked_emoji list in the draft. Animated (APNG) stickers would also need converting to GIF, which the original does with a canvas.",
+          "Sending works as the original's: emoji and stickers this account can't use are offered in the composer's emoji picker, the edit box's, the : suggestions and the sticker picker as any other (Yapfast's picker option locked_emoji / locked_stickers, added for this port, so it needs a Yapfast build that has them), and on send each one becomes its link: https://cdn.discordapp.com/emojis/<id>.<webp|gif>?size=<Emoji size>&name=<name>&lossless=true and https://media.discordapp.net/stickers/<id>.<png|gif>?size=<Sticker size>&name=<name>&lossless=true, as [{{NAME}}](link) with hyperlinks on, a space either side where a word touches it (getWordBoundary). Edits do the same to their emoji. Reactions, status and poll emoji keep Discord's rule, as the original bypasses only the chat and sticker-related intentions.",
+          "Which emoji count as locked is Yapfast's rule: one Discord marks unavailable, an animated one without Nitro, or another server's without Nitro or without Use External Emojis in the channel. The original also bypasses role-subscription emoji the account lacks the role for; Yapfast's emoji list carries no roles, so those are sent as they are and Discord refuses them.",
+          "Yapfast sends a sticker as its own message, without the composer's text, so a locked sticker goes as its link alone (a reply kept); the original adds the link after whatever was typed. Its Nitro check is Yapfast's (any Nitro, own server or Use External Stickers), where the original asks for premium type 2.",
+          "Without Embed Links (and Disable embed permission check off) the original's Hold on! question opens, with Cancel, Send Anyway and Don't show again (which turns the setting on). The message waits by being stopped (the plugin's on_failure is block, which a stop needs), then Send Anyway sends the changed text with messages.send: a reply loses its reply there, as messages.send has none. An edit can't be saved from the dialog (its draft names no message), so Send Anyway lets the next Enter on the same text through.",
+          "on_failure block also means that if the plugin crashes or answers later than Yapfast's 25 ms hook limit, the message is held back rather than sent unchanged; turn the plugin off if that happens.",
+          "Animated (APNG) stickers become a GIF as the original's canvas makes them: the sticker fetched at Sticker size, every frame drawn with APNG's blend and dispose onto a Sticker size square (scaled to fit from the top left), and written as a looping GIF with each frame's delay and transparency. The palette is the gif crate's NeuQuant per frame in place of gifenc's quantize, so colours can differ slightly. Discord's upload dialog is the plugin's own (Upload or Cancel, no message text or spoiler), and a GIF past one plugin call (about 770 KB) can't be sent: a technical limit of the pipe. Without Attach Files the original's notice shows instead.",
+          "The bypass switches apply at once; the original needs a restart.",
           "Stream quality: not a setting here. Yapfast's Go Live already offers 480p to 1440p, Source and 15/30/60 fps with no Nitro check (crates/yapfast-iced/src/call/popups/share.rs), so there is nothing to unlock; Discord's servers may still limit what a non-Nitro stream carries.",
           "Nitro client themes, custom app icons and soundboard sounds: Yapfast doesn't use Discord's client themes (its own themes are free for everyone), has no Nitro app icons, and its soundboard is not gated by this port.",
           "Settings: Equicord's separate emoji and sticker hyperlink switches are used in place of Vencord's single Use hyperlinks."
@@ -6556,7 +6565,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/fast-delete-channels",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "781da75e6a109b29a8575d89265095266579fb1a9e5f659e478ce596a5331544",
       "category": "Servers",
       "tags": [
@@ -6660,7 +6669,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/favorite-anything",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "eaa56499b2f5ba360eeb0419fd750d0bf528c9b47f553110857be1f61836ad1f",
       "category": "Chat",
       "tags": [
@@ -6956,7 +6965,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/file-pills",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "c9cf855d0f33d6464997ef41150e1b9cda6088f1b11fd56a41521f864d983de6",
       "category": "Chat",
       "tags": [
@@ -7026,7 +7035,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/file-upload",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "1b97d46dc33c67dbbadf1daf2582304a5403b59fc21196167a3c1fe30d3df474",
       "category": "Utility",
       "tags": [
@@ -7239,7 +7248,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/fix-file-extensions",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "34dc8afe77e7ae00032b1b8422bb2e4a585f33dab740b54a70e8639091ff3777",
       "category": "Media",
       "tags": [
@@ -7302,7 +7311,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/folding-lists",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "ea769fad7848f71cc0235749f196baf362dc9095d1440b0ae0d6bdf1ceb0ccf4",
       "category": "Appearance",
       "tags": [
@@ -7380,7 +7389,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/follow-voice-user",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "0d280f657aab85b6d8071351abc20d9c2966b629c36bcd64d384e21427b86a2f",
       "category": "Voice",
       "tags": [
@@ -7480,7 +7489,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/friend-invites",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "c3860d9e1c29d11f80942bcc00cc2974db3ec1bdbf5da8e77359437910d494ab",
       "category": "Social",
       "tags": [
@@ -7591,7 +7600,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/friend-notifications",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "835455f0257080e5a7e86312e0f64a292ab286695fa3a66a25b2d1db95af8a56",
       "category": "Notifications",
       "tags": [
@@ -7781,7 +7790,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/friends-page-sort",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "72cf69fd99fdfe8dba2794d2e3318fedf4c5992ad1866e5fe3a7bb1b0c269257",
       "category": "Social",
       "tags": [
@@ -7985,7 +7994,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/friendship-ranks",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "12af2160e4e4ce53f3907591dc382fe345a96485f28128f57f5dd1f686a88a4f",
       "category": "Social",
       "tags": [
@@ -8056,7 +8065,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/game-activity-toggle",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "6c3df12288ec2b9519a19217fff1cd48a798b3acbc0d985f3683f2bef5b9fa3b",
       "category": "Voice",
       "tags": [
@@ -8250,7 +8259,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/ghosted",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "32f28e761ce5bdf85ac5d56b9261406294063b3e0d7c54057f5ff7c9cc4f7ac8",
       "category": "Utility",
       "tags": [
@@ -8368,7 +8377,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/gif-provider-switcher",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "20e6e1c4e9bcce811188660f4f040e1e86b2e5df27a62c68f711fe621ad8515e",
       "category": "Chat",
       "tags": [
@@ -8468,7 +8477,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/github-repos",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "9cbb20fe4890cc6ad255749f30bc8756923bd07d01172e4cefb1aafcc929efb3",
       "category": "Social",
       "tags": [
@@ -8544,7 +8553,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/google-that",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "8e74ec850df4dc546b6894b8c3d5c0c34d0d0a7e70e498f4df0be02c9f5b8136",
       "category": "Utility",
       "tags": [
@@ -8607,7 +8616,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/guild-picker-dumper",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "386e7ca4bbee6bab9a536cd0c75d91168d820a0fbdb806de2cd9586af639dfe0",
       "category": "Servers",
       "tags": [
@@ -8679,7 +8688,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/hide-media",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "8109988992cd70254f7589690a61e951ed29b5e8d8b5e9c8387d85543f421622",
       "category": "Chat",
       "tags": [
@@ -8745,7 +8754,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/hide-messages",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "388305f4a58d074956a64cc0678faeb7a76fc5284f07718185d0d8a97dfe96b8",
       "category": "Chat",
       "tags": [
@@ -8811,7 +8820,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/hide-servers",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "b80523fc29a262e92a151bbbec0ea1893ceec8f49a2777228f3a9ab2714c0e09",
       "category": "Servers",
       "tags": [
@@ -8935,7 +8944,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/home-typing",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "758838c76c2a45ad43e1cb4fe64921bf7c77ee444824829e9ee3dca62222a353",
       "category": "Notifications",
       "tags": [
@@ -9021,7 +9030,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/hop-on",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "b7b06e86ccb0db3b9096c8c8818f53d02158b80568f6073f4808f44def4007ff",
       "category": "Utility",
       "tags": [
@@ -9092,7 +9101,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/husk",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "9fcf3a602138e29ce848fe44b401787d7fb0582bbbe7030b483aad24e1daaf6c",
       "category": "Chat",
       "tags": [
@@ -9159,7 +9168,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/i-remember-you",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "21d3dd622b4a7c9bab321fb399f431d04469421a6ef4ef8838d8024fe907b1cf",
       "category": "Social",
       "tags": [
@@ -9233,7 +9242,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/ignore-activities",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "213aaa1b397678d18a91f6358a9591652f8981cda255f63b0f8cecb16adb8084",
       "category": "Privacy",
       "tags": [
@@ -9342,7 +9351,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/ignore-calls",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "c2dddc9e358470c4ec854de1b2a49d7aba323bfa0cca035e42c69411c4a86d37",
       "category": "Voice",
       "tags": [
@@ -9436,7 +9445,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/image-filename",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "1ba9288a40a1c02fb2644a7c0feab9cf239d601cc8ec438f6fa21dac5d631992",
       "category": "Chat",
       "tags": [
@@ -9515,7 +9524,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/image-utilities",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "ab28b426d332960e67e4739a28c3c1cab48e70a846bdb12c78a0adbdd057a7f9",
       "category": "Media",
       "tags": [
@@ -9766,7 +9775,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/image-zoom",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "e53cd2e489a6a617c20c448fc4e185efa6136d63d95ab8ee2c68653f1b7c6971",
       "category": "Media",
       "tags": [
@@ -9946,7 +9955,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/implicit-relationships",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "d0034b5313bf951215177d8536c9527eefd103c2cd772963cde23b4dd518e356",
       "category": "Social",
       "tags": [
@@ -10011,7 +10020,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/in-role",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "40e4b5ad94a99647e93e84b23fd520e5dee06dd614596bc356f83cd666f06bf0",
       "category": "Servers",
       "tags": [
@@ -10111,7 +10120,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/ingtoninator",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "47d616046d90ecc89d75f39a9cb07e8e4ce2ee081e8e729850872b36af9a39e4",
       "category": "Fun",
       "tags": [
@@ -10177,7 +10186,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/instant-screenshare",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "71b5537fb2fadf1789ded2aad95464449309270d665666ffa920b2a7b2a8a601",
       "category": "Voice",
       "tags": [
@@ -10309,7 +10318,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/invite-cards",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "7ba99505f71350c78c8d6f3348a23a11dc86067d587b00241988999643f78832",
       "category": "Chat",
       "tags": [
@@ -10382,7 +10391,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/invite-defaults",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "79d83333bc5ef2fcd23daaea65706c9269063a8f0a90cf8cbe41aaf92e9c1a81",
       "category": "Servers",
       "tags": [
@@ -10478,7 +10487,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/irc-colors",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "b4f51a2d06fde34cc399f530f0707f645f93f3b0959800931ce8070391f1c36d",
       "category": "Appearance",
       "tags": [
@@ -10574,7 +10583,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/jump-to",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "2cf24095d0e32274115350dba368a3204c29084faa3dcca07e762a8011d7b8b8",
       "category": "Utility",
       "tags": [
@@ -10684,7 +10693,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/keep-current-channel",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "181a714124846bcc2baf8990f9b2f5885c9531379c1c3bac804d3b298c9098b7",
       "category": "Utility",
       "tags": [
@@ -10771,7 +10780,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/keyboard-sounds",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "b013f5bf1a4e2c02b6b46332d0bb9bb38f408974ada959518c065c4fd6b93abd",
       "category": "Fun",
       "tags": [
@@ -10860,7 +10869,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/keyword-notify",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "2940e949e936851710ae4380b034269326c964d3c1afcd0b8398a014f8ae9e4d",
       "category": "Notifications",
       "tags": [
@@ -10945,7 +10954,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/last-message-date",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "a22888f25566fd92b2328566bfc25fa209c542b6cb43e19ed87106af347bd450",
       "category": "Profiles",
       "tags": [
@@ -11020,7 +11029,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/limitless-screenshare",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "d0db59ad79f8925cad4fa8256209fd6d80816acc546d61c37b348d3c255a0e2b",
       "category": "Voice",
       "tags": [
@@ -11130,7 +11139,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/markdown-tables",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "7f86dac6ee47b23b9cfce323584decbbf7868e20611e031b5496d32f64e5b3f4",
       "category": "Chat",
       "tags": [
@@ -11199,7 +11208,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/member-count",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "63178c24a59cc9f90493744d2bdd0f2fce8732c8f2a3fe265579f8b5df657e8a",
       "category": "Servers",
       "tags": [
@@ -11329,7 +11338,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/mention-avatars",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "502a2afe0da0a9d3c65e4e8b1433d2b4ede64507c1dd20538f6507a383dbe8d0",
       "category": "Appearance",
       "tags": [
@@ -11418,7 +11427,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/message-burst",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "523b69f7891b2de1ec7bd589428c14de70a35d1aea840969b8cf5e4ea075a485",
       "category": "Chat",
       "tags": [
@@ -11520,7 +11529,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/message-click-actions",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "e51ced789ec8458050c67311483d0a1278e7266be5147a760772da8b35e0fdc6",
       "category": "Chat",
       "tags": [
@@ -11856,7 +11865,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/message-colors",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "5d567f4935e3eb0b0eec2f85614aa94ccb977d74e1a7124368fd0011176f7f9f",
       "category": "Chat",
       "tags": [
@@ -11962,7 +11971,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/message-latency",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "a4a1d5df840c4bbac32c044aba8ad554641709a80437ff4631eb2bd0333cdaf7",
       "category": "Chat",
       "tags": [
@@ -12064,7 +12073,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/message-link-embeds",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "53a59107a590c66d55c4c1a3592da4b0e1be89393bfb2ffdfcb8eb5c010a2e4f",
       "category": "Chat",
       "tags": [
@@ -12166,7 +12175,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/message-link-tooltip",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "2bbfc662c9e547ca3939592be67b3e51dcc055ff2e13530a0d17f4f55cfb9bb4",
       "category": "Chat",
       "tags": [
@@ -12264,7 +12273,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/message-logger",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "a00554f9e2a5ce0fb2394ef2eb2069da2d209f5d06c96a8838ad531270880aa6",
       "category": "Chat",
       "tags": [
@@ -12712,7 +12721,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/message-logger-enhanced",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "45d55225e2d317ef0cf5f7627fb34b590aa540f23fea03c9ff1bafd683844737",
       "category": "Chat",
       "tags": [
@@ -12917,7 +12926,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/message-notifier",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "2ccb6be16e65b83c386c21bb6637c1c6a323a1881b357af79392b45df25e2d42",
       "category": "Notifications",
       "tags": [
@@ -12985,7 +12994,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/message-peek",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "2f79ccbd23c6e913683b3217ca41bea6f4448c3070725d471dc01ac6de194260",
       "category": "Appearance",
       "tags": [
@@ -13081,7 +13090,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/message-translate",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "41880a1f62e65a0304e8dc54d7a69eb83c355722b992e77d8d8496d20710369f",
       "category": "Chat",
       "tags": [
@@ -13240,7 +13249,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/mod-view-lite",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "406fa9e847dd9a3bab2a4563aef58bc6e199b4268773fc75031151810301c04f",
       "category": "Servers",
       "tags": [
@@ -13325,7 +13334,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/more-commands",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "df80afb2dc60850c9f9280b1a49a4d2ba94b7ee9a890567b2bbf2a7b3c27e396",
       "category": "Fun",
       "tags": [
@@ -13424,7 +13433,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/more-quick-reactions",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "0bf05c2e7c42b065ba594113728cf9de97b0bb49d1f2ec1f8c3338b2efa789d3",
       "category": "Chat",
       "tags": [
@@ -13503,7 +13512,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/more-stickers",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "ee752ae3bbe710ab333aa98d7fd07742288500befbd0758227cd4faf6b27038b",
       "category": "Chat",
       "tags": [
@@ -13605,7 +13614,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/more-user-tags",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "3c42280f26b6f9c0fdfd0ea63f8a6e20951268ca6bea5d78e4e5fe2554d43c24",
       "category": "Appearance",
       "tags": [
@@ -13879,7 +13888,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/moyai",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "078bb255b7614e529429d2f675b18790ea2f4fdceff60f6d63d6f432253dcedb",
       "category": "Fun",
       "tags": [
@@ -13983,7 +13992,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/music-rich-presence",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "19808865b8e734208f6d67fad3e1328af9031a34603013a8126669533f1a55ec",
       "category": "Music",
       "tags": [
@@ -14207,7 +14216,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/new-guild-settings",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "10ee1ba39a2557a9325533a19cd2cfc78a016e879722486c52ee4f6d54f1c326",
       "category": "Servers",
       "tags": [
@@ -14323,7 +14332,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/normalize-message-links",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "525178497c0b9bcc4c46b8a1b5d3155fa4504666a862f9f8cc6dd34b166ba038",
       "category": "Chat",
       "tags": [
@@ -14383,7 +14392,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/notification-title",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "b42c7dc03391c753b5de6bc1d8243109fefb7e92bbc343436b3afc56f714984c",
       "category": "Notifications",
       "tags": [
@@ -14470,7 +14479,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/notification-volume",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "1dab762b9e913c1625ecf749c7d0122bbf4b509db43e488d2d547ce29396a9c1",
       "category": "Notifications",
       "tags": [
@@ -14589,7 +14598,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/one-ping-per-dm",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "e3a6e26663f513ffbc96f2bca6a68b5156126b932b3a15e60ff3b1445f0e9897",
       "category": "Notifications",
       "tags": [
@@ -14734,7 +14743,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/oneko",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "66ac20a7e7e23f8912f6d319554fbad5e6bf01c7d1fcb651f119624eaea692b7",
       "category": "Fun",
       "tags": [
@@ -14908,7 +14917,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/open-in-app",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "14543d52896f72979e9d7c042b2b1a54a1c811a41e245e4933c935eb3715e3e6",
       "category": "Utility",
       "tags": [
@@ -15014,7 +15023,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/pause-invites-forever",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "cb3ea79b57b505c7415387b8ba386c32d776147d662c41fb7da0aac5460701b8",
       "category": "Servers",
       "tags": [
@@ -15099,7 +15108,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/permissions-viewer",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "6a4b02babf2b5cb8b49386743b485bcba71e29ec817d50b70a1cf1c1688bc46a",
       "category": "Servers",
       "tags": [
@@ -15274,7 +15283,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/petpet",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "590fb6c9a1e18578ce83e3b7d6e5899f47432ecdb9915ac30564521822c032c4",
       "category": "Fun",
       "tags": [
@@ -15413,7 +15422,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/picker-emoji",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "3ad158713f945e37a358faf31054c47b801a514e285de1a51733d475c3addb49",
       "category": "Media",
       "tags": [
@@ -15566,7 +15575,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/picker-gif-sticker",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "9c32aa5ec60e773a1b5eef057dd4e454681afde1239680413913e5cb1279b264",
       "category": "Media",
       "tags": [
@@ -15742,7 +15751,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/pin-dms",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "701a1f372e6fbffc7e564a6a6bfe76345cd645b166feab2b0f25d1eb7d9c3eae",
       "category": "Appearance",
       "tags": [
@@ -15917,7 +15926,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/pin-icon",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "cc39bfaf7c95652a39874200e6281ef5baa6c000c4c5a9edf9bbf59d7a4191b0",
       "category": "Chat",
       "tags": [
@@ -15983,7 +15992,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/ping-notifications",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "3b5a350183e05ac15f9051fc2d837a697c355a4ce8f974f8516331c4c0f6784e",
       "category": "Notifications",
       "tags": [
@@ -16054,7 +16063,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/platform-indicators",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "c52fc2dae6545b63c16bd02d6e367b92783766c744b8653f6fcbbdf823ab24aa",
       "category": "Appearance",
       "tags": [
@@ -16224,7 +16233,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/polish-wording",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "d29ea96d75cfc271f026a1b1d20e074f8b26e169dafee1b30d8582036d7f8026",
       "category": "Chat",
       "tags": [
@@ -16307,7 +16316,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/preview-message",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "7687099418ff91167a4e0748fc37c05ff812eda5b3cc3fa28cba0383aded3a9f",
       "category": "Chat",
       "tags": [
@@ -16370,7 +16379,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/private-notifications",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "27a9268139c4cffc21012326e1e06da2271e958bea19b4d6b44e0d8ca8e1fcf1",
       "category": "Privacy",
       "tags": [
@@ -16434,7 +16443,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/quick-mention",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "143ed6f065fc7147f42dddcc023b2a7a5e46562ada85d7ac5377f7a43f12268b",
       "category": "Chat",
       "tags": [
@@ -16509,7 +16518,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/quick-reply",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "589f9bbc00b57601eba34d117f9cbd27c71e5c35301cf2090fc4fb7071df2dfb",
       "category": "Chat",
       "tags": [
@@ -16632,7 +16641,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/random-voice",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "05fb313e864cef5ad04f2213c9af27fd260b87f6711c66d2c158f717aeb54937",
       "category": "Voice",
       "tags": [
@@ -16784,7 +16793,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/reaction-timestamps",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "d6b74c036dd8fcc24e0e37abefc466fb158200eb77d0e6f95bd92c942015cc50",
       "category": "Chat",
       "tags": [
@@ -16873,7 +16882,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/read-all-notifications-button",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "7332c3bdb67e5c06a3e714c659d512ef6e87b46dfbb1dbb5baa2b84d4f11ad64",
       "category": "Notifications",
       "tags": [
@@ -17013,7 +17022,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/relationship-notifier",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "2679e16b88b7decbaa008888783d283baab92d022fa616e7ba1f8029df5b898a",
       "category": "Notifications",
       "tags": [
@@ -17103,7 +17112,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/repeat-messages",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "20495620cc7f4693fa5edc9251275b4d80cfb6406b4e7644bc090d42804ef343",
       "category": "Chat",
       "tags": [
@@ -17173,7 +17182,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/reply-ping-control",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "16c288872b8530ba14ed07292403acfd8f3097376f4d96a9f335773b4a7a86c2",
       "category": "Chat",
       "tags": [
@@ -17346,7 +17355,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/reveal-all-spoilers",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "f92b370caace745f2b2aee335618d96cffe4bc3e31a2bb84584c5a74a730b0cf",
       "category": "Chat",
       "tags": [
@@ -17469,7 +17478,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/reverse-image-search",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "45923aaf1506cfc959f26aa1b14348a563f056cff5907153863d9510ee9ed6a2",
       "category": "Media",
       "tags": [
@@ -17724,7 +17733,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/review-db",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "0bcbcf020c07319d0a92d8f8234f7979b59365214c74597fd35b9c91cb7baf72",
       "category": "Social",
       "tags": [
@@ -17824,7 +17833,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/rich-magnet-links",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "d5d74efbe3e647d332a56bedcd813abc1f72a549b473e81217eed88eef2cedfd",
       "category": "Chat",
       "tags": [
@@ -17898,7 +17907,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/role-color-everywhere",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "a7622873c1dc50e9ff0d5f58efa01bee550ecaccd068a0000acc05ae4e8cb3e5",
       "category": "Appearance",
       "tags": [
@@ -18181,7 +18190,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/rpc-editor",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "21d4856460b87906b897469529e6d9a7c648d2674684599505eee085c2321c99",
       "category": "Profile",
       "tags": [
@@ -18284,7 +18293,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/save-favorite-gifs",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "5ab57789d25de7f77daabfe83b646852c701ff9859299a27afbabe5bafb6e6da",
       "category": "Utility",
       "tags": [
@@ -18374,7 +18383,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/scheduled-messages",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "7a7691352d9e69a11fd0a1eb6e445421d782fc09787ba39b41249b2a7181a25f",
       "category": "Chat",
       "tags": [
@@ -18472,7 +18481,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/sed-enhanced",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "864f28dc60e3797b48092bf69f5dbb9871be0227d2b40a89a3a8a285e19ed64c",
       "category": "Chat",
       "tags": [
@@ -18545,7 +18554,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/send-timestamps",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "c14c7e8e185a8f8997df4dc9e462ee62ca9bd796c13adc91ab840dd2d4a8bc47",
       "category": "Chat",
       "tags": [
@@ -18665,7 +18674,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/server-info",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "90705037048e6fca44a81b87bfa84625b8f5690bca6f2d52fcdfa2380912e6fc",
       "category": "Servers",
       "tags": [
@@ -18870,7 +18879,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/server-list-indicators",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "011a90e4e978730747510203c527d28af9b0ab890b0e8cc0edf46a09e7963e24",
       "category": "Servers",
       "tags": [
@@ -18969,7 +18978,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/server-list-undo",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "bf8a06ccaea78b12bf901bf7ee8a2894601c85d4664f862536379e4700d6b553",
       "category": "Servers",
       "tags": [
@@ -19039,7 +19048,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/shiki-codeblocks",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "17ee902af3868abb67367033812a8f3ef3416dc3ba418e37eefe414f21d56d01",
       "category": "Chat",
       "tags": [
@@ -19209,7 +19218,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/shortcut-screenshare-screen",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "81089fa523811f25e624f5bc8ddf78821a92b9ef2138409b1a3739617df9dca6",
       "category": "Voice",
       "tags": [
@@ -19368,7 +19377,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/show-badges-in-chat",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "4c7259286d90786e956a42bf68e6a163b26efeaaf35f75c0a8d6770f404ad5dc",
       "category": "Appearance",
       "tags": [
@@ -19460,7 +19469,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/show-connections",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "f6108a387859dd6c75a6f467bbe9e52e8114ddddde282ffe2365083af6185f78",
       "category": "Social",
       "tags": [
@@ -19663,7 +19672,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/show-hidden-channels",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "816fbb716f5cb2ef0fea5271f8d681dfe1ec87f2090d3df04b5e8292e279fe00",
       "category": "Servers",
       "tags": [
@@ -19829,7 +19838,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/show-hidden-things",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "9a9026220d04350bad4a896a6e5daba98f293a6c00dc313e1c69cf728cd77606",
       "category": "Servers",
       "tags": [
@@ -19937,7 +19946,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/show-me-your-name",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "506d83442680ed7cafdb0ef176b8a5f1804097ddd184639325e489100339aac7",
       "category": "Appearance",
       "tags": [
@@ -20257,7 +20266,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/show-message-embeds",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "36bce8aa8367d0fa9a0d7c6d3f65fd481a6e235c195f4ddb8db4dba645153062",
       "category": "Chat",
       "tags": [
@@ -20351,7 +20360,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/show-roles-in-chat",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "5569a98ddb2c7da5483985fcb30d9f259a93f35ae26bdcefd1c2176960fcdb66",
       "category": "Appearance",
       "tags": [
@@ -20514,7 +20523,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/show-timeout-duration",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "9f9ae94f3622ed282ee09f773fb77a292ef67881eee4e200e5a9d6eb9d998466",
       "category": "Servers",
       "tags": [
@@ -20618,7 +20627,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/sidebar-chat",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "914ee52cabbd5326121086af7eeaeabf99d43ee0774963afea8256048334c545",
       "category": "Chat",
       "tags": [
@@ -20721,7 +20730,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/signature",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "e97da40fe2b9a24f46f34cec4210d31858cb02839abb5bc9ee8d5eb7bfdf2bf4",
       "category": "Chat",
       "tags": [
@@ -20816,7 +20825,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/silence-users",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "2ac1289e6b48507056ff475c16e73213e29def2b34ed32ccf67d0ab771bb0a8e",
       "category": "Notifications",
       "tags": [
@@ -20962,7 +20971,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/silent-toggle",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "28adcf691850aa519f42fa55c6353c8941b30ccba74b42c94b3773ff890c1514",
       "category": "Chat",
       "tags": [
@@ -21063,7 +21072,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/silent-typing",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "ccb149b8e035328f397bd69519ef109ddb92ef13815af040fff9d6d0f42aa8c1",
       "category": "Privacy",
       "tags": [
@@ -21175,7 +21184,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/song-link",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "3b274f44e5eb9e2c508e4318a6c1430659592281e66cba9fcb8a4f2ecafd7d9c",
       "category": "Music",
       "tags": [
@@ -21267,7 +21276,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/split-messages",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "1a996d87aca5fbbe90c4a7ad6adeceb6f9bbc9a906680fa3d602aae9a0c95b38",
       "category": "Chat",
       "tags": [
@@ -21439,7 +21448,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/split-view",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "47c18d5d6e6b86d768f9650c4780d9a22175a43d98b903bd3fdc2d8c3431b032",
       "category": "Chat",
       "tags": [
@@ -21533,7 +21542,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/spotify-controls",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "44bf88ef818a7a58a300a20a330991bad0db255208f8da284928d1af0a6d4ad9",
       "category": "Music",
       "tags": [
@@ -21719,7 +21728,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/spotify-crack",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "4c74ce305876409ad66fcb26ca2c9ac8d2b532d80f661bd753fd175b23da64f0",
       "category": "Media",
       "tags": [
@@ -21816,7 +21825,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/spotify-share-commands",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "2f32b8d70b6010a0cf2a0d640c5e6157e398fd381a597457474eeeaa6c3ec0f4",
       "category": "Music",
       "tags": [
@@ -21882,7 +21891,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/start-up-page",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "c671be4a106311d600e7dcce47b37699658ef3c4a5db83fa7eb6e532781d9a6b",
       "category": "Utility",
       "tags": [
@@ -21979,7 +21988,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/status-presets",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "7755ed512daa7c137dd1db100f6f281ae4b2adb6d446efaa6bf14019b05eed88",
       "category": "Social",
       "tags": [
@@ -22060,7 +22069,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/status-while-active",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "af0be0b2707e207cb96733a6b502b81373d155b2854f69199d3ec015ed5707b3",
       "category": "Voice",
       "tags": [
@@ -22125,7 +22134,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/steam-workshop-embed",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "6909f5f7a485584378c4827978f6fbf6d831e466bd82c6c96bb2d25ac5f1885d",
       "category": "Chat",
       "tags": [
@@ -22205,7 +22214,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/sticker-blocker",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "61a6f0953ac18c134fe527351398855f61ee75b920eafb5a26a1a0d5c6fa88dc",
       "category": "Chat",
       "tags": [
@@ -22278,7 +22287,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/streaks",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "0f0b0b40e27848dd0990ab803919e7261bff9155f83cc5dc5e60e57c7f8ebbd9",
       "category": "Social",
       "tags": [
@@ -22401,7 +22410,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/streaming-channels",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "eafcb95be88d0c78d8eb6287c133386e3704088b18c7aafa4bdf0a6da8dba2b0",
       "category": "Voice",
       "tags": [
@@ -22500,7 +22509,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/strip-image-metadata",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "b8443a15005b7ae4fbc2fe96e96b2b36a5456a5b0bd686b9af018281c431b967",
       "category": "Privacy",
       "tags": [
@@ -22568,7 +22577,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/talk-in-reverse",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "f5f363d95dde28fc3d88d2eff6e73cf5b3e2251255ca6499600c67d04e78ff07",
       "category": "Fun",
       "tags": [
@@ -22632,7 +22641,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/text-replace",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "018d7165e59668e76b46c6563ce91b9ff0aebd760c8cde1f931d8dc90cd8e92f",
       "category": "Chat",
       "tags": [
@@ -22699,7 +22708,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/timezones",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "8cf4b9215c74f49ea15a4964aa149015f0f1e7dbfd2100a4c7c110d65bee3928",
       "category": "Utility",
       "tags": [
@@ -22790,7 +22799,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/toast-notifications",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "c42941011a7e2ca71753e2d5a425576752653d81ed7cd595ac70d2e690ea6a5b",
       "category": "Notifications",
       "tags": [
@@ -22906,7 +22915,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/toggle-video-bind",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "1463bbe7a8bc49fdfef0367ea41a98041ec2f3512c0c18ff04c592838c359824",
       "category": "Voice",
       "tags": [
@@ -23026,7 +23035,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/tone-indicators",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "a030703caf52aa74b4b088e6860cfecf19c94c675eb9375781274a87f6ba9ad9",
       "category": "Chat",
       "tags": [
@@ -23107,7 +23116,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/translate",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "6cb306ed7779b0c5df8e7977b5fca85e81ee59cbe4717cb0e2df8e6cd54da5b5",
       "category": "Chat",
       "tags": [
@@ -23329,7 +23338,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/trivia-ai",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "da003bb36cabc07f94e65994aca308da37b138716da7d199e65fe66163bcf808",
       "category": "Utility",
       "tags": [
@@ -23446,7 +23455,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/typing-indicator",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "94b8fe09e1a26078513d80a370e4a11d64595cfdbfc4f0fcd113c1a577e9364c",
       "category": "Notifications",
       "tags": [
@@ -23558,7 +23567,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/unindent",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "6a86133f10f03b1edea48031319f22916cdf7cb685391ffce401d3515f713274",
       "category": "Chat",
       "tags": [
@@ -23621,7 +23630,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/unit-converter",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "045c5b369a7a9654df63c0c2d85882c04e3ecf6c94dd757e5642ba55e314732f",
       "category": "Utility",
       "tags": [
@@ -23688,7 +23697,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/universal-mention",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "5ad5c7571979759d46a8e7392315a83d75ddfbee08d2383f914b3aba098b4862",
       "category": "Chat",
       "tags": [
@@ -23763,7 +23772,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/unread-count-badge",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "61b2dd87a54d6b28299c99c3bd0e5dbac12e404fa213ea301daeb0d9fb7a0c22",
       "category": "Appearance",
       "tags": [
@@ -23859,7 +23868,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/unsuppress-embeds",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "548a534f9166fb7f21e3262abc2a40ac6e71e58c104be5ec2684153e030dbbb2",
       "category": "Chat",
       "tags": [
@@ -23976,7 +23985,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/url-highlighter",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "6a8c13008279a2b6f4910e87ddf5bb4f3e6135a5cb2517ba2ee8f6abede30c79",
       "category": "Chat",
       "tags": [
@@ -24045,7 +24054,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/user-messages-pronouns",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "9aafcf4386616d93c98249d3935724d97f42efcf18d31356b2953360d6c6626b",
       "category": "Chat",
       "tags": [
@@ -24186,7 +24195,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/user-voice-show",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "2d3b322b31fad145a9245617b722b7c6834842fbbfe492c09e2241e28517ccc9",
       "category": "Voice",
       "tags": [
@@ -24402,7 +24411,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/userpfp",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "7810a574c1a73ed0e909c53d6061bcf1d7b02c6c4e7f2e0825ea00e2b56b49c8",
       "category": "Appearance",
       "tags": [
@@ -24506,7 +24515,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/usrbg",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "f8c3dcb7bf66dd108503400be211477183d5d281e51559deb2a6805ca2a2a770",
       "category": "Appearance",
       "tags": [
@@ -24605,7 +24614,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/vc-narrator",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "2e69d318f0e2af00cf6a3418d1810a4658cf70a30693727313ae8bbaa96d9787",
       "category": "Voice",
       "tags": [
@@ -24765,7 +24774,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/view-icons",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "c5d234ce1651ad37b48c51f9ad020f675904ffc0a355ddeaff8376e1b89d0c64",
       "category": "Profile",
       "tags": [
@@ -24932,7 +24941,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/view-raw",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "2d864a2cb92dfcc71da0b733e5e6e9452681d61612cff9a80bbd154e75b53f48",
       "category": "Utility",
       "tags": [
@@ -25088,7 +25097,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/voice-buttons",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "68f8672b8b015bed3a00ade0413cf6aa1d69aef2bd0bd3a4e359ef2f3b20acd7",
       "category": "Voice",
       "tags": [
@@ -25216,7 +25225,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/voice-channel-log",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "eb1190f45748e45ebf5b4a5d45fccf69b36fc3a51b097b3eb8ed8ae64306f56d",
       "category": "Voice",
       "tags": [
@@ -25327,7 +25336,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/voice-chat-utilities",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "ae4741f88a7293f271dc547bbf150532992f4c2f32a8231d8e5278d9626780d5",
       "category": "Voice",
       "tags": [
@@ -25429,7 +25438,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/voice-join-messages",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "0f9e0395138f388d0478707c33a05768257d9cc4d60cf0053df6bf89bd7a15f6",
       "category": "Voice",
       "tags": [
@@ -25535,7 +25544,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/voice-messages",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "16ee1f8e30b07aec64aa6a8414e4775eac41d1a3bfd41d3296bdbc357e8c3dd4",
       "category": "Chat",
       "tags": [
@@ -25655,7 +25664,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/voice-rejoin",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "6e7d6ab70c076a4c95b2f5759599490ff54503eedeaa2f5527ee46bfe0505fb6",
       "category": "Voice",
       "tags": [
@@ -25759,7 +25768,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/voice-stats",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "90eaf3bf0c7000f478004d75ef5811558939255bc6c4af02448a948323b294e6",
       "category": "Voice",
       "tags": [
@@ -25826,7 +25835,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/wait-for-slot",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "d8e971e6def449fcd48920d11856d0f424d750f4cb2a01673e3c8f56d28928e2",
       "category": "Voice",
       "tags": [
@@ -25935,7 +25944,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/whitelisted-emojis",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "22ebb99a296da9e469f89009f394cd35d9bb13428fa009b30f4e5b39b610af73",
       "category": "Chat",
       "tags": [
@@ -26008,7 +26017,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/who-reacted",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "e92d8c306a6429056aac6b4ec3082743c879a9dd571baa6deda0ed4cf77815de",
       "category": "Chat",
       "tags": [
@@ -26109,7 +26118,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/wiggly-text",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "c1dd48d74fe6ceae3f8c47a8802aeea6b22dfc6e10941fbe15152ecf5e4574cb",
       "category": "Fun",
       "tags": [
@@ -26198,7 +26207,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/write-uppercase",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "04a142dac5e792ec47bc4525d4310e3b02b32b1a5788bb46ad5a2e202a119d87",
       "category": "Chat",
       "tags": [
@@ -26311,7 +26320,7 @@
       ],
       "repo": "https://github.com/6gah/yapfast-plugin-ports",
       "path": "plugins/zip-preview",
-      "rev": "92004733155f626c8de4c6c62564eb1801658a4f",
+      "rev": "8ed1d53a07be84fb0a378564ad508c7c66e490b2",
       "sha256": "e95f716ebc42f4a770075327c9c2d01c4938fdb3c84ea52274ae7dd2f76f41f9",
       "category": "Utility",
       "tags": [
